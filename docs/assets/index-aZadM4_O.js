@@ -16306,7 +16306,7 @@ var DriveMadGame = ({ bestScore, onScoreChange, onRunEnd, onEarnBonusXp, autosta
 	});
 };
 // src/games/GeometryDashGame.tsx
-var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, onToggleFullscreen }) => {
+var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNativeFullscreen = false, onToggleFullscreen, onToggleNativeFullscreen }) => {
 	const iframeRef = import_react.useRef(null);
 	const [source, setSource] = import_react.useState("direct");
 	const [activeMode, setActiveMode] = import_react.useState("direct");
@@ -16327,7 +16327,7 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, onTo
 	import_react.useEffect(() => {
 		if (isPausedExternally && document.pointerLockElement) document.exitPointerLock?.();
 	}, [isPausedExternally]);
-	const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${source === "direct" ? 10 : 4}&v=we1-7`;
+	const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${source === "direct" ? 10 : 4}&quality=high&effects=full&v=we1-8`;
 	const switchSource = (next) => {
 		setSource(next);
 		setActiveMode(next);
@@ -16347,6 +16347,8 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, onTo
 			setReloadNonce((n) => n + 1);
 		}
 	};
+	const handleFullscreenClick = onToggleNativeFullscreen ?? onToggleFullscreen;
+	const showingNativeExit = onToggleNativeFullscreen ? isNativeFullscreen : isFullscreen;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "w-full h-full bg-[#000000] relative overflow-hidden select-none",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
@@ -16354,11 +16356,12 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, onTo
 			src: iframeSrc,
 			title: "Geometry Dash Native WASM",
 			allow: "autoplay; fullscreen; gamepad",
+			allowFullScreen: true,
 			className: "w-full h-full border-0 block bg-black"
 		}, `${source}-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			role: "group",
 			"aria-label": "Geometry Dash controls",
-			className: `absolute top-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${isPlaying ? "opacity-25 hover:opacity-100 focus-within:opacity-100" : "opacity-100"}`,
+			className: `absolute top-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${isPlaying ? "opacity-15 hover:opacity-100 focus-within:opacity-100" : "opacity-100"}`,
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
@@ -16376,12 +16379,12 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, onTo
 					className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
 				}),
-				onToggleFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				handleFullscreenClick && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					onClick: onToggleFullscreen,
-					title: isFullscreen ? "Exit Fullscreen (Esc)" : "Play Fullscreen",
+					onClick: handleFullscreenClick,
+					title: showingNativeExit ? "Exit Browser Fullscreen (Esc)" : "Enter Browser Fullscreen",
 					className: "flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer",
-					children: [isFullscreen ? /* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-3 h-3" }), isFullscreen ? "Exit" : "Fullscreen"]
+					children: [showingNativeExit ? /* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-3 h-3" }), showingNativeExit ? "Exit FS" : "Fullscreen"]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
@@ -20789,7 +20792,8 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 	const stageRef = import_react.useRef(null);
 	const switcherRef = import_react.useRef(null);
 	const [liveScore, setLiveScore] = import_react.useState(0);
-	const [isFullscreen, setIsFullscreen] = import_react.useState(false);
+	const [isFullscreen, setIsFullscreen] = import_react.useState(() => game.id === "geometry-dash");
+	const [isNativeFullscreen, setIsNativeFullscreen] = import_react.useState(false);
 	const [switcherOpen, setSwitcherOpen] = import_react.useState(false);
 	const [runKey, setRunKey] = import_react.useState(0);
 	const [forceAutostart, setForceAutostart] = import_react.useState(autostart);
@@ -20821,6 +20825,7 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 		maxSessionScoreRef.current = 0;
 		baselineBestRef.current = bestScore;
 		celebratedBestRef.current = false;
+		setIsFullscreen(game.id === "geometry-dash" || Boolean(document.fullscreenElement));
 	}, [game.id, autostart]);
 	const triggerLiveXp = import_react.useCallback((amount, reason) => {
 		if (amount <= 0) return;
@@ -20922,6 +20927,7 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 			else if (doc.mozFullScreenElement && doc.mozCancelFullScreen) Promise.resolve(doc.mozCancelFullScreen()).catch(() => {});
 			else if (doc.msFullscreenElement && doc.msExitFullscreen) Promise.resolve(doc.msExitFullscreen()).catch(() => {});
 		} catch {}
+		setIsNativeFullscreen(false);
 		setIsFullscreen(false);
 	}, []);
 	const handleExit = () => {
@@ -20932,28 +20938,51 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 		exitFullscreenSafe();
 		onClose();
 	};
-	const toggleFullscreen = import_react.useCallback(() => {
-		if (!stageRef.current) return;
-		if (getNativeFullscreenElement() || isFullscreen) {
-			exitFullscreenSafe();
+	const requestNativeFullscreen = import_react.useCallback(() => {
+		if (!stageRef.current) {
+			setIsFullscreen(true);
 			return;
 		}
 		const el = stageRef.current;
 		const req = el.requestFullscreen?.() ?? el.webkitRequestFullscreen?.() ?? el.mozRequestFullScreen?.() ?? el.msRequestFullscreen?.();
-		if (req && typeof req.then === "function") req.then(() => setIsFullscreen(true)).catch(() => {
+		if (req && typeof req.then === "function") req.then(() => {
+			setIsNativeFullscreen(true);
+			setIsFullscreen(true);
+		}).catch(() => {
 			setIsFullscreen(true);
 		});
 		else setIsFullscreen(true);
+	}, []);
+	const toggleFullscreen = import_react.useCallback(() => {
+		if (getNativeFullscreenElement() || isFullscreen) {
+			exitFullscreenSafe();
+			return;
+		}
+		requestNativeFullscreen();
 	}, [
 		exitFullscreenSafe,
 		getNativeFullscreenElement,
-		isFullscreen
+		isFullscreen,
+		requestNativeFullscreen
+	]);
+	const toggleNativeFullscreen = import_react.useCallback(() => {
+		if (getNativeFullscreenElement()) {
+			exitFullscreenSafe();
+			return;
+		}
+		requestNativeFullscreen();
+	}, [
+		exitFullscreenSafe,
+		getNativeFullscreenElement,
+		requestNativeFullscreen
 	]);
 	import_react.useEffect(() => {
 		const onFs = () => {
 			const active = Boolean(getNativeFullscreenElement());
+			setIsNativeFullscreen(active);
 			setIsFullscreen(active);
 		};
+		setIsNativeFullscreen(Boolean(getNativeFullscreenElement()));
 		document.addEventListener("fullscreenchange", onFs);
 		document.addEventListener("webkitfullscreenchange", onFs);
 		document.addEventListener("mozfullscreenchange", onFs);
@@ -20972,7 +21001,7 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 		const onMessage = (e) => {
 			const data = e.data;
 			if (data?.type === "shiesty:exit-fullscreen") exitFullscreenSafe();
-			else if (data?.type === "gd:toggle-fullscreen") toggleFullscreen();
+			else if (data?.type === "gd:toggle-fullscreen") toggleNativeFullscreen();
 		};
 		window.addEventListener("keydown", onKeyDown, true);
 		window.addEventListener("message", onMessage);
@@ -20984,7 +21013,7 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 		exitFullscreenSafe,
 		getNativeFullscreenElement,
 		isFullscreen,
-		toggleFullscreen
+		toggleNativeFullscreen
 	]);
 	const sharedProps = {
 		bestScore: Math.max(bestScore, liveScore),
@@ -21003,7 +21032,9 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 			case "geometry-dash": return /* @__PURE__ */ import_jsx_runtime.jsx(GeometryDashGame, {
 				...sharedProps,
 				isFullscreen,
-				onToggleFullscreen: toggleFullscreen
+				isNativeFullscreen,
+				onToggleFullscreen: toggleFullscreen,
+				onToggleNativeFullscreen: toggleNativeFullscreen
 			}, `${game.id}-${runKey}`);
 			case "nitro-drift": return /* @__PURE__ */ import_jsx_runtime.jsx(NitroDriftGame, { ...sharedProps }, `${game.id}-${runKey}`);
 			case "rocket-bounce": return /* @__PURE__ */ import_jsx_runtime.jsx(RocketBounceGame, { ...sharedProps }, `${game.id}-${runKey}`);
@@ -21228,12 +21259,21 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "flex-1 min-h-0 relative",
-			children: [renderGame(), isFullscreen && !stealthActive && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-				type: "button",
-				onClick: exitFullscreenSafe,
-				"aria-label": "Exit Fullscreen Overlay",
-				className: "absolute top-3 right-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-[#ff5714] backdrop-blur-md border border-white/15 hover:border-[#ff6a00] text-xs font-bold text-white shadow-lg opacity-35 hover:opacity-100 focus:opacity-100 transition-all active:scale-[0.96] cursor-pointer",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3.5 h-3.5" }), "Exit Fullscreen"]
+			children: [renderGame(), isFullscreen && !stealthActive && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "absolute top-3 right-3 z-40 flex items-center gap-1.5 opacity-25 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: handleExit,
+					"aria-label": "Back to Hub",
+					className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5 text-[#ff8a2b]" }), "Hub"]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: exitFullscreenSafe,
+					"aria-label": "Exit Fullscreen Overlay",
+					className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-[#ff5714] backdrop-blur-md border border-white/15 hover:border-[#ff6a00] text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3.5 h-3.5" }), "Exit Fullscreen"]
+				})]
 			})]
 		})]
 	});
@@ -22433,6 +22473,7 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 var LevelUpModal = ({ event, username, soundEnabled, onToggleSound, onClose, onOpenProfile }) => {
 	const canvasRef = import_react.useRef(null);
 	const particlesRef = import_react.useRef([]);
+	const startLoopRef = import_react.useRef(null);
 	const continueBtnRef = import_react.useRef(null);
 	const [burstCount, setBurstCount] = import_react.useState(1);
 	const spawnCelebrationWave = import_react.useCallback((mode) => {
@@ -22445,6 +22486,7 @@ var LevelUpModal = ({ event, username, soundEnabled, onToggleSound, onClose, onO
 			...cannons,
 			...crown
 		];
+		startLoopRef.current?.();
 	}, []);
 	import_react.useEffect(() => {
 		continueBtnRef.current?.focus();
@@ -22476,15 +22518,6 @@ var LevelUpModal = ({ event, username, soundEnabled, onToggleSound, onClose, onO
 		};
 		resize();
 		window.addEventListener("resize", resize);
-		particlesRef.current = [];
-		spawnCelebrationWave("initial");
-		const secondWaveTimer = window.setTimeout(() => {
-			if (!prefersReducedMotion) {
-				const w = window.innerWidth || 1440;
-				const h = window.innerHeight || 900;
-				particlesRef.current = [...particlesRef.current, ...createConfettiBurst(64, w, h, "crown")];
-			}
-		}, 340);
 		const drawParticles = (list) => {
 			ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 			for (let i = 0; i < list.length; i++) {
@@ -22514,26 +22547,41 @@ var LevelUpModal = ({ event, username, soundEnabled, onToggleSound, onClose, onO
 				ctx.restore();
 			}
 		};
-		if (prefersReducedMotion) {
-			for (let i = 0; i < 18; i++) particlesRef.current = stepConfettiParticles(particlesRef.current, 1 / 60, window.innerHeight);
-			drawParticles(particlesRef.current);
-			return () => {
-				window.clearTimeout(secondWaveTimer);
-				window.removeEventListener("resize", resize);
-			};
-		}
 		let rafId = 0;
 		let lastTime = performance.now();
 		const frame = (now) => {
+			rafId = 0;
 			const dt = Math.min(.05, Math.max(.001, (now - lastTime) / 1e3));
 			lastTime = now;
 			particlesRef.current = stepConfettiParticles(particlesRef.current, dt, window.innerHeight);
 			drawParticles(particlesRef.current);
-			rafId = window.requestAnimationFrame(frame);
+			if (particlesRef.current.length > 0) rafId = window.requestAnimationFrame(frame);
 		};
-		rafId = window.requestAnimationFrame(frame);
+		const ensureRunning = () => {
+			if (prefersReducedMotion) {
+				for (let i = 0; i < 18; i++) particlesRef.current = stepConfettiParticles(particlesRef.current, 1 / 60, window.innerHeight);
+				drawParticles(particlesRef.current);
+				return;
+			}
+			if (!rafId && particlesRef.current.length > 0) {
+				lastTime = performance.now();
+				rafId = window.requestAnimationFrame(frame);
+			}
+		};
+		startLoopRef.current = ensureRunning;
+		particlesRef.current = [];
+		spawnCelebrationWave("initial");
+		const secondWaveTimer = window.setTimeout(() => {
+			if (!prefersReducedMotion) {
+				const w = window.innerWidth || 1440;
+				const h = window.innerHeight || 900;
+				particlesRef.current = [...particlesRef.current, ...createConfettiBurst(64, w, h, "crown")];
+				ensureRunning();
+			}
+		}, 340);
 		return () => {
-			window.cancelAnimationFrame(rafId);
+			startLoopRef.current = null;
+			if (rafId) window.cancelAnimationFrame(rafId);
 			window.clearTimeout(secondWaveTimer);
 			window.removeEventListener("resize", resize);
 		};
@@ -22555,6 +22603,7 @@ var LevelUpModal = ({ event, username, soundEnabled, onToggleSound, onClose, onO
 		},
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
 			ref: canvasRef,
+			"data-testid": "levelup-confetti-canvas",
 			"aria-hidden": "true",
 			className: "pointer-events-none fixed inset-0 z-10"
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -22773,7 +22822,7 @@ var LevelUpModal = ({ event, username, soundEnabled, onToggleSound, onClose, onO
 										soundFx.click();
 										onClose();
 									},
-									className: "flex-1 h-11 px-5 rounded-xl hub-crimson-cta font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap",
+									className: "sm:flex-1 h-11 px-5 rounded-xl hub-crimson-cta font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0e0c14]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Continue" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" })]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -23668,6 +23717,11 @@ function App() {
 	]);
 	const launchGame = import_react.useCallback((game, autostart = false) => {
 		soundFx.click();
+		if (game.id === "geometry-dash" && !document.fullscreenElement) try {
+			const root = document.documentElement;
+			const req = root.requestFullscreen?.() ?? root.webkitRequestFullscreen?.();
+			if (req && typeof req.catch === "function") req.catch(() => {});
+		} catch {}
 		setAutoStartGame(autostart);
 		setActiveGame(game);
 		setMobileMenuOpen(false);

@@ -7,7 +7,9 @@ interface GeometryDashGameProps {
   onRunEnd: (finalScore: number) => void;
   isPausedExternally?: boolean;
   isFullscreen?: boolean;
+  isNativeFullscreen?: boolean;
   onToggleFullscreen?: () => void;
+  onToggleNativeFullscreen?: () => void;
 }
 
 type GdSource = 'direct' | 'proxy';
@@ -19,11 +21,13 @@ interface GdIframeWindow extends Window {
 export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   isPausedExternally = false,
   isFullscreen = false,
+  isNativeFullscreen = false,
   onToggleFullscreen,
+  onToggleNativeFullscreen,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  // Default to Direct CDN (6 parallel streams for fastest 10-15s loads & GitHub Pages support)
-  // with automatic 5s failover to Hub Proxy (2 MB .webp slices) if blocked on school networks.
+  // Default to Direct CDN (10 parallel streams for fastest loads & GitHub Pages support)
+  // with automatic failover to Hub Proxy (2 MB .webp slices) if blocked on school networks.
   const [source, setSource] = useState<GdSource>('direct');
   const [activeMode, setActiveMode] = useState<GdSource>('direct');
   const [isPlaying, setIsPlaying] = useState(false);
@@ -51,7 +55,8 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   }, [isPausedExternally]);
 
   const jobs = source === 'direct' ? 10 : 4;
-  const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${jobs}&v=we1-7`;
+  // Always launch Geometry Dash in full 1080p HD resolution with full area tint visual effects
+  const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${jobs}&quality=high&effects=full&v=we1-8`;
 
   const switchSource = (next: GdSource) => {
     setSource(next);
@@ -79,6 +84,9 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     }
   };
 
+  const handleFullscreenClick = onToggleNativeFullscreen ?? onToggleFullscreen;
+  const showingNativeExit = onToggleNativeFullscreen ? isNativeFullscreen : isFullscreen;
+
   return (
     <div className="w-full h-full bg-[#000000] relative overflow-hidden select-none">
       <iframe
@@ -87,15 +95,16 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         src={iframeSrc}
         title="Geometry Dash Native WASM"
         allow="autoplay; fullscreen; gamepad"
+        allowFullScreen
         className="w-full h-full border-0 block bg-black"
       />
 
-      {/* Compact top-left controls (auto-fades to subtle opacity while playing for true full-screen immersion) */}
+      {/* Compact top-left controls (auto-fades to minimal opacity while playing for true full-screen immersion) */}
       <div
         role="group"
         aria-label="Geometry Dash controls"
         className={`absolute top-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${
-          isPlaying ? 'opacity-25 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
+          isPlaying ? 'opacity-15 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
         }`}
       >
         <button
@@ -126,15 +135,15 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           <Server className="w-3 h-3" />
           Hub Proxy
         </button>
-        {onToggleFullscreen && (
+        {handleFullscreenClick && (
           <button
             type="button"
-            onClick={onToggleFullscreen}
-            title={isFullscreen ? 'Exit Fullscreen (Esc)' : 'Play Fullscreen'}
+            onClick={handleFullscreenClick}
+            title={showingNativeExit ? 'Exit Browser Fullscreen (Esc)' : 'Enter Browser Fullscreen'}
             className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
           >
-            {isFullscreen ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
-            {isFullscreen ? 'Exit' : 'Fullscreen'}
+            {showingNativeExit ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+            {showingNativeExit ? 'Exit FS' : 'Fullscreen'}
           </button>
         )}
         <button

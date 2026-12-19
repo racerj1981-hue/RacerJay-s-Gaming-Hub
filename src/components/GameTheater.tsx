@@ -78,7 +78,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const switcherRef = useRef<HTMLDivElement | null>(null);
   const [liveScore, setLiveScore] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(() => game.id === 'geometry-dash');
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [runKey, setRunKey] = useState(0);
   const [forceAutostart, setForceAutostart] = useState(autostart);
@@ -117,6 +118,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     maxSessionScoreRef.current = 0;
     baselineBestRef.current = bestScore;
     celebratedBestRef.current = false;
+    setIsFullscreen(game.id === 'geometry-dash' || Boolean(document.fullscreenElement));
   }, [game.id, autostart]);
 
   const triggerLiveXp = useCallback((amount: number, reason: string) => {
@@ -271,6 +273,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       // Ignore fullscreen exit errors
     }
 
+    setIsNativeFullscreen(false);
     setIsFullscreen(false);
   }, []);
 
@@ -283,13 +286,11 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     onClose();
   };
 
-  const toggleFullscreen = useCallback(() => {
-    if (!stageRef.current) return;
-    if (getNativeFullscreenElement() || isFullscreen) {
-      exitFullscreenSafe();
+  const requestNativeFullscreen = useCallback(() => {
+    if (!stageRef.current) {
+      setIsFullscreen(true);
       return;
     }
-
     const el = stageRef.current as HTMLDivElement & {
       webkitRequestFullscreen?: () => Promise<void> | void;
       mozRequestFullScreen?: () => Promise<void> | void;
@@ -304,21 +305,42 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
     if (req && typeof (req as Promise<void>).then === 'function') {
       (req as Promise<void>)
-        .then(() => setIsFullscreen(true))
+        .then(() => {
+          setIsNativeFullscreen(true);
+          setIsFullscreen(true);
+        })
         .catch(() => {
-          // If native Fullscreen API is blocked by an outer iframe, still allow toggling expanded state cleanly
+          // If native Fullscreen API is blocked by an outer iframe, keep full-viewport mode active
           setIsFullscreen(true);
         });
     } else {
       setIsFullscreen(true);
     }
-  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen]);
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (getNativeFullscreenElement() || isFullscreen) {
+      exitFullscreenSafe();
+      return;
+    }
+    requestNativeFullscreen();
+  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, requestNativeFullscreen]);
+
+  const toggleNativeFullscreen = useCallback(() => {
+    if (getNativeFullscreenElement()) {
+      exitFullscreenSafe();
+      return;
+    }
+    requestNativeFullscreen();
+  }, [exitFullscreenSafe, getNativeFullscreenElement, requestNativeFullscreen]);
 
   useEffect(() => {
     const onFs = () => {
       const active = Boolean(getNativeFullscreenElement());
+      setIsNativeFullscreen(active);
       setIsFullscreen(active);
     };
+    setIsNativeFullscreen(Boolean(getNativeFullscreenElement()));
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
     document.addEventListener('mozfullscreenchange', onFs);
@@ -343,7 +365,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       if (data?.type === 'shiesty:exit-fullscreen') {
         exitFullscreenSafe();
       } else if (data?.type === 'gd:toggle-fullscreen') {
-        toggleFullscreen();
+        toggleNativeFullscreen();
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
@@ -352,7 +374,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('message', onMessage);
     };
-  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, toggleFullscreen]);
+  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, toggleNativeFullscreen]);
 
   const sharedProps = {
     bestScore: Math.max(bestScore, liveScore),
@@ -380,7 +402,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             key={`${game.id}-${runKey}`}
             {...sharedProps}
             isFullscreen={isFullscreen}
+            isNativeFullscreen={isNativeFullscreen}
             onToggleFullscreen={toggleFullscreen}
+            onToggleNativeFullscreen={toggleNativeFullscreen}
           />
         );
       case 'nitro-drift':
@@ -673,17 +697,28 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       <div className="flex-1 min-h-0 relative">
         {renderGame()}
 
-        {/* Floating corner Exit Fullscreen button so the player can always leave fullscreen in one click */}
+        {/* Subtle floating corner controls so the player can always leave fullscreen or return to hub in one click */}
         {isFullscreen && !stealthActive && (
-          <button
-            type="button"
-            onClick={exitFullscreenSafe}
-            aria-label="Exit Fullscreen Overlay"
-            className="absolute top-3 right-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-[#ff5714] backdrop-blur-md border border-white/15 hover:border-[#ff6a00] text-xs font-bold text-white shadow-lg opacity-35 hover:opacity-100 focus:opacity-100 transition-all active:scale-[0.96] cursor-pointer"
-          >
-            <Minimize2 className="w-3.5 h-3.5" />
-            Exit Fullscreen
-          </button>
+          <div className="absolute top-3 right-3 z-40 flex items-center gap-1.5 opacity-25 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+            <button
+              type="button"
+              onClick={handleExit}
+              aria-label="Back to Hub"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#ff8a2b]" />
+              Hub
+            </button>
+            <button
+              type="button"
+              onClick={exitFullscreenSafe}
+              aria-label="Exit Fullscreen Overlay"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-[#ff5714] backdrop-blur-md border border-white/15 hover:border-[#ff6a00] text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer"
+            >
+              <Minimize2 className="w-3.5 h-3.5" />
+              Exit Fullscreen
+            </button>
+          </div>
         )}
 
       </div>

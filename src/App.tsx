@@ -215,6 +215,19 @@ export default function App() {
 
   const launchGame = useCallback((game: GameMeta, autostart = false) => {
     soundFx.click();
+    if (game.id === 'geometry-dash' && !document.fullscreenElement) {
+      try {
+        const root = document.documentElement as HTMLElement & {
+          webkitRequestFullscreen?: () => Promise<void> | void;
+        };
+        const req = root.requestFullscreen?.() ?? root.webkitRequestFullscreen?.();
+        if (req && typeof (req as Promise<void>).catch === 'function') {
+          (req as Promise<void>).catch(() => {});
+        }
+      } catch {
+        // Fallback smoothly to full-viewport theater mode if blocked by outer iframe
+      }
+    }
     setAutoStartGame(autostart);
     setActiveGame(game);
     setMobileMenuOpen(false);
