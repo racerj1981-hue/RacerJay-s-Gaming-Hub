@@ -351,10 +351,11 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       }
     };
     const onMessage = (e: MessageEvent) => {
-      if (e.origin !== window.location.origin) return;
       const data = e.data as { type?: string } | null;
       if (data?.type === 'shiesty:exit-fullscreen') {
         exitFullscreenSafe();
+      } else if (data?.type === 'gd:toggle-fullscreen') {
+        toggleFullscreen();
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
@@ -363,7 +364,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('message', onMessage);
     };
-  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen]);
+  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, toggleFullscreen]);
 
   const sharedProps = {
     bestScore: Math.max(bestScore, liveScore),
@@ -386,7 +387,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           />
         );
       case 'geometry-dash':
-        return <GeometryDashGame key={`${game.id}-${runKey}`} {...sharedProps} />;
+        return (
+          <GeometryDashGame
+            key={`${game.id}-${runKey}`}
+            {...sharedProps}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={toggleFullscreen}
+          />
+        );
       case 'nitro-drift':
         return <NitroDriftGame key={`${game.id}-${runKey}`} {...sharedProps} />;
       case 'rocket-bounce':
@@ -413,7 +421,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       role="dialog"
       aria-label={`Playing ${game.title}`}
     >
-      {/* Frosted Obsidian Game Theater Control Bar */}
+      {/* Frosted Obsidian Game Theater Control Bar (hidden in fullscreen for true edge-to-edge gameplay) */}
+      {!isFullscreen && (
       <div className="h-14 px-4 sm:px-5 hub-console-topbar flex items-center justify-between gap-3 shrink-0 relative z-30">
         <div className="flex items-center gap-3 min-w-0">
           <button
@@ -670,6 +679,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </button>
         </div>
       </div>
+      )}
 
       {/* Main Playable Viewport */}
       <div className="flex-1 min-h-0 relative">
@@ -681,7 +691,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             type="button"
             onClick={exitFullscreenSafe}
             aria-label="Exit Fullscreen Overlay"
-            className="absolute bottom-3 right-3 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/90 hover:bg-[#ff5714] backdrop-blur-md border border-[#ff6a00]/60 text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer"
+            className="absolute top-3 right-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-[#ff5714] backdrop-blur-md border border-white/15 hover:border-[#ff6a00] text-xs font-bold text-white shadow-lg opacity-35 hover:opacity-100 focus:opacity-100 transition-all active:scale-[0.96] cursor-pointer"
           >
             <Minimize2 className="w-3.5 h-3.5" />
             Exit Fullscreen

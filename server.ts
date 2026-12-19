@@ -57,7 +57,7 @@ function loadGdManifestData(): {
 const { allowedFiles: ALLOWED_GD_PAYLOAD_FILES, catalog: GD_PAYLOAD_CATALOG } = loadGdManifestData();
 
 const UPSTREAM_TIMEOUT_MS = 15_000;
-const MAX_CACHED_SLICES = 12; // Bounded ~24 MB RAM cache (never fills container /tmp tmpfs)
+const MAX_CACHED_SLICES = 24; // Bounded ~48 MB RAM cache for smooth parallel chunk bursts
 
 const sliceLruCache = new Map<string, Buffer>();
 const inFlightSlices = new Map<string, Promise<Buffer>>();

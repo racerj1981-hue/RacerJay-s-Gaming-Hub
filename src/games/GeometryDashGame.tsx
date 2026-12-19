@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Globe, RefreshCw, Server } from 'lucide-react';
+import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Server } from 'lucide-react';
 
 interface GeometryDashGameProps {
   bestScore: number;
   onScoreChange: (score: number) => void;
   onRunEnd: (finalScore: number) => void;
   isPausedExternally?: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
-type GdSource = 'proxy' | 'direct';
+type GdSource = 'direct' | 'proxy';
 
 interface GdIframeWindow extends Window {
   __gdClearAssetCache?: () => Promise<void>;
@@ -16,11 +18,15 @@ interface GdIframeWindow extends Window {
 
 export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   isPausedExternally = false,
+  isFullscreen = false,
+  onToggleFullscreen,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  // Default to Hub Proxy (2 MB .webp slices) with automatic bi-directional failover to Direct CDN.
-  const [source, setSource] = useState<GdSource>('proxy');
-  const [activeMode, setActiveMode] = useState<GdSource>('proxy');
+  // Default to Direct CDN (6 parallel streams for fastest 10-15s loads & GitHub Pages support)
+  // with automatic 5s failover to Hub Proxy (2 MB .webp slices) if blocked on school networks.
+  const [source, setSource] = useState<GdSource>('direct');
+  const [activeMode, setActiveMode] = useState<GdSource>('direct');
+  const [isPlaying, setIsPlaying] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [clearingCache, setClearingCache] = useState(false);
 
@@ -32,6 +38,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       if (data.activeMode === 'direct' || data.activeMode === 'proxy') {
         setActiveMode(data.activeMode);
       }
+      setIsPlaying(data.phase === 'playing');
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
@@ -43,12 +50,13 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     }
   }, [isPausedExternally]);
 
-  const jobs = source === 'direct' ? 4 : 2;
-  const iframeSrc = `/games/geometry-dash/index.html?source=${source}&jobs=${jobs}&v=we1-4`;
+  const jobs = source === 'direct' ? 10 : 4;
+  const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${jobs}&v=we1-7`;
 
   const switchSource = (next: GdSource) => {
     setSource(next);
     setActiveMode(next);
+    setIsPlaying(false);
     setReloadNonce((n) => n + 1);
   };
 
@@ -66,6 +74,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     } finally {
       setClearingCache(false);
       setActiveMode(source);
+      setIsPlaying(false);
       setReloadNonce((n) => n + 1);
     }
   };
@@ -81,31 +90,19 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         className="w-full h-full border-0 block bg-black"
       />
 
-      {/* Subtle top-left server switcher + cache reset (keeps bottom WASM/DATA bars clear) */}
+      {/* Compact top-left controls (auto-fades to subtle opacity while playing for true full-screen immersion) */}
       <div
         role="group"
-        aria-label="Geometry Dash server source"
-        className="absolute top-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg"
+        aria-label="Geometry Dash controls"
+        className={`absolute top-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${
+          isPlaying ? 'opacity-25 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
+        }`}
       >
-        <button
-          type="button"
-          onClick={() => switchSource('proxy')}
-          aria-pressed={activeMode === 'proxy'}
-          title="Same-origin 2 MB chunked proxy (best for school networks)"
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            activeMode === 'proxy'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
-        >
-          <Server className="w-3 h-3" />
-          Hub Proxy
-        </button>
         <button
           type="button"
           onClick={() => switchSource('direct')}
           aria-pressed={activeMode === 'direct'}
-          title="Stream directly from GitHub CDN"
+          title="Fastest — stream directly from GitHub CDN (auto-switches to Hub Proxy if blocked)"
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
             activeMode === 'direct'
               ? 'bg-[#ff5714] text-white'
@@ -115,6 +112,31 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           <Globe className="w-3 h-3" />
           Direct
         </button>
+        <button
+          type="button"
+          onClick={() => switchSource('proxy')}
+          aria-pressed={activeMode === 'proxy'}
+          title="Same-origin 2 MB chunked proxy (best for school filters)"
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+            activeMode === 'proxy'
+              ? 'bg-[#ff5714] text-white'
+              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+          }`}
+        >
+          <Server className="w-3 h-3" />
+          Hub Proxy
+        </button>
+        {onToggleFullscreen && (
+          <button
+            type="button"
+            onClick={onToggleFullscreen}
+            title={isFullscreen ? 'Exit Fullscreen (Esc)' : 'Play Fullscreen'}
+            className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            {isFullscreen ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+            {isFullscreen ? 'Exit' : 'Fullscreen'}
+          </button>
+        )}
         <button
           type="button"
           onClick={handleClearAssetCache}

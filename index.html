@@ -3,9 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GH_PAGES_RAW_START -->
+    <script>
+      if (/(^|\.)github\.io$/i.test(location.hostname) && !/\/docs(\/|$)/.test(location.pathname)) {
+        var base = location.pathname.endsWith('/')
+          ? location.pathname
+          : location.pathname.replace(/\/index\.html$/i, '') + '/';
+        location.replace(base + 'docs/' + location.search + location.hash);
+      }
+    </script>
+    <!-- GH_PAGES_RAW_END -->
     <title>RacerJay's Gaming Hub</title>
-    <link rel="icon" type="image/png" href="/assets/aistudio/unnamed_6dc64acd.png" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/unnamed_6dc64acd.png" />
+    <link rel="icon" type="image/png" href="./assets/aistudio/unnamed_6dc64acd.png" />
+    <link rel="apple-touch-icon" href="./assets/aistudio/unnamed_6dc64acd.png" />
     <meta name="description" content="Self-contained school-network friendly arcade hub with 8 instant offline games, Stealth Tab Cloak, XP progression, and built-in study tools." />
     <meta property="og:title" content="RacerJay's Gaming Hub" />
     <meta property="og:description" content="Self-contained school-network friendly arcade hub with 8 instant offline games, Stealth Tab Cloak, XP progression, and built-in study tools." />

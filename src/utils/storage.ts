@@ -306,7 +306,7 @@ export function persistHubSave(save: HubSaveData): void {
   }
 }
 
-export const SITE_ICON_URL = '/assets/aistudio/unnamed_6dc64acd.png';
+export const SITE_ICON_URL = './assets/aistudio/unnamed_6dc64acd.png';
 
 export function applyTabCloak(presetId: string, stealthActive: boolean): void {
   if (typeof document === 'undefined') return;

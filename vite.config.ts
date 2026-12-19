@@ -4,14 +4,25 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
+    base: command === 'build' ? './' : '/',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      {
+        name: 'strip-github-pages-raw-redirect',
+        apply: 'build',
+        transformIndexHtml(html: string): string {
+          return html.replace(
+            /\s*<!-- GH_PAGES_RAW_START -->[\s\S]*?<!-- GH_PAGES_RAW_END -->\s*/g,
+            '\n',
+          );
+        },
+      },
+      // Copies src/assets into dist/ so paths like "./src/assets/images/..."
+      // still resolve in production builds, and mirrors dist/ into docs/ for
+      // GitHub Pages branch deployments.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,6 +35,12 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+            const docsDir = path.resolve(__dirname, 'docs');
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
           }
         },
       },

@@ -981,9 +981,9 @@ export default function App() {
 
       {/* Floating 3-Zone Glassmorphic Console Top Bar */}
       <header className="sticky top-0 z-30 hub-console-topbar">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[72px] flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
           {/* Zone 1: Clean Modern Brand Lockup */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 justify-self-start">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -1001,7 +1001,7 @@ export default function App() {
                 setSearchQuery('');
               }}
               aria-label="RacerJay's Gaming Hub Home"
-              className="flex items-center cursor-pointer shrink-0 whitespace-nowrap group text-left"
+              className="flex items-center py-1 pr-2 rounded-xl cursor-pointer shrink-0 whitespace-nowrap group text-left"
             >
               <BrandWordmark />
             </button>
@@ -1010,7 +1010,7 @@ export default function App() {
           {/* Zone 2: Clean Single-Line Text Navigation Links */}
           <nav
             aria-label="Main navigation"
-            className="hidden md:flex items-center gap-7 h-full"
+            className="hidden md:flex items-center justify-center gap-7 h-full justify-self-center"
           >
             {topNavLinks.map((item) => {
               const active = activeNav === item.id;
@@ -1040,7 +1040,7 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Compact Utility Cluster (Level, Search Trigger on Mobile, Stealth, Settings) */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 justify-self-end">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -1207,6 +1207,7 @@ export default function App() {
       <footer className="relative z-10 border-t border-white/[0.06] bg-black/25">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2.5">
+            <BrandEmblem size={24} className="rounded-md" />
             <span className="font-display font-bold text-zinc-300">RacerJay’s Gaming Hub</span>
             <span aria-hidden="true" className="text-zinc-700">·</span>
             <span>{GAMES_CATALOG.length} locally playable games</span>

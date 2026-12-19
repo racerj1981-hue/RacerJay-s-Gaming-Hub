@@ -12,7 +12,7 @@ type ShiestySource = 'checking' | 'official' | 'proxy';
 
 const OFFICIAL_URL = 'https://shiestyvr.com/play/';
 const OFFICIAL_PROBE_URL = 'https://shiestyvr.com/play/Build/ShiestyVR-Browser.loader.js';
-const PROXY_URL = '/games/shiesty/index.html?v=2026-11-11h';
+const PROXY_URL = './games/shiesty/index.html?v=2026-11-11h';
 
 export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   isPausedExternally = false,

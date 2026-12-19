@@ -40,7 +40,7 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
   return (
     <div
       style={{ width: size, height: size }}
-      className={`shrink-0 rounded-xl overflow-hidden ring-1 ring-white/15 shadow-md shadow-black/60 bg-[#141418] ${className}`}
+      className={`shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/35 shadow-md shadow-black/60 bg-[#141418] ${className}`}
     >
       <img
         src={SITE_ICON_URL}
@@ -48,7 +48,7 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
         referrerPolicy="no-referrer"
         draggable={false}
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover select-none"
+        className="w-full h-full object-cover object-[48%_48%] scale-[1.16] select-none"
       />
     </div>
   );
@@ -57,11 +57,11 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
 export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   if (compact) {
     return (
-      <span className="inline-flex flex-col leading-tight select-none min-w-0">
+      <span className="inline-flex flex-col justify-center gap-0.5 leading-none select-none min-w-0">
         <span className="font-display font-extrabold text-[17px] tracking-[-0.025em] text-white whitespace-nowrap">
           RacerJay’s
         </span>
-        <span className="font-sans text-[11px] font-medium text-zinc-400 whitespace-nowrap">
+        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400 whitespace-nowrap">
           Gaming Hub
         </span>
       </span>
@@ -69,16 +69,16 @@ export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false
   }
 
   return (
-    <span className="inline-flex items-center gap-3 select-none group whitespace-nowrap">
+    <span className="inline-flex items-center gap-3.5 select-none group whitespace-nowrap">
       <BrandEmblem
-        size={38}
-        className="rounded-xl ring-1 ring-white/20 shadow-[0_6px_20px_-4px_rgba(255,42,31,0.55)] transition-transform duration-200 group-hover:scale-105"
+        size={44}
+        className="rounded-[13px] ring-1 ring-[#ff7a18]/45 shadow-[0_6px_22px_-4px_rgba(255,64,20,0.65)] transition-transform duration-200 group-hover:scale-105"
       />
-      <span className="inline-flex items-baseline gap-1.5">
-        <span className="font-display font-extrabold text-[19px] sm:text-[20px] tracking-[-0.03em] text-white leading-none">
+      <span className="inline-flex flex-col justify-center gap-1 leading-none">
+        <span className="font-display font-extrabold text-[18px] sm:text-[19px] tracking-[-0.03em] text-white leading-none">
           RacerJay’s
         </span>
-        <span className="font-sans text-[13px] font-medium text-zinc-400 group-hover:text-zinc-200 transition-colors leading-none hidden sm:inline">
+        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400 group-hover:text-[#ff9248] transition-colors leading-none">
           Gaming Hub
         </span>
       </span>
