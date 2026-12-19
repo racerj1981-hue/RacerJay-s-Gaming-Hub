@@ -1,0 +1,405 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Architectural Obsidian, Brushed Graphite, Crimson & Molten Ember */
+  --hub-bg: #050508;
+  --hub-surface: #0c0c12;
+  --hub-surface-2: #14141d;
+  --hub-rail-bg: #08080c;
+  --hub-border: rgba(255, 92, 24, 0.45);
+  --hub-border-soft: rgba(255, 255, 255, 0.08);
+  --hub-divider: linear-gradient(180deg, #ff2229 0%, #ff6a00 55%, #b91c1c 100%);
+  --hub-accent: #ff5a00;
+  --hub-accent-bright: #ff8a2b;
+  --hub-red: #ff2229;
+  --hub-red-deep: #991b1b;
+  --hub-accent-fg: #ffffff;
+  --hub-accent-muted: rgba(255, 34, 41, 0.14);
+  --hub-orange-muted: rgba(255, 90, 0, 0.14);
+  --hub-text: #f8fafc;
+  --hub-text-muted: #94a3b8;
+}
+
+[data-hub-theme="midnight"] {
+  --hub-bg: #030305;
+  --hub-surface: #09090e;
+  --hub-surface-2: #12121a;
+  --hub-rail-bg: #040406;
+  --hub-border: rgba(255, 90, 0, 0.62);
+  --hub-border-soft: rgba(255, 255, 255, 0.08);
+  --hub-divider: linear-gradient(180deg, #ff2229 0%, #ff6a00 52%, #dc2626 100%);
+  --hub-accent: #ff5a00;
+  --hub-accent-bright: #ff8a2b;
+  --hub-red: #ff2229;
+  --hub-red-deep: #991b1b;
+  --hub-accent-fg: #ffffff;
+  --hub-accent-muted: rgba(255, 34, 41, 0.18);
+  --hub-orange-muted: rgba(255, 90, 0, 0.15);
+  --hub-text: #ffffff;
+  --hub-text-muted: #9ca3af;
+}
+
+html,
+body {
+  background-color: var(--hub-bg);
+  color: var(--hub-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-Bleed Obsidian Console Stage */
+.hub-arena-bg {
+  background-color: #050508;
+}
+
+/* Floating Frosted Obsidian Top Bar */
+.hub-console-topbar {
+  background: linear-gradient(180deg, rgba(7, 7, 11, 0.86) 0%, rgba(7, 7, 11, 0.72) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.9);
+}
+
+/* Subtle Anodized Header Strip inside Structured Panels */
+.hub-carbon-strip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.008) 100%);
+}
+
+/* Precision Anodized Obsidian Main Surface (Modals, Palettes, Popovers) */
+.hub-cabinet {
+  background: linear-gradient(180deg, rgba(18, 18, 25, 0.96) 0%, rgba(10, 10, 15, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 32px 84px -20px rgba(0, 0, 0, 0.96);
+}
+
+/* Sleek Floating Left Console Dock */
+.hub-dock {
+  background: linear-gradient(180deg, #0e0e14 0%, #08080c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 20px 48px -18px rgba(0, 0, 0, 0.9);
+}
+
+/* Architectural Obsidian Glass Card (Single-Elevation Depth) */
+.hub-card-glass {
+  background: linear-gradient(180deg, rgba(18, 18, 26, 0.82) 0%, rgba(11, 11, 16, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* Seamless Cinematic Spotlight Stage */
+.hub-spotlight-frame {
+  background: linear-gradient(125deg, rgba(15, 15, 22, 0.92) 0%, rgba(9, 9, 14, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 32px 72px -24px rgba(0, 0, 0, 0.95);
+}
+
+/* Precision Milled Hardware Active Segment (Genre Tabs & Layout Switch) */
+.hub-segment-active {
+  background: linear-gradient(180deg, #272733 0%, #1c1c25 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Tactile Mechanical Keycap */
+.hub-keycap {
+  background: linear-gradient(180deg, #24232e 0%, #13131b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom-width: 3px;
+  border-bottom-color: rgba(255, 106, 0, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 10px -2px rgba(0, 0, 0, 0.78);
+}
+
+/* Sculpted Hardware Calculator Keys */
+.hub-calc-key {
+  background: linear-gradient(180deg, #1e1d27 0%, #13121a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 5px 12px -4px rgba(0, 0, 0, 0.88);
+  transition: transform 90ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hub-calc-key:hover {
+  background: linear-gradient(180deg, #282634 0%, #191823 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.hub-calc-key:active {
+  transform: translateY(1.5px);
+  border-bottom-width: 1px;
+}
+
+.hub-calc-key-op {
+  background: linear-gradient(180deg, rgba(255, 74, 24, 0.16) 0%, rgba(20, 15, 21, 0.96) 100%);
+  border: 1px solid rgba(255, 106, 0, 0.32);
+  border-bottom: 3px solid rgba(153, 27, 27, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 148, 72, 0.18),
+    0 5px 12px -4px rgba(255, 34, 41, 0.25);
+  transition: transform 90ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hub-calc-key-op:hover {
+  background: linear-gradient(180deg, rgba(255, 78, 24, 0.28) 0%, rgba(30, 16, 20, 0.96) 100%);
+  border-color: rgba(255, 128, 36, 0.68);
+  box-shadow: 0 0 18px -6px rgba(255, 90, 0, 0.55);
+}
+
+.hub-calc-key-op:active {
+  transform: translateY(1.5px);
+  border-bottom-width: 1px;
+}
+
+/* Primary Molten Crimson-Ember Action Button */
+.hub-crimson-cta {
+  background: linear-gradient(135deg, #e52620 0%, #f75214 55%, #ff7315 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 22px -6px rgba(235, 52, 24, 0.58);
+  transition: filter 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hub-crimson-cta:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 12px 28px -6px rgba(247, 82, 20, 0.68);
+}
+
+.hub-crimson-cta:active {
+  transform: scale(0.97);
+}
+
+/* Subtle Secondary Glass Action Button */
+.hub-glass-btn {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #e4e4e7;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms ease;
+}
+
+.hub-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.hub-glass-btn:active {
+  transform: scale(0.97);
+}
+
+/* Game Poster Hover Shine Sweep */
+.poster-shine {
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.16) 49%,
+    rgba(255, 130, 36, 0.18) 54%,
+    transparent 76%
+  );
+}
+
+/* Cursor-Tracking Collector Foil Spotlight on Game Cards */
+.poster-foil {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 35%),
+    rgba(255, 178, 102, 0.22),
+    rgba(255, 34, 41, 0.09) 44%,
+    transparent 72%
+  );
+}
+
+/* Sleek Console Card Hover Elevation */
+.game-poster-card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 220ms ease;
+}
+
+.game-poster-card:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) scale(1.015);
+}
+
+/* Silky Gliding Active Pill for Floating Console Dock */
+.hub-dock-glider {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+  will-change: transform, opacity;
+}
+
+/* Silky Horizontal Gliding Pill for Genre Tabs & Sub-Navs */
+.hub-pill-glider {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+  will-change: transform, width;
+}
+
+/* Smooth Polished View Entrance When Switching Sections */
+@keyframes hubViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hub-view-enter {
+  animation: hubViewEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crisp Popover & Modal Entrance */
+@keyframes hubPopEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hub-pop-enter {
+  animation: hubPopEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gaming Toast Slide-Up Entrance */
+@keyframes hubToastEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.hub-toast-enter {
+  animation: hubToastEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Unified Obsidian Modal Card for Built-In Games */
+.hub-game-modal {
+  background: linear-gradient(180deg, #131119 0%, #09080d 100%);
+  border: 1px solid rgba(255, 106, 0, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 140, 64, 0.32),
+    0 28px 70px -16px rgba(0, 0, 0, 0.98),
+    0 0 42px -18px rgba(255, 30, 45, 0.55);
+}
+
+/* Radial Title Screen Vignette */
+.hub-title-vignette {
+  background: radial-gradient(
+    ellipse 72% 68% at 50% 48%,
+    rgba(6, 5, 10, 0.78) 0%,
+    rgba(6, 5, 10, 0.56) 55%,
+    rgba(6, 5, 10, 0.32) 100%
+  );
+}
+
+/* Unified Compact In-Game HUD Chip */
+.hub-hud-chip {
+  background: rgba(9, 8, 13, 0.86);
+  border: 1px solid rgba(255, 106, 0, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.95);
+}
+
+/* Hide scrollbars cleanly where horizontal strips overflow */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 106, 0, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 34, 41, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

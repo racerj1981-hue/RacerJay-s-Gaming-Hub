@@ -1,0 +1,286 @@
+import { GameId, GameMeta, HubSaveData, SkillBounty } from '../types';
+
+export interface ScoreMilestoneConfig {
+  /** Score increment needed for each live mid-run XP reward (null = sandbox game with no hub score) */
+  step: number | null;
+  /** XP granted each time the player crosses a score milestone step */
+  xpPerStep: number;
+  /** Max live score milestone steps awarded in a single run */
+  maxStepsPerRun: number;
+  /** Minimum score required for a run to count as a scored session & earn completion XP */
+  minQualifyingScore: number;
+}
+
+export const NEW_BEST_XP_BONUS = 25;
+
+export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
+  shiesty: { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
+  'drive-mad': { step: 100, xpPerStep: 12, maxStepsPerRun: 10, minQualifyingScore: 50 },
+  'geometry-dash': { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
+  'nitro-drift': { step: 150, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 100 },
+  'rocket-bounce': { step: 125, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 75 },
+  'joker-deck': { step: 300, xpPerStep: 15, maxStepsPerRun: 10, minQualifyingScore: 150 },
+  'pulse-orbit': { step: 100, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 50 },
+  'meteor-defense': { step: 120, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 80 },
+  'apex-breaker': { step: 120, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 80 },
+  'turbo-snake': { step: 75, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 40 },
+  'nitro-2048': { step: 250, xpPerStep: 12, maxStepsPerRun: 10, minQualifyingScore: 120 },
+};
+
+export const SKILL_BOUNTIES: SkillBounty[] = [
+  {
+    id: 'bounty-drive-mad-150',
+    title: 'Bridge Runner',
+    description: 'Score 150+ points in Drive Mad.',
+    gameId: 'drive-mad',
+    targetScore: 150,
+    xpReward: 40,
+    tier: 'Bronze',
+  },
+  {
+    id: 'bounty-drive-mad-400',
+    title: 'Stunt Champion',
+    description: 'Score 400+ points in Drive Mad.',
+    gameId: 'drive-mad',
+    targetScore: 400,
+    xpReward: 90,
+    tier: 'Gold',
+  },
+  {
+    id: 'bounty-nitro-drift-300',
+    title: 'Midnight Drifter',
+    description: 'Score 300+ points in Nitro Drift GT.',
+    gameId: 'nitro-drift',
+    targetScore: 300,
+    xpReward: 40,
+    tier: 'Bronze',
+  },
+  {
+    id: 'bounty-nitro-drift-1000',
+    title: 'Apex Velocity',
+    description: 'Score 1,000+ points in Nitro Drift GT.',
+    gameId: 'nitro-drift',
+    targetScore: 1000,
+    xpReward: 90,
+    tier: 'Gold',
+  },
+  {
+    id: 'bounty-rocket-250',
+    title: 'Stratosphere Launch',
+    description: 'Reach 250+ points in Rocket Bounce.',
+    gameId: 'rocket-bounce',
+    targetScore: 250,
+    xpReward: 40,
+    tier: 'Bronze',
+  },
+  {
+    id: 'bounty-joker-500',
+    title: 'High Roller Hand',
+    description: 'Score 500+ points in Joker Deck.',
+    gameId: 'joker-deck',
+    targetScore: 500,
+    xpReward: 50,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-joker-1500',
+    title: 'Ante Crusher',
+    description: 'Score 1,500+ points in Joker Deck.',
+    gameId: 'joker-deck',
+    targetScore: 1500,
+    xpReward: 100,
+    tier: 'Gold',
+  },
+  {
+    id: 'bounty-pulse-200',
+    title: 'Locked to the Beat',
+    description: 'Score 200+ points in Pulse Orbit.',
+    gameId: 'pulse-orbit',
+    targetScore: 200,
+    xpReward: 40,
+    tier: 'Bronze',
+  },
+  {
+    id: 'bounty-meteor-300',
+    title: 'Starfighter Ace',
+    description: 'Score 300+ points in Meteor Defense.',
+    gameId: 'meteor-defense',
+    targetScore: 300,
+    xpReward: 45,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-breaker-300',
+    title: 'Prism Shatterer',
+    description: 'Score 300+ points in Apex Brick Breaker.',
+    gameId: 'apex-breaker',
+    targetScore: 300,
+    xpReward: 45,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-snake-150',
+    title: 'Viper Reflex',
+    description: 'Score 150+ points in Turbo Snake 360.',
+    gameId: 'turbo-snake',
+    targetScore: 150,
+    xpReward: 40,
+    tier: 'Bronze',
+  },
+  {
+    id: 'bounty-2048-512',
+    title: 'Reactor 512',
+    description: 'Reach 512+ points in 2048 Nitro.',
+    gameId: 'nitro-2048',
+    targetScore: 512,
+    xpReward: 45,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-2048-2048',
+    title: 'Core Meltdown',
+    description: 'Reach 2,048+ points in 2048 Nitro.',
+    gameId: 'nitro-2048',
+    targetScore: 2048,
+    xpReward: 100,
+    tier: 'Gold',
+  },
+  {
+    id: 'bounty-reaction-260',
+    title: 'F1 Lights Out',
+    description: 'Record a reaction time under 260ms in the F1 Reflex Tester.',
+    targetMs: 260,
+    xpReward: 60,
+    tier: 'Silver',
+  },
+];
+
+/**
+ * Evaluates live mid-run score milestones. Sitting AFK at 0 score always returns 0 XP.
+ */
+export function evaluateLiveScoreMilestone(
+  gameId: GameId,
+  score: number,
+  claimedSteps: number
+): {
+  xpGained: number;
+  newClaimedSteps: number;
+  nextTargetScore: number | null;
+  progressPercent: number;
+  xpPerStep: number;
+} {
+  const rule = GAME_SCORE_RULES[gameId];
+  if (!rule || rule.step === null || rule.step <= 0) {
+    return {
+      xpGained: 0,
+      newClaimedSteps: 0,
+      nextTargetScore: null,
+      progressPercent: 0,
+      xpPerStep: 0,
+    };
+  }
+
+  const safeScore = Math.max(0, Math.floor(score));
+  const safeClaimed = Math.max(0, Math.min(rule.maxStepsPerRun, Math.floor(claimedSteps)));
+  const reachedSteps = Math.min(rule.maxStepsPerRun, Math.floor(safeScore / rule.step));
+  const deltaSteps = Math.max(0, reachedSteps - safeClaimed);
+  const newClaimedSteps = safeClaimed + deltaSteps;
+  const xpGained = deltaSteps * rule.xpPerStep;
+
+  if (newClaimedSteps >= rule.maxStepsPerRun) {
+    return {
+      xpGained,
+      newClaimedSteps,
+      nextTargetScore: null,
+      progressPercent: 100,
+      xpPerStep: rule.xpPerStep,
+    };
+  }
+
+  const prevFloor = newClaimedSteps * rule.step;
+  const nextTargetScore = (newClaimedSteps + 1) * rule.step;
+  const progressPercent = Math.max(
+    0,
+    Math.min(100, Math.round(((safeScore - prevFloor) / rule.step) * 100))
+  );
+
+  return {
+    xpGained,
+    newClaimedSteps,
+    nextTargetScore,
+    progressPercent,
+    xpPerStep: rule.xpPerStep,
+  };
+}
+
+/**
+ * Computes end-of-run completion XP strictly from actual scored gameplay (0 XP if AFK or below threshold).
+ */
+export function computeSkillRunXp(
+  game: Pick<GameMeta, 'id' | 'xpPerRun' | 'dailyPick'>,
+  finalScore: number,
+  isFullRunCompletion: boolean
+): number {
+  const rule = GAME_SCORE_RULES[game.id];
+  if (!rule || rule.step === null) return 0;
+
+  const safeScore = Math.max(0, Math.floor(finalScore));
+  if (safeScore < rule.minQualifyingScore) {
+    return 0;
+  }
+
+  // Scale completion XP by how well the player actually performed above the qualifying floor
+  const performanceScale = Math.min(1.5, Math.max(0.5, safeScore / (rule.step * 2)));
+  const baseCompletion = isFullRunCompletion
+    ? Math.round(game.xpPerRun * 0.55 * performanceScale)
+    : Math.round(game.xpPerRun * 0.25 * performanceScale);
+  const dailyBonus = isFullRunCompletion && game.dailyPick ? 15 : 0;
+
+  return Math.max(5, baseCompletion + dailyBonus);
+}
+
+/**
+ * Evaluates skill bounties newly completed from either high scores, a live score, or F1 reflex time.
+ */
+export function evaluateNewBounties(
+  save: HubSaveData,
+  liveOverride?: { gameId: GameId; score: number }
+): SkillBounty[] {
+  const done = new Set(save.completedBounties);
+  const newlyCompleted: SkillBounty[] = [];
+
+  for (const bounty of SKILL_BOUNTIES) {
+    if (done.has(bounty.id)) continue;
+
+    if (bounty.gameId && bounty.targetScore !== undefined) {
+      const savedBest = save.highScores[bounty.gameId] ?? 0;
+      const liveScore = liveOverride && liveOverride.gameId === bounty.gameId ? liveOverride.score : 0;
+      if (Math.max(savedBest, liveScore) >= bounty.targetScore) {
+        newlyCompleted.push(bounty);
+      }
+    } else if (bounty.targetMs !== undefined) {
+      if (save.bestReactionMs !== null && save.bestReactionMs < bounty.targetMs) {
+        newlyCompleted.push(bounty);
+      }
+    }
+  }
+
+  return newlyCompleted;
+}
+
+/**
+ * Computes skill-based XP for an F1 Reflex Tester attempt (0 XP for slow/AFK clicks).
+ */
+export function computeReactionSkillXp(
+  ms: number,
+  prevBestMs: number | null
+): { xpGained: number; isNewBest: boolean } {
+  const safeMs = Math.max(1, Math.round(ms));
+  if (safeMs >= 350) {
+    return { xpGained: 0, isNewBest: false };
+  }
+  const isNewBest = prevBestMs === null || safeMs < prevBestMs;
+  const speedXp = safeMs < 220 ? 20 : safeMs < 260 ? 15 : 8;
+  const recordBonus = isNewBest ? 10 : 0;
+  return { xpGained: speedXp + recordBonus, isNewBest };
+}

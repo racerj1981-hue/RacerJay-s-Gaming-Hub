@@ -1,0 +1,248 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { GAMES_CATALOG } from '../data/catalog';
+import {
+  awardLiveXp,
+  computeLevelFromXp,
+  computeScoreBonusXp,
+  createDefaultSave,
+  filterGames,
+  recordGameSession,
+  validateSaveData,
+} from './storage';
+import {
+  computeReactionSkillXp,
+  computeSkillRunXp,
+  evaluateLiveScoreMilestone,
+  evaluateNewBounties,
+} from './progression';
+import { evaluatePokerHand, JOKER_POOL, PlayingCard } from './pokerLogic';
+import { canMoveAny, moveGrid, slideLineLeft } from './game2048Logic';
+import {
+  DRIVE_MAD_STAGES,
+  computeStageProgress,
+  createDriveMadWorld,
+  stepDriveMadWorld,
+} from './driveMadEngine';
+
+test('XP level curve scales cleanly across levels', () => {
+  const l1 = computeLevelFromXp(45);
+  assert.equal(l1.level, 1);
+  assert.equal(l1.currentLevelXp, 45);
+  assert.equal(l1.nextLevelXp, 100);
+
+  const l2 = computeLevelFromXp(100);
+  assert.equal(l2.level, 2);
+  assert.equal(l2.currentLevelXp, 0);
+  assert.equal(l2.nextLevelXp, 150);
+
+  const l3 = computeLevelFromXp(275);
+  assert.equal(l3.level, 3);
+  assert.equal(l3.currentLevelXp, 25);
+});
+
+test('awardLiveXp increments XP in real time from 0 and detects level-ups accurately', () => {
+  const initial = createDefaultSave(); // starts at 0 XP (Level 1)
+  assert.equal(initial.xp, 0);
+
+  const tick1 = awardLiveXp(initial, 40);
+  assert.equal(tick1.updated.xp, 40);
+  assert.equal(tick1.leveledUp, false);
+  assert.equal(tick1.newLevel, 1);
+
+  const levelCrossing = awardLiveXp(tick1.updated, 70); // 110 XP -> Level 2
+  assert.equal(levelCrossing.updated.xp, 110);
+  assert.equal(levelCrossing.leveledUp, true);
+  assert.equal(levelCrossing.prevLevel, 1);
+  assert.equal(levelCrossing.newLevel, 2);
+
+  assert.equal(computeScoreBonusXp(0), 0);
+  assert.equal(computeScoreBonusXp(450), 15);
+  assert.equal(computeScoreBonusXp(99999), 60);
+});
+
+test('AFK / zero-score play awards strictly 0 XP and unlocks no achievements or bounties', () => {
+  const initial = createDefaultSave();
+  const nitro2048 = GAMES_CATALOG.find((g) => g.id === 'nitro-2048')!;
+  const shiesty = GAMES_CATALOG.find((g) => g.id === 'shiesty')!;
+
+  // 0 score gives 0 milestone XP and 0 run XP
+  const m0 = evaluateLiveScoreMilestone('nitro-2048', 0, 0);
+  assert.equal(m0.xpGained, 0);
+  assert.equal(m0.nextTargetScore, 250);
+  assert.equal(m0.progressPercent, 0);
+
+  assert.equal(computeSkillRunXp(nitro2048, 0, true), 0);
+  assert.equal(computeSkillRunXp(nitro2048, 0, false), 0);
+  assert.equal(computeSkillRunXp(nitro2048, 80, true), 0); // below minQualifyingScore (120)
+  assert.equal(computeSkillRunXp(shiesty, 500, true), 0); // sandbox game
+
+  const afkSession = recordGameSession(initial, 'nitro-2048', 0, 0, 1000);
+  assert.equal(afkSession.updated.xp, 0);
+  assert.equal(afkSession.updated.totalGamesPlayed, 0);
+  assert.equal(afkSession.newlyUnlocked.length, 0);
+  assert.equal(afkSession.newlyCompletedBounties.length, 0);
+});
+
+test('Live score milestones, Skill Bounties, and F1 Reflex XP reward real gameplay without double-claiming', () => {
+  // Score milestones advance step-by-step without double-claiming
+  const step1 = evaluateLiveScoreMilestone('nitro-2048', 260, 0);
+  assert.equal(step1.xpGained, 12);
+  assert.equal(step1.newClaimedSteps, 1);
+  assert.equal(step1.nextTargetScore, 500);
+
+  const repeatSameScore = evaluateLiveScoreMilestone('nitro-2048', 260, step1.newClaimedSteps);
+  assert.equal(repeatSameScore.xpGained, 0);
+
+  const step3 = evaluateLiveScoreMilestone('nitro-2048', 760, step1.newClaimedSteps);
+  assert.equal(step3.xpGained, 24); // steps 2 and 3
+  assert.equal(step3.newClaimedSteps, 3);
+
+  // Skill bounties trigger on real scores and never double-claim
+  const fresh = createDefaultSave();
+  const liveHits = evaluateNewBounties(fresh, { gameId: 'nitro-2048', score: 600 });
+  assert.equal(liveHits.length, 1);
+  assert.equal(liveHits[0].id, 'bounty-2048-512');
+  assert.equal(liveHits[0].xpReward, 45);
+
+  const afterClaim = { ...fresh, completedBounties: ['bounty-2048-512'] };
+  assert.equal(evaluateNewBounties(afterClaim, { gameId: 'nitro-2048', score: 600 }).length, 0);
+
+  // F1 Reflex XP: slow AFK click (>= 350ms) gives 0 XP, fast reflex gives real XP + bounty
+  assert.equal(computeReactionSkillXp(520, null).xpGained, 0);
+  assert.equal(computeReactionSkillXp(350, null).xpGained, 0);
+  const fastReflex = computeReactionSkillXp(230, null);
+  assert.equal(fastReflex.xpGained, 25); // 15 speed + 10 new best
+  assert.equal(fastReflex.isNewBest, true);
+
+  const reflexBounties = evaluateNewBounties({ ...fresh, bestReactionMs: 230 });
+  assert.ok(reflexBounties.some((b) => b.id === 'bounty-reaction-260'));
+});
+
+test('filterGames filters by search query, category, and favorites', () => {
+  const jokerMatches = filterGames(GAMES_CATALOG, 'joker', 'All');
+  assert.equal(jokerMatches.length, 1);
+  assert.equal(jokerMatches[0].id, 'joker-deck');
+
+  const racingGames = filterGames(GAMES_CATALOG, '', 'Racing');
+  assert.equal(racingGames.length, 2);
+  assert.ok(racingGames.some((g) => g.id === 'drive-mad'));
+  assert.ok(racingGames.some((g) => g.id === 'nitro-drift'));
+
+  const favOnly = filterGames(GAMES_CATALOG, '', 'All', true, ['rocket-bounce', 'turbo-snake']);
+  assert.equal(favOnly.length, 2);
+});
+
+test('recordGameSession updates recent plays, high score, XP, achievements, and Skill Bounties', () => {
+  const initial = createDefaultSave();
+  const { updated, newlyUnlocked, newlyCompletedBounties } = recordGameSession(
+    initial,
+    'nitro-drift',
+    720,
+    35,
+    1000
+  );
+
+  assert.equal(updated.highScores['nitro-drift'], 720);
+  assert.equal(updated.recentPlays[0].gameId, 'nitro-drift');
+  assert.equal(updated.totalGamesPlayed, 1);
+  assert.ok(newlyUnlocked.includes('first-launch'));
+  assert.ok(newlyUnlocked.includes('high-roller'));
+  assert.ok(newlyCompletedBounties.includes('bounty-nitro-drift-300'));
+  assert.ok(updated.xp > initial.xp + 35);
+});
+
+test('validateSaveData sanitizes invalid inputs and preserves valid data', () => {
+  const sanitized = validateSaveData({
+    username: '  TurboJay  ',
+    xp: 310,
+    theme: 'midnight',
+    favorites: ['drive-mad', 'nitro-drift', 'non-existent-id'],
+    highScores: { 'joker-deck': 1420, bogus: 999 },
+    completedBounties: ['bounty-2048-512'],
+  });
+  assert.ok(sanitized);
+  assert.equal(sanitized.username, 'TurboJay');
+  assert.equal(sanitized.theme, 'midnight');
+  assert.deepEqual(sanitized.favorites, ['drive-mad', 'nitro-drift']);
+  assert.equal(sanitized.highScores['joker-deck'], 1420);
+  assert.deepEqual(sanitized.completedBounties, ['bounty-2048-512']);
+  assert.equal(validateSaveData(null), null);
+});
+
+test('Drive Mad physics engine drives forward, sags bridges, detects water/flip wrecks, and clears stages', () => {
+  assert.equal(DRIVE_MAD_STAGES.length, 10);
+
+  // 1. Truck starts settled and drives forward cleanly under throttle
+  const world = createDriveMadWorld(0);
+  const startX = world.truck.x;
+  for (let i = 0; i < 60; i += 1) {
+    stepDriveMadWorld(world, { throttle: 1 }, 1 / 60);
+  }
+  assert.ok(world.truck.x > startX + 80, 'Truck should accelerate forward on gas');
+  assert.ok(computeStageProgress(world) > 0.05);
+
+  // 2. Water splash wrecks the truck cleanly
+  const waterWorld = createDriveMadWorld(0);
+  waterWorld.truck.x = 800;
+  waterWorld.truck.y = waterWorld.stage.waterY + 22;
+  const splashEvents = stepDriveMadWorld(waterWorld, { throttle: 0 }, 1 / 60);
+  assert.equal(splashEvents.wrecked, true);
+  assert.equal(waterWorld.status, 'wrecked');
+  assert.equal(waterWorld.wreckReason, 'water');
+
+  // 3. Crossing finish line upright clears the stage
+  const finishWorld = createDriveMadWorld(0);
+  finishWorld.truck.x = finishWorld.stage.finishX + 4;
+  finishWorld.truck.y = finishWorld.stage.finishY - 30;
+  finishWorld.truck.angle = 0;
+  const finishEvents = stepDriveMadWorld(finishWorld, { throttle: 1 }, 1 / 60);
+  assert.equal(finishEvents.cleared, true);
+  assert.equal(finishWorld.status, 'cleared');
+});
+
+test('Joker Deck evaluates Poker hands and stacks Joker multipliers accurately', () => {
+  const flushCards: PlayingCard[] = [
+    { id: 'hearts-2', suit: 'hearts', rank: 2 },
+    { id: 'hearts-5', suit: 'hearts', rank: 5 },
+    { id: 'hearts-9', suit: 'hearts', rank: 9 },
+    { id: 'hearts-11', suit: 'hearts', rank: 11 },
+    { id: 'hearts-14', suit: 'hearts', rank: 14 },
+  ];
+  const baseEval = evaluatePokerHand(flushCards, []);
+  assert.equal(baseEval.handName, 'Flush');
+  assert.equal(baseEval.finalChips, 40 + (2 + 5 + 9 + 10 + 11));
+  assert.equal(baseEval.finalMult, 4);
+
+  const crimsonJoker = JOKER_POOL.find((j) => j.id === 'joker-crimson')!;
+  const prismJoker = JOKER_POOL.find((j) => j.id === 'joker-prismatic')!;
+  const boostedEval = evaluatePokerHand(flushCards, [crimsonJoker, prismJoker]);
+  assert.equal(boostedEval.jokerAddMult, 15); // 5 hearts * 3
+  assert.equal(boostedEval.jokerXMult, 2.5);
+  assert.equal(boostedEval.finalMult, (4 + 15) * 2.5);
+  assert.equal(boostedEval.totalScore, Math.round(boostedEval.finalChips * boostedEval.finalMult));
+});
+
+test('2048 Nitro merges tiles cleanly without double-merging in one slide', () => {
+  const { row, gained } = slideLineLeft([2, 2, 2, 2]);
+  assert.deepEqual(row, [4, 4, 0, 0]);
+  assert.equal(gained, 8);
+
+  const grid = [
+    [2, 2, 4, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ];
+  const movedLeft = moveGrid(grid, 'left');
+  assert.equal(movedLeft.moved, true);
+  assert.deepEqual(movedLeft.grid[0], [4, 4, 0, 0]);
+
+  const stuck = [
+    [2, 4, 2, 4],
+    [4, 2, 4, 2],
+    [2, 4, 2, 4],
+    [4, 2, 4, 2],
+  ];
+  assert.equal(canMoveAny(stuck), false);
+});

@@ -1,0 +1,467 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Calculator,
+  Check,
+  Copy,
+  Dices,
+  EyeOff,
+  FileText,
+  Gauge,
+  Shield,
+  Trash2,
+} from 'lucide-react';
+import { ToolId } from '../types';
+import { StudyCalculator } from './StudyCalculator';
+import { soundFx } from '../utils/sound';
+
+interface ToolsSuiteProps {
+  initialTool?: ToolId;
+  notesText: string;
+  bestReactionMs: number | null;
+  onNotesChange: (text: string) => void;
+  onRecordReaction: (ms: number) => void;
+  onOpenStealth: () => void;
+  onActivateStealth: () => void;
+  onLaunchRandom: () => void;
+}
+
+export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
+  initialTool = 'calculator',
+  notesText,
+  bestReactionMs,
+  onNotesChange,
+  onRecordReaction,
+  onOpenStealth,
+  onActivateStealth,
+  onLaunchRandom,
+}) => {
+  const [activeTool, setActiveTool] = useState<ToolId>(initialTool);
+  const [lightState, setLightState] = useState<'idle' | 'counting' | 'go' | 'result' | 'false-start'>('idle');
+  const [litLights, setLitLights] = useState(0);
+  const [lastMs, setLastMs] = useState<number | null>(null);
+  const [copiedNotes, setCopiedNotes] = useState(false);
+
+  useEffect(() => {
+    setActiveTool(initialTool);
+  }, [initialTool]);
+
+  const goTimeRef = useRef(0);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = () => {
+    for (const id of timersRef.current) window.clearTimeout(id);
+    timersRef.current = [];
+  };
+
+  useEffect(() => () => clearTimers(), []);
+
+  const startF1Sequence = () => {
+    clearTimers();
+    setLightState('counting');
+    setLitLights(0);
+    setLastMs(null);
+
+    for (let i = 1; i <= 5; i++) {
+      timersRef.current.push(
+        window.setTimeout(() => {
+          setLitLights(i);
+          soundFx.click();
+        }, i * 480)
+      );
+    }
+
+    const randomDelay = 2400 + 700 + Math.random() * 1900;
+    timersRef.current.push(
+      window.setTimeout(() => {
+        setLitLights(0);
+        goTimeRef.current = performance.now();
+        setLightState('go');
+        soundFx.boost();
+      }, randomDelay)
+    );
+  };
+
+  const handleF1Press = () => {
+    if (lightState === 'idle' || lightState === 'result' || lightState === 'false-start') {
+      startF1Sequence();
+    } else if (lightState === 'counting') {
+      clearTimers();
+      setLightState('false-start');
+      soundFx.hit();
+    } else if (lightState === 'go') {
+      const elapsed = Math.max(1, Math.round(performance.now() - goTimeRef.current));
+      setLastMs(elapsed);
+      setLightState('result');
+      soundFx.score();
+      onRecordReaction(elapsed);
+    }
+  };
+
+  const handleF1PressRef = useRef(handleF1Press);
+  handleF1PressRef.current = handleF1Press;
+
+  useEffect(() => {
+    if (activeTool !== 'reaction') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || e.repeat) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      e.preventDefault();
+      handleF1PressRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeTool]);
+
+  const reflexTier =
+    lastMs === null
+      ? null
+      : lastMs < 200
+      ? 'F1 Apex Pro'
+      : lastMs < 260
+      ? 'Podium Reflex'
+      : lastMs < 350
+      ? 'Track Ready'
+      : 'Warmup Lap';
+
+  const workspaceTabs: Array<{
+    id: ToolId;
+    label: string;
+    detail: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    {
+      id: 'calculator',
+      label: 'Scientific Calculator',
+      detail: 'Offline math & tape',
+      icon: Calculator,
+    },
+    {
+      id: 'reaction',
+      label: 'F1 Reflex Gantry',
+      detail: 'Earn XP under 350ms',
+      icon: Gauge,
+    },
+    {
+      id: 'notes',
+      label: 'Studio Scratchpad',
+      detail: 'Auto-saved locally',
+      icon: FileText,
+    },
+  ];
+
+  const wordCount = notesText.trim() ? notesText.trim().split(/\s+/).length : 0;
+  const lineCount = notesText ? notesText.split('\n').length : 0;
+
+  const handleCopyNotes = () => {
+    if (!notesText.trim()) return;
+    navigator.clipboard?.writeText(notesText).catch(() => {});
+    soundFx.click();
+    setCopiedNotes(true);
+    window.setTimeout(() => setCopiedNotes(false), 1800);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header Row with Quick Utility Actions */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]">
+            Console Tools
+          </h1>
+          <p className="text-sm text-zinc-400">
+            Offline scientific calculator, F1 reflex timer, scratchpad, and instant privacy triggers.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              soundFx.click();
+              onOpenStealth();
+            }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer whitespace-nowrap"
+          >
+            <Shield className="w-3.5 h-3.5 text-[#ff8524]" />
+            Tab Cloak
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              soundFx.click();
+              onLaunchRandom();
+            }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer whitespace-nowrap"
+          >
+            <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
+            Surprise Me
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              soundFx.click();
+              onActivateStealth();
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer whitespace-nowrap"
+          >
+            <EyeOff className="w-3.5 h-3.5" />
+            Panic Screen
+          </button>
+        </div>
+      </div>
+
+      {/* Cohesive 3-Module Architectural Workspace Selector */}
+      <div
+        role="tablist"
+        aria-label="Select console tool"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+      >
+        {workspaceTabs.map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTool === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                soundFx.nav();
+                setActiveTool(tab.id);
+              }}
+              className={`group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden ${
+                active
+                  ? 'bg-gradient-to-br from-[#ff2229]/16 via-[#16151f] to-[#ff6a00]/10 border border-[#ff6a00]/60 shadow-[0_14px_32px_-16px_rgba(255,64,20,0.6)]'
+                  : 'hub-card-glass hover:border-white/20'
+              }`}
+            >
+              <span
+                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all ${
+                  active
+                    ? 'hub-crimson-cta text-white'
+                    : 'bg-white/[0.05] border border-white/[0.08] text-zinc-300 group-hover:text-[#ff8524]'
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="font-display text-sm sm:text-base font-bold text-white truncate">
+                  {tab.label}
+                </div>
+                <div className="text-xs text-zinc-400 truncate mt-0.5">{tab.detail}</div>
+              </div>
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff6a00] to-transparent"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active Tool Workspace */}
+      <div key={activeTool} className="hub-view-enter">
+        {activeTool === 'calculator' && <StudyCalculator />}
+
+        {activeTool === 'notes' && (
+          <div className="rounded-3xl hub-card-glass overflow-hidden">
+            <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.09] flex items-center justify-center">
+                  <FileText className="w-4 h-4 text-[#ff8524]" />
+                </span>
+                <div>
+                  <h2 className="font-display text-base font-bold text-white leading-tight">
+                    Studio Scratchpad
+                  </h2>
+                  <p className="text-xs text-zinc-400">
+                    Saved automatically in your browser storage.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 text-xs">
+                <span className="font-mono-num text-zinc-400">
+                  {wordCount} words · {lineCount} {lineCount === 1 ? 'line' : 'lines'} · {notesText.length} chars
+                </span>
+                {notesText.length > 0 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleCopyNotes}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer"
+                    >
+                      {copiedNotes ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundFx.click();
+                        onNotesChange('');
+                      }}
+                      aria-label="Clear notes"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/40 text-zinc-400 hover:text-rose-300 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Clear
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="p-5">
+              <textarea
+                value={notesText}
+                onChange={(e) => onNotesChange(e.target.value)}
+                rows={12}
+                placeholder="Write study formulas, game strategies, or quick reminders here..."
+                aria-label="Study Notes Scratchpad"
+                className="w-full rounded-2xl bg-[#07070c] border border-white/[0.08] focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5a00]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
+              />
+            </div>
+          </div>
+        )}
+
+        {activeTool === 'reaction' && (
+          <div className="rounded-3xl hub-card-glass overflow-hidden">
+            {/* Telemetry Header */}
+            <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-lg font-bold text-white">
+                  F1 Start Lights Reflex Gantry
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Wait for all 5 red pods to ignite, then launch the instant they go dark. Beat 350ms to earn Skill XP.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-5 font-mono-num text-xs">
+                <div className="text-right">
+                  <div className="text-[11px] text-zinc-500">Last Run</div>
+                  <div className="text-sm font-bold text-white">
+                    {lastMs !== null ? `${lastMs} ms` : '—'}
+                  </div>
+                </div>
+                <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
+                <div className="text-right">
+                  <div className="text-[11px] text-zinc-500">Personal Best</div>
+                  <div className="text-sm font-bold text-[#ff8a2b]">
+                    {bestReactionMs !== null ? `${bestReactionMs} ms` : '—'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Pit-Wall Light Gantry + Launch Pad */}
+            <div className="p-6 sm:p-10 space-y-8 text-center">
+              <div className="relative max-w-2xl mx-auto pt-3">
+                {/* Brushed Carbon Truss Bar */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-8 right-8 top-0 h-3 rounded-full bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-950 border border-white/10 shadow-lg"
+                />
+                <div className="relative flex items-center justify-center gap-3 sm:gap-5 pt-2.5">
+                  {[1, 2, 3, 4, 5].map((pod) => {
+                    const on = lightState === 'counting' && pod <= litLights;
+                    const go = lightState === 'go';
+                    return (
+                      <div
+                        key={pod}
+                        className="bg-gradient-to-b from-[#1a1922] to-[#08080c] border border-white/12 rounded-2xl p-2.5 sm:p-3.5 flex flex-col gap-2.5 shadow-[0_18px_34px_-12px_rgba(0,0,0,0.95)]"
+                      >
+                        {[0, 1].map((lamp) => (
+                          <span
+                            key={lamp}
+                            className={`relative w-8 h-8 sm:w-11 sm:h-11 rounded-full transition-all duration-100 ${
+                              on
+                                ? 'bg-radial from-[#ff9898] via-[#ff1e2d] to-[#8a0812] shadow-[0_0_28px_5px_rgba(255,30,45,0.88)] ring-2 ring-red-400/75'
+                                : go
+                                ? 'bg-emerald-950/70 border border-emerald-400/45 shadow-[0_0_16px_rgba(16,185,129,0.25)]'
+                                : 'bg-[#0f0f15] border border-white/[0.08] shadow-inner'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Large Tactile Launch Pad */}
+              <button
+                type="button"
+                onClick={handleF1Press}
+                className={`w-full max-w-xl mx-auto py-8 px-6 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold tracking-tight transition-all active:scale-[0.985] cursor-pointer ${
+                  lightState === 'go'
+                    ? 'bg-gradient-to-r from-emerald-400 to-emerald-500 text-zinc-950 shadow-[0_0_48px_-4px_rgba(16,185,129,0.8)] scale-[1.01]'
+                    : lightState === 'false-start'
+                    ? 'bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-[0_0_36px_-6px_rgba(244,63,94,0.75)]'
+                    : 'bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[#ff6a00]/75 text-white shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]'
+                }`}
+              >
+                {lightState === 'idle' && (
+                  <span className="flex flex-col items-center gap-1.5">
+                    <span>Click or Press Space to Start</span>
+                    <span className="text-xs font-sans font-medium text-zinc-400">
+                      5 lights ignite sequentially, then cut out at a random interval
+                    </span>
+                  </span>
+                )}
+                {lightState === 'counting' && (
+                  <span className="flex flex-col items-center gap-1.5">
+                    <span>Hold Steady…</span>
+                    <span className="text-xs font-sans font-medium text-zinc-400">
+                      Wait for lights out before reacting
+                    </span>
+                  </span>
+                )}
+                {lightState === 'go' && 'GO! LAUNCH NOW!'}
+                {lightState === 'false-start' && (
+                  <span className="flex flex-col items-center gap-1">
+                    <span>Jump Start</span>
+                    <span className="text-xs font-sans font-medium text-rose-100">
+                      Too early — click or press Space to retry
+                    </span>
+                  </span>
+                )}
+                {lightState === 'result' && (
+                  <span className="flex flex-col items-center gap-1.5">
+                    <span className="font-mono-num text-3xl sm:text-4xl text-white">
+                      {lastMs} ms
+                    </span>
+                    <span className="text-xs font-sans font-semibold text-[#ff8a2b]">
+                      {reflexTier} · Click or press Space to run again
+                    </span>
+                  </span>
+                )}
+              </button>
+
+              {/* Clean Benchmark Scale (Zero Pills) */}
+              <div className="max-w-xl mx-auto pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-zinc-400 font-mono-num">
+                <span>&lt;200ms Apex Pro (+30 XP)</span>
+                <span aria-hidden="true" className="text-zinc-700">·</span>
+                <span>&lt;260ms Podium (+18 XP)</span>
+                <span aria-hidden="true" className="text-zinc-700">·</span>
+                <span>&lt;350ms Track Ready (+10 XP)</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

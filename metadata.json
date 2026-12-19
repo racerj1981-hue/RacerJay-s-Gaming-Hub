@@ -1,0 +1,6 @@
+{
+  "name": "RacerJay's Gaming Hub",
+  "description": "Self-contained school-network friendly arcade hub with 8 instant offline games, Stealth Tab Cloak, XP progression, and built-in study tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
