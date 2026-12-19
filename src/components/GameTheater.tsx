@@ -43,6 +43,7 @@ interface GameTheaterProps {
   isFavorite: boolean;
   soundEnabled: boolean;
   stealthActive: boolean;
+  pausedByModal?: boolean;
   autostart?: boolean;
   onSwitchGame: (game: GameMeta) => void;
   onToggleFavorite: () => void;
@@ -63,6 +64,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   isFavorite,
   soundEnabled,
   stealthActive,
+  pausedByModal = false,
   autostart = false,
   onSwitchGame,
   onToggleFavorite,
@@ -88,14 +90,12 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     evaluateLiveScoreMilestone(game.id, 0, 0)
   );
   const [xpBurst, setXpBurst] = useState<{ id: number; label: string } | null>(null);
-  const [levelUpBanner, setLevelUpBanner] = useState<number | null>(null);
 
   const recordedRef = useRef(false);
   const maxSessionScoreRef = useRef(0);
   const baselineBestRef = useRef(bestScore);
   const celebratedBestRef = useRef(false);
   const claimedMilestoneStepsRef = useRef(0);
-  const prevLevelRef = useRef(computeLevelFromXp(playerXp).level);
   const earnXpRef = useRef(onEarnLiveXp);
   earnXpRef.current = onEarnLiveXp;
   const checkBountiesRef = useRef(onCheckLiveBounties);
@@ -118,18 +118,6 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     baselineBestRef.current = bestScore;
     celebratedBestRef.current = false;
   }, [game.id, autostart]);
-
-  // Detect live mid-game Level-Up!
-  useEffect(() => {
-    if (levelInfo.level > prevLevelRef.current) {
-      setLevelUpBanner(levelInfo.level);
-      soundFx.levelUp();
-      const t = window.setTimeout(() => setLevelUpBanner(null), 3200);
-      prevLevelRef.current = levelInfo.level;
-      return () => window.clearTimeout(t);
-    }
-    prevLevelRef.current = levelInfo.level;
-  }, [levelInfo.level]);
 
   const triggerLiveXp = useCallback((amount: number, reason: string) => {
     if (amount <= 0) return;
@@ -371,7 +359,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     onScoreChange: handleScoreChange,
     onRunEnd: handleRunEnd,
     autostart: forceAutostart,
-    isPausedExternally: stealthActive || switcherOpen,
+    isPausedExternally: stealthActive || switcherOpen || pausedByModal,
   };
 
   const renderGame = () => {
@@ -698,26 +686,6 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </button>
         )}
 
-        {/* Mid-Game Level-Up Celebration Banner */}
-        {levelUpBanner !== null && !stealthActive && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="hub-pop-enter pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl hub-cabinet border-[#ff6a00]/75 shadow-[0_20px_50px_-10px_rgba(255,46,24,0.65)]"
-          >
-            <span className="w-8 h-8 rounded-xl hub-crimson-cta flex items-center justify-center shrink-0">
-              <Trophy className="w-4 h-4 text-white" />
-            </span>
-            <div className="text-left leading-tight">
-              <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[#ff9c47]">
-                Level Up!
-              </div>
-              <div className="font-display text-sm font-extrabold text-white whitespace-nowrap">
-                Reached Level {levelUpBanner}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

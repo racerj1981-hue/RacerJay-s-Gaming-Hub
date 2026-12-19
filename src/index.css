@@ -337,6 +337,41 @@ img {
   animation: hubToastEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Immersive Level-Up Celebration Modal Entrance */
+@keyframes hubLevelUpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hub-levelup-enter {
+  animation: hubLevelUpEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hubCrestPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.hub-crest-pop {
+  animation: hubCrestPop 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
 /* Unified Obsidian Modal Card for Built-In Games */
 .hub-game-modal {
   background: linear-gradient(180deg, #131119 0%, #09080d 100%);

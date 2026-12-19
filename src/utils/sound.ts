@@ -99,11 +99,31 @@ class ArcadeSoundEngine {
     this.tone(680, 0.07, 'sine', 0.055, 960);
   }
 
-  public levelUp(): void {
-    this.tone(523, 0.1, 'triangle', 0.09);
-    setTimeout(() => this.tone(659, 0.1, 'triangle', 0.09), 75);
-    setTimeout(() => this.tone(784, 0.12, 'triangle', 0.095), 150);
-    setTimeout(() => this.tone(1046, 0.25, 'triangle', 0.105), 225);
+  public confettiPop(): void {
+    this.tone(240, 0.06, 'sine', 0.08, 95);
+    setTimeout(() => this.tone(920, 0.055, 'triangle', 0.045, 1380), 25);
+    setTimeout(() => this.tone(1180, 0.07, 'sine', 0.04, 1680), 55);
+  }
+
+  public levelUp(promotedRankTier = false): void {
+    // Punchy sub-bass launch + celebratory rising fanfare chord
+    this.tone(120, 0.14, 'sine', 0.11, 52);
+    this.tone(523.25, 0.13, 'triangle', 0.095); // C5
+    setTimeout(() => this.tone(659.25, 0.13, 'triangle', 0.095), 75); // E5
+    setTimeout(() => this.tone(783.99, 0.15, 'triangle', 0.1), 150); // G5
+    setTimeout(() => {
+      this.tone(1046.5, 0.34, 'triangle', 0.11); // C6
+      this.tone(523.25, 0.32, 'sine', 0.07); // C5 warmth
+      if (promotedRankTier) {
+        this.tone(1318.5, 0.36, 'sine', 0.065); // E6 shimmer
+      }
+    }, 230);
+    setTimeout(() => {
+      this.confettiPop();
+      if (promotedRankTier) {
+        this.tone(1567.98, 0.38, 'triangle', 0.085); // G6 crown note
+      }
+    }, 340);
   }
 
   public crash(): void {

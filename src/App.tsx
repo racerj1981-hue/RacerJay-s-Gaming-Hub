@@ -34,6 +34,12 @@ import {
   validateSaveData,
 } from './utils/storage';
 import { computeReactionSkillXp, evaluateNewBounties } from './utils/progression';
+import {
+  detectRankUpEvent,
+  getNextRankTier,
+  getRankTier,
+  LevelUpEvent,
+} from './utils/rankCelebration';
 import { soundFx } from './utils/sound';
 import { BrandEmblem, BrandWordmark } from './components/BrandEmblem';
 import { ConsoleSpotlight } from './components/ConsoleSpotlight';
@@ -44,6 +50,7 @@ import { StudyCalculator } from './components/StudyCalculator';
 import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
 import { CommandPalette } from './components/CommandPalette';
+import { LevelUpModal } from './components/LevelUpModal';
 import { ProfileView, SettingsView } from './components/ProfileAndSettings';
 import consoleBackdropUrl from './assets/images/console_arcade_backdrop_1797474630443.jpg';
 
@@ -62,15 +69,70 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [levelUpEvent, setLevelUpEvent] = useState<LevelUpEvent | null>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const stealthActiveRef = useRef(stealthActive);
   stealthActiveRef.current = stealthActive;
+  const lastCelebratedLevelRef = useRef(computeLevelFromXp(save.xp).level);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
   }, []);
+
+  const triggerRankUpIfReached = useCallback((prevXp: number, nextXp: number, source: string) => {
+    if (stealthActiveRef.current) return;
+    const event = detectRankUpEvent(prevXp, nextXp, source);
+    if (!event) return;
+    if (event.newLevel <= lastCelebratedLevelRef.current) return;
+    lastCelebratedLevelRef.current = event.newLevel;
+
+    soundFx.levelUp(event.promotedRankTier);
+    setLevelUpEvent((existing) => {
+      if (!existing) return event;
+      const mergedPrevLevel = Math.min(existing.prevLevel, event.prevLevel);
+      const mergedPrevTier = getRankTier(mergedPrevLevel);
+      return {
+        ...event,
+        prevLevel: mergedPrevLevel,
+        levelsGained: event.newLevel - mergedPrevLevel,
+        prevRankTitle: mergedPrevTier.title,
+        promotedRankTier: event.newRankTitle !== mergedPrevTier.title,
+      };
+    });
+  }, []);
+
+  const handlePreviewRankCelebration = useCallback(() => {
+    const info = computeLevelFromXp(save.xp);
+    const tier = getRankTier(info.level);
+    const prevLevel = Math.max(1, info.level - 1);
+    const prevTier = getRankTier(prevLevel);
+    const previewEvent: LevelUpEvent = {
+      prevLevel,
+      newLevel: info.level,
+      levelsGained: Math.max(1, info.level - prevLevel),
+      prevRankTitle: prevTier.title,
+      newRankTitle: tier.title,
+      promotedRankTier: info.level > 1 && tier.minLevel === info.level,
+      rankTier: tier,
+      nextTier: getNextRankTier(info.level),
+      totalXp: save.xp,
+      currentLevelXp: info.currentLevelXp,
+      nextLevelXp: info.nextLevelXp,
+      progressPercent: info.progressPercent,
+      source: 'Racer Profile Rank Showcase',
+      timestamp: Date.now(),
+    };
+    soundFx.levelUp(previewEvent.promotedRankTier);
+    setLevelUpEvent(previewEvent);
+  }, [save.xp]);
+
+  useEffect(() => {
+    if (stealthActive && levelUpEvent) {
+      setLevelUpEvent(null);
+    }
+  }, [stealthActive, levelUpEvent]);
 
   useEffect(() => {
     if (!toast) return;
@@ -179,12 +241,13 @@ export default function App() {
       setSave((prev) => {
         const { updated, leveledUp, newLevel } = awardLiveXp(prev, amount);
         if (leveledUp) {
+          triggerRankUpIfReached(prev.xp, updated.xp, reason);
           showToast(`Level Up! Reached Level ${newLevel} (${reason})`);
         }
         return updated;
       });
     },
-    [showToast]
+    [showToast, triggerRankUpIfReached]
   );
 
   const handleCheckLiveBounties = useCallback(
@@ -195,10 +258,20 @@ export default function App() {
         if (completed.length === 0) return prev;
 
         const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
+        const nextXp = prev.xp + bountyXp;
         const prevBest = prev.highScores[gameId] ?? 0;
         const nextBest = Math.max(prevBest, Math.round(liveScore));
+        const rankUp = detectRankUpEvent(prev.xp, nextXp, completed[0].title);
 
-        soundFx.achievement();
+        if (rankUp) {
+          triggerRankUpIfReached(
+            prev.xp,
+            nextXp,
+            completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`
+          );
+        } else {
+          soundFx.achievement();
+        }
         if (completed.length === 1) {
           showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
         } else {
@@ -207,7 +280,7 @@ export default function App() {
 
         return {
           ...prev,
-          xp: prev.xp + bountyXp,
+          xp: nextXp,
           highScores: {
             ...prev.highScores,
             [gameId]: nextBest,
@@ -216,7 +289,7 @@ export default function App() {
         };
       });
     },
-    [showToast]
+    [showToast, triggerRankUpIfReached]
   );
 
   const handleSessionComplete = useCallback(
@@ -228,18 +301,24 @@ export default function App() {
           finalScore,
           xpEarned
         );
+        const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Arcade Run';
+        const rankUp = detectRankUpEvent(prev.xp, updated.xp, gameTitle);
+        if (rankUp) {
+          triggerRankUpIfReached(prev.xp, updated.xp, `${gameTitle} Session`);
+        }
+
         if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
-          soundFx.achievement();
+          if (!rankUp) soundFx.achievement();
           showToast(
             `Unlocked ${newlyUnlocked.length} achievement${newlyUnlocked.length > 1 ? 's' : ''} & ${newlyCompletedBounties.length} bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
           );
         } else if (newlyCompletedBounties.length > 0) {
-          soundFx.achievement();
+          if (!rankUp) soundFx.achievement();
           showToast(
             `Completed ${newlyCompletedBounties.length} Skill Bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
           );
         } else if (newlyUnlocked.length > 0) {
-          soundFx.achievement();
+          if (!rankUp) soundFx.achievement();
           showToast(`Unlocked ${newlyUnlocked.length} new achievement${newlyUnlocked.length > 1 ? 's' : ''}!`);
         } else if (xpEarned > 0) {
           showToast(`+${xpEarned} XP saved to ${prev.username}`);
@@ -247,7 +326,7 @@ export default function App() {
         return updated;
       });
     },
-    [showToast]
+    [showToast, triggerRankUpIfReached]
   );
 
   const handleThemeChange = (theme: HubTheme) => {
@@ -276,6 +355,7 @@ export default function App() {
           setImportFeedback('Invalid save file format.');
           return;
         }
+        lastCelebratedLevelRef.current = computeLevelFromXp(valid.xp).level;
         setSave(valid);
         setImportFeedback(`Restored save for ${valid.username} (XP: ${valid.xp}).`);
         showToast('Save imported successfully');
@@ -301,12 +381,17 @@ export default function App() {
       const newBounties = evaluateNewBounties(candidate);
       const bountyXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
       const totalXp = xpGained + achXp + bountyXp;
+      const nextXp = candidate.xp + achXp + bountyXp;
+      const rankUp = detectRankUpEvent(prev.xp, nextXp, 'F1 Reflex Tester');
+      if (rankUp) {
+        triggerRankUpIfReached(prev.xp, nextXp, `F1 Reflex (${ms}ms)`);
+      }
 
       if (newBounties.length > 0 || newlyUnlocked.length > 0) {
-        soundFx.achievement();
+        if (!rankUp) soundFx.achievement();
         showToast(`F1 Reflex ${ms}ms · +${totalXp} XP unlocked!`);
       } else if (xpGained > 0) {
-        soundFx.xpTick();
+        if (!rankUp) soundFx.xpTick();
         showToast(
           isNewBest
             ? `New Best Reflex (${ms}ms) · +${xpGained} XP`
@@ -318,7 +403,7 @@ export default function App() {
 
       return {
         ...candidate,
-        xp: candidate.xp + achXp + bountyXp,
+        xp: nextXp,
         unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
         completedBounties: [...candidate.completedBounties, ...newBounties.map((b) => b.id)],
       };
@@ -453,6 +538,7 @@ export default function App() {
           }}
           onPlayGame={launchGame}
           onOpenReflexTool={() => openTool('reaction')}
+          onPreviewRankCelebration={handlePreviewRankCelebration}
         />
       )}
 
@@ -465,6 +551,8 @@ export default function App() {
           onImportSaveFile={handleImportSaveFile}
           onResetAll={() => {
             const fresh = createDefaultSave();
+            lastCelebratedLevelRef.current = computeLevelFromXp(fresh.xp).level;
+            setLevelUpEvent(null);
             setSave(fresh);
             showToast('All hub data reset');
           }}
@@ -567,6 +655,7 @@ export default function App() {
           isFavorite={save.favorites.includes(activeGame.id)}
           soundEnabled={save.soundEnabled}
           stealthActive={stealthActive}
+          pausedByModal={Boolean(levelUpEvent)}
           autostart={autoStartGame}
           onSwitchGame={(nextGame) => launchGame(nextGame, false)}
           onToggleFavorite={() => toggleFavorite(activeGame.id)}
@@ -600,7 +689,22 @@ export default function App() {
         />
       )}
 
-      {toast && !stealthActive && (
+      {levelUpEvent && !stealthActive && (
+        <LevelUpModal
+          event={levelUpEvent}
+          username={save.username}
+          soundEnabled={save.soundEnabled}
+          onToggleSound={() => setSave((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
+          onClose={() => setLevelUpEvent(null)}
+          onOpenProfile={() => {
+            setLevelUpEvent(null);
+            setActiveGame(null);
+            setActiveNav('profile');
+          }}
+        />
+      )}
+
+      {toast && !stealthActive && !levelUpEvent && (
         <div
           role="status"
           aria-live="polite"

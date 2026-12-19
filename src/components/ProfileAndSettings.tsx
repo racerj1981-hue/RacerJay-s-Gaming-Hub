@@ -17,23 +17,16 @@ import { ACHIEVEMENTS, GAMES_CATALOG } from '../data/catalog';
 import { GameMeta, HubSaveData, HubTheme } from '../types';
 import { computeLevelFromXp } from '../utils/storage';
 import { SKILL_BOUNTIES } from '../utils/progression';
+import { getRankTitle } from '../utils/rankCelebration';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
-
-function getRankTitle(level: number): string {
-  if (level >= 15) return 'Grand Prix Legend';
-  if (level >= 10) return 'Pro Circuit Driver';
-  if (level >= 6) return 'Apex Contender';
-  if (level >= 4) return 'Track Specialist';
-  if (level >= 2) return 'Street Runner';
-  return 'Rookie Driver';
-}
 
 interface ProfileViewProps {
   save: HubSaveData;
   onUpdateUsername: (name: string) => void;
   onPlayGame?: (game: GameMeta) => void;
   onOpenReflexTool?: () => void;
+  onPreviewRankCelebration?: () => void;
 }
 
 type ProfileSectionTab = 'all' | 'bounties' | 'trophies' | 'leaderboard';
@@ -43,6 +36,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onUpdateUsername,
   onPlayGame,
   onOpenReflexTool,
+  onPreviewRankCelebration,
 }) => {
   const [draftName, setDraftName] = useState(save.username);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -179,9 +173,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               />
             </div>
 
-            <p className="text-xs text-zinc-400">
-              {lvl.nextLevelXp - lvl.currentLevelXp} XP remaining until next rank level.
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+              <span>{lvl.nextLevelXp - lvl.currentLevelXp} XP remaining until next rank level.</span>
+              {onPreviewRankCelebration && (
+                <button
+                  type="button"
+                  onClick={onPreviewRankCelebration}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff9248] hover:text-white transition-colors cursor-pointer"
+                >
+                  <Award className="w-3.5 h-3.5" />
+                  <span>Replay Rank Celebration</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
