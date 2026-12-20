@@ -142,28 +142,59 @@
     push(vertical ? 0x20a : 0x20e, (notch & 65535) << 16, position(e), timestamp(e));
     e.preventDefault();
   }, {passive: false});
-  var VK = {Escape:27, Space:32, Enter:13, Backspace:8, Tab:9, ArrowLeft:37, ArrowUp:38, ArrowRight:39, ArrowDown:40};
-  var scan = {Escape:1, Space:57, Enter:28, Backspace:14, Tab:15, ArrowLeft:75, ArrowUp:72, ArrowRight:77, ArrowDown:80,
-    KeyW:17, KeyA:30, KeyS:31, KeyD:32, KeyQ:16, KeyE:18, KeyR:19, KeyF:33, KeyP:25};
+  var VK = {
+    Escape:27, Space:32, Enter:13, Backspace:8, Tab:9,
+    ArrowLeft:37, ArrowUp:38, ArrowRight:39, ArrowDown:40,
+    KeyA:65, KeyD:68, KeyW:87, KeyS:83,
+    KeyZ:90, KeyX:88, KeyQ:81, KeyE:69, KeyR:82, KeyF:70, KeyP:80,
+    ShiftLeft:16, ShiftRight:16
+  };
+  var scan = {
+    Escape:1, Space:57, Enter:28, Backspace:14, Tab:15,
+    ArrowLeft:75, ArrowUp:72, ArrowRight:77, ArrowDown:80,
+    KeyW:17, KeyA:30, KeyS:31, KeyD:32,
+    KeyZ:44, KeyX:45, KeyQ:16, KeyE:18, KeyR:19, KeyF:33, KeyP:25,
+    ShiftLeft:42, ShiftRight:54
+  };
+  var HOLD_KEYS = {
+    Space:1, ArrowLeft:1, ArrowUp:1, ArrowRight:1, ArrowDown:1,
+    KeyA:1, KeyD:1, KeyW:1, KeyS:1
+  };
   function key(e, down) {
     if (!ready()) return;
-    var vk = VK[e.code] || e.keyCode || 0;
+    var code = e.code || '';
+    var vk = VK[code] || e.keyCode || (e.key && e.key.length === 1 ? e.key.toUpperCase().charCodeAt(0) : 0) || 0;
     if (!vk || vk > 255) return;
-    if (down && (e.ctrlKey || e.metaKey || e.altKey || e.target.closest && e.target.closest('button,input,textarea,select,a'))) return;
+    if (down) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var target = e.target;
+      if (target && target.closest) {
+        if (target.closest('input,textarea,select')) return;
+        var btn = target.closest('button,a');
+        if (btn && btn.blur) {
+          btn.blur();
+          try { el.focus({preventScroll: true}); } catch (_) {}
+        }
+      }
+      acknowledgeFocus();
+    }
     if (!down && !keys.has(vk)) return;
-    if (e.repeat && (e.code === 'Space' || e.code.indexOf('Arrow') === 0)) { e.preventDefault(); return; }
-    var lp = 1 | ((scan[e.code] || 0) << 16);
-    if (e.code.indexOf('Arrow') === 0) lp |= 0x1000000;
+    if (down && (e.repeat || keys.has(vk)) && HOLD_KEYS[code]) {
+      if (e.preventDefault) e.preventDefault();
+      return;
+    }
+    var lp = 1 | ((scan[code] || 0) << 16);
+    if (code.indexOf('Arrow') === 0) lp |= 0x1000000;
     if (down && keys.has(vk)) lp |= 0x40000000;
     if (!down) lp |= -1073741824;
     Module.gdKeyState[vk] = down ? 1 : 0;
     if (down) keys.set(vk, lp); else keys.delete(vk);
     push(down ? 0x100 : 0x101, vk, lp, timestamp(e));
     if (down) {
-      var ch = e.key && e.key.length === 1 ? e.key.charCodeAt(0) : e.code === 'Backspace' ? 8 : e.code === 'Enter' ? 13 : 0;
+      var ch = e.key && e.key.length === 1 ? e.key.charCodeAt(0) : code === 'Backspace' ? 8 : code === 'Enter' ? 13 : 0;
       if (ch) push(0x102, ch, lp, timestamp(e));
     }
-    if (VK[e.code]) e.preventDefault();
+    if (VK[code] && e.preventDefault) e.preventDefault();
   }
   window.addEventListener('keydown', function (e) { key(e, true); }, {capture: true});
   window.addEventListener('keyup', function (e) { key(e, false); }, {capture: true});
@@ -178,6 +209,28 @@
     keys.clear(); Module.gdKeyState.fill(0); focusAcked = false;
     lastFrame = 0; frameSamples.length = 0;
   }
+  window.addEventListener('message', function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'gd:focus') {
+      try { el.focus({preventScroll: true}); } catch (_) {}
+      acknowledgeFocus();
+    } else if (d.type === 'gd:key') {
+      key({
+        code: d.code || '',
+        key: d.key || '',
+        keyCode: d.keyCode || 0,
+        repeat: !!d.repeat,
+        ctrlKey: false,
+        metaKey: false,
+        altKey: false,
+        target: el,
+        preventDefault: function () {}
+      }, !!d.down);
+    } else if (d.type === 'gd:release-all') {
+      releaseAll();
+    }
+  });
   window.addEventListener('blur', releaseAll);
   document.addEventListener('visibilitychange', function () { if (document.hidden) releaseAll(); });
   el.tabIndex = 0;

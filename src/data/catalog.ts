@@ -38,7 +38,7 @@ export const GAMES_CATALOG: GameMeta[] = [
     description:
       'Play the full Geometry Dash 2.209 Native WASM web port right in your browser with resolution controls, saved progress, and automatic Direct / Hub Proxy streaming.',
     category: 'Arcade',
-    controls: 'Space / Up / Click Jump · Esc Pause · Fullscreen',
+    controls: 'A/D Move · W / Space / Up / Click Jump · Esc Pause',
     heroImage: './src/assets/images/cover_geo_dash_1797641909727.jpg',
     coverImage: './src/assets/images/cover_geo_dash_1797641909727.jpg',
     accentColor: '#38bdf8',

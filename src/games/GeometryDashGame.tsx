@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Server } from 'lucide-react';
 
 interface GeometryDashGameProps {
@@ -18,6 +18,26 @@ interface GdIframeWindow extends Window {
   __gdClearAssetCache?: () => Promise<void>;
 }
 
+const GD_FORWARD_CODES = new Set([
+  'KeyA',
+  'KeyD',
+  'KeyW',
+  'KeyS',
+  'KeyZ',
+  'KeyX',
+  'KeyR',
+  'KeyP',
+  'Space',
+  'ArrowLeft',
+  'ArrowRight',
+  'ArrowUp',
+  'ArrowDown',
+  'Enter',
+  'Backspace',
+  'ShiftLeft',
+  'ShiftRight',
+]);
+
 export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   isPausedExternally = false,
   isFullscreen = false,
@@ -34,6 +54,17 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   const [reloadNonce, setReloadNonce] = useState(0);
   const [clearingCache, setClearingCache] = useState(false);
 
+  const focusGameCanvas = useCallback(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+    try {
+      iframe.focus();
+      iframe.contentWindow?.postMessage({ type: 'gd:focus' }, '*');
+    } catch {
+      // Ignore cross-frame focus errors
+    }
+  }, []);
+
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (iframeRef.current && event.source !== iframeRef.current.contentWindow) return;
@@ -42,21 +73,90 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       if (data.activeMode === 'direct' || data.activeMode === 'proxy') {
         setActiveMode(data.activeMode);
       }
-      setIsPlaying(data.phase === 'playing');
+      setIsPlaying((prev) => {
+        const nextPlaying = data.phase === 'playing';
+        if (nextPlaying && !prev) {
+          focusGameCanvas();
+        }
+        return nextPlaying;
+      });
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, []);
+  }, [focusGameCanvas]);
 
   useEffect(() => {
-    if (isPausedExternally && document.pointerLockElement) {
-      document.exitPointerLock?.();
+    if (isPausedExternally) {
+      if (document.pointerLockElement) {
+        document.exitPointerLock?.();
+      }
+      return;
     }
+    if (isPlaying) {
+      focusGameCanvas();
+    }
+  }, [isPausedExternally, isPlaying, focusGameCanvas]);
+
+  // Forward A/D/W/S/Space/Arrow keys from the parent Hub window straight into Geometry Dash
+  // so controls work immediately even when focus was on the top Hub GUI bar.
+  useEffect(() => {
+    if (isPausedExternally) return;
+
+    const forwardKey = (e: KeyboardEvent, down: boolean) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!GD_FORWARD_CODES.has(e.code)) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return;
+      }
+
+      const iframe = iframeRef.current;
+      if (!iframe || !iframe.contentWindow) return;
+
+      if (down && target instanceof HTMLButtonElement) {
+        target.blur();
+      }
+      if (down && document.activeElement !== iframe) {
+        iframe.focus();
+      }
+
+      e.preventDefault();
+      iframe.contentWindow.postMessage(
+        {
+          type: 'gd:key',
+          down,
+          code: e.code,
+          key: e.key,
+          keyCode: e.keyCode,
+          repeat: e.repeat,
+        },
+        '*'
+      );
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => forwardKey(e, true);
+    const onKeyUp = (e: KeyboardEvent) => forwardKey(e, false);
+    const onBlur = () => {
+      try {
+        iframeRef.current?.contentWindow?.postMessage({ type: 'gd:release-all' }, '*');
+      } catch {
+        // Ignore cross-frame messaging errors
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+    };
   }, [isPausedExternally]);
 
   const jobs = source === 'direct' ? 10 : 4;
   // Always launch Geometry Dash in full 1080p HD resolution with full area tint visual effects
-  const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${jobs}&quality=high&effects=full&v=we1-8`;
+  const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${jobs}&quality=high&effects=full&v=we1-9`;
 
   const switchSource = (next: GdSource) => {
     setSource(next);
@@ -95,11 +195,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         src={iframeSrc}
         title="Geometry Dash Native WASM"
         allow="autoplay; fullscreen; gamepad"
-        allowFullScreen
         className="w-full h-full border-0 block bg-black"
       />
 
-      {/* Compact top-left controls (auto-fades to minimal opacity while playing for true full-screen immersion) */}
+      {/* Compact top-left controls (auto-fades to minimal opacity while playing for edge-to-edge immersion) */}
       <div
         role="group"
         aria-label="Geometry Dash controls"
@@ -109,7 +208,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       >
         <button
           type="button"
-          onClick={() => switchSource('direct')}
+          onClick={(e) => {
+            e.currentTarget.blur();
+            switchSource('direct');
+          }}
           aria-pressed={activeMode === 'direct'}
           title="Fastest — stream directly from GitHub CDN (auto-switches to Hub Proxy if blocked)"
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
@@ -123,7 +225,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         </button>
         <button
           type="button"
-          onClick={() => switchSource('proxy')}
+          onClick={(e) => {
+            e.currentTarget.blur();
+            switchSource('proxy');
+          }}
           aria-pressed={activeMode === 'proxy'}
           title="Same-origin 2 MB chunked proxy (best for school filters)"
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
@@ -138,8 +243,12 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         {handleFullscreenClick && (
           <button
             type="button"
-            onClick={handleFullscreenClick}
-            title={showingNativeExit ? 'Exit Browser Fullscreen (Esc)' : 'Enter Browser Fullscreen'}
+            onClick={(e) => {
+              e.currentTarget.blur();
+              handleFullscreenClick();
+              window.setTimeout(focusGameCanvas, 60);
+            }}
+            title={showingNativeExit ? 'Exit Fullscreen (Esc)' : 'Enter Fullscreen'}
             className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
           >
             {showingNativeExit ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
@@ -148,7 +257,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         )}
         <button
           type="button"
-          onClick={handleClearAssetCache}
+          onClick={(e) => {
+            e.currentTarget.blur();
+            void handleClearAssetCache();
+          }}
           disabled={clearingCache}
           title="Clear cached download chunks and reload (keeps saved game progress)"
           className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer disabled:opacity-50"

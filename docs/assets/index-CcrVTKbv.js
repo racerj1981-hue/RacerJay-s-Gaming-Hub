@@ -12635,7 +12635,7 @@ var GAMES_CATALOG = [
 		tagline: "Native WASM Web Port (GD 2.209 · Steam build 26002420)",
 		description: "Play the full Geometry Dash 2.209 Native WASM web port right in your browser with resolution controls, saved progress, and automatic Direct / Hub Proxy streaming.",
 		category: "Arcade",
-		controls: "Space / Up / Click Jump · Esc Pause · Fullscreen",
+		controls: "A/D Move · W / Space / Up / Click Jump · Esc Pause",
 		heroImage: "./src/assets/images/cover_geo_dash_1797641909727.jpg",
 		coverImage: "./src/assets/images/cover_geo_dash_1797641909727.jpg",
 		accentColor: "#38bdf8",
@@ -16306,6 +16306,25 @@ var DriveMadGame = ({ bestScore, onScoreChange, onRunEnd, onEarnBonusXp, autosta
 	});
 };
 // src/games/GeometryDashGame.tsx
+var GD_FORWARD_CODES = /* @__PURE__ */ new Set([
+	"KeyA",
+	"KeyD",
+	"KeyW",
+	"KeyS",
+	"KeyZ",
+	"KeyX",
+	"KeyR",
+	"KeyP",
+	"Space",
+	"ArrowLeft",
+	"ArrowRight",
+	"ArrowUp",
+	"ArrowDown",
+	"Enter",
+	"Backspace",
+	"ShiftLeft",
+	"ShiftRight"
+]);
 var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNativeFullscreen = false, onToggleFullscreen, onToggleNativeFullscreen }) => {
 	const iframeRef = import_react.useRef(null);
 	const [source, setSource] = import_react.useState("direct");
@@ -16313,21 +16332,78 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 	const [isPlaying, setIsPlaying] = import_react.useState(false);
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
 	const [clearingCache, setClearingCache] = import_react.useState(false);
+	const focusGameCanvas = import_react.useCallback(() => {
+		const iframe = iframeRef.current;
+		if (!iframe) return;
+		try {
+			iframe.focus();
+			iframe.contentWindow?.postMessage({ type: "gd:focus" }, "*");
+		} catch {}
+	}, []);
 	import_react.useEffect(() => {
 		const handleMessage = (event) => {
 			if (iframeRef.current && event.source !== iframeRef.current.contentWindow) return;
 			const data = event.data;
 			if (!data || typeof data !== "object" || data.type !== "gd:status") return;
 			if (data.activeMode === "direct" || data.activeMode === "proxy") setActiveMode(data.activeMode);
-			setIsPlaying(data.phase === "playing");
+			setIsPlaying((prev) => {
+				const nextPlaying = data.phase === "playing";
+				if (nextPlaying && !prev) focusGameCanvas();
+				return nextPlaying;
+			});
 		};
 		window.addEventListener("message", handleMessage);
 		return () => window.removeEventListener("message", handleMessage);
-	}, []);
+	}, [focusGameCanvas]);
 	import_react.useEffect(() => {
-		if (isPausedExternally && document.pointerLockElement) document.exitPointerLock?.();
+		if (isPausedExternally) {
+			if (document.pointerLockElement) document.exitPointerLock?.();
+			return;
+		}
+		if (isPlaying) focusGameCanvas();
+	}, [
+		isPausedExternally,
+		isPlaying,
+		focusGameCanvas
+	]);
+	import_react.useEffect(() => {
+		if (isPausedExternally) return;
+		const forwardKey = (e, down) => {
+			if (e.ctrlKey || e.metaKey || e.altKey) return;
+			if (!GD_FORWARD_CODES.has(e.code)) return;
+			const target = e.target;
+			if (target && target.closest("input, textarea, select, [contenteditable=\"true\"]")) return;
+			const iframe = iframeRef.current;
+			if (!iframe || !iframe.contentWindow) return;
+			if (down && target && target.tagName === "BUTTON") target.blur();
+			if (down && document.activeElement !== iframe) iframe.focus();
+			e.preventDefault();
+			iframe.contentWindow.postMessage({
+				type: "gd:key",
+				down,
+				code: e.code,
+				key: e.key,
+				keyCode: e.keyCode,
+				repeat: e.repeat
+			}, "*");
+		};
+		const onKeyDown = (e) => forwardKey(e, true);
+		const onKeyUp = (e) => forwardKey(e, false);
+		const onBlur = () => {
+			try {
+				iframeRef.current?.contentWindow?.postMessage({ type: "gd:release-all" }, "*");
+			} catch {}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		window.addEventListener("keyup", onKeyUp);
+		window.addEventListener("blur", onBlur);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown);
+			window.removeEventListener("keyup", onKeyUp);
+			window.removeEventListener("blur", onBlur);
+		};
 	}, [isPausedExternally]);
-	const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${source === "direct" ? 10 : 4}&quality=high&effects=full&v=we1-8`;
+	const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${source === "direct" ? 10 : 4}&quality=high&effects=full&v=we1-9`;
 	const switchSource = (next) => {
 		setSource(next);
 		setActiveMode(next);
@@ -16356,7 +16432,6 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 			src: iframeSrc,
 			title: "Geometry Dash Native WASM",
 			allow: "autoplay; fullscreen; gamepad",
-			allowFullScreen: true,
 			className: "w-full h-full border-0 block bg-black"
 		}, `${source}-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			role: "group",
@@ -16365,7 +16440,10 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					onClick: () => switchSource("direct"),
+					onClick: (e) => {
+						e.currentTarget.blur();
+						switchSource("direct");
+					},
 					"aria-pressed": activeMode === "direct",
 					title: "Fastest — stream directly from GitHub CDN (auto-switches to Hub Proxy if blocked)",
 					className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "direct" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
@@ -16373,7 +16451,10 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					onClick: () => switchSource("proxy"),
+					onClick: (e) => {
+						e.currentTarget.blur();
+						switchSource("proxy");
+					},
 					"aria-pressed": activeMode === "proxy",
 					title: "Same-origin 2 MB chunked proxy (best for school filters)",
 					className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
@@ -16381,14 +16462,21 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 				}),
 				handleFullscreenClick && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					onClick: handleFullscreenClick,
-					title: showingNativeExit ? "Exit Browser Fullscreen (Esc)" : "Enter Browser Fullscreen",
+					onClick: (e) => {
+						e.currentTarget.blur();
+						handleFullscreenClick();
+						window.setTimeout(focusGameCanvas, 60);
+					},
+					title: showingNativeExit ? "Exit Fullscreen (Esc)" : "Enter Fullscreen",
 					className: "flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer",
 					children: [showingNativeExit ? /* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3 h-3" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-3 h-3" }), showingNativeExit ? "Exit FS" : "Fullscreen"]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					onClick: handleClearAssetCache,
+					onClick: (e) => {
+						e.currentTarget.blur();
+						handleClearAssetCache();
+					},
 					disabled: clearingCache,
 					title: "Clear cached download chunks and reload (keeps saved game progress)",
 					className: "flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer disabled:opacity-50",
@@ -20792,7 +20880,7 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 	const stageRef = import_react.useRef(null);
 	const switcherRef = import_react.useRef(null);
 	const [liveScore, setLiveScore] = import_react.useState(0);
-	const [isFullscreen, setIsFullscreen] = import_react.useState(() => game.id === "geometry-dash");
+	const [isFullscreen, setIsFullscreen] = import_react.useState(false);
 	const [isNativeFullscreen, setIsNativeFullscreen] = import_react.useState(false);
 	const [switcherOpen, setSwitcherOpen] = import_react.useState(false);
 	const [runKey, setRunKey] = import_react.useState(0);
@@ -20825,7 +20913,7 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 		maxSessionScoreRef.current = 0;
 		baselineBestRef.current = bestScore;
 		celebratedBestRef.current = false;
-		setIsFullscreen(game.id === "geometry-dash" || Boolean(document.fullscreenElement));
+		setIsFullscreen(Boolean(document.fullscreenElement));
 	}, [game.id, autostart]);
 	const triggerLiveXp = import_react.useCallback((amount, reason) => {
 		if (amount <= 0) return;
@@ -23717,11 +23805,6 @@ function App() {
 	]);
 	const launchGame = import_react.useCallback((game, autostart = false) => {
 		soundFx.click();
-		if (game.id === "geometry-dash" && !document.fullscreenElement) try {
-			const root = document.documentElement;
-			const req = root.requestFullscreen?.() ?? root.webkitRequestFullscreen?.();
-			if (req && typeof req.catch === "function") req.catch(() => {});
-		} catch {}
 		setAutoStartGame(autostart);
 		setActiveGame(game);
 		setMobileMenuOpen(false);

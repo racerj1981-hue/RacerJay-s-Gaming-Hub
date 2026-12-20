@@ -78,7 +78,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const switcherRef = useRef<HTMLDivElement | null>(null);
   const [liveScore, setLiveScore] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(() => game.id === 'geometry-dash');
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [runKey, setRunKey] = useState(0);
@@ -118,7 +118,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     maxSessionScoreRef.current = 0;
     baselineBestRef.current = bestScore;
     celebratedBestRef.current = false;
-    setIsFullscreen(game.id === 'geometry-dash' || Boolean(document.fullscreenElement));
+    setIsFullscreen(Boolean(document.fullscreenElement));
   }, [game.id, autostart]);
 
   const triggerLiveXp = useCallback((amount: number, reason: string) => {
