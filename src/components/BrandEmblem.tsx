@@ -40,7 +40,7 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
   return (
     <div
       style={{ width: size, height: size }}
-      className={`shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/40 shadow-md shadow-black/60 bg-[#141418] ${className}`}
+      className={`relative shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/55 shadow-[0_8px_22px_-6px_rgba(255,68,20,0.6),inset_0_1px_0_rgba(255,255,255,0.28)] bg-[#141418] ${className}`}
     >
       <img
         src={SITE_ICON_URL}
@@ -50,6 +50,10 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
         onError={() => setFailed(true)}
         className="w-full h-full object-cover object-center select-none"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/15"
+      />
     </div>
   );
 };
@@ -57,39 +61,64 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
 export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   if (compact) {
     return (
-      <span className="inline-flex flex-col justify-center gap-0.5 leading-none select-none min-w-0">
-        <span className="font-display font-black text-[18px] tracking-[-0.025em] leading-none whitespace-nowrap">
-          <span className="text-white">Racer</span>
-          <span className="bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent">
+      <span className="inline-flex flex-col justify-center leading-none select-none min-w-0">
+        <span className="font-display italic font-black uppercase text-[22px] tracking-[0.01em] leading-[0.88] whitespace-nowrap pr-1">
+          <span className="bg-gradient-to-b from-white via-zinc-100 to-zinc-300 bg-clip-text text-transparent">
+            Racer
+          </span>
+          <span className="bg-gradient-to-r from-[#ff2e1f] via-[#ff6d14] to-[#ffc233] bg-clip-text text-transparent">
             Jay’s
           </span>
         </span>
-        <span className="font-sans font-medium text-[11.5px] tracking-[0.01em] text-zinc-400 leading-none whitespace-nowrap">
-          Gaming Hub
+        <span className="inline-flex items-center gap-1.5 mt-1">
+          <span
+            aria-hidden="true"
+            className="h-[2px] w-4 -skew-x-12 rounded-full bg-gradient-to-r from-[#ff2229] to-[#ff8a2b] shrink-0"
+          />
+          <span className="font-display font-bold uppercase text-[10.5px] tracking-[0.22em] text-zinc-300 leading-none whitespace-nowrap">
+            Gaming Hub
+          </span>
         </span>
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-2.5 sm:gap-3 select-none group whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-3 select-none group whitespace-nowrap shrink-0">
       <BrandEmblem
-        size={38}
-        className="rounded-xl ring-1 ring-[#ff7a18]/45 shadow-[0_6px_18px_-6px_rgba(255,72,20,0.55)] transition-transform duration-200 group-hover:scale-[1.04]"
+        size={42}
+        className="rounded-xl ring-1 ring-[#ff7a18]/60 shadow-[0_8px_24px_-6px_rgba(255,68,20,0.65)] transition-transform duration-200 group-hover:scale-[1.06] group-hover:ring-[#ffb338]/75"
       />
-      <span className="inline-flex flex-col sm:flex-row sm:items-center leading-none">
-        <span className="font-display font-black text-[18px] sm:text-[22px] tracking-[-0.03em] leading-none">
-          <span className="text-white">Racer</span>
-          <span className="bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent">
+      <span className="inline-flex flex-col justify-center leading-none">
+        <span className="font-display italic font-black uppercase text-[22px] sm:text-[27px] tracking-[0.01em] leading-[0.86] pr-1 drop-shadow-[0_2px_10px_rgba(255,72,20,0.22)]">
+          <span className="bg-gradient-to-b from-white via-white to-zinc-300 bg-clip-text text-transparent">
+            Racer
+          </span>
+          <span className="bg-gradient-to-r from-[#ff2a1f] via-[#ff6a00] to-[#ffc233] bg-clip-text text-transparent">
             Jay’s
           </span>
         </span>
-        <span
-          aria-hidden="true"
-          className="hidden sm:inline-block h-4 w-px bg-white/15 mx-2.5 shrink-0"
-        />
-        <span className="font-sans font-medium text-[11px] sm:text-[14.5px] tracking-[0.005em] text-zinc-400 sm:text-zinc-300/90 group-hover:text-white transition-colors leading-none mt-0.5 sm:mt-0">
-          Gaming Hub
+        <span className="inline-flex items-center gap-1.5 mt-1">
+          <svg
+            width="20"
+            height="6"
+            viewBox="0 0 20 6"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path d="M2 0H12L10 6H0L2 0Z" fill="url(#rjSlashGrad)" />
+            <path d="M14.5 0H19.5L17.5 6H12.5L14.5 0Z" fill="#ff9f2e" fillOpacity="0.85" />
+            <defs>
+              <linearGradient id="rjSlashGrad" x1="0" y1="3" x2="12" y2="3" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#ff2229" />
+                <stop offset="1" stopColor="#ff7315" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span className="font-display font-bold uppercase text-[10.5px] sm:text-[11.5px] tracking-[0.26em] text-zinc-300/95 group-hover:text-white transition-colors leading-none">
+            Gaming Hub
+          </span>
         </span>
       </span>
     </span>

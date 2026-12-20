@@ -483,7 +483,7 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
               {filteredGames.map((game) => (
                 <GamePosterCard
                   key={game.id}
@@ -1206,26 +1206,87 @@ export default function App() {
       </header>
 
       {/* Main Full-Width Console Stage */}
-      <main className="flex-1 w-full max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-14 relative z-10">
+      <main className="flex-1 w-full max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-16 relative z-10">
         <div key={activeNav} className="hub-view-enter">
           {activeNav === 'games' ? (
-            <div className="space-y-6">
-              {/* Dynamic Seamless Edge-to-Edge Game Spotlight */}
+            <div className="space-y-8">
+              {/* Dynamic Seamless Edge-to-Edge Cinematic Spotlight */}
               {!searchQuery && category === 'All' && (
                 <ConsoleSpotlight
                   game={spotlightGame}
+                  featuredGames={GAMES_CATALOG.slice(0, 5)}
                   bestScore={save.highScores[spotlightGame.id]}
                   isFavorite={save.favorites.includes(spotlightGame.id)}
                   onPlay={launchGame}
                   onToggleFavorite={toggleFavorite}
                   onLaunchRandom={launchRandomGame}
+                  onSelectSpotlight={setSpotlightGameId}
                 />
               )}
 
-              {/* Library Filter Bar + Inline Search */}
-              <section className="space-y-4">
+              {/* Quick Resume Strip (Only Shown Once Player Has Recent Plays) */}
+              {!searchQuery && category === 'All' && save.recentPlays.length > 0 && (
+                <section aria-label="Continue playing" className="space-y-3">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h2 className="font-display italic uppercase text-xl sm:text-2xl font-black tracking-[0.02em] text-white">
+                      Continue Playing
+                    </h2>
+                    <span className="text-xs font-mono-num text-zinc-500">
+                      Jump right back in
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    {save.recentPlays.slice(0, 4).map((entry) => {
+                      const recentGame = GAMES_CATALOG.find((g) => g.id === entry.gameId);
+                      if (!recentGame) return null;
+                      return (
+                        <button
+                          key={entry.gameId}
+                          type="button"
+                          onClick={() => launchGame(recentGame)}
+                          onMouseEnter={() => setSpotlightGameId(recentGame.id)}
+                          className="group flex items-center gap-3 p-2.5 rounded-2xl hub-card-glass hover:border-[#ff6a00]/65 text-left transition-all cursor-pointer"
+                        >
+                          {recentGame.coverImage ? (
+                            <img
+                              src={recentGame.coverImage}
+                              alt={recentGame.title}
+                              referrerPolicy="no-referrer"
+                              className="w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 shrink-0 group-hover:scale-[1.04] transition-transform"
+                            />
+                          ) : (
+                            <BrandEmblem size={56} className="rounded-xl shrink-0" />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="font-display uppercase text-lg font-black tracking-[0.01em] text-white group-hover:text-[#ff9c47] transition-colors truncate leading-tight">
+                              {recentGame.title}
+                            </div>
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate">
+                              <span>{entry.playCount} {entry.playCount === 1 ? 'run' : 'runs'}</span>
+                              {entry.bestScore > 0 && (
+                                <>
+                                  <span aria-hidden="true" className="text-zinc-600">·</span>
+                                  <span className="text-[#ff8a2b] font-bold">
+                                    Best {entry.bestScore.toLocaleString()}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {/* Library Filter Bar + Balanced 4-Column Collector Grid */}
+              <section className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 flex-wrap">
+                  <div className="flex items-center gap-3.5 flex-wrap">
+                    <h2 className="font-display italic uppercase text-xl sm:text-2xl font-black tracking-[0.02em] text-white pr-1">
+                      Game Library
+                    </h2>
                     {renderGenreTabs()}
                     <span className="text-xs font-mono-num text-zinc-500 hidden sm:inline">
                       {filteredGames.length} {filteredGames.length === 1 ? 'game' : 'games'}
@@ -1268,8 +1329,8 @@ export default function App() {
 
                 {filteredGames.length === 0 ? (
                   <div className="rounded-3xl hub-card-glass p-12 text-center space-y-3">
-                    <p className="font-display text-xl text-white">No games match "{searchQuery}"</p>
-                    <p className="text-sm text-zinc-400">Try searching for Shiesty, Drive Mad, Nitro, Joker, or 2048.</p>
+                    <p className="font-display text-2xl uppercase text-white">No games match "{searchQuery}"</p>
+                    <p className="text-sm text-zinc-400">Try searching for Shiesty, Drive Mad, Geometry Dash, Nitro, or 2048.</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -1282,7 +1343,7 @@ export default function App() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
                     {filteredGames.map((game) => (
                       <GamePosterCard
                         key={game.id}
@@ -1308,18 +1369,20 @@ export default function App() {
       </main>
 
       {/* Quiet Minimal Console Footer */}
-      <footer className="relative z-10 border-t border-white/[0.06] bg-black/25">
+      <footer className="relative z-10 border-t border-white/[0.06] bg-black/35">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2.5">
-            <BrandEmblem size={24} className="rounded-md" />
-            <span className="inline-flex items-center gap-1.5">
-              <span className="font-display font-black text-[13.5px] tracking-[-0.02em]">
+            <BrandEmblem size={26} className="rounded-lg" />
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="font-display italic font-black uppercase text-[15px] tracking-[0.01em] pr-0.5">
                 <span className="text-white">Racer</span>
-                <span className="bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#ff2a1f] via-[#ff6a00] to-[#ffc233] bg-clip-text text-transparent">
                   Jay’s
                 </span>
               </span>
-              <span className="font-sans font-medium text-[12px] text-zinc-400">Gaming Hub</span>
+              <span className="font-display font-bold uppercase text-[10.5px] tracking-[0.2em] text-zinc-400">
+                Gaming Hub
+              </span>
             </span>
             <span aria-hidden="true" className="text-zinc-700">·</span>
             <span>{GAMES_CATALOG.length} locally playable games</span>

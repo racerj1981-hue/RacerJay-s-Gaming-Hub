@@ -158,7 +158,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   const jobs = source === 'direct' ? 6 : 3;
   const explicitParam = explicitSource ? '&explicit=1' : '';
   // Always launch Geometry Dash immediately in full 1080p HD resolution with full area tint visual effects
-  const iframeSrc = `./games/geometry-dash/index.html?source=${source}${explicitParam}&jobs=${jobs}&quality=high&effects=full&v=we1-12`;
+  const iframeSrc = `./games/geometry-dash/index.html?source=${source}${explicitParam}&jobs=${jobs}&quality=high&effects=full&v=we1-13`;
 
   const switchSource = (next: GdSource) => {
     setSource(next);
@@ -203,12 +203,12 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         className="w-full h-full border-0 block bg-black"
       />
 
-      {/* Compact top-left controls (auto-fades to minimal opacity while playing for edge-to-edge immersion) */}
+      {/* Compact top-right controls (visible during loading; auto-hides while playing so the game is 100% unobstructed) */}
       <div
         role="group"
         aria-label="Geometry Dash controls"
-        className={`absolute top-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${
-          isPlaying ? 'opacity-15 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
+        className={`absolute top-2 right-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${
+          isPlaying ? 'opacity-0 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
         }`}
       >
         <button

@@ -435,15 +435,17 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     >
       {/* Frosted Obsidian Game Theater Control Bar (hidden in fullscreen for true edge-to-edge gameplay) */}
       {!isFullscreen && (
-      <div className="h-14 px-4 sm:px-5 hub-console-topbar flex items-center justify-between gap-3 shrink-0 relative z-30">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="h-14 px-3 sm:px-5 hub-console-topbar flex items-center justify-between gap-2 sm:gap-3 shrink-0 relative z-30">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <button
             type="button"
             onClick={handleExit}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
+            aria-label="Back to Hub"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4 text-[#ff8a2b]" />
-            Back to Hub
+            <span className="hidden sm:inline">Back to Hub</span>
+            <span className="sm:hidden">Hub</span>
           </button>
 
           {/* Interactive Quick Game Switcher */}
@@ -633,7 +635,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             onClick={handleRestart}
             title="Restart Game"
             aria-label={`Restart ${game.title}`}
-            className="w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer"
+            className="hidden sm:flex w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -642,7 +644,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             type="button"
             onClick={onToggleFavorite}
             aria-label={isFavorite ? `Remove ${game.title} from Favorites` : `Favorite ${game.title}`}
-            className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer ${
+            className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0 ${
               isFavorite
                 ? 'hub-crimson-cta border-transparent'
                 : 'border-white/12 bg-white/[0.05] text-zinc-300 hover:border-[#ff6a00] hover:text-[#ff8524]'
@@ -655,7 +657,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-            className="w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer"
+            className="w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0"
           >
             {soundEnabled ? <Volume2 className="w-4 h-4 text-[#ff7a1a]" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
           </button>
@@ -667,8 +669,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
             className={
               isFullscreen
-                ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shadow-md'
-                : 'w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer'
+                ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shadow-md shrink-0'
+                : 'hidden sm:flex w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0'
             }
           >
             {isFullscreen ? (
@@ -684,10 +686,11 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           <button
             type="button"
             onClick={onActivateStealth}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#ff6a00]/70 bg-black/75 hover:bg-gradient-to-r hover:from-[#ff1e2d] hover:to-[#ff6a00] text-xs font-bold text-[#ff8524] hover:text-white hover:border-transparent transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap"
+            aria-label="Activate Stealth Mode"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-[#ff6a00]/70 bg-black/75 hover:bg-gradient-to-r hover:from-[#ff1e2d] hover:to-[#ff6a00] text-xs font-bold text-[#ff8524] hover:text-white hover:border-transparent transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0"
           >
             <EyeOff className="w-3.5 h-3.5" />
-            Stealth
+            <span className="hidden xs:inline sm:inline">Stealth</span>
           </button>
         </div>
       </div>

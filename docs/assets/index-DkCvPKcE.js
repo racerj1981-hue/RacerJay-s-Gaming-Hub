@@ -13676,58 +13676,100 @@ var BrandEmblem = ({ size = 52, className = "" }) => {
 			})
 		]
 	});
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: size,
 			height: size
 		},
-		className: `shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/40 shadow-md shadow-black/60 bg-[#141418] ${className}`,
-		children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+		className: `relative shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/55 shadow-[0_8px_22px_-6px_rgba(255,68,20,0.6),inset_0_1px_0_rgba(255,255,255,0.28)] bg-[#141418] ${className}`,
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 			src: SITE_ICON_URL,
 			alt: "RacerJay's Gaming Hub Icon",
 			referrerPolicy: "no-referrer",
 			draggable: false,
 			onError: () => setFailed(true),
 			className: "w-full h-full object-cover object-center select-none"
-		})
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			"aria-hidden": "true",
+			className: "pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/15"
+		})]
 	});
 };
 var BrandWordmark = ({ compact = false }) => {
 	if (compact) return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-		className: "inline-flex flex-col justify-center gap-0.5 leading-none select-none min-w-0",
+		className: "inline-flex flex-col justify-center leading-none select-none min-w-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "font-display font-black text-[18px] tracking-[-0.02em] leading-none whitespace-nowrap",
+			className: "font-display italic font-black uppercase text-[22px] tracking-[0.01em] leading-[0.88] whitespace-nowrap pr-1",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "text-white",
+				className: "bg-gradient-to-b from-white via-zinc-100 to-zinc-300 bg-clip-text text-transparent",
 				children: "Racer"
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent",
+				className: "bg-gradient-to-r from-[#ff2e1f] via-[#ff6d14] to-[#ffc233] bg-clip-text text-transparent",
 				children: "Jay’s"
 			})]
-		}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-			className: "font-display font-semibold text-[12px] tracking-[-0.005em] text-zinc-300 leading-none whitespace-nowrap",
-			children: "Gaming Hub"
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+			className: "inline-flex items-center gap-1.5 mt-1",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				"aria-hidden": "true",
+				className: "h-[2px] w-4 -skew-x-12 rounded-full bg-gradient-to-r from-[#ff2229] to-[#ff8a2b] shrink-0"
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "font-display font-bold uppercase text-[10.5px] tracking-[0.22em] text-zinc-300 leading-none whitespace-nowrap",
+				children: "Gaming Hub"
+			})]
 		})]
 	});
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 		className: "inline-flex items-center gap-3 select-none group whitespace-nowrap shrink-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-			size: 40,
-			className: "rounded-xl ring-1 ring-[#ff7a18]/45 shadow-[0_6px_18px_-6px_rgba(255,72,20,0.55)] transition-transform duration-200 group-hover:scale-[1.04]"
+			size: 42,
+			className: "rounded-xl ring-1 ring-[#ff7a18]/60 shadow-[0_8px_24px_-6px_rgba(255,68,20,0.65)] transition-transform duration-200 group-hover:scale-[1.06] group-hover:ring-[#ffb338]/75"
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 leading-none",
+			className: "inline-flex flex-col justify-center leading-none",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-				className: "font-display font-black text-[18px] sm:text-[21px] tracking-[-0.025em] leading-none",
+				className: "font-display italic font-black uppercase text-[22px] sm:text-[27px] tracking-[0.01em] leading-[0.86] pr-1 drop-shadow-[0_2px_10px_rgba(255,72,20,0.22)]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-white",
+					className: "bg-gradient-to-b from-white via-white to-zinc-300 bg-clip-text text-transparent",
 					children: "Racer"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent",
+					className: "bg-gradient-to-r from-[#ff2a1f] via-[#ff6a00] to-[#ffc233] bg-clip-text text-transparent",
 					children: "Jay’s"
 				})]
-			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "font-display font-semibold text-[11.5px] sm:text-[18px] tracking-[-0.01em] text-zinc-300 group-hover:text-white transition-colors leading-none mt-0.5 sm:mt-0",
-				children: "Gaming Hub"
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+				className: "inline-flex items-center gap-1.5 mt-1",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+					width: "20",
+					height: "6",
+					viewBox: "0 0 20 6",
+					fill: "none",
+					"aria-hidden": "true",
+					className: "shrink-0",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M2 0H12L10 6H0L2 0Z",
+							fill: "url(#rjSlashGrad)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M14.5 0H19.5L17.5 6H12.5L14.5 0Z",
+							fill: "#ff9f2e",
+							fillOpacity: "0.85"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+							id: "rjSlashGrad",
+							x1: "0",
+							y1: "3",
+							x2: "12",
+							y2: "3",
+							gradientUnits: "userSpaceOnUse",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", { stopColor: "#ff2229" }), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+								offset: "1",
+								stopColor: "#ff7315"
+							})]
+						}) })
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "font-display font-bold uppercase text-[10.5px] sm:text-[11.5px] tracking-[0.26em] text-zinc-300/95 group-hover:text-white transition-colors leading-none",
+					children: "Gaming Hub"
+				})]
 			})]
 		})]
 	});
@@ -14016,46 +14058,46 @@ var CustomGamePosterArt = ({ gameId }) => {
 	});
 };
 // src/components/ConsoleSpotlight.tsx
-var ConsoleSpotlight = ({ game, bestScore, isFavorite, onPlay, onToggleFavorite, onLaunchRandom }) => {
+var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, onPlay, onToggleFavorite, onLaunchRandom, onSelectSpotlight }) => {
 	const rule = GAME_SCORE_RULES[game.id];
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 		"aria-label": `Spotlight: ${game.title}`,
-		className: "relative rounded-3xl hub-spotlight-frame overflow-hidden min-h-[256px] sm:min-h-[280px] flex items-stretch",
+		className: "relative rounded-3xl hub-spotlight-frame overflow-hidden min-h-[330px] sm:min-h-[372px] lg:min-h-[404px] flex items-stretch",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-y-0 right-0 w-full md:w-[68%] overflow-hidden select-none",
+				className: "pointer-events-none absolute inset-y-0 right-0 w-full md:w-[74%] overflow-hidden select-none",
 				children: game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					src: game.coverImage,
 					alt: "",
 					referrerPolicy: "no-referrer",
 					draggable: false,
-					className: "w-full h-full object-cover object-center scale-[1.03] opacity-55 md:opacity-90 transition-all duration-500"
+					className: "w-full h-full object-cover object-center scale-[1.02] opacity-55 md:opacity-95 transition-all duration-500"
 				}, game.id) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "w-full h-full opacity-75",
+					className: "w-full h-full opacity-80",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id })
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07070c] via-[#07070c]/96 via-42% md:via-45% to-transparent"
+				className: "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06060b] via-[#06060b]/92 via-40% md:via-44% to-transparent"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060a]/92 via-transparent to-[#07070c]/30"
+				className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509] via-[#06060b]/25 to-[#06060b]/35"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#ff2229] via-[#ff6a00]/80 to-transparent opacity-80"
+				className: "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#ff2229] via-[#ff6a00]/85 to-transparent opacity-90"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "relative z-10 w-full p-6 sm:p-8 lg:px-10 lg:py-9 flex flex-col justify-between gap-5",
+				className: "relative z-10 w-full p-6 sm:p-9 lg:px-11 lg:py-10 flex flex-col justify-between gap-6",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center gap-2 text-xs font-semibold text-zinc-300",
+						className: "flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-300",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#ff8a2b]",
+								className: "font-display italic font-bold uppercase tracking-[0.14em] text-[#ff8a2b] text-[13px]",
 								children: game.category
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -14064,7 +14106,7 @@ var ConsoleSpotlight = ({ game, bestScore, isFavorite, onPlay, onToggleFavorite,
 								children: "·"
 							}),
 							rule?.step ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "font-mono-num text-zinc-300",
+								className: "font-mono-num text-zinc-200/90",
 								children: [
 									"+",
 									rule.xpPerStep,
@@ -14073,7 +14115,7 @@ var ConsoleSpotlight = ({ game, bestScore, isFavorite, onPlay, onToggleFavorite,
 									" pts"
 								]
 							}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-mono-num text-zinc-300",
+								className: "font-mono-num text-zinc-200/90",
 								children: "Open Sandbox"
 							}),
 							bestScore !== void 0 && bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -14091,46 +14133,76 @@ var ConsoleSpotlight = ({ game, bestScore, isFavorite, onPlay, onToggleFavorite,
 						]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "max-w-[540px] space-y-2.5",
+						className: "max-w-[560px] space-y-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "font-display text-3xl sm:text-4xl lg:text-[46px] font-black tracking-[-0.035em] text-white leading-[1.02] [text-wrap:balance] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]",
+							className: "font-display italic uppercase text-4xl sm:text-5xl lg:text-[66px] font-black tracking-[0.005em] text-white leading-[0.92] [text-wrap:balance] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] pr-2",
 							children: game.title
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm sm:text-[15px] text-zinc-300/95 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]",
+							className: "text-sm sm:text-[15.5px] text-zinc-200/90 leading-relaxed max-w-[500px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]",
 							children: game.description
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center justify-between gap-4 pt-1",
+						className: "flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-center gap-2.5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => onPlay(game),
-									className: "inline-flex items-center gap-2.5 px-6 py-2.5 rounded-xl hub-crimson-cta font-display font-bold text-sm tracking-tight cursor-pointer whitespace-nowrap",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 fill-current" }), "Play Now"]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => onToggleFavorite(game.id),
-									"aria-pressed": isFavorite,
-									className: `inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${isFavorite ? "border-[#ff6a00]/65 bg-[#ff5714]/18 text-[#ff9f4d] hover:bg-[#ff5714]/28" : "border-white/14 bg-black/45 text-zinc-200 hover:bg-black/65 hover:text-white"}`,
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` }), isFavorite ? "Favorited" : "Favorite"]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: onLaunchRandom,
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-white/12 bg-black/45 hover:bg-black/65 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 text-[#ff8524]" }), "Surprise Me"]
-								})
-							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "hidden lg:inline-flex items-center gap-2 text-xs text-zinc-200/95 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/12",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gamepad2, { className: "w-3.5 h-3.5 text-[#ff8524] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-medium truncate max-w-[400px]",
-								children: game.controls
+							className: "space-y-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => onPlay(game),
+										className: "inline-flex items-center gap-2.5 px-7 py-3 rounded-xl hub-crimson-cta font-display uppercase font-extrabold text-[17px] tracking-[0.04em] cursor-pointer whitespace-nowrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 fill-current" }), "Play Now"]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => onToggleFavorite(game.id),
+										"aria-pressed": isFavorite,
+										className: `inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${isFavorite ? "border-[#ff6a00]/70 bg-[#ff5714]/20 text-[#ffa654] hover:bg-[#ff5714]/30" : "border-white/15 bg-black/50 text-zinc-200 hover:bg-black/70 hover:text-white"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` }), isFavorite ? "Favorited" : "Favorite"]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: onLaunchRandom,
+										className: "inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/70 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 text-[#ff8524]" }), "Surprise Me"]
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs text-zinc-400 font-medium tracking-wide truncate max-w-[520px]",
+								children: ["Controls: ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-200/90",
+									children: game.controls
+								})]
 							})]
+						}), featuredGames.length > 1 && onSelectSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "hidden lg:flex items-center gap-2 shrink-0",
+							role: "group",
+							"aria-label": "Featured spotlight games",
+							children: featuredGames.map((item) => {
+								const active = item.id === game.id;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										soundFx.nav();
+										onSelectSpotlight(item.id);
+									},
+									"aria-label": `Spotlight ${item.title}`,
+									"aria-pressed": active,
+									className: `group/thumb relative w-[76px] h-[52px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${active ? "ring-2 ring-[#ff6a00] scale-[1.06] shadow-[0_10px_24px_-6px_rgba(255,90,0,0.65)]" : "ring-1 ring-white/15 opacity-70 hover:opacity-100 hover:ring-white/40 hover:scale-[1.03]"}`,
+									children: [item.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+										src: item.coverImage,
+										alt: item.title,
+										referrerPolicy: "no-referrer",
+										draggable: false,
+										className: "w-full h-full object-cover"
+									}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: item.id }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										"aria-hidden": "true",
+										className: `absolute inset-0 transition-opacity ${active ? "bg-gradient-to-t from-black/45 via-transparent to-transparent" : "bg-black/35 group-hover/thumb:bg-black/15"}`
+									})]
+								}, item.id);
+							})
 						})]
 					})
 				]
@@ -14173,7 +14245,7 @@ var GamePosterCard = ({ game, isFavorite, bestScore, isSelected = false, onPlay,
 			onClick: () => onPlay(game),
 			onFocus: () => onHoverGame?.(game),
 			"aria-label": `Play ${game.title}`,
-			className: "relative block w-full aspect-[4/4.35] text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a00]",
+			className: "relative block w-full aspect-[4/3.65] text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a00]",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "absolute inset-0 bg-[#08070c]",
@@ -14200,46 +14272,53 @@ var GamePosterCard = ({ game, isFavorite, bestScore, isSelected = false, onPlay,
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"aria-hidden": "true",
-					className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050508]/95 via-[#07060c]/42 via-32% to-transparent"
+					className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509]/96 via-[#07060c]/45 via-36% to-transparent"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5 select-none",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-						className: "font-display text-[15px] sm:text-[18px] font-extrabold tracking-[-0.02em] text-white leading-[1.1] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#ff9c47] transition-colors duration-200",
-						children: game.title
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-1 sm:gap-1.5 mt-1 text-[10px] sm:text-[11px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "shrink-0",
-							children: game.category
-						}), bestScore !== void 0 && bestScore > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							"aria-hidden": "true",
-							className: "text-zinc-500 shrink-0",
-							children: "·"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "inline-flex items-center gap-1 font-mono-num font-bold text-[#ff8a2b] truncate",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestScore.toLocaleString()]
-						})] }) : GAME_SCORE_RULES[game.id]?.step ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							"aria-hidden": "true",
-							className: "text-zinc-500 shrink-0",
-							children: "·"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "font-mono-num font-bold text-[#ff8a2b] truncate",
-							children: [
-								"+",
-								GAME_SCORE_RULES[game.id].xpPerStep,
-								" XP/",
-								GAME_SCORE_RULES[game.id].step,
-								"pts"
-							]
-						})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							"aria-hidden": "true",
-							className: "text-zinc-500 shrink-0",
-							children: "·"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "font-mono-num font-semibold text-zinc-400 truncate",
-							children: "Sandbox"
-						})] })]
+					className: "absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-2 select-none",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+							className: "font-display uppercase text-[19px] sm:text-[23px] font-black tracking-[0.01em] text-white leading-[0.98] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#ff9c47] transition-colors duration-200",
+							children: game.title
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "shrink-0",
+								children: game.category
+							}), bestScore !== void 0 && bestScore > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								"aria-hidden": "true",
+								className: "text-zinc-500 shrink-0",
+								children: "·"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1 font-mono-num font-bold text-[#ff8a2b] truncate",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestScore.toLocaleString()]
+							})] }) : GAME_SCORE_RULES[game.id]?.step ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								"aria-hidden": "true",
+								className: "text-zinc-500 shrink-0",
+								children: "·"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num font-bold text-[#ff8a2b] truncate",
+								children: [
+									"+",
+									GAME_SCORE_RULES[game.id].xpPerStep,
+									" XP/",
+									GAME_SCORE_RULES[game.id].step,
+									"pts"
+								]
+							})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								"aria-hidden": "true",
+								className: "text-zinc-500 shrink-0",
+								children: "·"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-mono-num font-semibold text-zinc-400 truncate",
+								children: "Sandbox"
+							})] })]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						className: "w-9 h-9 rounded-full hub-crimson-cta flex items-center justify-center shrink-0 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 transition-all duration-200",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 fill-current translate-x-[1px]" })
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -21156,14 +21235,25 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 		role: "dialog",
 		"aria-label": `Playing ${game.title}`,
 		children: [!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "h-14 px-4 sm:px-5 hub-console-topbar flex items-center justify-between gap-3 shrink-0 relative z-30",
+			className: "h-14 px-3 sm:px-5 hub-console-topbar flex items-center justify-between gap-2 sm:gap-3 shrink-0 relative z-30",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-center gap-3 min-w-0",
+				className: "flex items-center gap-2 sm:gap-3 min-w-0 flex-1",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: handleExit,
-					className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 text-[#ff8a2b]" }), "Back to Hub"]
+					"aria-label": "Back to Hub",
+					className: "inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 text-[#ff8a2b]" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "hidden sm:inline",
+							children: "Back to Hub"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "sm:hidden",
+							children: "Hub"
+						})
+					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					ref: switcherRef,
 					className: "relative min-w-0",
@@ -21328,21 +21418,21 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 						onClick: handleRestart,
 						title: "Restart Game",
 						"aria-label": `Restart ${game.title}`,
-						className: "w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer",
+						className: "hidden sm:flex w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: onToggleFavorite,
 						"aria-label": isFavorite ? `Remove ${game.title} from Favorites` : `Favorite ${game.title}`,
-						className: `w-9 h-9 rounded-xl border flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer ${isFavorite ? "hub-crimson-cta border-transparent" : "border-white/12 bg-white/[0.05] text-zinc-300 hover:border-[#ff6a00] hover:text-[#ff8524]"}`,
+						className: `hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0 ${isFavorite ? "hub-crimson-cta border-transparent" : "border-white/12 bg-white/[0.05] text-zinc-300 hover:border-[#ff6a00] hover:text-[#ff8524]"}`,
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-4 h-4 ${isFavorite ? "fill-current" : ""}` })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: onToggleSound,
 						"aria-label": soundEnabled ? "Mute sound effects" : "Enable sound effects",
-						className: "w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer",
+						className: "w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0",
 						children: soundEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4 text-[#ff7a1a]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 text-zinc-500" })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -21350,14 +21440,18 @@ var GameTheater = ({ game, allGames, highScores, playerXp, bestScore, isFavorite
 						onClick: toggleFullscreen,
 						title: isFullscreen ? "Exit Fullscreen (Esc)" : "Enter Fullscreen",
 						"aria-label": isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen",
-						className: isFullscreen ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shadow-md" : "w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer",
+						className: isFullscreen ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shadow-md shrink-0" : "hidden sm:flex w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0",
 						children: isFullscreen ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3.5 h-3.5" }), "Exit Fullscreen"] }) : /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-4 h-4" })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: onActivateStealth,
-						className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#ff6a00]/70 bg-black/75 hover:bg-gradient-to-r hover:from-[#ff1e2d] hover:to-[#ff6a00] text-xs font-bold text-[#ff8524] hover:text-white hover:border-transparent transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-3.5 h-3.5" }), "Stealth"]
+						"aria-label": "Activate Stealth Mode",
+						className: "inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-[#ff6a00]/70 bg-black/75 hover:bg-gradient-to-r hover:from-[#ff1e2d] hover:to-[#ff6a00] text-xs font-bold text-[#ff8524] hover:text-white hover:border-transparent transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "hidden xs:inline sm:inline",
+							children: "Stealth"
+						})]
 					})
 				]
 			})]
@@ -24049,7 +24143,7 @@ function App() {
 					})
 				]
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4",
+				className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5",
 				children: filteredGames.map((game) => /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
 					game,
 					isFavorite: save.favorites.includes(game.id),
@@ -24751,133 +24845,198 @@ function App() {
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("main", {
-				className: "flex-1 w-full max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-14 relative z-10",
+				className: "flex-1 w-full max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-16 relative z-10",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "hub-view-enter",
 					children: activeNav === "games" ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-6",
-						children: [!searchQuery && category === "All" && /* @__PURE__ */ import_jsx_runtime.jsx(ConsoleSpotlight, {
-							game: spotlightGame,
-							bestScore: save.highScores[spotlightGame.id],
-							isFavorite: save.favorites.includes(spotlightGame.id),
-							onPlay: launchGame,
-							onToggleFavorite: toggleFavorite,
-							onLaunchRandom: launchRandomGame
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "space-y-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center justify-between gap-3",
+						className: "space-y-8",
+						children: [
+							!searchQuery && category === "All" && /* @__PURE__ */ import_jsx_runtime.jsx(ConsoleSpotlight, {
+								game: spotlightGame,
+								featuredGames: GAMES_CATALOG.slice(0, 5),
+								bestScore: save.highScores[spotlightGame.id],
+								isFavorite: save.favorites.includes(spotlightGame.id),
+								onPlay: launchGame,
+								onToggleFavorite: toggleFavorite,
+								onLaunchRandom: launchRandomGame,
+								onSelectSpotlight: setSpotlightGameId
+							}),
+							!searchQuery && category === "All" && save.recentPlays.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+								"aria-label": "Continue playing",
+								className: "space-y-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-3 flex-wrap",
-									children: [renderGenreTabs(), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-xs font-mono-num text-zinc-500 hidden sm:inline",
+									className: "flex items-baseline justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+										className: "font-display italic uppercase text-xl sm:text-2xl font-black tracking-[0.02em] text-white",
+										children: "Continue Playing"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-mono-num text-zinc-500",
+										children: "Jump right back in"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5",
+									children: save.recentPlays.slice(0, 4).map((entry) => {
+										const recentGame = GAMES_CATALOG.find((g) => g.id === entry.gameId);
+										if (!recentGame) return null;
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => launchGame(recentGame),
+											onMouseEnter: () => setSpotlightGameId(recentGame.id),
+											className: "group flex items-center gap-3 p-2.5 rounded-2xl hub-card-glass hover:border-[#ff6a00]/65 text-left transition-all cursor-pointer",
+											children: [recentGame.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+												src: recentGame.coverImage,
+												alt: recentGame.title,
+												referrerPolicy: "no-referrer",
+												className: "w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 shrink-0 group-hover:scale-[1.04] transition-transform"
+											}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
+												size: 56,
+												className: "rounded-xl shrink-0"
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "min-w-0 flex-1",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "font-display uppercase text-lg font-black tracking-[0.01em] text-white group-hover:text-[#ff9c47] transition-colors truncate leading-tight",
+													children: recentGame.title
+												}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+														entry.playCount,
+														" ",
+														entry.playCount === 1 ? "run" : "runs"
+													] }), entry.bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														"aria-hidden": "true",
+														className: "text-zinc-600",
+														children: "·"
+													}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+														className: "text-[#ff8a2b] font-bold",
+														children: ["Best ", entry.bestScore.toLocaleString()]
+													})] })]
+												})]
+											})]
+										}, entry.gameId);
+									})
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+								className: "space-y-5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-3.5 flex-wrap",
 										children: [
-											filteredGames.length,
-											" ",
-											filteredGames.length === 1 ? "game" : "games"
+											/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+												className: "font-display italic uppercase text-xl sm:text-2xl font-black tracking-[0.02em] text-white pr-1",
+												children: "Game Library"
+											}),
+											renderGenreTabs(),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-xs font-mono-num text-zinc-500 hidden sm:inline",
+												children: [
+													filteredGames.length,
+													" ",
+													filteredGames.length === 1 ? "game" : "games"
+												]
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "relative w-full sm:w-64 md:w-72",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												type: "text",
+												value: searchQuery,
+												onChange: (e) => setSearchQuery(e.target.value),
+												placeholder: "Filter library...",
+												"aria-label": "Search games",
+												className: "w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1",
+												children: searchQuery ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+													type: "button",
+													onClick: () => setSearchQuery(""),
+													"aria-label": "Clear search",
+													className: "p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer",
+													children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
+												}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+													type: "button",
+													onClick: () => setPaletteOpen(true),
+													"aria-label": "Open Quick Launcher (Ctrl+K)",
+													className: "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer",
+													children: "⌘K"
+												})
+											})
 										]
 									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "relative w-full sm:w-64 md:w-72",
+								}), filteredGames.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-3xl hub-card-glass p-12 text-center space-y-3",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-											type: "text",
-											value: searchQuery,
-											onChange: (e) => setSearchQuery(e.target.value),
-											placeholder: "Filter library...",
-											"aria-label": "Search games",
-											className: "w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "font-display text-2xl uppercase text-white",
+											children: [
+												"No games match \"",
+												searchQuery,
+												"\""
+											]
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1",
-											children: searchQuery ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => setSearchQuery(""),
-												"aria-label": "Clear search",
-												className: "p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
-											}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => setPaletteOpen(true),
-												"aria-label": "Open Quick Launcher (Ctrl+K)",
-												className: "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer",
-												children: "⌘K"
-											})
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-sm text-zinc-400",
+											children: "Try searching for Shiesty, Drive Mad, Geometry Dash, Nitro, or 2048."
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => {
+												setSearchQuery("");
+												setCategory("All");
+											},
+											className: "px-5 py-2 rounded-xl hub-crimson-cta text-xs font-semibold cursor-pointer",
+											children: "Show All Games"
 										})
 									]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5",
+									children: filteredGames.map((game) => /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
+										game,
+										isFavorite: save.favorites.includes(game.id),
+										bestScore: save.highScores[game.id],
+										isSelected: !searchQuery && category === "All" && spotlightGame.id === game.id,
+										onPlay: launchGame,
+										onToggleFavorite: toggleFavorite,
+										onHoverGame: (g) => {
+											if (g) setSpotlightGameId(g.id);
+										}
+									}, game.id))
 								})]
-							}), filteredGames.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "rounded-3xl hub-card-glass p-12 text-center space-y-3",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-display text-xl text-white",
-										children: [
-											"No games match \"",
-											searchQuery,
-											"\""
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-sm text-zinc-400",
-										children: "Try searching for Shiesty, Drive Mad, Nitro, Joker, or 2048."
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => {
-											setSearchQuery("");
-											setCategory("All");
-										},
-										className: "px-5 py-2 rounded-xl hub-crimson-cta text-xs font-semibold cursor-pointer",
-										children: "Show All Games"
-									})
-								]
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4",
-								children: filteredGames.map((game) => /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
-									game,
-									isFavorite: save.favorites.includes(game.id),
-									bestScore: save.highScores[game.id],
-									isSelected: !searchQuery && category === "All" && spotlightGame.id === game.id,
-									onPlay: launchGame,
-									onToggleFavorite: toggleFavorite,
-									onHoverGame: (g) => {
-										if (g) setSpotlightGameId(g.id);
-									}
-								}, game.id))
-							})]
-						})]
+							})
+						]
 					}) : renderSecondaryViews()
 				}, activeNav)
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-				className: "relative z-10 border-t border-white/[0.06] bg-black/25",
+				className: "relative z-10 border-t border-white/[0.06] bg-black/35",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2.5",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-								size: 24,
-								className: "rounded-md"
+								size: 26,
+								className: "rounded-lg"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "font-display font-extrabold text-[13px] tracking-[-0.015em]",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "inline-flex items-baseline gap-1.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-display italic font-black uppercase text-[15px] tracking-[0.01em] pr-0.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-white",
 										children: "Racer"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent",
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "bg-gradient-to-r from-[#ff2a1f] via-[#ff6a00] to-[#ffc233] bg-clip-text text-transparent",
 										children: "Jay’s"
-									}),
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-semibold text-zinc-300",
-										children: "Gaming Hub"
-									})
-								]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-display font-bold uppercase text-[10.5px] tracking-[0.2em] text-zinc-400",
+									children: "Gaming Hub"
+								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								"aria-hidden": "true",

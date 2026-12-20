@@ -1,37 +1,42 @@
 import React from 'react';
-import { Dices, Gamepad2, Play, Star, Trophy } from 'lucide-react';
-import { GameMeta } from '../types';
+import { Dices, Play, Star, Trophy } from 'lucide-react';
+import { GameId, GameMeta } from '../types';
 import { GAME_SCORE_RULES } from '../utils/progression';
+import { soundFx } from '../utils/sound';
 import { CustomGamePosterArt } from './BrandEmblem';
 
 interface ConsoleSpotlightProps {
   game: GameMeta;
+  featuredGames?: GameMeta[];
   bestScore?: number;
   isFavorite: boolean;
   onPlay: (game: GameMeta) => void;
-  onToggleFavorite: (gameId: GameMeta['id']) => void;
+  onToggleFavorite: (gameId: GameId) => void;
   onLaunchRandom: () => void;
+  onSelectSpotlight?: (gameId: GameId) => void;
 }
 
 export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
   game,
+  featuredGames = [],
   bestScore,
   isFavorite,
   onPlay,
   onToggleFavorite,
   onLaunchRandom,
+  onSelectSpotlight,
 }) => {
   const rule = GAME_SCORE_RULES[game.id];
 
   return (
     <section
       aria-label={`Spotlight: ${game.title}`}
-      className="relative rounded-3xl hub-spotlight-frame overflow-hidden min-h-[256px] sm:min-h-[280px] flex items-stretch"
+      className="relative rounded-3xl hub-spotlight-frame overflow-hidden min-h-[330px] sm:min-h-[372px] lg:min-h-[404px] flex items-stretch"
     >
-      {/* Seamless Edge-to-Edge Right-Weighted Game Artwork (PS5 / Apple TV+ Style) */}
+      {/* Full-Bleed Right-Weighted Cinematic Game Artwork */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[68%] overflow-hidden select-none"
+        className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[74%] overflow-hidden select-none"
       >
         {game.coverImage ? (
           <img
@@ -40,41 +45,43 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
             alt=""
             referrerPolicy="no-referrer"
             draggable={false}
-            className="w-full h-full object-cover object-center scale-[1.03] opacity-55 md:opacity-90 transition-all duration-500"
+            className="w-full h-full object-cover object-center scale-[1.02] opacity-55 md:opacity-95 transition-all duration-500"
           />
         ) : (
-          <div className="w-full h-full opacity-75">
+          <div className="w-full h-full opacity-80">
             <CustomGamePosterArt gameId={game.id} />
           </div>
         )}
       </div>
 
-      {/* Sculpted Multi-Stop Directional Vignette Melting Art into Deep Obsidian Left Stage */}
+      {/* Sculpted Multi-Stop Directional & Bottom Contrast Scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07070c] via-[#07070c]/96 via-42% md:via-45% to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06060b] via-[#06060b]/92 via-40% md:via-44% to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060a]/92 via-transparent to-[#07070c]/30"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509] via-[#06060b]/25 to-[#06060b]/35"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#ff2229] via-[#ff6a00]/80 to-transparent opacity-80"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#ff2229] via-[#ff6a00]/85 to-transparent opacity-90"
       />
 
-      {/* Content Layout */}
-      <div className="relative z-10 w-full p-6 sm:p-8 lg:px-10 lg:py-9 flex flex-col justify-between gap-5">
-        {/* Top Metadata Line (Zero-Pill Clean Inline Typography) */}
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-zinc-300">
-          <span className="text-[#ff8a2b]">{game.category}</span>
+      {/* Stage Content */}
+      <div className="relative z-10 w-full p-6 sm:p-9 lg:px-11 lg:py-10 flex flex-col justify-between gap-6">
+        {/* Top Clean Unboxed Metadata Line */}
+        <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-300">
+          <span className="font-display italic font-bold uppercase tracking-[0.14em] text-[#ff8a2b] text-[13px]">
+            {game.category}
+          </span>
           <span aria-hidden="true" className="text-zinc-600">·</span>
           {rule?.step ? (
-            <span className="font-mono-num text-zinc-300">
+            <span className="font-mono-num text-zinc-200/90">
               +{rule.xpPerStep} XP every {rule.step} pts
             </span>
           ) : (
-            <span className="font-mono-num text-zinc-300">Open Sandbox</span>
+            <span className="font-mono-num text-zinc-200/90">Open Sandbox</span>
           )}
           {bestScore !== undefined && bestScore > 0 && (
             <>
@@ -87,56 +94,107 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
           )}
         </div>
 
-        {/* Center Headline & Description */}
-        <div className="max-w-[540px] space-y-2.5">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black tracking-[-0.035em] text-white leading-[1.02] [text-wrap:balance] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
+        {/* Hero Title & Synopsis */}
+        <div className="max-w-[560px] space-y-3">
+          <h1 className="font-display italic uppercase text-4xl sm:text-5xl lg:text-[66px] font-black tracking-[0.005em] text-white leading-[0.92] [text-wrap:balance] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] pr-2">
             {game.title}
           </h1>
-          <p className="text-sm sm:text-[15px] text-zinc-300/95 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          <p className="text-sm sm:text-[15.5px] text-zinc-200/90 leading-relaxed max-w-[500px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
             {game.description}
           </p>
         </div>
 
-        {/* Bottom Action Row + Controls Hint */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onPlay(game)}
-              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-xl hub-crimson-cta font-display font-bold text-sm tracking-tight cursor-pointer whitespace-nowrap"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              Play Now
-            </button>
+        {/* Bottom Controls + Interactive Featured Rail */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => onPlay(game)}
+                className="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl hub-crimson-cta font-display uppercase font-extrabold text-[17px] tracking-[0.04em] cursor-pointer whitespace-nowrap"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                Play Now
+              </button>
 
-            <button
-              type="button"
-              onClick={() => onToggleFavorite(game.id)}
-              aria-pressed={isFavorite}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
-                isFavorite
-                  ? 'border-[#ff6a00]/65 bg-[#ff5714]/18 text-[#ff9f4d] hover:bg-[#ff5714]/28'
-                  : 'border-white/14 bg-black/45 text-zinc-200 hover:bg-black/65 hover:text-white'
-              }`}
-            >
-              <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
-              {isFavorite ? 'Favorited' : 'Favorite'}
-            </button>
+              <button
+                type="button"
+                onClick={() => onToggleFavorite(game.id)}
+                aria-pressed={isFavorite}
+                className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
+                  isFavorite
+                    ? 'border-[#ff6a00]/70 bg-[#ff5714]/20 text-[#ffa654] hover:bg-[#ff5714]/30'
+                    : 'border-white/15 bg-black/50 text-zinc-200 hover:bg-black/70 hover:text-white'
+                }`}
+              >
+                <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
+                {isFavorite ? 'Favorited' : 'Favorite'}
+              </button>
 
-            <button
-              type="button"
-              onClick={onLaunchRandom}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-white/12 bg-black/45 hover:bg-black/65 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap"
-            >
-              <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
-              Surprise Me
-            </button>
+              <button
+                type="button"
+                onClick={onLaunchRandom}
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/70 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+              >
+                <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
+                Surprise Me
+              </button>
+            </div>
+
+            <p className="text-xs text-zinc-400 font-medium tracking-wide truncate max-w-[520px]">
+              Controls: <span className="text-zinc-200/90">{game.controls}</span>
+            </p>
           </div>
 
-          <div className="hidden lg:inline-flex items-center gap-2 text-xs text-zinc-200/95 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/12">
-            <Gamepad2 className="w-3.5 h-3.5 text-[#ff8524] shrink-0" />
-            <span className="font-medium truncate max-w-[400px]">{game.controls}</span>
-          </div>
+          {/* Interactive Featured Spotlight Switcher Thumbnails */}
+          {featuredGames.length > 1 && onSelectSpotlight && (
+            <div
+              className="hidden lg:flex items-center gap-2 shrink-0"
+              role="group"
+              aria-label="Featured spotlight games"
+            >
+              {featuredGames.map((item) => {
+                const active = item.id === game.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      soundFx.nav();
+                      onSelectSpotlight(item.id);
+                    }}
+                    aria-label={`Spotlight ${item.title}`}
+                    aria-pressed={active}
+                    className={`group/thumb relative w-[76px] h-[52px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${
+                      active
+                        ? 'ring-2 ring-[#ff6a00] scale-[1.06] shadow-[0_10px_24px_-6px_rgba(255,90,0,0.65)]'
+                        : 'ring-1 ring-white/15 opacity-70 hover:opacity-100 hover:ring-white/40 hover:scale-[1.03]'
+                    }`}
+                  >
+                    {item.coverImage ? (
+                      <img
+                        src={item.coverImage}
+                        alt={item.title}
+                        referrerPolicy="no-referrer"
+                        draggable={false}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <CustomGamePosterArt gameId={item.id} />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className={`absolute inset-0 transition-opacity ${
+                        active
+                          ? 'bg-gradient-to-t from-black/45 via-transparent to-transparent'
+                          : 'bg-black/35 group-hover/thumb:bg-black/15'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </section>

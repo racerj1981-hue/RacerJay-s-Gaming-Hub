@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Star, Trophy } from 'lucide-react';
+import { Play, Star, Trophy } from 'lucide-react';
 import { GameMeta } from '../types';
 import { GAME_SCORE_RULES } from '../utils/progression';
 import { CustomGamePosterArt } from './BrandEmblem';
@@ -66,7 +66,7 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
         onClick={() => onPlay(game)}
         onFocus={() => onHoverGame?.(game)}
         aria-label={`Play ${game.title}`}
-        className="relative block w-full aspect-[4/4.35] text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a00]"
+        className="relative block w-full aspect-[4/3.65] text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a00]"
       >
         {/* Edge-to-Edge Full-Bleed Collector Artwork */}
         <div className="absolute inset-0 bg-[#08070c]">
@@ -105,40 +105,49 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
         {/* Measured Bottom Contrast Scrim — Keeps Artwork Vivid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050508]/95 via-[#07060c]/42 via-32% to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509]/96 via-[#07060c]/45 via-36% to-transparent"
         />
 
-        {/* Clean Full-Width Overlaid Title & Unboxed Metadata */}
-        <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5 select-none">
-          <h3 className="font-display text-[15px] sm:text-[18px] font-extrabold tracking-[-0.02em] text-white leading-[1.1] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#ff9c47] transition-colors duration-200">
-            {game.title}
-          </h3>
-          <div className="flex items-center gap-1 sm:gap-1.5 mt-1 text-[10px] sm:text-[11px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
-            <span className="shrink-0">{game.category}</span>
-            {bestScore !== undefined && bestScore > 0 ? (
-              <>
-                <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#ff8a2b] truncate">
-                  <Trophy className="w-3 h-3 shrink-0" />
-                  {bestScore.toLocaleString()}
-                </span>
-              </>
-            ) : GAME_SCORE_RULES[game.id]?.step ? (
-              <>
-                <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                <span className="font-mono-num font-bold text-[#ff8a2b] truncate">
-                  +{GAME_SCORE_RULES[game.id].xpPerStep} XP/{GAME_SCORE_RULES[game.id].step}pts
-                </span>
-              </>
-            ) : (
-              <>
-                <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                <span className="font-mono-num font-semibold text-zinc-400 truncate">
-                  Sandbox
-                </span>
-              </>
-            )}
+        {/* Overlaid Title, Clean Unboxed Metadata & Instant Play Cue */}
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-2 select-none">
+          <div className="min-w-0">
+            <h3 className="font-display uppercase text-[19px] sm:text-[23px] font-black tracking-[0.01em] text-white leading-[0.98] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#ff9c47] transition-colors duration-200">
+              {game.title}
+            </h3>
+            <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
+              <span className="shrink-0">{game.category}</span>
+              {bestScore !== undefined && bestScore > 0 ? (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#ff8a2b] truncate">
+                    <Trophy className="w-3 h-3 shrink-0" />
+                    {bestScore.toLocaleString()}
+                  </span>
+                </>
+              ) : GAME_SCORE_RULES[game.id]?.step ? (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="font-mono-num font-bold text-[#ff8a2b] truncate">
+                    +{GAME_SCORE_RULES[game.id].xpPerStep} XP/{GAME_SCORE_RULES[game.id].step}pts
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="font-mono-num font-semibold text-zinc-400 truncate">
+                    Sandbox
+                  </span>
+                </>
+              )}
+            </div>
           </div>
+
+          <span
+            aria-hidden="true"
+            className="w-9 h-9 rounded-full hub-crimson-cta flex items-center justify-center shrink-0 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 transition-all duration-200"
+          >
+            <Play className="w-4 h-4 fill-current translate-x-[1px]" />
+          </span>
         </div>
 
         {/* Tapered Molten Bottom Edge Highlight on Hover */}
