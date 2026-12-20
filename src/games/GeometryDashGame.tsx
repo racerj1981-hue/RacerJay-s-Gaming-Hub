@@ -49,6 +49,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   // Default to Direct CDN (10 parallel streams for fastest loads & GitHub Pages support)
   // with automatic failover to Hub Proxy (2 MB .webp slices) if blocked on school networks.
   const [source, setSource] = useState<GdSource>('direct');
+  const [explicitSource, setExplicitSource] = useState(false);
   const [activeMode, setActiveMode] = useState<GdSource>('direct');
   const [isPlaying, setIsPlaying] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
@@ -154,12 +155,14 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     };
   }, [isPausedExternally]);
 
-  const jobs = source === 'direct' ? 10 : 4;
-  // Always launch Geometry Dash in full 1080p HD resolution with full area tint visual effects
-  const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${jobs}&quality=high&effects=full&v=we1-9`;
+  const jobs = source === 'direct' ? 6 : 3;
+  const explicitParam = explicitSource ? '&explicit=1' : '';
+  // Always launch Geometry Dash immediately in full 1080p HD resolution with full area tint visual effects
+  const iframeSrc = `./games/geometry-dash/index.html?source=${source}${explicitParam}&jobs=${jobs}&quality=high&effects=full&v=we1-12`;
 
   const switchSource = (next: GdSource) => {
     setSource(next);
+    setExplicitSource(true);
     setActiveMode(next);
     setIsPlaying(false);
     setReloadNonce((n) => n + 1);
@@ -194,6 +197,8 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         ref={iframeRef}
         src={iframeSrc}
         title="Geometry Dash Native WASM"
+        loading="eager"
+        onLoad={focusGameCanvas}
         allow="autoplay; fullscreen; gamepad"
         className="w-full h-full border-0 block bg-black"
       />

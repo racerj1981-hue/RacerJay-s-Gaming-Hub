@@ -1085,7 +1085,7 @@ export default function App() {
 
       {/* Floating 3-Zone Glassmorphic Console Top Bar */}
       <header className="sticky top-0 z-30 hub-console-topbar">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[72px] flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[72px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
           {/* Zone 1: Clean Modern Brand Lockup */}
           <div className="flex items-center gap-3 shrink-0 justify-self-start">
             <button
@@ -1312,7 +1312,15 @@ export default function App() {
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2.5">
             <BrandEmblem size={24} className="rounded-md" />
-            <span className="font-display font-bold text-zinc-300">RacerJay’s Gaming Hub</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="font-display font-black text-[13.5px] tracking-[-0.02em]">
+                <span className="text-white">Racer</span>
+                <span className="bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent">
+                  Jay’s
+                </span>
+              </span>
+              <span className="font-sans font-medium text-[12px] text-zinc-400">Gaming Hub</span>
+            </span>
             <span aria-hidden="true" className="text-zinc-700">·</span>
             <span>{GAMES_CATALOG.length} locally playable games</span>
           </div>

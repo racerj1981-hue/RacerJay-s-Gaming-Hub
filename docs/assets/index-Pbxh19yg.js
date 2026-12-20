@@ -13681,40 +13681,52 @@ var BrandEmblem = ({ size = 52, className = "" }) => {
 			width: size,
 			height: size
 		},
-		className: `shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/35 shadow-md shadow-black/60 bg-[#141418] ${className}`,
+		className: `shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/40 shadow-md shadow-black/60 bg-[#141418] ${className}`,
 		children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 			src: SITE_ICON_URL,
 			alt: "RacerJay's Gaming Hub Icon",
 			referrerPolicy: "no-referrer",
 			draggable: false,
 			onError: () => setFailed(true),
-			className: "w-full h-full object-cover object-[48%_48%] scale-[1.16] select-none"
+			className: "w-full h-full object-cover object-center select-none"
 		})
 	});
 };
 var BrandWordmark = ({ compact = false }) => {
 	if (compact) return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 		className: "inline-flex flex-col justify-center gap-0.5 leading-none select-none min-w-0",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-			className: "font-display font-extrabold text-[17px] tracking-[-0.025em] text-white whitespace-nowrap",
-			children: "RacerJay’s"
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+			className: "font-display font-black text-[18px] tracking-[-0.02em] leading-none whitespace-nowrap",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "text-white",
+				children: "Racer"
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				className: "bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent",
+				children: "Jay’s"
+			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-			className: "font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400 whitespace-nowrap",
+			className: "font-display font-semibold text-[12px] tracking-[-0.005em] text-zinc-300 leading-none whitespace-nowrap",
 			children: "Gaming Hub"
 		})]
 	});
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-		className: "inline-flex items-center gap-3.5 select-none group whitespace-nowrap",
+		className: "inline-flex items-center gap-3 select-none group whitespace-nowrap shrink-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-			size: 44,
-			className: "rounded-[13px] ring-1 ring-[#ff7a18]/45 shadow-[0_6px_22px_-4px_rgba(255,64,20,0.65)] transition-transform duration-200 group-hover:scale-105"
+			size: 40,
+			className: "rounded-xl ring-1 ring-[#ff7a18]/45 shadow-[0_6px_18px_-6px_rgba(255,72,20,0.55)] transition-transform duration-200 group-hover:scale-[1.04]"
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex flex-col justify-center gap-1 leading-none",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "font-display font-extrabold text-[18px] sm:text-[19px] tracking-[-0.03em] text-white leading-none",
-				children: "RacerJay’s"
+			className: "inline-flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 leading-none",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+				className: "font-display font-black text-[18px] sm:text-[21px] tracking-[-0.025em] leading-none",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-white",
+					children: "Racer"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent",
+					children: "Jay’s"
+				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400 group-hover:text-[#ff9248] transition-colors leading-none",
+				className: "font-display font-semibold text-[11.5px] sm:text-[18px] tracking-[-0.01em] text-zinc-300 group-hover:text-white transition-colors leading-none mt-0.5 sm:mt-0",
 				children: "Gaming Hub"
 			})]
 		})]
@@ -16328,6 +16340,7 @@ var GD_FORWARD_CODES = /* @__PURE__ */ new Set([
 var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNativeFullscreen = false, onToggleFullscreen, onToggleNativeFullscreen }) => {
 	const iframeRef = import_react.useRef(null);
 	const [source, setSource] = import_react.useState("direct");
+	const [explicitSource, setExplicitSource] = import_react.useState(false);
 	const [activeMode, setActiveMode] = import_react.useState("direct");
 	const [isPlaying, setIsPlaying] = import_react.useState(false);
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
@@ -16372,10 +16385,10 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 			if (e.ctrlKey || e.metaKey || e.altKey) return;
 			if (!GD_FORWARD_CODES.has(e.code)) return;
 			const target = e.target;
-			if (target && target.closest("input, textarea, select, [contenteditable=\"true\"]")) return;
+			if (target instanceof Element && target.closest("input, textarea, select, [contenteditable=\"true\"]")) return;
 			const iframe = iframeRef.current;
 			if (!iframe || !iframe.contentWindow) return;
-			if (down && target && target.tagName === "BUTTON") target.blur();
+			if (down && target instanceof HTMLButtonElement) target.blur();
 			if (down && document.activeElement !== iframe) iframe.focus();
 			e.preventDefault();
 			iframe.contentWindow.postMessage({
@@ -16403,9 +16416,10 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 			window.removeEventListener("blur", onBlur);
 		};
 	}, [isPausedExternally]);
-	const iframeSrc = `./games/geometry-dash/index.html?source=${source}&jobs=${source === "direct" ? 10 : 4}&quality=high&effects=full&v=we1-9`;
+	const iframeSrc = `./games/geometry-dash/index.html?source=${source}${explicitSource ? "&explicit=1" : ""}&jobs=${source === "direct" ? 6 : 3}&quality=high&effects=full&v=we1-12`;
 	const switchSource = (next) => {
 		setSource(next);
+		setExplicitSource(true);
 		setActiveMode(next);
 		setIsPlaying(false);
 		setReloadNonce((n) => n + 1);
@@ -16431,6 +16445,8 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 			ref: iframeRef,
 			src: iframeSrc,
 			title: "Geometry Dash Native WASM",
+			loading: "eager",
+			onLoad: focusGameCanvas,
 			allow: "autoplay; fullscreen; gamepad",
 			className: "w-full h-full border-0 block bg-black"
 		}, `${source}-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -24637,7 +24653,7 @@ function App() {
 			/* @__PURE__ */ import_jsx_runtime.jsx("header", {
 				className: "sticky top-0 z-30 hub-console-topbar",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-w-[1380px] mx-auto px-4 sm:px-8 h-[72px] flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6",
+					className: "max-w-[1380px] mx-auto px-4 sm:px-8 h-[72px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-3 shrink-0 justify-self-start",
@@ -24845,9 +24861,23 @@ function App() {
 								size: 24,
 								className: "rounded-md"
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-display font-bold text-zinc-300",
-								children: "RacerJay’s Gaming Hub"
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-display font-extrabold text-[13px] tracking-[-0.015em]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-white",
+										children: "Racer"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "bg-gradient-to-r from-[#ff3b1f] via-[#ff6d14] to-[#ffb338] bg-clip-text text-transparent",
+										children: "Jay’s"
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-semibold text-zinc-300",
+										children: "Gaming Hub"
+									})
+								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								"aria-hidden": "true",
