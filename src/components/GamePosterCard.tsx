@@ -49,15 +49,24 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
     }
   };
 
+  const accent = game.accentColor || '#ff6a00';
+
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => onHoverGame?.(game)}
       onMouseLeave={handleMouseLeave}
+      style={
+        isSelected
+          ? {
+              boxShadow: `0 0 0 2px ${accent}, 0 24px 50px -14px rgba(0,0,0,0.95), 0 10px 28px -12px ${accent}70`,
+            }
+          : undefined
+      }
       className={`game-poster-card group relative rounded-2xl overflow-hidden bg-[#0c0c12] select-none transition-all duration-200 ${
         isSelected
-          ? 'ring-2 ring-[#ff6a00]/85 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.95),0_10px_28px_-12px_rgba(255,82,24,0.45)]'
+          ? 'ring-2 ring-[#ff6a00]/85'
           : 'ring-1 ring-white/[0.1] hover:ring-[#ff6a00]/75 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.88)] hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.95),0_8px_24px_-12px_rgba(245,77,22,0.34)]'
       }`}
     >
@@ -77,7 +86,7 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
               referrerPolicy="no-referrer"
               draggable={false}
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover select-none transition-all duration-500 ease-out group-hover:scale-[1.06] group-hover:brightness-[1.06]"
+              className="w-full h-full object-cover object-center select-none transition-all duration-500 ease-out group-hover:scale-[1.06] group-hover:brightness-[1.06]"
             />
           ) : (
             <CustomGamePosterArt gameId={game.id} />
@@ -150,10 +159,13 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           </span>
         </div>
 
-        {/* Tapered Molten Bottom Edge Highlight on Hover */}
+        {/* Tapered Game-Tinted Bottom Edge Highlight on Hover */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff6a00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          className="absolute inset-x-4 bottom-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${accent}, transparent)`,
+          }}
         />
       </button>
 

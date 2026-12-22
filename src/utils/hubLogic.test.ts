@@ -18,6 +18,7 @@ import {
 } from './progression';
 import { evaluatePokerHand, JOKER_POOL, PlayingCard } from './pokerLogic';
 import { canMoveAny, moveGrid, slideLineLeft } from './game2048Logic';
+import { getNextActiveBounty, sortGames } from './hubCatalog';
 import {
   DRIVE_MAD_STAGES,
   computeStageProgress,
@@ -246,3 +247,43 @@ test('2048 Nitro merges tiles cleanly without double-merging in one slide', () =
   ];
   assert.equal(canMoveAny(stuck), false);
 });
+
+test('sortGames orders games deterministically across featured, alphabetical, most-played, and top-score modes', () => {
+  const save = createDefaultSave();
+  save.recentPlays = [
+    { gameId: 'geometry-dash', playCount: 7, lastPlayedAt: 200, bestScore: 0 },
+    { gameId: 'drive-mad', playCount: 3, lastPlayedAt: 100, bestScore: 220 },
+  ];
+  save.highScores = { 'joker-deck': 950, 'drive-mad': 220 };
+
+  const alpha = sortGames(GAMES_CATALOG, 'alphabetical', save);
+  assert.equal(alpha[0].id, 'nitro-2048'); // "2048 Nitro" sorts first
+  assert.notEqual(alpha, GAMES_CATALOG);
+
+  const mostPlayed = sortGames(GAMES_CATALOG, 'most-played', save);
+  assert.equal(mostPlayed[0].id, 'geometry-dash');
+  assert.equal(mostPlayed[1].id, 'drive-mad');
+
+  const topScore = sortGames(GAMES_CATALOG, 'top-score', save);
+  assert.equal(topScore[0].id, 'joker-deck');
+  assert.equal(topScore[1].id, 'drive-mad');
+
+  const gd = GAMES_CATALOG.find((g) => g.id === 'geometry-dash')!;
+  assert.equal(gd.coverImage, './assets/aistudio/images__2__6e102e4e.jpg');
+});
+
+test('getNextActiveBounty prioritizes next Bronze bounty and computes live progress accurately', () => {
+  const save = createDefaultSave();
+  save.highScores['drive-mad'] = 75;
+  const first = getNextActiveBounty(save);
+  assert.ok(first);
+  assert.equal(first.bounty.id, 'bounty-drive-mad-150');
+  assert.equal(first.progressPercent, 50);
+
+  save.completedBounties.push('bounty-drive-mad-150');
+  const second = getNextActiveBounty(save);
+  assert.ok(second);
+  assert.notEqual(second.bounty.id, 'bounty-drive-mad-150');
+  assert.equal(second.bounty.tier, 'Bronze');
+});
+

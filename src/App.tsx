@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpDown,
   Calculator,
+  ChevronDown,
   Command,
   EyeOff,
   Gamepad2,
@@ -46,12 +48,15 @@ import { ConsoleSpotlight } from './components/ConsoleSpotlight';
 import { GamePosterCard } from './components/GamePosterCard';
 import { GameTheater } from './components/GameTheater';
 import { GenreTabs } from './components/GenreTabs';
+import { MysterySpinCard } from './components/MysterySpinCard';
+import { RacerCommandStrip } from './components/RacerCommandStrip';
 import { StudyCalculator } from './components/StudyCalculator';
 import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
 import { CommandPalette } from './components/CommandPalette';
 import { LevelUpModal } from './components/LevelUpModal';
 import { ProfileView, SettingsView } from './components/ProfileAndSettings';
+import { GameSortMode, sortGames } from './utils/hubCatalog';
 import consoleBackdropUrl from './assets/images/console_arcade_backdrop_1797474630443.jpg';
 
 const CATEGORIES: GameCategory[] = ['All', 'Racing', 'Arcade', 'Action', 'Strategy', 'Puzzle'];
@@ -62,6 +67,7 @@ export default function App() {
   const [selectedTool, setSelectedTool] = useState<ToolId>('calculator');
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<GameCategory>('All');
+  const [sortMode, setSortMode] = useState<GameSortMode>('featured');
   const [spotlightGameId, setSpotlightGameId] = useState<GameId>('shiesty');
   const [activeGame, setActiveGame] = useState<GameMeta | null>(null);
   const [autoStartGame, setAutoStartGame] = useState(false);
@@ -203,14 +209,18 @@ export default function App() {
 
   const filteredGames = useMemo(
     () =>
-      filterGames(
-        GAMES_CATALOG,
-        searchQuery,
-        category,
-        activeNav === 'favorites',
-        save.favorites
+      sortGames(
+        filterGames(
+          GAMES_CATALOG,
+          searchQuery,
+          category,
+          activeNav === 'favorites',
+          save.favorites
+        ),
+        sortMode,
+        save
       ),
-    [searchQuery, category, activeNav, save.favorites]
+    [searchQuery, category, activeNav, save.favorites, sortMode, save.recentPlays, save.highScores]
   );
 
   const launchGame = useCallback((game: GameMeta, autostart = false) => {
@@ -1085,7 +1095,7 @@ export default function App() {
 
       {/* Floating 3-Zone Glassmorphic Console Top Bar */}
       <header className="sticky top-0 z-30 hub-console-topbar">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[72px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[64px] sm:h-[72px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
           {/* Zone 1: Clean Modern Brand Lockup */}
           <div className="flex items-center gap-3 shrink-0 justify-self-start">
             <button
@@ -1224,6 +1234,17 @@ export default function App() {
                 />
               )}
 
+              {/* Live Racer Command Bar: Rank Progress, Next Skill Bounty & Daily Pick */}
+              {!searchQuery && category === 'All' && (
+                <RacerCommandStrip
+                  save={save}
+                  dailyPickGame={dailyPickGame}
+                  onPlayGame={launchGame}
+                  onOpenProfile={() => setActiveNav('profile')}
+                  onOpenReflexTool={() => openTool('reaction')}
+                />
+              )}
+
               {/* Quick Resume Strip (Only Shown Once Player Has Recent Plays) */}
               {!searchQuery && category === 'All' && save.recentPlays.length > 0 && (
                 <section aria-label="Continue playing" className="space-y-3">
@@ -1293,36 +1314,57 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="relative w-full sm:w-64 md:w-72">
-                    <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Filter library..."
-                      aria-label="Search games"
-                      className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
-                    />
-                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                      {searchQuery ? (
-                        <button
-                          type="button"
-                          onClick={() => setSearchQuery('')}
-                          aria-label="Clear search"
-                          className="p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setPaletteOpen(true)}
-                          aria-label="Open Quick Launcher (Ctrl+K)"
-                          className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
-                        >
-                          ⌘K
-                        </button>
-                      )}
+                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <div className="relative shrink-0">
+                      <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <select
+                        value={sortMode}
+                        onChange={(e) => {
+                          soundFx.nav();
+                          setSortMode(e.target.value as GameSortMode);
+                        }}
+                        aria-label="Sort games"
+                        className="appearance-none h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] focus:border-[#ff6a00]/65 focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
+                      >
+                        <option value="featured" className="bg-[#0e0e14] text-white">Featured</option>
+                        <option value="most-played" className="bg-[#0e0e14] text-white">Most Played</option>
+                        <option value="top-score" className="bg-[#0e0e14] text-white">Top Score</option>
+                        <option value="alphabetical" className="bg-[#0e0e14] text-white">A–Z</option>
+                      </select>
+                      <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+
+                    <div className="relative flex-1 sm:w-56 md:w-64">
+                      <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Filter library..."
+                        aria-label="Search games"
+                        className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+                      />
+                      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                        {searchQuery ? (
+                          <button
+                            type="button"
+                            onClick={() => setSearchQuery('')}
+                            aria-label="Clear search"
+                            className="p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setPaletteOpen(true)}
+                            aria-label="Open Quick Launcher (Ctrl+K)"
+                            className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
+                          >
+                            ⌘K
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1358,6 +1400,12 @@ export default function App() {
                         }}
                       />
                     ))}
+                    {!searchQuery && category === 'All' && (
+                      <MysterySpinCard
+                        totalGames={GAMES_CATALOG.length}
+                        onSpin={launchRandomGame}
+                      />
+                    )}
                   </div>
                 )}
               </section>

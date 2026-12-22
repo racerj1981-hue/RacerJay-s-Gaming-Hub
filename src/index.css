@@ -315,6 +315,20 @@ img {
   animation: hubViewEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Smooth Compositor-Only Auto-Cycle Progress Bar on Active Spotlight Thumb */
+@keyframes hubSpotlightProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hub-spotlight-progress {
+  animation: hubSpotlightProgress 8500ms linear both;
+}
+
 /* Crisp Popover & Modal Entrance */
 @keyframes hubPopEnter {
   from {
