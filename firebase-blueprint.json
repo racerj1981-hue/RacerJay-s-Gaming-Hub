@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "HubSave": {
+      "title": "HubSave",
+      "description": "Private per-user gaming hub profile, XP level progress, high scores, and per-game saved levels.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the save owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Player display tag shown inside RacerJay's Gaming Hub.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total accumulated Hub XP used to compute player level and rank."
+        },
+        "theme": {
+          "type": "string",
+          "description": "Selected visual accent theme.",
+          "enum": ["amber", "midnight"]
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether hub and game audio is enabled."
+        },
+        "cloakPresetId": {
+          "type": "string",
+          "description": "Active tab-cloak preset identifier.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "panicKey": {
+          "type": "string",
+          "description": "Keyboard key configured for quick tab panic switch.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "favorites": {
+          "type": "array",
+          "description": "Pinned favorite game IDs (bounded to 20 items)."
+        },
+        "highScores": {
+          "type": "object",
+          "description": "Map of gameId to best recorded score."
+        },
+        "gameLevels": {
+          "type": "object",
+          "description": "Map of gameId to saved level/stage/wave progression object."
+        },
+        "totalGamesPlayed": {
+          "type": "number",
+          "description": "Total recorded game sessions launched."
+        },
+        "unlockedAchievements": {
+          "type": "array",
+          "description": "Unlocked achievement IDs (bounded to 40 items)."
+        },
+        "completedBounties": {
+          "type": "array",
+          "description": "Completed daily bounty IDs (bounded to 40 items)."
+        },
+        "notesText": {
+          "type": "string",
+          "description": "Quick scratchpad notes text (bounded to 4000 chars).",
+          "maxLength": 4000
+        },
+        "bestReactionMs": {
+          "type": "number",
+          "description": "Fastest reflex test score in milliseconds."
+        },
+        "saved2048": {
+          "type": "object",
+          "description": "Active 2048 Nitro board state stored as score plus 16-cell flat list."
+        },
+        "ovoSaveSnapshot": {
+          "type": "object",
+          "description": "Snapshot map of OvO localStorage save keys for cross-device level restore."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud save document was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud save document was last synced."
+        }
+      },
+      "required": [
+        "ownerId",
+        "username",
+        "xp",
+        "theme",
+        "soundEnabled",
+        "cloakPresetId",
+        "panicKey",
+        "favorites",
+        "highScores",
+        "gameLevels",
+        "totalGamesPlayed",
+        "unlockedAchievements",
+        "completedBounties",
+        "notesText",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/hubSaves/{userId}": {
+      "schema": {
+        "$ref": "#/entities/HubSave"
+      },
+      "description": "Owner-only cloud save document storing RacerJay's Gaming Hub XP, levels, scores, and per-game saved stages."
+    }
+  }
+}

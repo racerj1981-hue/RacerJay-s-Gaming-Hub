@@ -29,19 +29,26 @@ export const ApexBreakerGame: React.FC<GameComponentProps> = ({
   bestScore,
   onScoreChange,
   onRunEnd,
+  levelProgress,
+  onLevelProgress,
   autostart = false,
   isPausedExternally = false,
 }) => {
+  const initialUnlocked = Math.max(1, levelProgress?.unlockedLevel ?? 1);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [phase, setPhase] = useState<GamePhase>(autostart ? 'playing' : 'title');
-  const [hud, setHud] = useState({ score: 0, lives: 3, stage: 1 });
+  const [unlockedStage, setUnlockedStage] = useState(initialUnlocked);
+  const [selectedStartStage, setSelectedStartStage] = useState(initialUnlocked);
+  const [hud, setHud] = useState({ score: 0, lives: 3, stage: initialUnlocked });
   const [finalScore, setFinalScore] = useState(0);
 
   const phaseRef = useRef<GamePhase>(phase);
   const pausedExternallyRef = useRef(isPausedExternally);
   pausedExternallyRef.current = isPausedExternally;
-  const callbacksRef = useRef({ onScoreChange, onRunEnd });
-  callbacksRef.current = { onScoreChange, onRunEnd };
+  const startStageRef = useRef(initialUnlocked);
+  startStageRef.current = selectedStartStage;
+  const callbacksRef = useRef({ onScoreChange, onRunEnd, onLevelProgress });
+  callbacksRef.current = { onScoreChange, onRunEnd, onLevelProgress };
 
   const simRef = useRef({
     paddleX: 480,
@@ -85,25 +92,26 @@ export const ApexBreakerGame: React.FC<GameComponentProps> = ({
     return bricks;
   };
 
-  const resetRun = (nextPhase: GamePhase) => {
+  const resetRun = (nextPhase: GamePhase, forcedStage?: number) => {
     const w = canvasRef.current?.clientWidth || 920;
     const h = canvasRef.current?.clientHeight || 520;
+    const stageToLoad = Math.max(1, forcedStage ?? startStageRef.current ?? 1);
     const s = simRef.current;
     s.paddleX = w / 2;
     s.paddleW = 118;
     s.wideTimer = 0;
     s.score = 0;
     s.lives = 3;
-    s.stage = 1;
+    s.stage = stageToLoad;
     s.drops = [];
-    s.bricks = buildStageBricks(1, w);
-    s.balls = [{ x: w / 2, y: h - 78, vx: 210, vy: -320 }];
+    s.bricks = buildStageBricks(stageToLoad, w);
+    s.balls = [{ x: w / 2, y: h - 78, vx: 210 + (stageToLoad - 1) * 14, vy: -(320 + (stageToLoad - 1) * 14) }];
     s.shake = 0;
     s.keys.clear();
 
     phaseRef.current = nextPhase;
     setPhase(nextPhase);
-    setHud({ score: 0, lives: 3, stage: 1 });
+    setHud({ score: 0, lives: 3, stage: stageToLoad });
     callbacksRef.current.onScoreChange(0);
     if (typeof document !== 'undefined') document.body.dataset.state = nextPhase;
   };
@@ -303,11 +311,21 @@ export const ApexBreakerGame: React.FC<GameComponentProps> = ({
 
         // Stage cleared!
         if (s.bricks.length === 0) {
+          const clearedStage = s.stage;
           s.stage += 1;
           s.score += 150;
           s.bricks = buildStageBricks(s.stage, w);
           s.balls = [{ x: s.paddleX, y: paddleY - 22, vx: 220 + s.stage * 18, vy: -(330 + s.stage * 18) }];
           soundFx.victory();
+          setUnlockedStage((prev) => Math.max(prev, s.stage));
+          setSelectedStartStage((prev) => Math.max(prev, s.stage));
+          callbacksRef.current.onLevelProgress?.({
+            unlockedLevel: s.stage,
+            currentLevel: s.stage,
+            highestLevel: s.stage,
+            completedLevel: clearedStage,
+            label: 'Stage',
+          });
         }
 
         // Lost all balls
@@ -435,13 +453,39 @@ export const ApexBreakerGame: React.FC<GameComponentProps> = ({
             <p className="text-sm text-zinc-200 drop-shadow">
               Shatter glowing prism walls with a molten plasma sphere. Catch Wide Paddle and Multi-Ball capsules to dominate every stage.
             </p>
+            {unlockedStage > 1 && (
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Saved Stages (Unlocked up to Stage {unlockedStage})
+                </div>
+                <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-2 rounded-2xl bg-[#09080d]/85 border border-white/12">
+                  {Array.from({ length: Math.min(10, unlockedStage) }, (_, idx) => idx + 1).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => {
+                        soundFx.click();
+                        setSelectedStartStage(st);
+                      }}
+                      className={`w-9 h-9 rounded-lg font-mono-num text-xs font-bold transition-all cursor-pointer ${
+                        selectedStartStage === st
+                          ? 'hub-crimson-cta'
+                          : 'bg-white/[0.08] text-zinc-200 hover:bg-white/[0.16]'
+                      }`}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <button
               type="button"
               data-start="true"
-              onClick={() => resetRun('playing')}
+              onClick={() => resetRun('playing', selectedStartStage)}
               className="px-9 py-3.5 rounded-full hub-crimson-cta font-display font-bold text-base cursor-pointer"
             >
-              Launch Ball
+              {selectedStartStage > 1 ? `Launch Stage ${selectedStartStage}` : 'Launch Ball'}
             </button>
           </div>
         </div>

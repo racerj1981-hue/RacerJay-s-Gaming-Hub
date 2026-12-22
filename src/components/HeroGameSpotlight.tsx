@@ -30,6 +30,16 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'CLICK', action: 'Jump / Menu' },
     { key: 'ESC', action: 'Pause' },
   ],
+  ovo: [
+    { key: 'ARROWS', action: 'Run & Jump' },
+    { key: 'DOWN', action: 'Slide / Dive' },
+    { key: 'R', action: 'Restart' },
+  ],
+  'portal-2': [
+    { key: 'WASD', action: 'Move & Jump' },
+    { key: 'L / R CLICK', action: 'Blue / Orange Portal' },
+    { key: 'F', action: 'Carry Cube' },
+  ],
   'nitro-drift': [
     { key: 'A / D', action: 'Steer' },
     { key: 'SPACE', action: 'Nitro' },

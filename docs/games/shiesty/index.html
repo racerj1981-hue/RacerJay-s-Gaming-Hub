@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Shiesty — Browser Edition</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
   <style>
     :root {
       --bg: #08080b;
@@ -789,7 +786,21 @@
         location.reload();
       });
 
+      var lastHubInputPing = 0;
+      function pingHubInput() {
+        var now = Date.now();
+        if (now - lastHubInputPing < 1200) return;
+        lastHubInputPing = now;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "hub:active-input", gameId: "shiesty", timestamp: now }, "*");
+          }
+        } catch (err) {}
+      }
+
+      window.addEventListener("pointerdown", pingHubInput, { passive: true, capture: true });
       window.addEventListener("keydown", function (e) {
+        pingHubInput();
         if (e.key === "Escape" && !document.pointerLockElement) {
           if (document.fullscreenElement && document.exitFullscreen) {
             document.exitFullscreen().catch(function () {});

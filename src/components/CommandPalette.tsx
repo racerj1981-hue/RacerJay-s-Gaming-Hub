@@ -26,14 +26,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const keyboardNavRef = useRef(false);
 
   useEffect(() => {
     if (open) {
       setQuery('');
       setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 30);
+      itemRefs.current = [];
+      const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
+      return () => window.clearTimeout(timer);
     }
   }, [open]);
+
+  useEffect(() => {
+    if (!open || !keyboardNavRef.current) return;
+    keyboardNavRef.current = false;
+    itemRefs.current[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+  }, [open, selectedIndex]);
 
   const q = query.trim().toLowerCase();
   const matchingGames = useMemo(
@@ -89,9 +99,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   if (!open) return null;
 
+  const handleDismiss = () => {
+    soundFx.uiClose();
+    onClose();
+  };
+
   const triggerSelected = (idx: number) => {
     if (showQuickActions && idx < quickActions.length) {
-      soundFx.click();
       quickActions[idx].run();
       return;
     }
@@ -106,7 +120,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4"
-      onClick={onClose}
+      onClick={handleDismiss}
       role="dialog"
       aria-label="Quick Command Launcher"
     >
@@ -130,12 +144,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             onKeyDown={(e) => {
               if (e.key === 'Escape') {
                 e.preventDefault();
-                onClose();
+                handleDismiss();
               } else if (e.key === 'ArrowDown' && totalItems > 0) {
                 e.preventDefault();
+                keyboardNavRef.current = true;
+                soundFx.uiHover();
                 setSelectedIndex((prev) => (prev + 1) % totalItems);
               } else if (e.key === 'ArrowUp' && totalItems > 0) {
                 e.preventDefault();
+                keyboardNavRef.current = true;
+                soundFx.uiHover();
                 setSelectedIndex((prev) => (prev - 1 + totalItems) % totalItems);
               } else if (e.key === 'Enter' && totalItems > 0) {
                 e.preventDefault();
@@ -148,7 +166,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           />
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleDismiss}
             aria-label="Close Quick Launcher"
             className="w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
@@ -169,12 +187,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 return (
                   <button
                     key={act.id}
+                    ref={(el) => {
+                      itemRefs.current[idx] = el;
+                    }}
                     type="button"
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    onClick={() => {
-                      soundFx.click();
-                      act.run();
-                    }}
+                    onClick={() => act.run()}
                     className={`w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
                       active
                         ? 'bg-gradient-to-r from-[#ff2229]/18 to-[#ff6a00]/12 border-[#ff6a00]/50 text-white'
@@ -213,6 +231,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               return (
                 <button
                   key={game.id}
+                  ref={(el) => {
+                    itemRefs.current[globalIdx] = el;
+                  }}
                   type="button"
                   onMouseEnter={() => setSelectedIndex(globalIdx)}
                   onClick={() => {

@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-display: "Oxanium", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -87,36 +87,36 @@ img {
 
 /* Full-Bleed Obsidian Console Stage with Subtle Architectural Grid Sheen */
 .hub-arena-bg {
-  background-color: #060609;
+  background-color: #050508;
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 72, 20, 0.09), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    radial-gradient(ellipse 85% 48% at 50% -12%, rgba(255, 84, 22, 0.11), rgba(250, 204, 21, 0.03) 45%, transparent 72%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   background-size: 100% 100%, 64px 64px, 64px 64px;
 }
 
 /* Floating Frosted Obsidian Top Bar */
 .hub-console-topbar {
-  background: linear-gradient(180deg, rgba(8, 8, 13, 0.92) 0%, rgba(8, 8, 13, 0.78) 100%);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(8, 8, 13, 0.94) 0%, rgba(8, 8, 13, 0.82) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.085);
   box-shadow:
-    inset 0 -1px 0 rgba(255, 96, 24, 0.08),
-    0 14px 36px -18px rgba(0, 0, 0, 0.95);
+    inset 0 -1px 0 rgba(250, 204, 21, 0.1),
+    0 16px 40px -18px rgba(0, 0, 0, 0.96);
 }
 
 /* Subtle Anodized Header Strip inside Structured Panels */
 .hub-carbon-strip {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.008) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.008) 100%);
 }
 
 /* Precision Anodized Obsidian Main Surface (Modals, Palettes, Popovers) */
 .hub-cabinet {
-  background: linear-gradient(180deg, rgba(18, 18, 25, 0.96) 0%, rgba(10, 10, 15, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(18, 18, 26, 0.97) 0%, rgba(9, 9, 14, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 32px 84px -20px rgba(0, 0, 0, 0.96);
 }
 
@@ -131,23 +131,23 @@ img {
 
 /* Architectural Obsidian Glass Card (Single-Elevation Depth) */
 .hub-card-glass {
-  background: linear-gradient(180deg, rgba(18, 18, 26, 0.84) 0%, rgba(11, 11, 16, 0.94) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(17, 17, 25, 0.88) 0%, rgba(10, 10, 15, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 18px 40px -22px rgba(0, 0, 0, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    0 18px 42px -22px rgba(0, 0, 0, 0.92);
 }
 
 /* Seamless Cinematic Spotlight Stage */
 .hub-spotlight-frame {
-  background: linear-gradient(120deg, rgba(12, 12, 18, 0.96) 0%, rgba(7, 7, 11, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(120deg, rgba(12, 12, 18, 0.97) 0%, rgba(7, 7, 11, 0.99) 100%);
+  border: 1px solid rgba(250, 204, 21, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 36px 84px -24px rgba(0, 0, 0, 0.96),
-    0 14px 40px -22px rgba(255, 68, 20, 0.24);
+    inset 0 1px 0 rgba(254, 240, 138, 0.14),
+    0 38px 88px -24px rgba(0, 0, 0, 0.97),
+    0 14px 44px -24px rgba(250, 204, 21, 0.16);
 }
 
 /* Precision Milled Hardware Active Segment (Genre Tabs & Layout Switch) */
@@ -256,8 +256,8 @@ img {
   background: linear-gradient(
     115deg,
     transparent 22%,
-    rgba(255, 255, 255, 0.16) 49%,
-    rgba(255, 130, 36, 0.18) 54%,
+    rgba(255, 255, 255, 0.17) 49%,
+    rgba(253, 224, 71, 0.22) 54%,
     transparent 76%
   );
 }
@@ -266,8 +266,8 @@ img {
 .poster-foil {
   background: radial-gradient(
     240px circle at var(--mx, 50%) var(--my, 35%),
-    rgba(255, 178, 102, 0.22),
-    rgba(255, 34, 41, 0.09) 44%,
+    rgba(254, 240, 138, 0.24),
+    rgba(250, 204, 21, 0.09) 44%,
     transparent 72%
   );
 }
@@ -327,6 +327,243 @@ img {
 
 .hub-spotlight-progress {
   animation: hubSpotlightProgress 8500ms linear both;
+}
+
+/* Sculpted Metallic Chrome & Molten Ember Text Shimmer (Clipped Strictly Inside Letters) */
+@keyframes hubTextShimmer {
+  0%, 62% {
+    background-position: 100% 50%;
+  }
+  88% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hub-brand-chrome-text {
+  background-image: linear-gradient(
+    112deg,
+    #d4d7e0 0%,
+    #f5f6fa 36%,
+    #ffffff 48%,
+    #c8ccd6 60%,
+    #f3f4f8 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hubTextShimmer 5.6s ease-in-out infinite;
+}
+
+.hub-brand-fire-text {
+  background-image: linear-gradient(
+    112deg,
+    #ff261b 0%,
+    #ff6a14 34%,
+    #ffe066 49%,
+    #ff5514 64%,
+    #ff9f1c 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hubTextShimmer 5.6s ease-in-out 0.14s infinite;
+}
+
+/* Primary CTA Shimmer Glint */
+@keyframes hubCtaGlint {
+  0%, 74% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.hub-cta-glint {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  animation: hubCtaGlint 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Staggered Library Card Cascade Entrance */
+@keyframes hubCardCascade {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hub-card-cascade {
+  animation: hubCardCascade 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cinematic Spotlight Content Swap */
+@keyframes hubSpotlightSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hub-spotlight-swap {
+  animation: hubSpotlightSwap 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle Ken Burns Slow Drift on Hero Art */
+@keyframes hubKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.hub-ken-burns {
+  animation: hubKenBurns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Gentle Levitation for Showcase Icon */
+@keyframes hubFloatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hub-float-gentle {
+  animation: hubFloatGentle 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Counter-Rotating Telemetry Rings on Mystery Spin Card */
+@keyframes hubSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hub-spin-slow {
+  transform-origin: 160px 126px;
+  animation: hubSpinSlow 24s linear infinite;
+}
+
+.hub-spin-reverse {
+  transform-origin: 160px 126px;
+  animation: hubSpinSlow 16s linear infinite reverse;
+}
+
+/* Centered Orbital Telemetry Rings for Rank Crests & Driver Halo */
+.hub-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubSpinSlow 28s linear infinite;
+}
+
+.hub-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubSpinSlow 18s linear infinite reverse;
+}
+
+@keyframes hubLevelBump {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.hub-level-bump {
+  animation: hubLevelBump 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle Ambient Rising Ember Motes */
+@keyframes hubEmberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(18px, -180px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.hub-ember-mote {
+  animation: hubEmberRise var(--mote-dur, 9s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Smooth Progress Bar Shimmer */
+@keyframes hubBarSheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.hub-bar-sheen {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: hubBarSheen 2.8s ease-in-out infinite;
+}
+
+/* Ambient Hero Aura Breathing */
+@keyframes hubAuraBreathe {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(1.08);
+  }
+}
+
+.hub-aura-breathe {
+  animation: hubAuraBreathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Crisp Popover & Modal Entrance */
@@ -396,6 +633,194 @@ img {
   animation: hubCrestPop 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
 }
 
+/* Polished Brand Emblem Glass Glint & Ambient Rim Glow */
+@keyframes hubIconGlint {
+  0%, 64% {
+    transform: translateX(-165%) skewX(-24deg);
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(230%) skewX(-24deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(230%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.hub-icon-glint {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  animation: hubIconGlint 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes hubIconGlow {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+.hub-icon-glow {
+  animation: hubIconGlow 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Kinetic Racing Spark Along Header Telemetry Line */
+@keyframes hubTrackPulse {
+  0%, 24% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(240%);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(240%);
+    opacity: 0;
+  }
+}
+
+.hub-track-pulse {
+  animation: hubTrackPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Non-Hover Outer Wrapper Staggered Game Entrance (Leaves .game-poster-card:hover 100% Untouched) */
+@keyframes hubGridSlotEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hub-grid-slot {
+  animation: hubGridSlotEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle Non-Hover Gliding Highlight Beam on Currently Spotlighted Game Card */
+@keyframes hubSelectedBeam {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(230%);
+    opacity: 0.35;
+  }
+}
+
+.hub-selected-beam {
+  animation: hubSelectedBeam 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Cinematic Game Theater Launch & Game-Switch Stage Transitions */
+@keyframes hubTheaterEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hub-theater-enter {
+  animation: hubTheaterEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hubStageSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hub-stage-swap {
+  animation: hubStageSwap 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* In-Place Top-Bar Rank-Up Ignition & Non-Blocking Micro-Ribbon */
+@keyframes hubRankUpFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 138, 43, 0.72), 0 0 22px -2px rgba(255, 90, 0, 0.65);
+    transform: scale(1);
+  }
+  28% {
+    box-shadow: 0 0 0 5px rgba(255, 194, 51, 0.32), 0 0 34px 0 rgba(255, 138, 43, 0.75);
+    transform: scale(1.045);
+  }
+  65% {
+    box-shadow: 0 0 0 2px rgba(255, 138, 43, 0.22), 0 0 24px -4px rgba(255, 90, 0, 0.55);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 138, 43, 0), 0 0 18px -6px rgba(255, 90, 0, 0.4);
+    transform: scale(1);
+  }
+}
+
+.hub-rankup-flash {
+  animation: hubRankUpFlash 1.45s cubic-bezier(0.16, 1, 0.3, 1) 2;
+}
+
+@keyframes hubRankUpRibbon {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hub-rankup-ribbon {
+  animation: hubRankUpRibbon 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hubBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 6px rgba(255, 96, 24, 0.4));
+  }
+  50% {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 14px rgba(255, 200, 72, 0.85));
+  }
+}
+
+.hub-badge-celebrate {
+  animation: hubBadgePulse 900ms ease-in-out 4;
+}
+
 /* Unified Obsidian Modal Card for Built-In Games */
 .hub-game-modal {
   background: linear-gradient(180deg, #131119 0%, #09080d 100%);
@@ -451,6 +876,55 @@ img {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 34, 41, 0.85);
+}
+
+/* Pause ambient hub animations whenever a game is open so 100% of CPU/GPU goes to the game */
+[data-game-open="true"] .hub-ember-mote,
+[data-game-open="true"] .hub-aura-breathe,
+[data-game-open="true"] .hub-icon-glow,
+[data-game-open="true"] .hub-orbit-cw,
+[data-game-open="true"] .hub-bar-sheen {
+  animation-play-state: paused !important;
+}
+
+/* FPS Booster & Auto-Lag Handler GPU-Relief Mode (great for school Chromebooks & low-end GPUs) */
+[data-fps-boost="on"] .hub-ember-mote,
+[data-fps-boost="on"] .hub-aura-breathe,
+[data-fps-boost="on"] .hub-icon-glow,
+[data-fps-boost="on"] .hub-orbit-cw,
+[data-fps-boost="on"] .hub-bar-sheen,
+[data-fps-boost="on"] .poster-foil,
+[data-fps-boost="on"] .poster-shine,
+[data-fps-boost="on"] .hub-cta-glint {
+  animation: none !important;
+}
+
+[data-fps-boost="on"] .hub-ember-mote {
+  display: none !important;
+}
+
+[data-fps-boost="on"] .backdrop-blur-sm,
+[data-fps-boost="on"] .backdrop-blur,
+[data-fps-boost="on"] .backdrop-blur-md,
+[data-fps-boost="on"] .backdrop-blur-lg,
+[data-fps-boost="on"] .backdrop-blur-xl,
+[data-fps-boost="on"] .hub-console-topbar,
+[data-fps-boost="on"] .hub-cabinet {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-fps-boost="on"] .hub-console-topbar {
+  background: rgba(10, 9, 14, 0.97) !important;
+}
+
+[data-fps-boost="on"] .hub-cabinet {
+  background: #100e16 !important;
+}
+
+[data-fps-boost="on"] .hub-poster-tile {
+  will-change: auto;
+  transition-duration: 110ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

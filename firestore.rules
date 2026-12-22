@@ -1,0 +1,202 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Hardened global primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Pillar 5: Total array guarding (bounded length + first element type & size check)
+    function isValidStringList(val, maxLen) {
+      return val is list
+        && val.size() <= maxLen
+        && (val.size() == 0 || (val[0] is string && val[0].size() >= 1 && val[0].size() <= 64));
+    }
+
+    function isValidOptionalReaction(data) {
+      return !('bestReactionMs' in data)
+        || data.bestReactionMs == null
+        || (data.bestReactionMs is number && data.bestReactionMs >= 10 && data.bestReactionMs <= 60000);
+    }
+
+    function isValidOptionalSaved2048(data) {
+      return !('saved2048' in data)
+        || data.saved2048 == null
+        || (data.saved2048 is map
+          && data.saved2048.keys().hasAll(['score', 'cells'])
+          && data.saved2048.keys().hasOnly(['score', 'cells'])
+          && data.saved2048.score is number
+          && data.saved2048.score >= 0
+          && data.saved2048.score <= 10000000
+          && data.saved2048.cells is list
+          && data.saved2048.cells.size() == 16
+          && data.saved2048.cells[0] is number);
+    }
+
+    function isValidOptionalOvoSnapshot(data) {
+      return !('ovoSaveSnapshot' in data)
+        || data.ovoSaveSnapshot == null
+        || (data.ovoSaveSnapshot is map && data.ovoSaveSnapshot.size() <= 40);
+    }
+
+    // Pillar 2: Standalone Validation Blueprint (Anti-Update-Gap)
+    function isValidHubSave(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'username',
+          'xp',
+          'theme',
+          'soundEnabled',
+          'cloakPresetId',
+          'panicKey',
+          'favorites',
+          'highScores',
+          'gameLevels',
+          'totalGamesPlayed',
+          'unlockedAchievements',
+          'completedBounties',
+          'notesText',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'username',
+          'xp',
+          'theme',
+          'soundEnabled',
+          'cloakPresetId',
+          'panicKey',
+          'favorites',
+          'highScores',
+          'gameLevels',
+          'totalGamesPlayed',
+          'unlockedAchievements',
+          'completedBounties',
+          'notesText',
+          'bestReactionMs',
+          'saved2048',
+          'ovoSaveSnapshot',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.username is string
+        && data.username.size() >= 1
+        && data.username.size() <= 32
+        && data.xp is number
+        && data.xp >= 0
+        && data.xp <= 100000000
+        && data.theme is string
+        && data.theme.size() >= 1
+        && data.theme.size() <= 16
+        && data.theme in ['amber', 'midnight']
+        && data.soundEnabled is bool
+        && data.cloakPresetId is string
+        && data.cloakPresetId.size() >= 1
+        && data.cloakPresetId.size() <= 32
+        && data.panicKey is string
+        && data.panicKey.size() >= 1
+        && data.panicKey.size() <= 16
+        && isValidStringList(data.favorites, 20)
+        && data.highScores is map
+        && data.highScores.size() <= 24
+        && data.gameLevels is map
+        && data.gameLevels.size() <= 24
+        && data.totalGamesPlayed is number
+        && data.totalGamesPlayed >= 0
+        && data.totalGamesPlayed <= 1000000
+        && isValidStringList(data.unlockedAchievements, 40)
+        && isValidStringList(data.completedBounties, 40)
+        && data.notesText is string
+        && data.notesText.size() <= 4000
+        && isValidOptionalReaction(data)
+        && isValidOptionalSaved2048(data)
+        && isValidOptionalOvoSnapshot(data)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isOwnerSyncUpdate() {
+      return incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username',
+          'xp',
+          'theme',
+          'soundEnabled',
+          'cloakPresetId',
+          'panicKey',
+          'favorites',
+          'highScores',
+          'gameLevels',
+          'totalGamesPlayed',
+          'unlockedAchievements',
+          'completedBounties',
+          'notesText',
+          'bestReactionMs',
+          'saved2048',
+          'ovoSaveSnapshot',
+          'updatedAt'
+        ]);
+    }
+
+    match /hubSaves/{userId} {
+      // Owner-only single-document get (allows checking non-existent own save doc on first sign-in)
+      allow get: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && (resource == null || existing().ownerId == request.auth.uid);
+
+      // Pillar 6 & 8: Never allow listing user saves
+      allow list: if false;
+
+      // Pillar 2, 3, 13: Verified owner create with strict schema & server timestamps
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidHubSave(incoming(), userId)
+        && request.auth.uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Pillar 2, 4, 10, 12, 13: Static validation blueprint first + owner check + action-based affectedKeys allowlist
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidHubSave(incoming(), userId)
+        && request.auth.uid == userId
+        && existing().ownerId == request.auth.uid
+        && isOwnerSyncUpdate();
+
+      // Verified owner can delete their own cloud save
+      allow delete: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

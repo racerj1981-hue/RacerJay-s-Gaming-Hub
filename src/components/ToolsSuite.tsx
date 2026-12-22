@@ -47,13 +47,30 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
 
   const goTimeRef = useRef(0);
   const timersRef = useRef<number[]>([]);
+  const copyTimerRef = useRef<number | null>(null);
 
   const clearTimers = () => {
     for (const id of timersRef.current) window.clearTimeout(id);
     timersRef.current = [];
   };
 
-  useEffect(() => () => clearTimers(), []);
+  useEffect(() => {
+    return () => {
+      clearTimers();
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Cancel any active F1 start-light countdown if the user switches away from the Reflex tab
+  useEffect(() => {
+    if (activeTool !== 'reaction') {
+      clearTimers();
+      setLightState('idle');
+      setLitLights(0);
+    }
+  }, [activeTool]);
 
   const startF1Sequence = () => {
     clearTimers();
@@ -65,7 +82,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
       timersRef.current.push(
         window.setTimeout(() => {
           setLitLights(i);
-          soundFx.click();
+          soundFx.uiClick();
         }, i * 480)
       );
     }
@@ -156,9 +173,12 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
   const handleCopyNotes = () => {
     if (!notesText.trim()) return;
     navigator.clipboard?.writeText(notesText).catch(() => {});
-    soundFx.click();
+    soundFx.uiCopy();
     setCopiedNotes(true);
-    window.setTimeout(() => setCopiedNotes(false), 1800);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => setCopiedNotes(false), 1800);
   };
 
   return (
@@ -178,7 +198,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
           <button
             type="button"
             onClick={() => {
-              soundFx.click();
+              soundFx.uiNav();
               onOpenStealth();
             }}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer whitespace-nowrap"
@@ -188,10 +208,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => {
-              soundFx.click();
-              onLaunchRandom();
-            }}
+            onClick={onLaunchRandom}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
             <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
@@ -199,10 +216,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => {
-              soundFx.click();
-              onActivateStealth();
-            }}
+            onClick={onActivateStealth}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer whitespace-nowrap"
           >
             <EyeOff className="w-3.5 h-3.5" />
@@ -227,8 +241,10 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => {
-                soundFx.nav();
-                setActiveTool(tab.id);
+                if (activeTool !== tab.id) {
+                  soundFx.uiNav();
+                  setActiveTool(tab.id);
+                }
               }}
               className={`group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden ${
                 active
@@ -309,7 +325,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        soundFx.click();
+                        soundFx.uiReset();
                         onNotesChange('');
                       }}
                       aria-label="Clear notes"

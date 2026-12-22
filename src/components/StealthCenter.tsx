@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, EyeOff, Keyboard, Plus, ShieldCheck, Volume2, X } from 'lucide-react';
-import { CLOAK_PRESETS } from '../data/catalog';
+import { CLOAK_PRESETS, GAMES_CATALOG } from '../data/catalog';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
 
@@ -42,10 +42,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
 
         <button
           type="button"
-          onClick={() => {
-            soundFx.click();
-            onActivateStealth();
-          }}
+          onClick={onActivateStealth}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl hub-crimson-cta font-bold text-sm cursor-pointer whitespace-nowrap"
         >
           <EyeOff className="w-4 h-4" />
@@ -118,10 +115,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
               <button
                 key={preset.id}
                 type="button"
-                onClick={() => {
-                  soundFx.click();
-                  onSelectPreset(preset.id);
-                }}
+                onClick={() => onSelectPreset(preset.id)}
                 aria-pressed={active}
                 className={`text-left rounded-2xl p-4 border transition-all cursor-pointer space-y-2.5 ${
                   active
@@ -179,7 +173,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
                 key={opt.key}
                 type="button"
                 onClick={() => {
-                  soundFx.click();
+                  soundFx.uiClick();
                   onChangePanicKey(opt.key);
                 }}
                 aria-pressed={selected}
@@ -216,8 +210,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
           {
             icon: ShieldCheck,
             title: 'Locally Hosted Games',
-            detail:
-              'All 10 games run directly from this app with zero external game embeds or third-party iframe blocklists.',
+            detail: `All ${GAMES_CATALOG.length} games run directly from this app with zero external game embeds or third-party iframe blocklists.`,
           },
           {
             icon: Volume2,

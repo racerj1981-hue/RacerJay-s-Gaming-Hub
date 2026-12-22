@@ -57,7 +57,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
 
   const stepSpotlight = (dir: -1 | 1) => {
     if (!canCycle || !onSelectSpotlight) return;
-    soundFx.nav();
+    soundFx.uiNav();
     const baseIdx = featuredIndex >= 0 ? featuredIndex : 0;
     const nextIdx = (baseIdx + dir + featuredGames.length) % featuredGames.length;
     onSelectSpotlight(featuredGames[nextIdx].id);
@@ -79,7 +79,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
       {/* Dynamic Per-Game Atmospheric Rim Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-6%] w-[520px] h-[380px] rounded-full blur-3xl opacity-25 transition-all duration-500"
+        className="hub-aura-breathe pointer-events-none absolute -top-24 right-[-6%] w-[520px] h-[380px] rounded-full blur-3xl transition-colors duration-500"
         style={{
           background: `radial-gradient(circle, ${accent} 0%, transparent 70%)`,
         }}
@@ -118,7 +118,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
             alt=""
             referrerPolicy="no-referrer"
             draggable={false}
-            className="w-full h-full object-cover object-center scale-[1.02] opacity-55 md:opacity-95 transition-all duration-500"
+            className="hub-ken-burns w-full h-full object-cover object-center opacity-55 md:opacity-95 transition-opacity duration-500"
           />
         ) : (
           <div className="w-full h-full opacity-80">
@@ -137,14 +137,14 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509] via-[#06060b]/22 to-[#06060b]/35"
       />
 
-      {/* Razor-sharp framed official Geometry Dash icon elevated cleanly above scrims & thumbnail rail */}
+      {/* Razor-sharp framed official Geometry Dash icon elevated cleanly between top controls & thumbnail rail */}
       {isSquareIconShowcase && game.coverImage && (
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden md:flex absolute inset-y-0 right-10 lg:right-14 z-[6] items-center justify-center pb-16 lg:pb-20 select-none"
+          className="pointer-events-none hidden md:flex absolute top-[58px] bottom-[104px] right-12 lg:right-[76px] z-[6] items-center justify-center select-none"
         >
           <div
-            className="relative w-[192px] h-[192px] lg:w-[212px] lg:h-[212px] rounded-[32px] overflow-hidden ring-2 ring-white/25 transition-transform duration-300"
+            className="hub-float-gentle relative w-[166px] h-[166px] lg:w-[182px] lg:h-[182px] rounded-[28px] overflow-hidden ring-2 ring-white/25"
             style={{
               boxShadow: `0 28px 68px -12px rgba(0,0,0,0.92), 0 0 60px -12px ${accent}80`,
             }}
@@ -156,17 +156,17 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
               draggable={false}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 ring-1 ring-inset ring-white/30 rounded-[32px]" />
+            <div className="absolute inset-0 ring-1 ring-inset ring-white/30 rounded-[28px]" />
           </div>
         </div>
       )}
 
-      {/* Dynamic Game-Tinted Bottom Laser Edge */}
+      {/* Precision Racing-Gold Bottom Laser Edge */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] opacity-90 transition-all duration-500"
         style={{
-          background: `linear-gradient(90deg, #ff2229 0%, ${accent} 46%, transparent 92%)`,
+          background: 'linear-gradient(90deg, #ff2229 0%, #ff6a00 28%, #facc15 62%, transparent 96%)',
         }}
       />
 
@@ -174,7 +174,11 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
       <div className="relative z-10 w-full p-6 sm:p-9 lg:px-11 lg:py-10 flex flex-col justify-between gap-6">
         {/* Top Clean Unboxed Metadata Line (Zero-Pill Discipline) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-300">
+          <div
+            key={`meta-${game.id}`}
+            className="hub-spotlight-swap flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-300"
+            style={{ animationDelay: '0ms' }}
+          >
             <span
               className="font-display italic font-bold uppercase tracking-[0.14em] text-[13px]"
               style={{ color: accent }}
@@ -189,7 +193,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                 +{rule.xpPerStep} XP every {rule.step} pts
               </span>
             ) : (
-              <span className="font-mono-num text-zinc-200/90">Fullscreen Sandbox</span>
+              <span className="font-mono-num text-zinc-200/90">+20 XP / 25s Active Play</span>
             )}
             {bestScore !== undefined && bestScore > 0 && (
               <>
@@ -228,26 +232,40 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
         </div>
 
         {/* Hero Title & Synopsis */}
-        <div className="max-w-[560px] space-y-3">
-          <h1 className="font-display italic uppercase text-4xl sm:text-5xl lg:text-[66px] font-black tracking-[0.005em] text-white leading-[0.92] [text-wrap:balance] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] pr-2">
+        <div key={game.id} className="max-w-[560px] space-y-3">
+          <h1
+            className="hub-spotlight-swap font-display text-4xl sm:text-5xl lg:text-[56px] font-black tracking-[-0.02em] text-white leading-[1.02] [text-wrap:balance] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
+            style={{ animationDelay: '40ms' }}
+          >
             {game.title}
           </h1>
-          <p className="text-sm sm:text-[15.5px] text-zinc-200/90 leading-relaxed max-w-[500px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <p
+            className="hub-spotlight-swap text-sm sm:text-[15.5px] text-zinc-200/90 leading-relaxed max-w-[500px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+            style={{ animationDelay: '95ms' }}
+          >
             {game.description}
           </p>
         </div>
 
         {/* Bottom Controls + Interactive Featured Rail */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1">
-          <div className="space-y-3">
+          <div
+            key={`actions-${game.id}`}
+            className="hub-spotlight-swap space-y-3"
+            style={{ animationDelay: '130ms' }}
+          >
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => onPlay(game)}
-                className="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl hub-crimson-cta font-display uppercase font-extrabold text-[17px] tracking-[0.04em] cursor-pointer whitespace-nowrap"
+                className="relative overflow-hidden inline-flex items-center gap-2.5 px-7 py-3 rounded-xl hub-crimson-cta font-display font-bold text-[15px] tracking-[0.01em] cursor-pointer whitespace-nowrap"
               >
-                <Play className="w-4 h-4 fill-current" />
-                Play Now
+                <span
+                  aria-hidden="true"
+                  className="hub-cta-glint pointer-events-none absolute inset-y-0 left-0 w-16"
+                />
+                <Play className="relative z-10 w-4 h-4 fill-current" />
+                <span className="relative z-10">Play Now</span>
               </button>
 
               <button
@@ -292,26 +310,23 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    onMouseEnter={() => {
+                      if (!active) soundFx.uiHover();
+                    }}
                     onClick={() => {
-                      soundFx.nav();
-                      onSelectSpotlight(item.id);
+                      if (!active) {
+                        soundFx.uiNav();
+                        onSelectSpotlight(item.id);
+                      }
                     }}
                     title={item.title}
                     aria-label={`Spotlight ${item.title}`}
                     aria-pressed={active}
-                    className={`group/thumb relative w-[84px] h-[54px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${
+                    className={`group/thumb relative w-[64px] h-[64px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${
                       active
-                        ? 'ring-2 scale-[1.06] shadow-[0_12px_26px_-6px_rgba(0,0,0,0.85)]'
-                        : 'ring-1 ring-white/15 opacity-70 hover:opacity-100 hover:ring-white/45 hover:scale-[1.03]'
+                        ? 'ring-2 ring-[#fde047] scale-[1.07] shadow-[0_12px_26px_-6px_rgba(0,0,0,0.9),0_0_22px_-4px_rgba(250,204,21,0.65)]'
+                        : 'ring-1 ring-white/15 opacity-75 hover:opacity-100 hover:ring-2 hover:ring-[#fde047] hover:scale-[1.04]'
                     }`}
-                    style={
-                      active
-                        ? {
-                            borderColor: item.accentColor,
-                            boxShadow: `0 0 0 2px ${item.accentColor}, 0 12px 26px -6px ${item.accentColor}70`,
-                          }
-                        : undefined
-                    }
                   >
                     {item.coverImage ? (
                       <img
@@ -319,7 +334,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                         alt={item.title}
                         referrerPolicy="no-referrer"
                         draggable={false}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover/thumb:scale-[1.06]"
                       />
                     ) : (
                       <CustomGamePosterArt gameId={item.id} />
@@ -328,20 +343,19 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                       aria-hidden="true"
                       className={`absolute inset-0 transition-opacity ${
                         active
-                          ? 'bg-gradient-to-t from-black/75 via-transparent to-transparent'
-                          : 'bg-black/40 group-hover/thumb:bg-black/15'
+                          ? 'bg-gradient-to-t from-black/75 via-transparent via-35% to-transparent'
+                          : 'bg-black/35 group-hover/thumb:bg-black/10'
                       }`}
                     />
-                    <span className="absolute inset-x-1.5 bottom-1.5 text-[9.5px] font-display uppercase font-extrabold tracking-wide text-white truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] text-left">
+                    <span className="absolute inset-x-1 bottom-1 z-[2] text-[8.5px] font-display font-bold tracking-tight text-white truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] text-left">
                       {item.title}
                     </span>
                     {active && !paused && (
                       <span
                         key={`${item.id}-progress`}
                         aria-hidden="true"
-                        className="hub-spotlight-progress absolute bottom-0 left-0 h-[2.5px] w-full origin-left"
+                        className="hub-spotlight-progress absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-[#fde047]"
                         style={{
-                          backgroundColor: item.accentColor,
                           animationDuration: `${AUTO_CYCLE_MS}ms`,
                         }}
                       />

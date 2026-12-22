@@ -9,11 +9,15 @@ import {
 } from '../utils/driveMadEngine';
 import { soundFx } from '../utils/sound';
 
+import { GameLevelProgress } from '../types';
+
 interface DriveMadGameProps {
   bestScore: number;
   onScoreChange: (score: number) => void;
   onRunEnd: (finalScore: number) => void;
   onEarnBonusXp?: (amount: number, reason: string) => void;
+  levelProgress?: GameLevelProgress | null;
+  onLevelProgress?: (patch: Partial<GameLevelProgress> & { completedLevel?: number }) => void;
   autostart?: boolean;
   isPausedExternally?: boolean;
 }
@@ -39,21 +43,39 @@ export const DriveMadGame: React.FC<DriveMadGameProps> = ({
   onScoreChange,
   onRunEnd,
   onEarnBonusXp,
+  levelProgress,
+  onLevelProgress,
   autostart = false,
   isPausedExternally = false,
 }) => {
+  const initialUnlockedIdx = Math.min(
+    DRIVE_MAD_STAGES.length - 1,
+    Math.max(
+      0,
+      Math.floor(bestScore / 100),
+      (levelProgress?.unlockedLevel ?? 1) - 1
+    )
+  );
+  const initialStageIdx = Math.min(
+    initialUnlockedIdx,
+    Math.max(0, (levelProgress?.currentLevel ?? initialUnlockedIdx + 1) - 1)
+  );
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
-  const worldRef = useRef<DriveMadWorld>(createDriveMadWorld(0));
+  const worldRef = useRef<DriveMadWorld>(createDriveMadWorld(initialStageIdx));
   const phaseRef = useRef<UiPhase>(autostart ? 'playing' : 'title');
   const keysRef = useRef<Set<string>>(new Set());
   const pedalRef = useRef<number>(0); // -1 rev, 0 none, +1 gas
-  const camRef = useRef<{ x: number; y: number }>({ x: 140, y: 240 });
+  const camRef = useRef<{ x: number; y: number }>({
+    x: worldRef.current.truck.x + 120,
+    y: worldRef.current.truck.y - 30,
+  });
   const scoreRef = useRef<number>(0);
   const stagesClearedRef = useRef<number>(0);
-  const unlockedStageRef = useRef<number>(Math.min(DRIVE_MAD_STAGES.length - 1, Math.max(0, Math.floor(bestScore / 100))));
-  const callbacksRef = useRef({ onScoreChange, onRunEnd, onEarnBonusXp });
-  callbacksRef.current = { onScoreChange, onRunEnd, onEarnBonusXp };
+  const unlockedStageRef = useRef<number>(initialUnlockedIdx);
+  const callbacksRef = useRef({ onScoreChange, onRunEnd, onEarnBonusXp, onLevelProgress });
+  callbacksRef.current = { onScoreChange, onRunEnd, onEarnBonusXp, onLevelProgress };
 
   const particlesRef = useRef<Particle[]>(
     Array.from({ length: PARTICLE_POOL_SIZE }, () => ({
@@ -71,9 +93,10 @@ export const DriveMadGame: React.FC<DriveMadGameProps> = ({
   const particleCursorRef = useRef(0);
 
   const [phase, setPhase] = useState<UiPhase>(autostart ? 'playing' : 'title');
-  const [stageIdx, setStageIdx] = useState(0);
-  const [unlockedMax, setUnlockedMax] = useState(() =>
-    Math.min(DRIVE_MAD_STAGES.length - 1, Math.max(0, Math.floor(bestScore / 100)))
+  const [stageIdx, setStageIdx] = useState(initialStageIdx);
+  const [unlockedMax, setUnlockedMax] = useState(initialUnlockedIdx);
+  const [completedStages, setCompletedStages] = useState<number[]>(
+    () => levelProgress?.completedLevels ?? []
   );
   const [activePedal, setActivePedal] = useState<-1 | 0 | 1>(0);
   const [clearStats, setClearStats] = useState<{
@@ -166,12 +189,12 @@ export const DriveMadGame: React.FC<DriveMadGameProps> = ({
   useEffect(() => {
     setPhaseSynced(autostart ? 'playing' : 'title');
     if (autostart) {
-      loadStage(0, true);
+      loadStage(initialStageIdx, true);
     }
     return () => {
       delete document.body.dataset.state;
     };
-  }, [autostart, loadStage, setPhaseSynced]);
+  }, [autostart, initialStageIdx, loadStage, setPhaseSynced]);
 
   // Keyboard bindings
   useEffect(() => {
@@ -766,6 +789,16 @@ export const DriveMadGame: React.FC<DriveMadGameProps> = ({
           );
           unlockedStageRef.current = nextUnlock;
           setUnlockedMax(nextUnlock);
+          setCompletedStages((prev) =>
+            prev.includes(world.stage.id) ? prev : [...prev, world.stage.id].sort((a, b) => a - b)
+          );
+          callbacksRef.current.onLevelProgress?.({
+            unlockedLevel: nextUnlock + 1,
+            currentLevel: Math.min(DRIVE_MAD_STAGES.length, world.stageIndex + 2),
+            highestLevel: nextUnlock + 1,
+            completedLevel: world.stage.id,
+            label: 'Stage',
+          });
 
           setClearStats({
             timeSec: world.elapsed,
@@ -991,26 +1024,48 @@ export const DriveMadGame: React.FC<DriveMadGameProps> = ({
               {DRIVE_MAD_STAGES.map((st, idx) => {
                 const locked = idx > unlockedMax;
                 const selected = idx === stageIdx;
+                const cleared = completedStages.includes(st.id);
                 return (
                   <button
                     key={st.id}
                     type="button"
                     disabled={locked}
+                    title={
+                      locked
+                        ? `Clear Stage ${st.id - 1} to unlock`
+                        : cleared
+                        ? `Stage ${st.id}: ${st.name} (Cleared)`
+                        : `Stage ${st.id}: ${st.name}`
+                    }
                     onClick={() => {
                       soundFx.click();
                       setStageIdx(idx);
                       worldRef.current = createDriveMadWorld(idx);
                       camRef.current = { x: worldRef.current.truck.x + 120, y: worldRef.current.truck.y - 30 };
+                      callbacksRef.current.onLevelProgress?.({
+                        unlockedLevel: unlockedStageRef.current + 1,
+                        currentLevel: idx + 1,
+                        highestLevel: unlockedStageRef.current + 1,
+                        label: 'Stage',
+                      });
                     }}
-                    className={`w-9 h-9 rounded-lg font-mono-num text-xs font-bold transition-all ${
+                    className={`relative w-9 h-9 rounded-lg font-mono-num text-xs font-bold transition-all ${
                       selected
                         ? 'hub-crimson-cta cursor-pointer'
                         : locked
                         ? 'bg-white/[0.03] text-zinc-600 cursor-not-allowed'
+                        : cleared
+                        ? 'bg-emerald-500/18 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/28 cursor-pointer'
                         : 'bg-white/[0.08] text-zinc-200 hover:bg-white/[0.16] cursor-pointer'
                     }`}
                   >
                     {st.id}
+                    {cleared && !selected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400"
+                      />
+                    )}
                   </button>
                 );
               })}

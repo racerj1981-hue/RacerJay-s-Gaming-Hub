@@ -1,6 +1,16 @@
 import { ACHIEVEMENTS, CLOAK_PRESETS, DEFAULT_HUB_SAVE_VERSION, GAMES_CATALOG } from '../data/catalog';
-import { GameCategory, GameId, GameMeta, HubSaveData, HubTheme } from '../types';
+import {
+  FpsBoostMode,
+  GameCategory,
+  GameId,
+  GameLevelProgress,
+  GameMeta,
+  HubSaveData,
+  HubTheme,
+  Saved2048State,
+} from '../types';
 import { evaluateNewBounties } from './progression';
+import { saveHubToIndexedDb } from './saveCode';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
 
@@ -16,11 +26,16 @@ export function createDefaultSave(): HubSaveData {
     favorites: ['drive-mad', 'nitro-drift', 'joker-deck'],
     recentPlays: [],
     highScores: {},
+    gameLevels: {},
     totalGamesPlayed: 0,
     unlockedAchievements: [],
     completedBounties: [],
     notesText: 'Physics Formulas:\nF = m * a\nv = d / t\nKE = 1/2 m v^2\n',
     bestReactionMs: null,
+    saved2048: null,
+    ovoSaveSnapshot: null,
+    fpsBoostMode: 'auto',
+    quietLeveling: false,
   };
 }
 
@@ -89,6 +104,226 @@ export function computeScoreBonusXp(score: number): number {
   return Math.min(60, Math.floor(safeScore / 150) * 5);
 }
 
+/**
+ * Monotonically saves per-game level / stage / wave / blind progression so players
+ * never lose unlocked stages or checkpoints across reloads or devices.
+ */
+export function recordGameLevelProgress(
+  save: HubSaveData,
+  gameId: GameId,
+  patch: Partial<GameLevelProgress> & { completedLevel?: number }
+): HubSaveData {
+  const prev = save.gameLevels[gameId];
+  const prevUnlocked = prev?.unlockedLevel ?? 1;
+  const prevHighest = prev?.highestLevel ?? 1;
+  const prevCurrent = prev?.currentLevel ?? 1;
+  const prevCompleted = prev?.completedLevels ?? [];
+
+  const nextCompletedSet = new Set<number>(prevCompleted);
+  if (Array.isArray(patch.completedLevels)) {
+    for (const lvl of patch.completedLevels) {
+      if (Number.isFinite(lvl) && lvl >= 1) {
+        nextCompletedSet.add(Math.floor(lvl));
+      }
+    }
+  }
+  if (typeof patch.completedLevel === 'number' && Number.isFinite(patch.completedLevel) && patch.completedLevel >= 1) {
+    nextCompletedSet.add(Math.floor(patch.completedLevel));
+  }
+
+  const nextCompleted = Array.from(nextCompletedSet)
+    .sort((a, b) => a - b)
+    .slice(0, 60);
+
+  const unlockedLevel = Math.max(
+    prevUnlocked,
+    typeof patch.unlockedLevel === 'number' && Number.isFinite(patch.unlockedLevel)
+      ? Math.max(1, Math.floor(patch.unlockedLevel))
+      : 1
+  );
+
+  const highestLevel = Math.max(
+    prevHighest,
+    unlockedLevel,
+    typeof patch.highestLevel === 'number' && Number.isFinite(patch.highestLevel)
+      ? Math.max(1, Math.floor(patch.highestLevel))
+      : 1
+  );
+
+  const currentLevel =
+    typeof patch.currentLevel === 'number' && Number.isFinite(patch.currentLevel)
+      ? Math.max(1, Math.floor(patch.currentLevel))
+      : prevCurrent;
+
+  const label = patch.label ?? prev?.label;
+
+  const nextEntry: GameLevelProgress = {
+    unlockedLevel,
+    currentLevel,
+    highestLevel,
+    ...(nextCompleted.length > 0 ? { completedLevels: nextCompleted } : {}),
+    ...(label ? { label } : {}),
+  };
+
+  // Avoid unnecessary reference churn when nothing actually changed
+  if (
+    prev &&
+    prev.unlockedLevel === nextEntry.unlockedLevel &&
+    prev.currentLevel === nextEntry.currentLevel &&
+    prev.highestLevel === nextEntry.highestLevel &&
+    prev.label === nextEntry.label &&
+    (prev.completedLevels?.length ?? 0) === (nextEntry.completedLevels?.length ?? 0) &&
+    (prev.completedLevels ?? []).every((v, idx) => v === nextEntry.completedLevels?.[idx])
+  ) {
+    return save;
+  }
+
+  return {
+    ...save,
+    gameLevels: {
+      ...save.gameLevels,
+      [gameId]: nextEntry,
+    },
+  };
+}
+
+export function formatGameLevelBadge(
+  gameId: GameId,
+  progress?: GameLevelProgress | null
+): string | null {
+  if (!progress) return null;
+  if (gameId === 'drive-mad') {
+    const cleared = progress.completedLevels?.length ?? 0;
+    if (cleared >= 10) return 'All 10 Stages';
+    if (progress.unlockedLevel > 1 || cleared > 0) {
+      return `Stage ${Math.min(10, progress.unlockedLevel)}/10`;
+    }
+    return null;
+  }
+  if (gameId === 'apex-breaker') {
+    return progress.unlockedLevel > 1 ? `Stage ${progress.unlockedLevel}` : null;
+  }
+  if (gameId === 'meteor-defense') {
+    return progress.highestLevel > 1 ? `Wave ${progress.highestLevel}` : null;
+  }
+  if (gameId === 'joker-deck') {
+    return progress.highestLevel > 1 ? `Blind ${progress.highestLevel}` : null;
+  }
+  if (gameId === 'ovo') {
+    return progress.highestLevel > 1 ? `Level ${progress.highestLevel}` : null;
+  }
+  if (gameId === 'portal-2') {
+    const cleared = progress.completedLevels?.length ?? 0;
+    if (cleared >= 8) return 'All 8 Chambers';
+    if (progress.unlockedLevel > 1 || cleared > 0) {
+      return `Chamber ${Math.min(8, progress.unlockedLevel)}/8`;
+    }
+    return null;
+  }
+  const label = progress.label || 'Level';
+  return progress.highestLevel > 1 ? `${label} ${progress.highestLevel}` : null;
+}
+
+/**
+ * Non-destructively merges two HubSaveData objects (e.g., local Chromebook save + Firebase Cloud Save)
+ * by preserving the highest XP, best scores, highest unlocked levels, and union of badges.
+ */
+export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): HubSaveData {
+  const highScores: Partial<Record<GameId, number>> = { ...primary.highScores };
+  for (const [gameId, score] of Object.entries(secondary.highScores) as [GameId, number][]) {
+    if (typeof score === 'number' && Number.isFinite(score)) {
+      highScores[gameId] = Math.max(highScores[gameId] ?? 0, Math.round(score));
+    }
+  }
+
+  const gameLevels: Partial<Record<GameId, GameLevelProgress>> = { ...primary.gameLevels };
+  for (const [gameId, secProg] of Object.entries(secondary.gameLevels) as [GameId, GameLevelProgress][]) {
+    if (!secProg) continue;
+    const priProg = gameLevels[gameId];
+    if (!priProg) {
+      gameLevels[gameId] = { ...secProg };
+      continue;
+    }
+    const mergedCompleted = Array.from(
+      new Set([...(priProg.completedLevels ?? []), ...(secProg.completedLevels ?? [])])
+    )
+      .sort((a, b) => a - b)
+      .slice(0, 60);
+    gameLevels[gameId] = {
+      unlockedLevel: Math.max(priProg.unlockedLevel, secProg.unlockedLevel),
+      highestLevel: Math.max(priProg.highestLevel, secProg.highestLevel),
+      currentLevel: Math.max(priProg.currentLevel, secProg.currentLevel),
+      ...(mergedCompleted.length > 0 ? { completedLevels: mergedCompleted } : {}),
+      ...(priProg.label || secProg.label ? { label: priProg.label ?? secProg.label } : {}),
+    };
+  }
+
+  const recentMap = new Map<GameId, HubSaveData['recentPlays'][number]>();
+  for (const entry of [...primary.recentPlays, ...secondary.recentPlays]) {
+    const existing = recentMap.get(entry.gameId);
+    if (!existing) {
+      recentMap.set(entry.gameId, { ...entry });
+    } else {
+      recentMap.set(entry.gameId, {
+        gameId: entry.gameId,
+        lastPlayedAt: Math.max(existing.lastPlayedAt, entry.lastPlayedAt),
+        playCount: Math.max(existing.playCount, entry.playCount),
+        bestScore: Math.max(existing.bestScore, entry.bestScore),
+      });
+    }
+  }
+  const recentPlays = Array.from(recentMap.values())
+    .sort((a, b) => b.lastPlayedAt - a.lastPlayedAt)
+    .slice(0, 8);
+
+  const favorites = Array.from(new Set([...primary.favorites, ...secondary.favorites])).slice(0, 12);
+  const unlockedAchievements = Array.from(
+    new Set([...primary.unlockedAchievements, ...secondary.unlockedAchievements])
+  ).slice(0, 40);
+  const completedBounties = Array.from(
+    new Set([...primary.completedBounties, ...secondary.completedBounties])
+  ).slice(0, 40);
+
+  const bestReactionMs =
+    primary.bestReactionMs !== null && secondary.bestReactionMs !== null
+      ? Math.min(primary.bestReactionMs, secondary.bestReactionMs)
+      : primary.bestReactionMs ?? secondary.bestReactionMs;
+
+  const saved2048 =
+    primary.saved2048 && secondary.saved2048
+      ? primary.saved2048.score >= secondary.saved2048.score
+        ? primary.saved2048
+        : secondary.saved2048
+      : primary.saved2048 ?? secondary.saved2048 ?? null;
+
+  const ovoSaveSnapshot =
+    primary.ovoSaveSnapshot || secondary.ovoSaveSnapshot
+      ? {
+          ...(secondary.ovoSaveSnapshot ?? {}),
+          ...(primary.ovoSaveSnapshot ?? {}),
+        }
+      : null;
+
+  const useSecondaryUsername = primary.username === 'RacerJay' && secondary.username !== 'RacerJay';
+
+  return {
+    ...primary,
+    username: useSecondaryUsername ? secondary.username : primary.username,
+    xp: Math.max(primary.xp, secondary.xp),
+    totalGamesPlayed: Math.max(primary.totalGamesPlayed, secondary.totalGamesPlayed),
+    favorites,
+    recentPlays,
+    highScores,
+    gameLevels,
+    unlockedAchievements,
+    completedBounties,
+    bestReactionMs,
+    notesText: primary.notesText.length >= secondary.notesText.length ? primary.notesText : secondary.notesText,
+    saved2048,
+    ovoSaveSnapshot,
+  };
+}
+
 export function filterGames(
   games: GameMeta[],
   query: string,
@@ -133,7 +368,11 @@ export function evaluateNewAchievements(save: HubSaveData): string[] {
   check('high-roller', maxScore >= 500);
   check('speed-demon', save.bestReactionMs !== null && save.bestReactionMs < 300);
   check('veteran-5', save.totalGamesPlayed >= 5);
-  check('bridge-master', (save.highScores['drive-mad'] ?? 0) >= 300);
+  check(
+    'bridge-master',
+    (save.highScores['drive-mad'] ?? 0) >= 300 ||
+      (save.gameLevels['drive-mad']?.completedLevels?.length ?? 0) >= 3
+  );
 
   return newlyUnlocked;
 }
@@ -150,9 +389,10 @@ export function recordGameSession(
   now = Date.now()
 ): { updated: HubSaveData; newlyUnlocked: string[]; newlyCompletedBounties: string[] } {
   const safeScore = Math.max(0, Math.round(score));
+  const safeXp = Math.max(0, Math.round(xpEarned));
   const prevBest = save.highScores[gameId] ?? 0;
   const newBest = Math.max(prevBest, safeScore);
-  const countedAsScoredRun = safeScore > 0;
+  const countedAsScoredRun = safeScore > 0 || safeXp > 0;
 
   const existingRecent = save.recentPlays.find((r) => r.gameId === gameId);
   const filteredRecent = save.recentPlays.filter((r) => r.gameId !== gameId);
@@ -169,7 +409,7 @@ export function recordGameSession(
 
   const candidate: HubSaveData = {
     ...save,
-    xp: save.xp + Math.max(0, Math.round(xpEarned)),
+    xp: save.xp + safeXp,
     totalGamesPlayed: save.totalGamesPlayed + (countedAsScoredRun ? 1 : 0),
     highScores: {
       ...save.highScores,
@@ -199,6 +439,51 @@ export function recordGameSession(
 
 const VALID_GAME_IDS = new Set<string>(GAMES_CATALOG.map((g) => g.id));
 
+function validateSaved2048(raw: unknown): Saved2048State | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  if (typeof obj.score !== 'number' || !Number.isFinite(obj.score) || obj.score < 0) return null;
+
+  let grid: number[][] | null = null;
+  if (Array.isArray(obj.grid) && obj.grid.length === 4) {
+    const validRows = obj.grid.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 4 &&
+        row.every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0)
+    );
+    if (validRows) {
+      grid = (obj.grid as number[][]).map((row) => row.map((v) => Math.floor(v)));
+    }
+  } else if (Array.isArray(obj.cells) && obj.cells.length === 16) {
+    const validCells = obj.cells.every((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0);
+    if (validCells) {
+      const flat = (obj.cells as number[]).map((v) => Math.floor(v));
+      grid = [flat.slice(0, 4), flat.slice(4, 8), flat.slice(8, 12), flat.slice(12, 16)];
+    }
+  }
+
+  if (!grid) return null;
+  return {
+    score: Math.floor(obj.score),
+    grid,
+  };
+}
+
+function validateOvoSnapshot(raw: unknown): Record<string, string> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const entries = Object.entries(raw as Record<string, unknown>).slice(0, 40);
+  const result: Record<string, string> = {};
+  let count = 0;
+  for (const [k, v] of entries) {
+    if (typeof k === 'string' && k.length > 0 && k.length <= 96 && typeof v === 'string' && v.length <= 2400) {
+      result[k] = v;
+      count += 1;
+    }
+  }
+  return count > 0 ? result : null;
+}
+
 export function validateSaveData(raw: unknown): HubSaveData | null {
   if (!raw || typeof raw !== 'object') return null;
   const obj = raw as Record<string, unknown>;
@@ -216,10 +501,10 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     typeof obj.cloakPresetId === 'string' && CLOAK_PRESETS.some((p) => p.id === obj.cloakPresetId)
       ? obj.cloakPresetId
       : 'none';
-  const panicKey = typeof obj.panicKey === 'string' && obj.panicKey.length > 0 ? obj.panicKey : '`';
+  const panicKey = typeof obj.panicKey === 'string' && obj.panicKey.length > 0 ? obj.panicKey.slice(0, 16) : '`';
 
   const favorites = Array.isArray(obj.favorites)
-    ? (obj.favorites.filter((id): id is GameId => typeof id === 'string' && VALID_GAME_IDS.has(id)))
+    ? obj.favorites.filter((id): id is GameId => typeof id === 'string' && VALID_GAME_IDS.has(id)).slice(0, 20)
     : base.favorites;
 
   const highScores: Partial<Record<GameId, number>> = {};
@@ -229,6 +514,58 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
         highScores[k as GameId] = Math.round(v);
       }
     }
+  }
+
+  const gameLevels: Partial<Record<GameId, GameLevelProgress>> = {};
+  if (obj.gameLevels && typeof obj.gameLevels === 'object') {
+    for (const [k, v] of Object.entries(obj.gameLevels as Record<string, unknown>)) {
+      if (!VALID_GAME_IDS.has(k) || !v || typeof v !== 'object') continue;
+      const entry = v as Record<string, unknown>;
+      const unlockedLevel =
+        typeof entry.unlockedLevel === 'number' && Number.isFinite(entry.unlockedLevel)
+          ? Math.max(1, Math.min(999, Math.floor(entry.unlockedLevel)))
+          : 1;
+      const highestLevel =
+        typeof entry.highestLevel === 'number' && Number.isFinite(entry.highestLevel)
+          ? Math.max(unlockedLevel, Math.min(999, Math.floor(entry.highestLevel)))
+          : unlockedLevel;
+      const currentLevel =
+        typeof entry.currentLevel === 'number' && Number.isFinite(entry.currentLevel)
+          ? Math.max(1, Math.min(999, Math.floor(entry.currentLevel)))
+          : unlockedLevel;
+      const completedLevels = Array.isArray(entry.completedLevels)
+        ? Array.from(
+            new Set(
+              entry.completedLevels
+                .filter((n): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 1 && n <= 999)
+                .map((n) => Math.floor(n))
+            )
+          )
+            .sort((a, b) => a - b)
+            .slice(0, 60)
+        : undefined;
+      const label = typeof entry.label === 'string' && entry.label.trim() ? entry.label.trim().slice(0, 20) : undefined;
+      gameLevels[k as GameId] = {
+        unlockedLevel,
+        currentLevel,
+        highestLevel,
+        ...(completedLevels && completedLevels.length > 0 ? { completedLevels } : {}),
+        ...(label ? { label } : {}),
+      };
+    }
+  }
+
+  // Legacy migration: if Drive Mad had a high score before gameLevels existed, seed unlocked stages!
+  if (!gameLevels['drive-mad'] && (highScores['drive-mad'] ?? 0) >= 100) {
+    const legacyStages = Math.min(10, Math.floor((highScores['drive-mad'] ?? 0) / 100) + 1);
+    const cleared = Array.from({ length: Math.min(10, legacyStages - 1) }, (_, idx) => idx + 1);
+    gameLevels['drive-mad'] = {
+      unlockedLevel: legacyStages,
+      currentLevel: legacyStages,
+      highestLevel: legacyStages,
+      completedLevels: cleared,
+      label: 'Stage',
+    };
   }
 
   const recentPlays = Array.isArray(obj.recentPlays)
@@ -255,18 +592,26 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
       : recentPlays.reduce((acc, r) => acc + r.playCount, 0);
 
   const unlockedAchievements = Array.isArray(obj.unlockedAchievements)
-    ? obj.unlockedAchievements.filter((a): a is string => typeof a === 'string')
+    ? obj.unlockedAchievements.filter((a): a is string => typeof a === 'string').slice(0, 40)
     : [];
 
   const completedBounties = Array.isArray(obj.completedBounties)
-    ? obj.completedBounties.filter((b): b is string => typeof b === 'string')
+    ? obj.completedBounties.filter((b): b is string => typeof b === 'string').slice(0, 40)
     : [];
 
-  const notesText = typeof obj.notesText === 'string' ? obj.notesText.slice(0, 8000) : base.notesText;
+  const notesText = typeof obj.notesText === 'string' ? obj.notesText.slice(0, 4000) : base.notesText;
   const bestReactionMs =
     typeof obj.bestReactionMs === 'number' && Number.isFinite(obj.bestReactionMs) && obj.bestReactionMs > 0
       ? Math.round(obj.bestReactionMs)
       : null;
+
+  const saved2048 = validateSaved2048(obj.saved2048);
+  const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
+  const fpsBoostMode: FpsBoostMode =
+    obj.fpsBoostMode === 'on' || obj.fpsBoostMode === 'off' || obj.fpsBoostMode === 'auto'
+      ? obj.fpsBoostMode
+      : 'auto';
+  const quietLeveling = typeof obj.quietLeveling === 'boolean' ? obj.quietLeveling : false;
 
   return {
     version: DEFAULT_HUB_SAVE_VERSION,
@@ -279,11 +624,16 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     favorites,
     recentPlays,
     highScores,
+    gameLevels,
     totalGamesPlayed,
     unlockedAchievements,
     completedBounties,
     notesText,
     bestReactionMs,
+    saved2048,
+    ovoSaveSnapshot,
+    fpsBoostMode,
+    quietLeveling,
   };
 }
 
@@ -302,11 +652,15 @@ export function persistHubSave(save: HubSaveData): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
   } catch {
-    // Ignore storage quota errors in restricted browsing modes
+    // Ignore storage quota errors in restricted school browsing modes
+  }
+  if (typeof window !== 'undefined') {
+    void saveHubToIndexedDb(save);
   }
 }
 
 export const SITE_ICON_URL = './assets/aistudio/unnamed_6dc64acd.png';
+export const SITE_FAVICON_URL = './favicon.svg';
 
 export function applyTabCloak(presetId: string, stealthActive: boolean): void {
   if (typeof document === 'undefined') return;
@@ -323,8 +677,8 @@ export function applyTabCloak(presetId: string, stealthActive: boolean): void {
   }
 
   if (effectiveId === 'none') {
-    link.type = 'image/png';
-    link.href = SITE_ICON_URL;
+    link.type = 'image/svg+xml';
+    link.href = SITE_FAVICON_URL;
   } else {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${preset.faviconBg}"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#ffffff">${preset.faviconSymbol}</text></svg>`;
     link.type = 'image/svg+xml';

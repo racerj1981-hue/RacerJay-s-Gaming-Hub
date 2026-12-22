@@ -34,19 +34,27 @@ export const MeteorDefenseGame: React.FC<GameComponentProps> = ({
   bestScore,
   onScoreChange,
   onRunEnd,
+  levelProgress,
+  onLevelProgress,
   autostart = false,
   isPausedExternally = false,
 }) => {
+  const initialBestWave = Math.max(1, levelProgress?.highestLevel ?? 1);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [phase, setPhase] = useState<GamePhase>(autostart ? 'playing' : 'title');
+  const [bestWave, setBestWave] = useState(initialBestWave);
+  const [startWave, setStartWave] = useState(1);
   const [hud, setHud] = useState({ score: 0, wave: 1, hp: 5, dashReady: true });
   const [finalStats, setFinalStats] = useState({ score: 0, wave: 1 });
 
   const phaseRef = useRef<GamePhase>(phase);
   const pausedExternallyRef = useRef(isPausedExternally);
   pausedExternallyRef.current = isPausedExternally;
-  const callbacksRef = useRef({ onScoreChange, onRunEnd });
-  callbacksRef.current = { onScoreChange, onRunEnd };
+  const startWaveRef = useRef(1);
+  startWaveRef.current = startWave;
+  const highestWaveRef = useRef(initialBestWave);
+  const callbacksRef = useRef({ onScoreChange, onRunEnd, onLevelProgress });
+  callbacksRef.current = { onScoreChange, onRunEnd, onLevelProgress };
 
   const simRef = useRef({
     px: 480,
@@ -72,10 +80,11 @@ export const MeteorDefenseGame: React.FC<GameComponentProps> = ({
     lastHud: 0,
   });
 
-  const resetRun = (nextPhase: GamePhase) => {
+  const resetRun = (nextPhase: GamePhase, forcedWave?: number) => {
     const canvas = canvasRef.current;
     const w = canvas?.clientWidth || 960;
     const h = canvas?.clientHeight || 540;
+    const chosenWave = Math.max(1, forcedWave ?? startWaveRef.current ?? 1);
     const s = simRef.current;
     s.px = w / 2;
     s.py = h / 2;
@@ -85,7 +94,7 @@ export const MeteorDefenseGame: React.FC<GameComponentProps> = ({
     s.dashTimer = 0;
     s.fireCooldown = 0;
     s.score = 0;
-    s.wave = 1;
+    s.wave = chosenWave;
     s.spawnTimer = 1.4;
     s.enemies = [];
     s.bullets = [];
@@ -94,7 +103,7 @@ export const MeteorDefenseGame: React.FC<GameComponentProps> = ({
 
     phaseRef.current = nextPhase;
     setPhase(nextPhase);
-    setHud({ score: 0, wave: 1, hp: 5, dashReady: true });
+    setHud({ score: 0, wave: chosenWave, hp: 5, dashReady: true });
     callbacksRef.current.onScoreChange(0);
     if (typeof document !== 'undefined') document.body.dataset.state = nextPhase;
   };
@@ -290,8 +299,21 @@ export const MeteorDefenseGame: React.FC<GameComponentProps> = ({
           soundFx.laser();
         }
 
-        // Escalating wave spawn
-        s.wave = 1 + Math.floor(s.score / 250);
+        // Escalating wave spawn (respects chosen Wave checkpoint)
+        const nextWave = startWaveRef.current + Math.floor(s.score / 250);
+        if (nextWave > s.wave) {
+          s.wave = nextWave;
+          if (nextWave > highestWaveRef.current) {
+            highestWaveRef.current = nextWave;
+            setBestWave(nextWave);
+            callbacksRef.current.onLevelProgress?.({
+              unlockedLevel: nextWave,
+              currentLevel: nextWave,
+              highestLevel: nextWave,
+              label: 'Wave',
+            });
+          }
+        }
         s.spawnTimer -= dt;
         if (s.spawnTimer <= 0 && s.enemies.length < 14) {
           spawnEnemy(w, h);
@@ -580,13 +602,39 @@ export const MeteorDefenseGame: React.FC<GameComponentProps> = ({
             <p className="text-sm text-zinc-200 drop-shadow">
               Survive deep-space waves of Swarm Chasers, Plasma Orbiters, and telegraphed Beam Chargers using your twin blasters and Thruster Dash.
             </p>
+            {bestWave > 1 && (
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Saved Wave Checkpoints (Best: Wave {bestWave})
+                </div>
+                <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-2 rounded-2xl bg-[#09080d]/85 border border-white/12">
+                  {Array.from({ length: Math.min(8, bestWave) }, (_, idx) => idx + 1).map((wv) => (
+                    <button
+                      key={wv}
+                      type="button"
+                      onClick={() => {
+                        soundFx.click();
+                        setStartWave(wv);
+                      }}
+                      className={`px-3 h-9 rounded-lg font-mono-num text-xs font-bold transition-all cursor-pointer ${
+                        startWave === wv
+                          ? 'hub-crimson-cta'
+                          : 'bg-white/[0.08] text-zinc-200 hover:bg-white/[0.16]'
+                      }`}
+                    >
+                      W{wv}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <button
               type="button"
               data-start="true"
-              onClick={() => resetRun('playing')}
+              onClick={() => resetRun('playing', startWave)}
               className="px-9 py-3.5 rounded-full hub-crimson-cta font-display font-bold text-base cursor-pointer"
             >
-              Deploy Interceptor
+              {startWave > 1 ? `Deploy Wave ${startWave}` : 'Deploy Interceptor'}
             </button>
           </div>
         </div>

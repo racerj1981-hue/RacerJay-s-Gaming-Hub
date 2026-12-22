@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Server } from 'lucide-react';
+import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Save, Server } from 'lucide-react';
 
 interface GeometryDashGameProps {
   bestScore: number;
@@ -8,15 +8,20 @@ interface GeometryDashGameProps {
   isPausedExternally?: boolean;
   isFullscreen?: boolean;
   isNativeFullscreen?: boolean;
+  soundEnabled?: boolean;
+  fpsBoostActive?: boolean;
   onToggleFullscreen?: () => void;
   onToggleNativeFullscreen?: () => void;
 }
 
-type GdSource = 'direct' | 'proxy';
+type GdSource = 'checking' | 'proxy' | 'direct';
+type GdQuality = 'high' | 'standard' | 'performance';
 
 interface GdIframeWindow extends Window {
   __gdClearAssetCache?: () => Promise<void>;
 }
+
+const GD_PROXY_PING_URL = './games/geometry-dash/ping.json';
 
 const GD_FORWARD_CODES = new Set([
   'KeyA',
@@ -38,22 +43,101 @@ const GD_FORWARD_CODES = new Set([
   'ShiftRight',
 ]);
 
+function detectDefaultQuality(): GdQuality {
+  try {
+    const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
+    // School Chromebooks commonly have 2-4 cores; 720p runs smoothly without audio stutter or OOM
+    return cores <= 4 ? 'standard' : 'high';
+  } catch {
+    return 'standard';
+  }
+}
+
 export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   isPausedExternally = false,
   isFullscreen = false,
   isNativeFullscreen = false,
+  soundEnabled = true,
+  fpsBoostActive = false,
   onToggleFullscreen,
   onToggleNativeFullscreen,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  // Default to Direct CDN (10 parallel streams for fastest loads & GitHub Pages support)
-  // with automatic failover to Hub Proxy (2 MB .webp slices) if blocked on school networks.
-  const [source, setSource] = useState<GdSource>('direct');
+  const initialMutedRef = useRef(!soundEnabled);
+  const soundEnabledRef = useRef(soundEnabled);
+  soundEnabledRef.current = soundEnabled;
+  const manualQualityRef = useRef(false);
+  // School-computer first: probe our same-origin 2 MB .webp Hub Proxy first so school
+  // filters (Linewize/GoGuardian/Securly) never block GitHub CDN. Falls back to Direct on static hosts.
+  const [source, setSource] = useState<GdSource>('checking');
   const [explicitSource, setExplicitSource] = useState(false);
-  const [activeMode, setActiveMode] = useState<GdSource>('direct');
+  const [activeMode, setActiveMode] = useState<'proxy' | 'direct'>('proxy');
+  const [quality, setQuality] = useState<GdQuality>(() =>
+    fpsBoostActive ? 'performance' : detectDefaultQuality()
+  );
   const [isPlaying, setIsPlaying] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [clearingCache, setClearingCache] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const syncIframeMute = useCallback((muted: boolean) => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage({ type: 'hub:set-muted', muted }, '*');
+    } catch {
+      // Ignore cross-frame messaging errors
+    }
+  }, []);
+
+  useEffect(() => {
+    syncIframeMute(!soundEnabled);
+  }, [soundEnabled, syncIframeMute]);
+
+  useEffect(() => {
+    if (fpsBoostActive && !manualQualityRef.current && quality === 'high') {
+      setQuality('performance');
+      setIsPlaying(false);
+      setReloadNonce((n) => n + 1);
+    }
+  }, [fpsBoostActive, quality]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = window.setTimeout(() => controller?.abort(), 2400);
+
+    fetch(GD_PROXY_PING_URL, {
+      method: 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: controller?.signal,
+    })
+      .then((res) => {
+        window.clearTimeout(timer);
+        if (!res.ok) throw new Error('GD proxy unavailable');
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!ct.includes('application/json')) throw new Error('Non-JSON ping');
+        return res.json();
+      })
+      .then((data: { ok?: boolean }) => {
+        if (cancelled) return;
+        const chosen = data?.ok ? 'proxy' : 'direct';
+        setSource(chosen);
+        setActiveMode(chosen);
+      })
+      .catch(() => {
+        window.clearTimeout(timer);
+        if (!cancelled) {
+          setSource('direct');
+          setActiveMode('direct');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      controller?.abort();
+    };
+  }, []);
 
   const focusGameCanvas = useCallback(() => {
     const iframe = iframeRef.current;
@@ -65,6 +149,33 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       // Ignore cross-frame focus errors
     }
   }, []);
+
+  const requestSaveNow = useCallback((showFeedback = false) => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage({ type: 'gd:save-now' }, '*');
+      if (showFeedback) {
+        setSavedNotice(true);
+        window.setTimeout(() => setSavedNotice(false), 2000);
+      }
+    } catch {
+      // Ignore cross-frame messaging errors
+    }
+  }, []);
+
+  // Flush Geometry Dash IDBFS saves when leaving or backgrounding the tab
+  useEffect(() => {
+    const flushOnHide = () => requestSaveNow(false);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushOnHide();
+    };
+    window.addEventListener('pagehide', flushOnHide);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      flushOnHide();
+      window.removeEventListener('pagehide', flushOnHide);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [requestSaveNow]);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -88,6 +199,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
 
   useEffect(() => {
     if (isPausedExternally) {
+      requestSaveNow(false);
       if (document.pointerLockElement) {
         document.exitPointerLock?.();
       }
@@ -96,7 +208,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     if (isPlaying) {
       focusGameCanvas();
     }
-  }, [isPausedExternally, isPlaying, focusGameCanvas]);
+  }, [isPausedExternally, isPlaying, focusGameCanvas, requestSaveNow]);
 
   // Forward A/D/W/S/Space/Arrow keys from the parent Hub window straight into Geometry Dash
   // so controls work immediately even when focus was on the top Hub GUI bar.
@@ -155,12 +267,15 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     };
   }, [isPausedExternally]);
 
-  const jobs = source === 'direct' ? 6 : 3;
+  const effectiveSource = source === 'direct' ? 'direct' : 'proxy';
+  const jobs = effectiveSource === 'direct' ? 6 : 3;
   const explicitParam = explicitSource ? '&explicit=1' : '';
-  // Always launch Geometry Dash immediately in full 1080p HD resolution with full area tint visual effects
-  const iframeSrc = `./games/geometry-dash/index.html?source=${source}${explicitParam}&jobs=${jobs}&quality=high&effects=full&v=we1-13`;
+  const effectsParam = quality === 'performance' || fpsBoostActive ? 'reduced' : 'full';
+  const mutedParam = initialMutedRef.current ? '&muted=1' : '';
+  const iframeSrc = `./games/geometry-dash/index.html?source=${effectiveSource}${explicitParam}&jobs=${jobs}&quality=${quality}&effects=${effectsParam}${mutedParam}&v=we1-15`;
 
-  const switchSource = (next: GdSource) => {
+  const switchSource = (next: 'proxy' | 'direct') => {
+    requestSaveNow(false);
     setSource(next);
     setExplicitSource(true);
     setActiveMode(next);
@@ -168,7 +283,20 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     setReloadNonce((n) => n + 1);
   };
 
+  const cycleQuality = () => {
+    requestSaveNow(false);
+    manualQualityRef.current = true;
+    const order: GdQuality[] = ['high', 'standard', 'performance'];
+    const next = order[(order.indexOf(quality) + 1) % order.length];
+    setQuality(next);
+    setIsPlaying(false);
+    setReloadNonce((n) => n + 1);
+  };
+
+  const qualityLabel = quality === 'high' ? '1080p' : quality === 'standard' ? '720p' : '540p';
+
   const handleClearAssetCache = async () => {
+    requestSaveNow(false);
     setClearingCache(true);
     try {
       const win = iframeRef.current?.contentWindow as GdIframeWindow | null | undefined;
@@ -181,7 +309,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       // Ignore cache deletion errors
     } finally {
       setClearingCache(false);
-      setActiveMode(source);
+      setActiveMode(effectiveSource);
       setIsPlaying(false);
       setReloadNonce((n) => n + 1);
     }
@@ -192,18 +320,31 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
 
   return (
     <div className="w-full h-full bg-[#000000] relative overflow-hidden select-none">
-      <iframe
-        key={`${source}-${reloadNonce}`}
-        ref={iframeRef}
-        src={iframeSrc}
-        title="Geometry Dash Native WASM"
-        loading="eager"
-        onLoad={focusGameCanvas}
-        allow="autoplay; fullscreen; gamepad"
-        className="w-full h-full border-0 block bg-black"
-      />
+      {source === 'checking' ? (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-zinc-300 bg-[#08080b]">
+          <div className="w-8 h-8 rounded-full border-2 border-[#ff5714]/30 border-t-[#ff5714] animate-spin" />
+          <p className="text-sm font-medium tracking-wide text-zinc-400">
+            Connecting to school-safe Geometry Dash server…
+          </p>
+        </div>
+      ) : (
+        <iframe
+          key={`${effectiveSource}-${quality}-${reloadNonce}`}
+          ref={iframeRef}
+          src={iframeSrc}
+          title="Geometry Dash Native WASM"
+          loading="eager"
+          onLoad={() => {
+            focusGameCanvas();
+            syncIframeMute(!soundEnabledRef.current);
+          }}
+          allow="autoplay; fullscreen; gamepad"
+          className="w-full h-full border-0 block bg-black"
+        />
+      )}
 
-      {/* Compact top-right controls (visible during loading; auto-hides while playing so the game is 100% unobstructed) */}
+      {/* Compact top-right controls (completely hidden in fullscreen so nothing floats over the game) */}
+      {!isFullscreen && (
       <div
         role="group"
         aria-label="Geometry Dash controls"
@@ -215,10 +356,27 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           type="button"
           onClick={(e) => {
             e.currentTarget.blur();
+            switchSource('proxy');
+          }}
+          aria-pressed={activeMode === 'proxy'}
+          title="Same-origin 2 MB chunked proxy (best for school networks)"
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+            activeMode === 'proxy'
+              ? 'bg-[#ff5714] text-white'
+              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+          }`}
+        >
+          <Server className="w-3 h-3" />
+          Hub Proxy
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.currentTarget.blur();
             switchSource('direct');
           }}
           aria-pressed={activeMode === 'direct'}
-          title="Fastest — stream directly from GitHub CDN (auto-switches to Hub Proxy if blocked)"
+          title="Direct GitHub CDN (auto-switches to Hub Proxy if blocked)"
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
             activeMode === 'direct'
               ? 'bg-[#ff5714] text-white'
@@ -232,18 +390,25 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           type="button"
           onClick={(e) => {
             e.currentTarget.blur();
-            switchSource('proxy');
+            cycleQuality();
           }}
-          aria-pressed={activeMode === 'proxy'}
-          title="Same-origin 2 MB chunked proxy (best for school filters)"
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            activeMode === 'proxy'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
+          title="Switch render resolution (720p or 540p runs smoother on school Chromebooks)"
+          className="px-2 py-1 rounded-lg text-[11px] font-bold text-zinc-200 hover:text-white bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
         >
-          <Server className="w-3 h-3" />
-          Hub Proxy
+          {qualityLabel}
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.currentTarget.blur();
+            requestSaveNow(true);
+            window.setTimeout(focusGameCanvas, 40);
+          }}
+          title="Save Geometry Dash levels and stars right now"
+          className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 transition-colors cursor-pointer"
+        >
+          <Save className="w-3 h-3" />
+          {savedNotice ? 'Saved!' : 'Save'}
         </button>
         {handleFullscreenClick && (
           <button
@@ -271,7 +436,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer disabled:opacity-50"
         >
           <RefreshCw className={`w-3 h-3 ${clearingCache ? 'animate-spin' : ''}`} />
-          Clear Cache
+          Cache
         </button>
         <a
           href={iframeSrc}
@@ -281,9 +446,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
         >
           <ExternalLink className="w-3 h-3" />
-          New Tab
+          Tab
         </a>
       </div>
+      )}
     </div>
   );
 };

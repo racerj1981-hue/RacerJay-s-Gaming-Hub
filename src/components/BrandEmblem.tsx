@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { GameId } from '../types';
 import { SITE_ICON_URL } from '../utils/storage';
 
-export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
-  size = 52,
-  className = '',
-}) => {
+export const BrandEmblem: React.FC<{
+  size?: number;
+  className?: string;
+  animated?: boolean;
+}> = ({ size = 52, className = '', animated = false }) => {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -26,7 +27,7 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
           y="43"
           textAnchor="middle"
           fill="#FFFFFF"
-          fontFamily="Outfit, sans-serif"
+          fontFamily="Oxanium, sans-serif"
           fontWeight="900"
           fontSize="27"
           letterSpacing="-1.5"
@@ -40,7 +41,7 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
   return (
     <div
       style={{ width: size, height: size }}
-      className={`relative shrink-0 rounded-xl overflow-hidden ring-1 ring-[#ff7a18]/55 shadow-[0_8px_22px_-6px_rgba(255,68,20,0.6),inset_0_1px_0_rgba(255,255,255,0.28)] bg-[#141418] ${className}`}
+      className={`relative shrink-0 rounded-xl overflow-hidden ring-1 ring-white/20 shadow-[0_8px_22px_-6px_rgba(255,58,20,0.52)] bg-[#141418] ${className}`}
     >
       <img
         src={SITE_ICON_URL}
@@ -50,9 +51,15 @@ export const BrandEmblem: React.FC<{ size?: number; className?: string }> = ({
         onError={() => setFailed(true)}
         className="w-full h-full object-cover object-center select-none"
       />
+      {animated && (
+        <span
+          aria-hidden="true"
+          className="hub-icon-glint pointer-events-none absolute inset-y-[-25%] left-0 w-7"
+        />
+      )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/15"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/25"
       />
     </div>
   );
@@ -62,21 +69,19 @@ export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false
   if (compact) {
     return (
       <span className="inline-flex flex-col justify-center leading-none select-none min-w-0">
-        <span className="font-display italic font-black uppercase text-[22px] tracking-[0.01em] leading-[0.88] whitespace-nowrap pr-1">
-          <span className="bg-gradient-to-b from-white via-zinc-100 to-zinc-300 bg-clip-text text-transparent">
-            Racer
-          </span>
-          <span className="bg-gradient-to-r from-[#ff2e1f] via-[#ff6d14] to-[#ffc233] bg-clip-text text-transparent">
-            Jay’s
-          </span>
+        <span className="font-display font-extrabold text-[17px] tracking-[0.02em] leading-none whitespace-nowrap">
+          <span className="hub-brand-chrome-text">RACER</span>
+          <span className="hub-brand-fire-text">JAY’S</span>
         </span>
         <span className="inline-flex items-center gap-1.5 mt-1">
           <span
             aria-hidden="true"
-            className="h-[2px] w-4 -skew-x-12 rounded-full bg-gradient-to-r from-[#ff2229] to-[#ff8a2b] shrink-0"
-          />
-          <span className="font-display font-bold uppercase text-[10.5px] tracking-[0.22em] text-zinc-300 leading-none whitespace-nowrap">
-            Gaming Hub
+            className="relative h-[2px] w-3.5 rounded-full bg-gradient-to-r from-[#ff2e1f] to-[#ff9f1c] overflow-hidden shrink-0"
+          >
+            <span className="hub-track-pulse absolute inset-y-0 left-0 w-2 bg-white/90 blur-[0.5px]" />
+          </span>
+          <span className="font-display font-bold text-[9.5px] tracking-[0.22em] uppercase text-zinc-400 leading-none whitespace-nowrap">
+            GAMING HUB
           </span>
         </span>
       </span>
@@ -84,40 +89,33 @@ export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false
   }
 
   return (
-    <span className="inline-flex items-center gap-3 select-none group whitespace-nowrap shrink-0">
-      <BrandEmblem
-        size={42}
-        className="rounded-xl ring-1 ring-[#ff7a18]/60 shadow-[0_8px_24px_-6px_rgba(255,68,20,0.65)] transition-transform duration-200 group-hover:scale-[1.06] group-hover:ring-[#ffb338]/75"
-      />
-      <span className="inline-flex flex-col justify-center leading-none">
-        <span className="font-display italic font-black uppercase text-[22px] sm:text-[27px] tracking-[0.01em] leading-[0.86] pr-1 drop-shadow-[0_2px_10px_rgba(255,72,20,0.22)]">
-          <span className="bg-gradient-to-b from-white via-white to-zinc-300 bg-clip-text text-transparent">
-            Racer
-          </span>
-          <span className="bg-gradient-to-r from-[#ff2a1f] via-[#ff6a00] to-[#ffc233] bg-clip-text text-transparent">
-            Jay’s
-          </span>
+    <span className="inline-flex items-center gap-3 sm:gap-3.5 select-none group whitespace-nowrap shrink-0">
+      <span className="relative inline-flex items-center justify-center shrink-0">
+        {/* Soft Ambient Molten Backlight Behind Icon */}
+        <span
+          aria-hidden="true"
+          className="hub-icon-glow pointer-events-none absolute -inset-1.5 rounded-[17px] bg-gradient-to-tr from-[#ff2229]/45 via-[#ff6a00]/45 to-[#ffc233]/35 blur-md group-hover:opacity-95 transition-opacity duration-300"
+        />
+        <BrandEmblem
+          size={46}
+          animated
+          className="relative z-10 !w-10 !h-10 sm:!w-[46px] sm:!h-[46px] rounded-[13px] ring-1 ring-[#ff8a2b]/55 shadow-[0_10px_28px_-6px_rgba(255,58,20,0.68)] transition-all duration-300 ease-out group-hover:scale-[1.07] group-hover:-rotate-2 group-hover:ring-[#ffc233]/80"
+        />
+      </span>
+      <span className="relative inline-flex flex-col justify-center leading-none py-0.5">
+        <span className="font-display font-extrabold text-[18px] sm:text-[23px] tracking-[0.03em] leading-none drop-shadow-[0_2px_12px_rgba(255,68,20,0.34)] transition-transform duration-300 ease-out group-hover:translate-x-0.5">
+          <span className="hub-brand-chrome-text">RACER</span>
+          <span className="hub-brand-fire-text">JAY’S</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 mt-1">
-          <svg
-            width="20"
-            height="6"
-            viewBox="0 0 20 6"
-            fill="none"
+        <span className="inline-flex items-center gap-2 mt-1.5">
+          <span
             aria-hidden="true"
-            className="shrink-0"
+            className="relative h-[2.5px] w-5 sm:w-6 rounded-full bg-gradient-to-r from-[#ff2e1f] via-[#ff7518] to-[#ffc233] overflow-hidden shrink-0 transition-all duration-300 group-hover:w-8 shadow-[0_0_8px_rgba(255,106,0,0.6)]"
           >
-            <path d="M2 0H12L10 6H0L2 0Z" fill="url(#rjSlashGrad)" />
-            <path d="M14.5 0H19.5L17.5 6H12.5L14.5 0Z" fill="#ff9f2e" fillOpacity="0.85" />
-            <defs>
-              <linearGradient id="rjSlashGrad" x1="0" y1="3" x2="12" y2="3" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#ff2229" />
-                <stop offset="1" stopColor="#ff7315" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <span className="font-display font-bold uppercase text-[10.5px] sm:text-[11.5px] tracking-[0.26em] text-zinc-300/95 group-hover:text-white transition-colors leading-none">
-            Gaming Hub
+            <span className="hub-track-pulse absolute inset-y-0 left-0 w-2.5 bg-white/95 rounded-full" />
+          </span>
+          <span className="font-display font-bold text-[9.5px] sm:text-[10.5px] tracking-[0.26em] uppercase text-zinc-300/90 group-hover:text-white transition-colors leading-none">
+            GAMING HUB
           </span>
         </span>
       </span>

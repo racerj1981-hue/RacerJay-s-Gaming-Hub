@@ -35,13 +35,31 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
   bestScore,
   onScoreChange,
   onRunEnd,
+  saved2048,
+  onSave2048,
+  onLevelProgress,
   isPausedExternally = false,
 }) => {
-  const [grid, setGrid] = useState<Grid2048>(() => createInitialBoard());
+  const hasValidResume = Boolean(
+    saved2048 &&
+      Array.isArray(saved2048.grid) &&
+      saved2048.grid.length === 4 &&
+      canMoveAny(saved2048.grid)
+  );
+  const [grid, setGrid] = useState<Grid2048>(() =>
+    hasValidResume && saved2048 ? cloneGrid(saved2048.grid) : createInitialBoard()
+  );
   const [prevGrid, setPrevGrid] = useState<Grid2048 | null>(null);
   const [prevScore, setPrevScore] = useState(0);
-  const [score, setScore] = useState(0);
+  const [score, setScore] = useState(() => (hasValidResume && saved2048 ? saved2048.score : 0));
   const [gameOver, setGameOver] = useState(false);
+
+  useEffect(() => {
+    if (hasValidResume && saved2048 && saved2048.score > 0) {
+      onScoreChange(saved2048.score);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -50,12 +68,14 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
   }, [gameOver]);
 
   const restart = () => {
-    setGrid(createInitialBoard());
+    const fresh = createInitialBoard();
+    setGrid(fresh);
     setPrevGrid(null);
     setPrevScore(0);
     setScore(0);
     setGameOver(false);
     onScoreChange(0);
+    onSave2048?.(null);
     soundFx.click();
   };
 
@@ -65,8 +85,9 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
     setScore(prevScore);
     setPrevGrid(null);
     onScoreChange(prevScore);
+    onSave2048?.({ score: prevScore, grid: prevGrid });
     soundFx.click();
-  }, [prevGrid, prevScore, gameOver, onScoreChange]);
+  }, [prevGrid, prevScore, gameOver, onScoreChange, onSave2048]);
 
   const handleMove = useCallback(
     (dir: Direction2048) => {
@@ -79,9 +100,16 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
 
       const withSpawn = spawnRandomTile(result.grid);
       const nextScore = score + result.gained;
+      const maxTileVal = getMaxTile(withSpawn);
       setGrid(withSpawn);
       setScore(nextScore);
       onScoreChange(nextScore);
+      onLevelProgress?.({
+        unlockedLevel: maxTileVal,
+        currentLevel: maxTileVal,
+        highestLevel: maxTileVal,
+        label: 'Tile',
+      });
 
       if (result.gained > 0) soundFx.score();
       else soundFx.click();
@@ -89,10 +117,13 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
       if (!canMoveAny(withSpawn)) {
         setGameOver(true);
         soundFx.gameOver();
-        onRunEnd(nextScore, getMaxTile(withSpawn) >= 2048);
+        onSave2048?.(null);
+        onRunEnd(nextScore, maxTileVal >= 2048);
+      } else {
+        onSave2048?.({ score: nextScore, grid: withSpawn });
       }
     },
-    [grid, score, gameOver, onScoreChange, onRunEnd]
+    [grid, score, gameOver, onScoreChange, onRunEnd, onSave2048, onLevelProgress]
   );
 
   useEffect(() => {

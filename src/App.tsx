@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpDown,
   Calculator,
   ChevronDown,
+  Cloud,
   Command,
   EyeOff,
   Gamepad2,
@@ -21,7 +22,18 @@ import {
   X,
 } from 'lucide-react';
 import { ACHIEVEMENTS, GAMES_CATALOG } from './data/catalog';
-import { GameCategory, GameId, GameMeta, HubSaveData, HubTheme, NavSection, ToolId } from './types';
+import {
+  FpsBoostMode,
+  GameCategory,
+  GameId,
+  GameLevelProgress,
+  GameMeta,
+  HubSaveData,
+  HubTheme,
+  NavSection,
+  Saved2048State,
+  ToolId,
+} from './types';
 import {
   applyTabCloak,
   awardLiveXp,
@@ -29,12 +41,28 @@ import {
   createDefaultSave,
   evaluateNewAchievements,
   filterGames,
+  formatGameLevelBadge,
   getAchievementXpReward,
   loadHubSave,
+  mergeHubSaves,
   persistHubSave,
+  recordGameLevelProgress,
   recordGameSession,
   validateSaveData,
 } from './utils/storage';
+import { decodeSaveCode, loadHubFromIndexedDb } from './utils/saveCode';
+import {
+  auth,
+  onAuthStateChanged,
+  signInWithGoogleCloud,
+  signOutCloud,
+  type User as FirebaseUser,
+} from './firebase';
+import {
+  computeCloudSaveFingerprint,
+  loadCloudHubSave,
+  writeCloudHubSave,
+} from './utils/cloudSave';
 import { computeReactionSkillXp, evaluateNewBounties } from './utils/progression';
 import {
   detectRankUpEvent,
@@ -43,6 +71,7 @@ import {
   LevelUpEvent,
 } from './utils/rankCelebration';
 import { soundFx } from './utils/sound';
+import { applyFpsBoostEnvironment, FpsLagTracker } from './utils/fpsMonitor';
 import { BrandEmblem, BrandWordmark } from './components/BrandEmblem';
 import { ConsoleSpotlight } from './components/ConsoleSpotlight';
 import { GamePosterCard } from './components/GamePosterCard';
@@ -54,8 +83,8 @@ import { StudyCalculator } from './components/StudyCalculator';
 import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
 import { CommandPalette } from './components/CommandPalette';
-import { LevelUpModal } from './components/LevelUpModal';
-import { ProfileView, SettingsView } from './components/ProfileAndSettings';
+import { RankBadge } from './components/RankBadge';
+import { CloudSyncState, ProfileView, SettingsView } from './components/ProfileAndSettings';
 import { GameSortMode, sortGames } from './utils/hubCatalog';
 import consoleBackdropUrl from './assets/images/console_arcade_backdrop_1797474630443.jpg';
 
@@ -75,27 +104,86 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [levelUpEvent, setLevelUpEvent] = useState<LevelUpEvent | null>(null);
+  const [recentRankUp, setRecentRankUp] = useState<LevelUpEvent | null>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
+  const [cloudUser, setCloudUser] = useState<FirebaseUser | null>(null);
+  const [cloudSyncing, setCloudSyncing] = useState(false);
+  const [cloudLastSyncedAt, setCloudLastSyncedAt] = useState<number | null>(null);
+  const [cloudError, setCloudError] = useState<string | null>(null);
+  const [fatalCloudError, setFatalCloudError] = useState<Error | null>(null);
+  const [lagHandlerTriggered, setLagHandlerTriggered] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
+  const topNavRef = useRef<HTMLElement | null>(null);
+  const topNavBtnRefs = useRef<Partial<Record<NavSection, HTMLButtonElement | null>>>({});
+  const [navGlider, setNavGlider] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
   const stealthActiveRef = useRef(stealthActive);
   stealthActiveRef.current = stealthActive;
   const lastCelebratedLevelRef = useRef(computeLevelFromXp(save.xp).level);
+  const lastRandomGameIdRef = useRef<GameId | null>(null);
+  const saveRef = useRef(save);
+  saveRef.current = save;
+  const cloudCreatedAtRef = useRef<unknown | null>(null);
+  const lastSyncedFingerprintRef = useRef<string | null>(null);
+  const cloudHydratedRef = useRef(false);
+
+  if (fatalCloudError) {
+    throw fatalCloudError;
+  }
+
+  const updateSave = useCallback((updater: HubSaveData | ((prev: HubSaveData) => HubSaveData)) => {
+    setSave((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      if (next !== prev) {
+        persistHubSave(next);
+      }
+      return next;
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    const updateNavGlider = () => {
+      const container = topNavRef.current;
+      const activeBtn = topNavBtnRefs.current[activeNav];
+      if (!container || !activeBtn) {
+        setNavGlider((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+        return;
+      }
+      const cRect = container.getBoundingClientRect();
+      const bRect = activeBtn.getBoundingClientRect();
+      if (bRect.width <= 0) return;
+      setNavGlider({
+        left: bRect.left - cRect.left,
+        width: bRect.width,
+        ready: true,
+      });
+    };
+
+    updateNavGlider();
+    const container = topNavRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(updateNavGlider);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [activeNav, save.theme]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
   }, []);
 
   const triggerRankUpIfReached = useCallback((prevXp: number, nextXp: number, source: string) => {
-    if (stealthActiveRef.current) return;
+    if (stealthActiveRef.current || saveRef.current.quietLeveling) return;
     const event = detectRankUpEvent(prevXp, nextXp, source);
     if (!event) return;
     if (event.newLevel <= lastCelebratedLevelRef.current) return;
     lastCelebratedLevelRef.current = event.newLevel;
 
     soundFx.levelUp(event.promotedRankTier);
-    setLevelUpEvent((existing) => {
+    setRecentRankUp((existing) => {
       if (!existing) return event;
       const mergedPrevLevel = Math.min(existing.prevLevel, event.prevLevel);
       const mergedPrevTier = getRankTier(mergedPrevLevel);
@@ -111,34 +199,45 @@ export default function App() {
 
   const handlePreviewRankCelebration = useCallback(() => {
     const info = computeLevelFromXp(save.xp);
-    const tier = getRankTier(info.level);
-    const prevLevel = Math.max(1, info.level - 1);
-    const prevTier = getRankTier(prevLevel);
+    const isFreshStarter = info.level <= 1;
+    const previewNewLevel = isFreshStarter ? 2 : info.level;
+    const previewPrevLevel = Math.max(1, previewNewLevel - 1);
+    const prevTier = getRankTier(previewPrevLevel);
+    const tier = getRankTier(previewNewLevel);
+    const previewXpInfo = isFreshStarter ? computeLevelFromXp(125) : info;
     const previewEvent: LevelUpEvent = {
-      prevLevel,
-      newLevel: info.level,
-      levelsGained: Math.max(1, info.level - prevLevel),
+      prevLevel: previewPrevLevel,
+      newLevel: previewNewLevel,
+      levelsGained: Math.max(1, previewNewLevel - previewPrevLevel),
       prevRankTitle: prevTier.title,
       newRankTitle: tier.title,
-      promotedRankTier: info.level > 1 && tier.minLevel === info.level,
+      promotedRankTier: isFreshStarter || tier.title !== prevTier.title,
       rankTier: tier,
-      nextTier: getNextRankTier(info.level),
-      totalXp: save.xp,
-      currentLevelXp: info.currentLevelXp,
-      nextLevelXp: info.nextLevelXp,
-      progressPercent: info.progressPercent,
-      source: 'Racer Profile Rank Showcase',
+      nextTier: getNextRankTier(previewNewLevel),
+      totalXp: isFreshStarter ? Math.max(125, save.xp) : save.xp,
+      currentLevelXp: previewXpInfo.currentLevelXp,
+      nextLevelXp: previewXpInfo.nextLevelXp,
+      progressPercent: previewXpInfo.progressPercent,
+      source: isFreshStarter ? 'Rank Promotion Preview' : 'Racer Profile Rank Showcase',
       timestamp: Date.now(),
     };
     soundFx.levelUp(previewEvent.promotedRankTier);
-    setLevelUpEvent(previewEvent);
+    setRecentRankUp(previewEvent);
   }, [save.xp]);
 
   useEffect(() => {
-    if (stealthActive && levelUpEvent) {
-      setLevelUpEvent(null);
+    if (!recentRankUp) return;
+    if (stealthActive) {
+      setRecentRankUp(null);
+      return;
     }
-  }, [stealthActive, levelUpEvent]);
+    const timer = window.setTimeout(() => setRecentRankUp(null), 4600);
+    return () => window.clearTimeout(timer);
+  }, [stealthActive, recentRankUp]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [activeNav]);
 
   useEffect(() => {
     if (!toast) return;
@@ -153,6 +252,177 @@ export default function App() {
     document.documentElement.dataset.hubTheme = save.theme;
     applyTabCloak(save.cloakPresetId, stealthActive);
   }, [save, stealthActive]);
+
+  const fpsBoostActive =
+    save.fpsBoostMode === 'on' || (save.fpsBoostMode === 'auto' && lagHandlerTriggered);
+
+  // Apply GPU-relief FPS Boost CSS & background animation pause whenever a game is open
+  useEffect(() => {
+    applyFpsBoostEnvironment(fpsBoostActive, Boolean(activeGame));
+  }, [fpsBoostActive, activeGame]);
+
+  // Automatic Lag Handler: monitors rolling frame pacing when mode is 'auto'
+  useEffect(() => {
+    if (save.fpsBoostMode !== 'auto') {
+      setLagHandlerTriggered(false);
+      return;
+    }
+
+    const tracker = new FpsLagTracker('auto');
+    let rafId = 0;
+    let lastTime = 0;
+
+    const tick = (now: number) => {
+      if (document.visibilityState === 'visible') {
+        if (lastTime > 0) {
+          const dt = now - lastTime;
+          const result = tracker.recordFrame(dt);
+          if (result.justTriggeredAuto) {
+            setLagHandlerTriggered(true);
+            showToast('Lag Handler engaged FPS Boost for smoother gameplay');
+          } else {
+            setLagHandlerTriggered((prev) =>
+              prev !== result.snapshot.autoTriggered ? result.snapshot.autoTriggered : prev
+            );
+          }
+        }
+        lastTime = now;
+      } else {
+        lastTime = 0;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [save.fpsBoostMode, showToast]);
+
+  // Recover from IndexedDB backup if localStorage was wiped by school browser policy
+  useEffect(() => {
+    let cancelled = false;
+    void loadHubFromIndexedDb().then((idbSave) => {
+      if (cancelled || !idbSave) return;
+      const current = saveRef.current;
+      const merged = mergeHubSaves(current, idbSave);
+      if (computeCloudSaveFingerprint(merged) !== computeCloudSaveFingerprint(current)) {
+        lastCelebratedLevelRef.current = Math.max(
+          lastCelebratedLevelRef.current,
+          computeLevelFromXp(merged.xp).level
+        );
+        updateSave(merged);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [updateSave]);
+
+  // Flush latest save immediately on Chromebook lid-close, tab switch, or reload
+  useEffect(() => {
+    const flushNow = () => {
+      persistHubSave(saveRef.current);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushNow();
+    };
+    window.addEventListener('pagehide', flushNow);
+    window.addEventListener('beforeunload', flushNow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flushNow);
+      window.removeEventListener('beforeunload', flushNow);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  // Firebase Auth listener + initial Cloud Save hydration & merge
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      setCloudUser(user);
+      setCloudError(null);
+      cloudHydratedRef.current = false;
+      cloudCreatedAtRef.current = null;
+      lastSyncedFingerprintRef.current = null;
+
+      if (!user) {
+        setCloudSyncing(false);
+        return;
+      }
+
+      setCloudSyncing(true);
+      try {
+        const remote = await loadCloudHubSave(user.uid);
+        cloudCreatedAtRef.current = remote.createdAt;
+        const localNow = saveRef.current;
+        const merged = remote.save ? mergeHubSaves(localNow, remote.save) : localNow;
+        lastCelebratedLevelRef.current = Math.max(
+          lastCelebratedLevelRef.current,
+          computeLevelFromXp(merged.xp).level
+        );
+        updateSave(merged);
+
+        const remoteFp = remote.save ? computeCloudSaveFingerprint(remote.save) : null;
+        const mergedFp = computeCloudSaveFingerprint(merged);
+        if (!remote.exists || remoteFp !== mergedFp) {
+          cloudCreatedAtRef.current = await writeCloudHubSave(
+            user.uid,
+            merged,
+            cloudCreatedAtRef.current
+          );
+        }
+        lastSyncedFingerprintRef.current = mergedFp;
+        setCloudLastSyncedAt(Date.now());
+        cloudHydratedRef.current = true;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes('operationType') && msg.toLowerCase().includes('permission')) {
+          setFatalCloudError(err instanceof Error ? err : new Error(msg));
+        } else {
+          setCloudError('Cloud sync paused — local browser saves still work.');
+        }
+      } finally {
+        setCloudSyncing(false);
+      }
+    });
+    return () => unsubscribe();
+  }, [updateSave]);
+
+  // Debounced Firestore Cloud Save sync (never writes unchanged saves or high-frequency ticks)
+  useEffect(() => {
+    if (!cloudUser || !cloudHydratedRef.current) return;
+    const fp = computeCloudSaveFingerprint(save);
+    if (fp === lastSyncedFingerprintRef.current) return;
+
+    const timer = window.setTimeout(async () => {
+      if (!cloudUser || !cloudHydratedRef.current) return;
+      const latest = saveRef.current;
+      const latestFp = computeCloudSaveFingerprint(latest);
+      if (latestFp === lastSyncedFingerprintRef.current) return;
+
+      setCloudSyncing(true);
+      try {
+        cloudCreatedAtRef.current = await writeCloudHubSave(
+          cloudUser.uid,
+          latest,
+          cloudCreatedAtRef.current
+        );
+        lastSyncedFingerprintRef.current = latestFp;
+        setCloudLastSyncedAt(Date.now());
+        setCloudError(null);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes('operationType') && msg.toLowerCase().includes('permission')) {
+          setFatalCloudError(err instanceof Error ? err : new Error(msg));
+        } else {
+          setCloudError('Offline — progress saved locally until connection returns.');
+        }
+      } finally {
+        setCloudSyncing(false);
+      }
+    }, 1800);
+
+    return () => window.clearTimeout(timer);
+  }, [save, cloudUser]);
 
   // Support ?autostart=1 to jump directly into Nitro Drift GT playing state
   useEffect(() => {
@@ -169,11 +439,13 @@ export default function App() {
       if (e.key === 'Escape') {
         if (paletteOpen) {
           e.preventDefault();
+          soundFx.uiClose();
           setPaletteOpen(false);
           return;
         }
         if (mobileMenuOpen) {
           e.preventDefault();
+          soundFx.uiClose();
           setMobileMenuOpen(false);
           return;
         }
@@ -182,7 +454,12 @@ export default function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         if (stealthActiveRef.current) return;
         e.preventDefault();
-        setPaletteOpen((prev) => !prev);
+        setPaletteOpen((prev) => {
+          const next = !prev;
+          if (next) soundFx.uiOpen();
+          else soundFx.uiClose();
+          return next;
+        });
         return;
       }
 
@@ -194,7 +471,13 @@ export default function App() {
       if (e.key === save.panicKey) {
         e.preventDefault();
         setPaletteOpen(false);
-        setStealthActive((prev) => !prev);
+        setMobileMenuOpen(false);
+        setStealthActive((prev) => {
+          const next = !prev;
+          if (next) soundFx.uiStealth();
+          else soundFx.uiOpen();
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -202,6 +485,7 @@ export default function App() {
   }, [save.panicKey, paletteOpen, mobileMenuOpen]);
 
   const levelInfo = useMemo(() => computeLevelFromXp(save.xp), [save.xp]);
+  const rankTier = useMemo(() => getRankTier(levelInfo.level), [levelInfo.level]);
   const dailyPickGame = useMemo(
     () => GAMES_CATALOG.find((g) => g.dailyPick) ?? GAMES_CATALOG[2],
     []
@@ -223,20 +507,114 @@ export default function App() {
     [searchQuery, category, activeNav, save.favorites, sortMode, save.recentPlays, save.highScores]
   );
 
+  const openPalette = useCallback(() => {
+    soundFx.uiOpen();
+    setPaletteOpen(true);
+  }, []);
+
+  const openMobileMenu = useCallback(() => {
+    soundFx.uiOpen();
+    setMobileMenuOpen(true);
+  }, []);
+
+  const closeMobileMenu = useCallback(() => {
+    soundFx.uiClose();
+    setMobileMenuOpen(false);
+  }, []);
+
+  const activateStealth = useCallback(() => {
+    soundFx.uiStealth();
+    setPaletteOpen(false);
+    setMobileMenuOpen(false);
+    setStealthActive(true);
+  }, []);
+
+  const exitStealth = useCallback(() => {
+    setStealthActive(false);
+    soundFx.uiOpen();
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    const nextEnabled = !saveRef.current.soundEnabled;
+    if (nextEnabled) {
+      soundFx.enabled = true;
+      soundFx.uiToggle(true);
+    } else {
+      // Immediately silence master gain & Web Audio context without any trailing tone
+      soundFx.enabled = false;
+    }
+    updateSave((prev) => ({ ...prev, soundEnabled: nextEnabled }));
+  }, [updateSave]);
+
+  const handleChangeFpsBoostMode = useCallback(
+    (mode: FpsBoostMode) => {
+      soundFx.uiToggle(mode !== 'off');
+      if (mode !== 'auto') {
+        setLagHandlerTriggered(false);
+      }
+      updateSave((prev) => ({ ...prev, fpsBoostMode: mode }));
+      showToast(
+        mode === 'on'
+          ? 'FPS Booster locked On'
+          : mode === 'auto'
+          ? 'Auto Lag Handler active'
+          : 'FPS Booster turned Off'
+      );
+    },
+    [showToast, updateSave]
+  );
+
+  const handleToggleFpsBoostQuick = useCallback(() => {
+    const currentlyActive =
+      saveRef.current.fpsBoostMode === 'on' ||
+      (saveRef.current.fpsBoostMode === 'auto' && lagHandlerTriggered);
+    if (currentlyActive) {
+      const nextMode: FpsBoostMode = saveRef.current.fpsBoostMode === 'on' ? 'auto' : 'off';
+      setLagHandlerTriggered(false);
+      soundFx.uiToggle(false);
+      updateSave((prev) => ({ ...prev, fpsBoostMode: nextMode }));
+      showToast(nextMode === 'auto' ? 'FPS Booster set to Auto Lag Handler' : 'FPS Booster Off');
+    } else {
+      soundFx.uiToggle(true);
+      updateSave((prev) => ({ ...prev, fpsBoostMode: 'on' }));
+      showToast('FPS Booster On — smoother performance');
+    }
+  }, [lagHandlerTriggered, showToast, updateSave]);
+
+  const handleToggleQuietLeveling = useCallback(() => {
+    const nextQuiet = !saveRef.current.quietLeveling;
+    soundFx.uiToggle(nextQuiet);
+    if (nextQuiet) {
+      setRecentRankUp(null);
+    }
+    updateSave((prev) => ({ ...prev, quietLeveling: nextQuiet }));
+    showToast(
+      nextQuiet
+        ? 'Quiet Leveling On — XP bars & alerts hidden'
+        : 'Quiet Leveling Off — level progress visible'
+    );
+  }, [showToast, updateSave]);
+
   const launchGame = useCallback((game: GameMeta, autostart = false) => {
-    soundFx.click();
+    soundFx.uiLaunch();
     setAutoStartGame(autostart);
     setActiveGame(game);
     setMobileMenuOpen(false);
   }, []);
 
   const launchRandomGame = useCallback(() => {
-    const pick = GAMES_CATALOG[Math.floor(Math.random() * GAMES_CATALOG.length)];
+    const pool =
+      GAMES_CATALOG.length > 1 && lastRandomGameIdRef.current
+        ? GAMES_CATALOG.filter((g) => g.id !== lastRandomGameIdRef.current)
+        : GAMES_CATALOG;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    lastRandomGameIdRef.current = pick.id;
     launchGame(pick, false);
   }, [launchGame]);
 
   const toggleFavorite = useCallback((gameId: GameId) => {
-    soundFx.click();
+    const willAdd = !saveRef.current.favorites.includes(gameId);
+    soundFx.uiFavorite(willAdd);
     setSave((prev) => {
       const exists = prev.favorites.includes(gameId);
       const nextFavs = exists
@@ -248,22 +626,21 @@ export default function App() {
 
   const handleEarnLiveXp = useCallback(
     (amount: number, reason: string) => {
-      setSave((prev) => {
-        const { updated, leveledUp, newLevel } = awardLiveXp(prev, amount);
+      updateSave((prev) => {
+        const { updated, leveledUp } = awardLiveXp(prev, amount);
         if (leveledUp) {
           triggerRankUpIfReached(prev.xp, updated.xp, reason);
-          showToast(`Level Up! Reached Level ${newLevel} (${reason})`);
         }
         return updated;
       });
     },
-    [showToast, triggerRankUpIfReached]
+    [triggerRankUpIfReached, updateSave]
   );
 
   const handleCheckLiveBounties = useCallback(
     (gameId: GameId, liveScore: number) => {
       if (liveScore <= 0) return;
-      setSave((prev) => {
+      updateSave((prev) => {
         const completed = evaluateNewBounties(prev, { gameId, score: liveScore });
         if (completed.length === 0) return prev;
 
@@ -273,19 +650,21 @@ export default function App() {
         const nextBest = Math.max(prevBest, Math.round(liveScore));
         const rankUp = detectRankUpEvent(prev.xp, nextXp, completed[0].title);
 
-        if (rankUp) {
-          triggerRankUpIfReached(
-            prev.xp,
-            nextXp,
-            completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`
-          );
-        } else {
-          soundFx.achievement();
-        }
-        if (completed.length === 1) {
-          showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
-        } else {
-          showToast(`${completed.length} Skill Bounties Complete (+${bountyXp} XP)`);
+        if (!prev.quietLeveling) {
+          if (rankUp) {
+            triggerRankUpIfReached(
+              prev.xp,
+              nextXp,
+              completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`
+            );
+          } else {
+            soundFx.achievement();
+          }
+          if (completed.length === 1) {
+            showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
+          } else {
+            showToast(`${completed.length} Skill Bounties Complete (+${bountyXp} XP)`);
+          }
         }
 
         return {
@@ -299,12 +678,12 @@ export default function App() {
         };
       });
     },
-    [showToast, triggerRankUpIfReached]
+    [showToast, triggerRankUpIfReached, updateSave]
   );
 
   const handleSessionComplete = useCallback(
     (gameId: GameId, finalScore: number, xpEarned: number) => {
-      setSave((prev) => {
+      updateSave((prev) => {
         const { updated, newlyUnlocked, newlyCompletedBounties } = recordGameSession(
           prev,
           gameId,
@@ -313,38 +692,170 @@ export default function App() {
         );
         const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Arcade Run';
         const rankUp = detectRankUpEvent(prev.xp, updated.xp, gameTitle);
-        if (rankUp) {
-          triggerRankUpIfReached(prev.xp, updated.xp, `${gameTitle} Session`);
-        }
+        if (!prev.quietLeveling) {
+          if (rankUp) {
+            triggerRankUpIfReached(prev.xp, updated.xp, `${gameTitle} Session`);
+          }
 
-        if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
-          if (!rankUp) soundFx.achievement();
-          showToast(
-            `Unlocked ${newlyUnlocked.length} achievement${newlyUnlocked.length > 1 ? 's' : ''} & ${newlyCompletedBounties.length} bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
-          );
-        } else if (newlyCompletedBounties.length > 0) {
-          if (!rankUp) soundFx.achievement();
-          showToast(
-            `Completed ${newlyCompletedBounties.length} Skill Bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
-          );
-        } else if (newlyUnlocked.length > 0) {
-          if (!rankUp) soundFx.achievement();
-          showToast(`Unlocked ${newlyUnlocked.length} new achievement${newlyUnlocked.length > 1 ? 's' : ''}!`);
-        } else if (xpEarned > 0) {
-          showToast(`+${xpEarned} XP saved to ${prev.username}`);
+          if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
+            if (!rankUp) soundFx.achievement();
+            showToast(
+              `Unlocked ${newlyUnlocked.length} achievement${newlyUnlocked.length > 1 ? 's' : ''} & ${newlyCompletedBounties.length} bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
+            );
+          } else if (newlyCompletedBounties.length > 0) {
+            if (!rankUp) soundFx.achievement();
+            showToast(
+              `Completed ${newlyCompletedBounties.length} Skill Bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
+            );
+          } else if (newlyUnlocked.length > 0) {
+            if (!rankUp) soundFx.achievement();
+            showToast(`Unlocked ${newlyUnlocked.length} new achievement${newlyUnlocked.length > 1 ? 's' : ''}!`);
+          } else if (xpEarned > 0) {
+            showToast(`+${xpEarned} XP saved to ${prev.username}`);
+          }
         }
         return updated;
       });
     },
-    [showToast, triggerRankUpIfReached]
+    [showToast, triggerRankUpIfReached, updateSave]
+  );
+
+  const handleLevelProgress = useCallback(
+    (gameId: GameId, patch: Partial<GameLevelProgress> & { completedLevel?: number }) => {
+      updateSave((prev) => recordGameLevelProgress(prev, gameId, patch));
+    },
+    [updateSave]
+  );
+
+  const handleSave2048 = useCallback(
+    (state: Saved2048State | null) => {
+      updateSave((prev) => ({
+        ...prev,
+        saved2048: state,
+      }));
+    },
+    [updateSave]
+  );
+
+  const handleSaveOvoSnapshot = useCallback(
+    (snapshot: Record<string, string>) => {
+      updateSave((prev) => ({
+        ...prev,
+        ovoSaveSnapshot: {
+          ...(prev.ovoSaveSnapshot ?? {}),
+          ...snapshot,
+        },
+      }));
+    },
+    [updateSave]
+  );
+
+  const handleCloudSignIn = useCallback(async () => {
+    soundFx.uiClick();
+    setCloudError(null);
+    setCloudSyncing(true);
+    try {
+      await signInWithGoogleCloud();
+      showToast('Cloud Save connected');
+    } catch (err) {
+      const code = (err as { code?: string })?.code ?? '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        setCloudError(null);
+      } else if (code === 'auth/popup-blocked') {
+        setCloudError('Allow the Google sign-in popup, or use a Portable Save Code below.');
+      } else {
+        setCloudError('Could not connect Google Cloud Save on this network. Local & Save Code still work.');
+      }
+      setCloudSyncing(false);
+    }
+  }, [showToast]);
+
+  const handleCloudSignOut = useCallback(async () => {
+    soundFx.uiClose();
+    try {
+      await signOutCloud();
+      setCloudLastSyncedAt(null);
+      setCloudError(null);
+      showToast('Signed out of Cloud Save (local save kept)');
+    } catch {
+      setCloudError('Could not sign out right now.');
+    }
+  }, [showToast]);
+
+  const handleCloudSyncNow = useCallback(async () => {
+    if (!cloudUser) return;
+    soundFx.uiClick();
+    setCloudSyncing(true);
+    setCloudError(null);
+    try {
+      const remote = await loadCloudHubSave(cloudUser.uid);
+      if (remote.createdAt) {
+        cloudCreatedAtRef.current = remote.createdAt;
+      }
+      const merged = remote.save ? mergeHubSaves(saveRef.current, remote.save) : saveRef.current;
+      updateSave(merged);
+      cloudCreatedAtRef.current = await writeCloudHubSave(
+        cloudUser.uid,
+        merged,
+        cloudCreatedAtRef.current
+      );
+      lastSyncedFingerprintRef.current = computeCloudSaveFingerprint(merged);
+      setCloudLastSyncedAt(Date.now());
+      soundFx.uiCopy();
+      showToast('Cloud levels synced');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('operationType') && msg.toLowerCase().includes('permission')) {
+        setFatalCloudError(err instanceof Error ? err : new Error(msg));
+      } else {
+        setCloudError('Sync failed — progress is still safely saved on this device.');
+      }
+    } finally {
+      setCloudSyncing(false);
+    }
+  }, [cloudUser, showToast, updateSave]);
+
+  const handleApplySaveCode = useCallback(
+    (code: string): { ok: boolean; message: string } => {
+      const decoded = decodeSaveCode(code);
+      if (!decoded) {
+        soundFx.uiReset();
+        return { ok: false, message: 'Invalid Save Code. Codes start with RJ1-...' };
+      }
+      const merged = mergeHubSaves(decoded, saveRef.current);
+      lastCelebratedLevelRef.current = computeLevelFromXp(merged.xp).level;
+      updateSave(merged);
+      soundFx.uiCopy();
+      const lvl = computeLevelFromXp(merged.xp).level;
+      showToast(`Restored ${merged.username} · Level ${lvl}`);
+      return {
+        ok: true,
+        message: `Restored & merged ${merged.username} (Level ${lvl}, ${merged.xp.toLocaleString()} XP).`,
+      };
+    },
+    [showToast, updateSave]
+  );
+
+  const cloudSyncState: CloudSyncState = useMemo(
+    () => ({
+      signedIn: Boolean(cloudUser),
+      displayName: cloudUser?.displayName ?? null,
+      email: cloudUser?.email ?? null,
+      syncing: cloudSyncing,
+      lastSyncedAt: cloudLastSyncedAt,
+      error: cloudError,
+    }),
+    [cloudUser, cloudSyncing, cloudLastSyncedAt, cloudError]
   );
 
   const handleThemeChange = (theme: HubTheme) => {
-    soundFx.nav();
-    setSave((prev) => ({ ...prev, theme }));
+    if (saveRef.current.theme === theme) return;
+    soundFx.uiNav();
+    updateSave((prev) => ({ ...prev, theme }));
   };
 
   const handleExportSave = () => {
+    soundFx.uiCopy();
     const blob = new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -362,14 +873,17 @@ export default function App() {
         const parsed = JSON.parse(String(reader.result));
         const valid = validateSaveData(parsed);
         if (!valid) {
+          soundFx.uiReset();
           setImportFeedback('Invalid save file format.');
           return;
         }
         lastCelebratedLevelRef.current = computeLevelFromXp(valid.xp).level;
-        setSave(valid);
+        updateSave(valid);
+        soundFx.uiCopy();
         setImportFeedback(`Restored save for ${valid.username} (XP: ${valid.xp}).`);
         showToast('Save imported successfully');
       } catch {
+        soundFx.uiReset();
         setImportFeedback('Could not read JSON save file.');
       }
     };
@@ -393,22 +907,24 @@ export default function App() {
       const totalXp = xpGained + achXp + bountyXp;
       const nextXp = candidate.xp + achXp + bountyXp;
       const rankUp = detectRankUpEvent(prev.xp, nextXp, 'F1 Reflex Tester');
-      if (rankUp) {
-        triggerRankUpIfReached(prev.xp, nextXp, `F1 Reflex (${ms}ms)`);
-      }
+      if (!prev.quietLeveling) {
+        if (rankUp) {
+          triggerRankUpIfReached(prev.xp, nextXp, `F1 Reflex (${ms}ms)`);
+        }
 
-      if (newBounties.length > 0 || newlyUnlocked.length > 0) {
-        if (!rankUp) soundFx.achievement();
-        showToast(`F1 Reflex ${ms}ms · +${totalXp} XP unlocked!`);
-      } else if (xpGained > 0) {
-        if (!rankUp) soundFx.xpTick();
-        showToast(
-          isNewBest
-            ? `New Best Reflex (${ms}ms) · +${xpGained} XP`
-            : `Fast Reflex (${ms}ms) · +${xpGained} XP`
-        );
-      } else {
-        showToast(`${ms}ms — beat 350ms to earn Reflex XP`);
+        if (newBounties.length > 0 || newlyUnlocked.length > 0) {
+          if (!rankUp) soundFx.achievement();
+          showToast(`F1 Reflex ${ms}ms · +${totalXp} XP unlocked!`);
+        } else if (xpGained > 0) {
+          if (!rankUp) soundFx.xpTick();
+          showToast(
+            isNewBest
+              ? `New Best Reflex (${ms}ms) · +${xpGained} XP`
+              : `Fast Reflex (${ms}ms) · +${xpGained} XP`
+          );
+        } else {
+          showToast(`${ms}ms — beat 350ms to earn Reflex XP`);
+        }
       }
 
       return {
@@ -421,7 +937,7 @@ export default function App() {
   };
 
   const openTool = useCallback((tool: ToolId) => {
-    soundFx.click();
+    soundFx.uiNav();
     setSelectedTool(tool);
     setActiveNav('tools');
   }, []);
@@ -483,6 +999,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => {
+                  soundFx.uiNav();
                   setSearchQuery('');
                   setCategory('All');
                   setActiveNav('games');
@@ -494,15 +1011,22 @@ export default function App() {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-              {filteredGames.map((game) => (
-                <GamePosterCard
-                  key={game.id}
-                  game={game}
-                  isFavorite={save.favorites.includes(game.id)}
-                  bestScore={save.highScores[game.id]}
-                  onPlay={launchGame}
-                  onToggleFavorite={toggleFavorite}
-                />
+              {filteredGames.map((game, idx) => (
+                <div
+                  key={`fav-${category}-${game.id}`}
+                  className="hub-grid-slot"
+                  style={{ animationDelay: `${Math.min(idx, 11) * 35}ms` }}
+                >
+                  <GamePosterCard
+                    game={game}
+                    entranceIndex={idx}
+                    isFavorite={save.favorites.includes(game.id)}
+                    bestScore={save.highScores[game.id]}
+                    levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
+                    onPlay={launchGame}
+                    onToggleFavorite={toggleFavorite}
+                  />
+                </div>
               ))}
             </div>
           )}
@@ -514,7 +1038,7 @@ export default function App() {
           activePresetId={save.cloakPresetId}
           panicKey={save.panicKey}
           onSelectPreset={(presetId) => {
-            soundFx.click();
+            soundFx.uiClick();
             setSave((prev) => ({ ...prev, cloakPresetId: presetId }));
             showToast('Tab cloak updated');
           }}
@@ -522,7 +1046,7 @@ export default function App() {
             setSave((prev) => ({ ...prev, panicKey: key }));
             showToast(`Panic key set to ${key}`);
           }}
-          onActivateStealth={() => setStealthActive(true)}
+          onActivateStealth={activateStealth}
         />
       )}
 
@@ -534,7 +1058,7 @@ export default function App() {
           onNotesChange={(text) => setSave((prev) => ({ ...prev, notesText: text }))}
           onRecordReaction={handleRecordReaction}
           onOpenStealth={() => setActiveNav('stealth')}
-          onActivateStealth={() => setStealthActive(true)}
+          onActivateStealth={activateStealth}
           onLaunchRandom={launchRandomGame}
         />
       )}
@@ -542,8 +1066,12 @@ export default function App() {
       {activeNav === 'profile' && (
         <ProfileView
           save={save}
+          cloudSync={cloudSyncState}
+          onCloudSignIn={handleCloudSignIn}
+          onCloudSignOut={handleCloudSignOut}
+          onCloudSyncNow={handleCloudSyncNow}
           onUpdateUsername={(name) => {
-            setSave((prev) => ({ ...prev, username: name }));
+            updateSave((prev) => ({ ...prev, username: name }));
             showToast(`Handle updated to ${name}`);
           }}
           onPlayGame={launchGame}
@@ -555,15 +1083,26 @@ export default function App() {
       {activeNav === 'settings' && (
         <SettingsView
           save={save}
+          cloudSync={cloudSyncState}
+          fpsBoostActive={fpsBoostActive}
+          lagHandlerTriggered={lagHandlerTriggered}
+          onCloudSignIn={handleCloudSignIn}
+          onCloudSignOut={handleCloudSignOut}
+          onCloudSyncNow={handleCloudSyncNow}
           onChangeTheme={handleThemeChange}
-          onToggleSound={() => setSave((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
+          onChangeFpsBoostMode={handleChangeFpsBoostMode}
+          onToggleQuietLeveling={handleToggleQuietLeveling}
+          onToggleSound={toggleSound}
           onExportSave={handleExportSave}
           onImportSaveFile={handleImportSaveFile}
+          onApplySaveCode={handleApplySaveCode}
           onResetAll={() => {
             const fresh = createDefaultSave();
             lastCelebratedLevelRef.current = computeLevelFromXp(fresh.xp).level;
-            setLevelUpEvent(null);
-            setSave(fresh);
+            setRecentRankUp(null);
+            soundFx.enabled = fresh.soundEnabled;
+            soundFx.uiReset();
+            updateSave(fresh);
             showToast('All hub data reset');
           }}
           importFeedback={importFeedback}
@@ -592,7 +1131,7 @@ export default function App() {
       {mobileMenuOpen && (
         <div
           className="fixed inset-0 z-50 lg:hidden bg-black/80 backdrop-blur-sm flex"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={closeMobileMenu}
         >
           <div
             className="w-64 bg-[#09090c] border-r border-white/10 p-4 flex flex-col gap-4"
@@ -605,7 +1144,7 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 aria-label="Close navigation menu"
                 className="p-2 text-zinc-400 hover:text-white cursor-pointer"
               >
@@ -625,6 +1164,7 @@ export default function App() {
                     key={item.id}
                     type="button"
                     onClick={() => {
+                      soundFx.uiNav();
                       setActiveNav(item.id);
                       setMobileMenuOpen(false);
                     }}
@@ -640,17 +1180,43 @@ export default function App() {
                 );
               })}
             </nav>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setStealthActive(true);
-              }}
-              className="mt-auto w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-[#ff1e2d]/25 border border-white/10 text-[#ff8c1a] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <EyeOff className="w-4 h-4" />
-              Stealth Mode
-            </button>
+            <div className="mt-auto space-y-2">
+              <button
+                type="button"
+                onClick={toggleSound}
+                className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-zinc-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {save.soundEnabled ? <Volume2 className="w-4 h-4 text-[#ff8a2b]" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
+                {save.soundEnabled ? 'Sound: On' : 'Sound: Muted'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (cloudUser) {
+                    void handleCloudSyncNow();
+                  } else {
+                    void handleCloudSignIn();
+                  }
+                }}
+                className={`w-full py-2.5 rounded-xl border font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
+                  cloudUser
+                    ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300'
+                    : 'bg-white/[0.06] hover:bg-white/[0.1] border-white/10 text-zinc-200'
+                }`}
+              >
+                <Cloud className="w-4 h-4" />
+                {cloudUser ? 'Sync Cloud Save' : 'Cloud Save (Google)'}
+              </button>
+              <button
+                type="button"
+                onClick={activateStealth}
+                className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-[#ff1e2d]/25 border border-white/10 text-[#ff8c1a] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <EyeOff className="w-4 h-4" />
+                Stealth Mode
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -660,20 +1226,30 @@ export default function App() {
           game={activeGame}
           allGames={GAMES_CATALOG}
           highScores={save.highScores}
+          gameLevels={save.gameLevels}
+          saved2048={save.saved2048}
+          ovoSaveSnapshot={save.ovoSaveSnapshot}
           playerXp={save.xp}
           bestScore={save.highScores[activeGame.id] ?? 0}
           isFavorite={save.favorites.includes(activeGame.id)}
           soundEnabled={save.soundEnabled}
           stealthActive={stealthActive}
-          pausedByModal={Boolean(levelUpEvent)}
+          fpsBoostActive={fpsBoostActive}
+          lagHandlerTriggered={lagHandlerTriggered}
+          quietLeveling={save.quietLeveling}
+          recentRankUp={recentRankUp}
           autostart={autoStartGame}
           onSwitchGame={(nextGame) => launchGame(nextGame, false)}
           onToggleFavorite={() => toggleFavorite(activeGame.id)}
-          onToggleSound={() => setSave((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
-          onActivateStealth={() => setStealthActive(true)}
+          onToggleSound={toggleSound}
+          onToggleFpsBoost={handleToggleFpsBoostQuick}
+          onActivateStealth={activateStealth}
           onEarnLiveXp={handleEarnLiveXp}
           onCheckLiveBounties={handleCheckLiveBounties}
           onSessionComplete={handleSessionComplete}
+          onLevelProgress={handleLevelProgress}
+          onSave2048={handleSave2048}
+          onSaveOvoSnapshot={handleSaveOvoSnapshot}
           onClose={() => {
             setActiveGame(null);
             setAutoStartGame(false);
@@ -688,33 +1264,18 @@ export default function App() {
         onLaunchGame={(game) => launchGame(game)}
         onLaunchRandom={launchRandomGame}
         onOpenCalculator={() => openTool('calculator')}
-        onActivateStealth={() => setStealthActive(true)}
+        onActivateStealth={activateStealth}
       />
 
       {stealthActive && (
         <StudyCalculator
           disguiseMode
           panicKey={save.panicKey}
-          onExitDisguise={() => setStealthActive(false)}
+          onExitDisguise={exitStealth}
         />
       )}
 
-      {levelUpEvent && !stealthActive && (
-        <LevelUpModal
-          event={levelUpEvent}
-          username={save.username}
-          soundEnabled={save.soundEnabled}
-          onToggleSound={() => setSave((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
-          onClose={() => setLevelUpEvent(null)}
-          onOpenProfile={() => {
-            setLevelUpEvent(null);
-            setActiveGame(null);
-            setActiveNav('profile');
-          }}
-        />
-      )}
-
-      {toast && !stealthActive && !levelUpEvent && (
+      {toast && !stealthActive && (
         <div
           role="status"
           aria-live="polite"
@@ -756,7 +1317,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
-              soundFx.nav();
+              soundFx.uiNav();
               setActiveNav('games');
             }}
             className="flex items-center gap-3 pb-5 pl-0.5 cursor-pointer group text-left"
@@ -783,7 +1344,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    soundFx.nav();
+                    if (!active) soundFx.uiNav();
                     setActiveNav(item.id);
                   }}
                   aria-current={active ? 'page' : undefined}
@@ -808,7 +1369,7 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => setPaletteOpen(true)}
+            onClick={openPalette}
             className="w-full py-2.5 px-3.5 rounded-xl hub-card-glass hover:border-[#ff6a00]/60 text-xs font-bold text-zinc-200 hover:text-white flex items-center justify-between transition-all cursor-pointer"
           >
             <span>Quick Launch</span>
@@ -820,7 +1381,7 @@ export default function App() {
           <header className="border-b border-white/[0.07] bg-[#0a0a0e]/95 px-5 py-3 flex flex-wrap items-center gap-3 sticky top-0 z-20">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={openMobileMenu}
               aria-label="Open navigation menu"
               className="lg:hidden p-2 rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white cursor-pointer"
             >
@@ -896,15 +1457,22 @@ export default function App() {
                     {renderGenreTabs()}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
-                    {(searchQuery || category !== 'All' ? filteredGames : GAMES_CATALOG).map((game) => (
-                      <GamePosterCard
-                        key={game.id}
-                        game={game}
-                        isFavorite={save.favorites.includes(game.id)}
-                        bestScore={save.highScores[game.id]}
-                        onPlay={launchGame}
-                        onToggleFavorite={toggleFavorite}
-                      />
+                    {filteredGames.map((game, idx) => (
+                      <div
+                        key={`deck-${category}-${game.id}`}
+                        className="hub-grid-slot"
+                        style={{ animationDelay: `${Math.min(idx, 11) * 32}ms` }}
+                      >
+                        <GamePosterCard
+                          game={game}
+                          entranceIndex={idx}
+                          isFavorite={save.favorites.includes(game.id)}
+                          bestScore={save.highScores[game.id]}
+                          levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
+                          onPlay={launchGame}
+                          onToggleFavorite={toggleFavorite}
+                        />
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -919,39 +1487,54 @@ export default function App() {
           <div className="space-y-3.5">
             <button
               type="button"
-              onClick={() => setStealthActive(true)}
+              onClick={activateStealth}
               className="w-full py-3 px-4 rounded-xl hub-card-glass border-[#ff6a00]/45 text-[#ff8c1a] hover:bg-[#ff1e2d]/20 hover:border-[#ff6a00] hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <EyeOff className="w-4 h-4" />
               Stealth Mode
             </button>
 
+            {!save.quietLeveling && (
             <button
               type="button"
-              onClick={() => setActiveNav('profile')}
-              className="w-full rounded-xl hub-card-glass p-3.5 text-left space-y-2.5 hover:border-[#ff6a00]/65 transition-all cursor-pointer"
+              onClick={() => {
+                soundFx.uiNav();
+                setActiveNav('profile');
+              }}
+              className={`w-full rounded-xl hub-card-glass p-3.5 text-left space-y-2.5 hover:border-[#ff6a00]/65 transition-all cursor-pointer ${
+                recentRankUp ? 'hub-rankup-flash border-[#ffb84d]/80' : ''
+              }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-sm text-white truncate">{save.username}</span>
-                <span className="font-mono-num text-xs font-bold text-[#ff8524]">LVL {levelInfo.level}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <RankBadge tier={rankTier} level={levelInfo.level} size="xs" celebrating={Boolean(recentRankUp)} />
+                  <span className="font-display text-sm text-white truncate">{save.username}</span>
+                </div>
+                <span className="font-mono-num text-xs font-bold text-[#ff8524] shrink-0">LVL {levelInfo.level}</span>
               </div>
               <div className="h-1.5 rounded-full bg-black/80 overflow-hidden ring-1 ring-white/10">
                 <div
-                  className="h-full bg-gradient-to-r from-[#ff1e2d] to-[#ff6a00]"
-                  style={{ width: `${levelInfo.progressPercent}%` }}
-                />
+                  className="relative h-full overflow-hidden"
+                  style={{
+                    width: `${levelInfo.progressPercent}%`,
+                    background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                  }}
+                >
+                  <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
+                </div>
               </div>
               <div className="text-[11px] font-mono-num text-zinc-400">
-                {save.unlockedAchievements.length}/{ACHIEVEMENTS.length} trophies
+                {rankTier.title} · {save.unlockedAchievements.length}/{ACHIEVEMENTS.length} trophies
               </div>
             </button>
+            )}
 
             <div className="rounded-xl hub-card-glass border-[#ff6a00]/45 p-3 space-y-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-[#ff8524] flex items-center justify-between">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> Today’s Pick
                 </span>
-                <span className="font-mono-num">+20 XP</span>
+                {!save.quietLeveling && <span className="font-mono-num">+15 XP</span>}
               </div>
               <div className="flex items-center gap-2.5">
                 {dailyPickGame.coverImage && (
@@ -977,7 +1560,10 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setActiveNav('settings')}
+              onClick={() => {
+                soundFx.uiNav();
+                setActiveNav('settings');
+              }}
               className="w-full py-2.5 px-4 rounded-xl hub-card-glass text-zinc-200 hover:border-[#ff6a00]/70 hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Settings className="w-4 h-4 text-[#ff6a00]" />
@@ -985,14 +1571,40 @@ export default function App() {
             </button>
 
             <div className="rounded-xl hub-card-glass p-3.5 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#ff8524]">
-                <HardDrive className="w-3.5 h-3.5" />
-                <span>Local Save</span>
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#ff8524]">
+                <span className="inline-flex items-center gap-1.5">
+                  {cloudUser ? (
+                    <Cloud className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <HardDrive className="w-3.5 h-3.5" />
+                  )}
+                  <span>{cloudUser ? 'Cloud Save' : 'Saved Levels'}</span>
+                </span>
+                {cloudUser ? (
+                  <button
+                    type="button"
+                    onClick={handleCloudSyncNow}
+                    className="text-[10px] font-mono-num text-emerald-300 hover:text-white cursor-pointer"
+                  >
+                    {cloudSyncing ? 'Sync...' : 'Sync'}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleCloudSignIn}
+                    className="text-[10px] font-mono-num text-[#ff8524] hover:text-white cursor-pointer"
+                  >
+                    Sign In
+                  </button>
+                )}
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => importInputRef.current?.click()}
+                  onClick={() => {
+                    soundFx.uiClick();
+                    importInputRef.current?.click();
+                  }}
                   className="py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[#ff6a00]/70 text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer"
                 >
                   Import
@@ -1012,7 +1624,7 @@ export default function App() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setPaletteOpen(true)}
+                onClick={openPalette}
                 aria-label="Open Quick Launcher (Ctrl+K)"
                 className="w-9 h-9 rounded-lg hub-card-glass hover:border-[#ff6a00]/65 text-zinc-300 hover:text-[#ff8524] flex items-center justify-center transition-all cursor-pointer"
               >
@@ -1021,7 +1633,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => {
-                  soundFx.nav();
+                  soundFx.uiNav();
                   setActiveNav('profile');
                 }}
                 aria-label="Open Achievements and Trophies"
@@ -1031,7 +1643,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setSave((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
+                onClick={toggleSound}
                 aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
                 className="w-9 h-9 rounded-lg hub-card-glass hover:border-[#ff6a00]/65 text-zinc-300 hover:text-[#ff8524] flex items-center justify-center transition-all cursor-pointer"
               >
@@ -1040,7 +1652,7 @@ export default function App() {
             </div>
             <button
               type="button"
-              onClick={() => setStealthActive(true)}
+              onClick={activateStealth}
               className="px-3 py-2 rounded-lg hub-card-glass border-[#ff6a00]/45 hover:border-[#ff6a00] text-[#ff8524] hover:text-white text-xs font-mono-num font-bold transition-all cursor-pointer"
             >
               PANIC [{save.panicKey}]
@@ -1069,7 +1681,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen hub-arena-bg text-white relative overflow-x-clip flex flex-col">
-      {/* Full-Bleed Atmospheric Studio Backdrop + Soft Reactive Game Aura */}
+      {/* Consistent Full-Bleed Architectural Studio Backdrop (Never Swaps on Game Hover) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 h-[560px] z-0 overflow-hidden select-none"
@@ -1078,29 +1690,53 @@ export default function App() {
           src={consoleBackdropUrl}
           alt=""
           draggable={false}
-          className="w-full h-full object-cover object-center opacity-70 scale-105"
+          className="w-full h-full object-cover object-center opacity-60 scale-105"
         />
-        {activeNav === 'games' && spotlightGame.coverImage && (
-          <img
-            key={spotlightGame.id}
-            src={spotlightGame.coverImage}
-            alt=""
-            referrerPolicy="no-referrer"
-            draggable={false}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.18] blur-3xl scale-110 transition-opacity duration-500"
+        {/* Steady Studio Overhead Molten-Gold Atmospheric Glow */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 92, 20, 0.16) 0%, rgba(250, 204, 21, 0.06) 38%, transparent 74%)',
+          }}
+        />
+        {/* Subtle Ambient Rising Arena Ember Motes */}
+        {[
+          { left: '12%', top: '76%', size: 4, dur: '9.5s', delay: '0s', color: '#facc15' },
+          { left: '26%', top: '84%', size: 3, dur: '11s', delay: '2.1s', color: '#ff5a00' },
+          { left: '44%', top: '72%', size: 3.5, dur: '8.5s', delay: '4.4s', color: '#fde047' },
+          { left: '61%', top: '82%', size: 4, dur: '10.5s', delay: '1.3s', color: '#ff6a00' },
+          { left: '78%', top: '78%', size: 3, dur: '9.2s', delay: '3.6s', color: '#facc15' },
+          { left: '89%', top: '86%', size: 3.5, dur: '12s', delay: '5.2s', color: '#ff8a2b' },
+        ].map((mote, i) => (
+          <span
+            key={i}
+            className="hub-ember-mote absolute rounded-full blur-[0.5px]"
+            style={
+              {
+                left: mote.left,
+                top: mote.top,
+                width: mote.size,
+                height: mote.size,
+                backgroundColor: mote.color,
+                boxShadow: `0 0 10px ${mote.color}`,
+                '--mote-dur': mote.dur,
+                '--mote-delay': mote.delay,
+              } as React.CSSProperties
+            }
           />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050508]/55 via-[#050508]/68 to-[#050508]" />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050508]/50 via-[#050508]/72 to-[#060609]" />
       </div>
 
       {/* Floating 3-Zone Glassmorphic Console Top Bar */}
       <header className="sticky top-0 z-30 hub-console-topbar">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[64px] sm:h-[72px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[64px] sm:h-[76px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
           {/* Zone 1: Clean Modern Brand Lockup */}
           <div className="flex items-center gap-3 shrink-0 justify-self-start">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={openMobileMenu}
               aria-label="Open navigation menu"
               className="md:hidden p-2 rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white cursor-pointer shrink-0"
             >
@@ -1109,7 +1745,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                soundFx.click();
+                soundFx.uiClick();
                 setActiveNav('games');
                 setCategory('All');
                 setSearchQuery('');
@@ -1121,19 +1757,33 @@ export default function App() {
             </button>
           </div>
 
-          {/* Zone 2: Clean Single-Line Text Navigation Links */}
+          {/* Zone 2: Clean Single-Line Text Navigation Links with Gliding Ember Underline */}
           <nav
+            ref={topNavRef}
             aria-label="Main navigation"
-            className="hidden md:flex items-center justify-center gap-7 h-full justify-self-center"
+            className="relative hidden md:flex items-center justify-center gap-7 h-full justify-self-center"
           >
+            {navGlider.ready && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#ff2229] via-[#ff6a00] to-[#ffc233] shadow-[0_0_12px_rgba(255,106,0,0.85)] transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  width: `${navGlider.width}px`,
+                  transform: `translateX(${navGlider.left}px)`,
+                }}
+              />
+            )}
             {topNavLinks.map((item) => {
               const active = activeNav === item.id;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    topNavBtnRefs.current[item.id] = el;
+                  }}
                   type="button"
                   onClick={() => {
-                    soundFx.nav();
+                    if (!active) soundFx.uiNav();
                     setActiveNav(item.id);
                   }}
                   aria-current={active ? 'page' : undefined}
@@ -1142,12 +1792,6 @@ export default function App() {
                   }`}
                 >
                   {item.label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#ff2229] to-[#ff7a18]"
-                    />
-                  )}
                 </button>
               );
             })}
@@ -1157,7 +1801,7 @@ export default function App() {
           <div className="flex items-center gap-2 shrink-0 justify-self-end">
             <button
               type="button"
-              onClick={() => setPaletteOpen(true)}
+              onClick={openPalette}
               aria-label="Search games"
               title="Quick Launcher (Ctrl+K)"
               className="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
@@ -1165,29 +1809,107 @@ export default function App() {
               <Search className="w-4 h-4" />
             </button>
 
+            {!save.quietLeveling && (
+            <div className="relative hidden sm:flex items-center shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  if (activeNav !== 'profile') soundFx.uiNav();
+                  setActiveNav('profile');
+                }}
+                title={`${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`}
+                aria-label={`Open Profile (${save.username}, Level ${levelInfo.level} ${rankTier.title})`}
+                className={`group flex items-center gap-2 h-9 pl-2 pr-3 rounded-xl transition-all cursor-pointer shrink-0 ${
+                  recentRankUp
+                    ? 'hub-rankup-flash bg-[#161015] border border-[#ffb84d]/80'
+                    : 'bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] hover:border-[#ff6a00]/55'
+                }`}
+              >
+                <RankBadge
+                  tier={recentRankUp ? recentRankUp.rankTier : rankTier}
+                  level={recentRankUp ? recentRankUp.newLevel : levelInfo.level}
+                  size="xs"
+                  celebrating={Boolean(recentRankUp)}
+                />
+                <span
+                  key={`top-lvl-${recentRankUp ? recentRankUp.newLevel : levelInfo.level}`}
+                  className="hub-level-bump font-mono-num text-[11px] font-bold text-white whitespace-nowrap"
+                >
+                  LVL {recentRankUp ? recentRankUp.newLevel : levelInfo.level}
+                </span>
+                <span className="w-12 h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+                  <span
+                    className="relative block h-full overflow-hidden transition-all duration-300"
+                    style={{
+                      width: `${levelInfo.progressPercent > 0 ? Math.max(8, levelInfo.progressPercent) : 0}%`,
+                      background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                    }}
+                  >
+                    <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
+                  </span>
+                </span>
+              </button>
+
+              {recentRankUp && !stealthActive && (
+                <div
+                  key={`top-rankup-${recentRankUp.timestamp}`}
+                  role="status"
+                  aria-live="polite"
+                  className="hub-rankup-ribbon pointer-events-none absolute right-0 top-[calc(100%+10px)] z-50 flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-xl bg-[#0b0a12]/95 border border-[#ff9a3c]/65 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.95),0_0_26px_-8px_rgba(255,112,24,0.68)] backdrop-blur-md whitespace-nowrap"
+                >
+                  <RankBadge tier={recentRankUp.rankTier} level={recentRankUp.newLevel} size="xs" celebrating />
+                  <span className="font-display font-extrabold text-[11px] tracking-[0.09em] uppercase text-[#ffc233]">
+                    {recentRankUp.promotedRankTier ? 'Rank Up' : 'Level Up'}
+                  </span>
+                  <span aria-hidden="true" className="text-zinc-600">·</span>
+                  <span className="font-mono-num text-[11px] font-bold text-white">
+                    LVL {recentRankUp.newLevel}
+                  </span>
+                  <span aria-hidden="true" className="text-zinc-600">·</span>
+                  <span className="text-[11px] font-semibold text-zinc-200">
+                    {recentRankUp.newRankTitle}
+                  </span>
+                </div>
+              )}
+            </div>
+            )}
+
             <button
               type="button"
-              onClick={() => {
-                soundFx.click();
-                setActiveNav('profile');
-              }}
-              aria-label={`Open Profile (${save.username}, Level ${levelInfo.level})`}
-              className="hidden sm:flex items-center gap-2.5 h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] transition-all cursor-pointer shrink-0"
+              onClick={toggleSound}
+              aria-pressed={!save.soundEnabled}
+              title={save.soundEnabled ? 'Mute all hub & game audio' : 'Unmute hub & game audio'}
+              aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                save.soundEnabled
+                  ? 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[#ff8a2b] hover:text-white'
+                  : 'border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20'
+              }`}
             >
-              <span className="font-mono-num text-[11px] font-bold text-white whitespace-nowrap">
-                LVL {levelInfo.level}
-              </span>
-              <span className="w-11 h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
-                <span
-                  className="block h-full bg-gradient-to-r from-[#ff2229] to-[#ff7a18] transition-all duration-300"
-                  style={{ width: `${levelInfo.progressPercent > 0 ? Math.max(8, levelInfo.progressPercent) : 0}%` }}
-                />
-              </span>
+              {save.soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
             </button>
 
             <button
               type="button"
-              onClick={() => setStealthActive(true)}
+              onClick={cloudUser ? handleCloudSyncNow : handleCloudSignIn}
+              title={
+                cloudUser
+                  ? `Cloud Save connected (${cloudUser.displayName || cloudUser.email}) — Click to sync`
+                  : 'Sign in with Google to cloud-save levels across school computers'
+              }
+              aria-label={cloudUser ? 'Sync Cloud Save now' : 'Sign in with Google for Cloud Save'}
+              className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
+                cloudUser
+                  ? 'border-emerald-400/45 bg-emerald-500/12 text-emerald-300 hover:bg-emerald-500/20'
+                  : 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white'
+              }`}
+            >
+              <Cloud className={`w-4 h-4 ${cloudSyncing ? 'animate-pulse' : ''}`} />
+            </button>
+
+            <button
+              type="button"
+              onClick={activateStealth}
               title={`Instant Stealth (${save.panicKey})`}
               aria-label="Activate Stealth Mode"
               className="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
@@ -1198,7 +1920,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                soundFx.nav();
+                if (activeNav !== 'settings') soundFx.uiNav();
                 setActiveNav('settings');
               }}
               aria-label="Settings"
@@ -1219,7 +1941,7 @@ export default function App() {
       <main className="flex-1 w-full max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-16 relative z-10">
         <div key={activeNav} className="hub-view-enter">
           {activeNav === 'games' ? (
-            <div className="space-y-8">
+            <div className="space-y-6">
               {/* Dynamic Seamless Edge-to-Edge Cinematic Spotlight */}
               {!searchQuery && category === 'All' && (
                 <ConsoleSpotlight
@@ -1234,8 +1956,8 @@ export default function App() {
                 />
               )}
 
-              {/* Live Racer Command Bar: Rank Progress, Next Skill Bounty & Daily Pick */}
-              {!searchQuery && category === 'All' && (
+              {/* Live Racer Command Bar: Rank Progress, Next Skill Bounty & Daily Pick (hidden in Quiet Leveling) */}
+              {!searchQuery && category === 'All' && !save.quietLeveling && (
                 <RacerCommandStrip
                   save={save}
                   dailyPickGame={dailyPickGame}
@@ -1249,7 +1971,7 @@ export default function App() {
               {!searchQuery && category === 'All' && save.recentPlays.length > 0 && (
                 <section aria-label="Continue playing" className="space-y-3">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="font-display italic uppercase text-xl sm:text-2xl font-black tracking-[0.02em] text-white">
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white">
                       Continue Playing
                     </h2>
                     <span className="text-xs font-mono-num text-zinc-500">
@@ -1260,30 +1982,35 @@ export default function App() {
                     {save.recentPlays.slice(0, 4).map((entry) => {
                       const recentGame = GAMES_CATALOG.find((g) => g.id === entry.gameId);
                       if (!recentGame) return null;
+                      const savedBadge = formatGameLevelBadge(recentGame.id, save.gameLevels[recentGame.id]);
                       return (
                         <button
                           key={entry.gameId}
                           type="button"
+                          onMouseEnter={() => soundFx.uiHover()}
                           onClick={() => launchGame(recentGame)}
-                          onMouseEnter={() => setSpotlightGameId(recentGame.id)}
-                          className="group flex items-center gap-3 p-2.5 rounded-2xl hub-card-glass hover:border-[#ff6a00]/65 text-left transition-all cursor-pointer"
+                          className="group flex items-center gap-3 p-2.5 rounded-2xl hub-card-glass hover:!border-[#fde047] hover:shadow-[0_14px_30px_-14px_rgba(250,204,21,0.42)] text-left transition-all cursor-pointer"
                         >
                           {recentGame.coverImage ? (
                             <img
                               src={recentGame.coverImage}
                               alt={recentGame.title}
                               referrerPolicy="no-referrer"
-                              className="w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 shrink-0 group-hover:scale-[1.04] transition-transform"
+                              className="w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-[#fde047] shrink-0 group-hover:scale-[1.04] transition-all"
                             />
                           ) : (
                             <BrandEmblem size={56} className="rounded-xl shrink-0" />
                           )}
                           <div className="min-w-0 flex-1">
-                            <div className="font-display uppercase text-lg font-black tracking-[0.01em] text-white group-hover:text-[#ff9c47] transition-colors truncate leading-tight">
+                            <div className="font-display text-base font-extrabold tracking-[-0.015em] text-white group-hover:text-[#fde047] transition-colors truncate leading-tight">
                               {recentGame.title}
                             </div>
                             <div className="flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate">
-                              <span>{entry.playCount} {entry.playCount === 1 ? 'run' : 'runs'}</span>
+                              {savedBadge ? (
+                                <span className="text-emerald-300 font-bold">{savedBadge}</span>
+                              ) : (
+                                <span>{entry.playCount} {entry.playCount === 1 ? 'run' : 'runs'}</span>
+                              )}
                               {entry.bestScore > 0 && (
                                 <>
                                   <span aria-hidden="true" className="text-zinc-600">·</span>
@@ -1302,10 +2029,10 @@ export default function App() {
               )}
 
               {/* Library Filter Bar + Balanced 4-Column Collector Grid */}
-              <section className="space-y-5">
+              <section className="space-y-5 pt-1">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 flex-wrap">
-                    <h2 className="font-display italic uppercase text-xl sm:text-2xl font-black tracking-[0.02em] text-white pr-1">
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white pr-1">
                       Game Library
                     </h2>
                     {renderGenreTabs()}
@@ -1320,7 +2047,7 @@ export default function App() {
                       <select
                         value={sortMode}
                         onChange={(e) => {
-                          soundFx.nav();
+                          soundFx.uiNav();
                           setSortMode(e.target.value as GameSortMode);
                         }}
                         aria-label="Sort games"
@@ -1348,7 +2075,10 @@ export default function App() {
                         {searchQuery ? (
                           <button
                             type="button"
-                            onClick={() => setSearchQuery('')}
+                            onClick={() => {
+                              soundFx.uiClick();
+                              setSearchQuery('');
+                            }}
                             aria-label="Clear search"
                             className="p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer"
                           >
@@ -1357,7 +2087,7 @@ export default function App() {
                         ) : (
                           <button
                             type="button"
-                            onClick={() => setPaletteOpen(true)}
+                            onClick={openPalette}
                             aria-label="Open Quick Launcher (Ctrl+K)"
                             className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
                           >
@@ -1372,10 +2102,11 @@ export default function App() {
                 {filteredGames.length === 0 ? (
                   <div className="rounded-3xl hub-card-glass p-12 text-center space-y-3">
                     <p className="font-display text-2xl uppercase text-white">No games match "{searchQuery}"</p>
-                    <p className="text-sm text-zinc-400">Try searching for Shiesty, Drive Mad, Geometry Dash, Nitro, or 2048.</p>
+                    <p className="text-sm text-zinc-400">Try searching for Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, Nitro, or 2048.</p>
                     <button
                       type="button"
                       onClick={() => {
+                        soundFx.uiClick();
                         setSearchQuery('');
                         setCategory('All');
                       }}
@@ -1386,25 +2117,34 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-                    {filteredGames.map((game) => (
-                      <GamePosterCard
-                        key={game.id}
-                        game={game}
-                        isFavorite={save.favorites.includes(game.id)}
-                        bestScore={save.highScores[game.id]}
-                        isSelected={!searchQuery && category === 'All' && spotlightGame.id === game.id}
-                        onPlay={launchGame}
-                        onToggleFavorite={toggleFavorite}
-                        onHoverGame={(g) => {
-                          if (g) setSpotlightGameId(g.id);
-                        }}
-                      />
+                    {filteredGames.map((game, idx) => (
+                      <div
+                        key={`${category}-${sortMode}-${game.id}`}
+                        className="hub-grid-slot"
+                        style={{ animationDelay: `${Math.min(idx, 11) * 36}ms` }}
+                      >
+                        <GamePosterCard
+                          game={game}
+                          entranceIndex={idx}
+                          isFavorite={save.favorites.includes(game.id)}
+                          bestScore={save.highScores[game.id]}
+                          levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
+                          isSelected={false}
+                          onPlay={launchGame}
+                          onToggleFavorite={toggleFavorite}
+                        />
+                      </div>
                     ))}
-                    {!searchQuery && category === 'All' && (
-                      <MysterySpinCard
-                        totalGames={GAMES_CATALOG.length}
-                        onSpin={launchRandomGame}
-                      />
+                    {!searchQuery && category === 'All' && filteredGames.length % 4 !== 0 && (
+                      <div
+                        className="hub-grid-slot"
+                        style={{ animationDelay: `${Math.min(filteredGames.length, 11) * 36}ms` }}
+                      >
+                        <MysterySpinCard
+                          totalGames={GAMES_CATALOG.length}
+                          onSpin={launchRandomGame}
+                        />
+                      </div>
                     )}
                   </div>
                 )}
@@ -1421,16 +2161,12 @@ export default function App() {
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2.5">
             <BrandEmblem size={26} className="rounded-lg" />
-            <span className="inline-flex items-baseline gap-1.5">
-              <span className="font-display italic font-black uppercase text-[15px] tracking-[0.01em] pr-0.5">
-                <span className="text-white">Racer</span>
-                <span className="bg-gradient-to-r from-[#ff2a1f] via-[#ff6a00] to-[#ffc233] bg-clip-text text-transparent">
-                  Jay’s
-                </span>
+            <span className="font-display font-extrabold text-sm tracking-[0.04em] uppercase">
+              <span className="text-white">RACER</span>
+              <span className="bg-gradient-to-r from-[#ff3b24] via-[#ff7518] to-[#ffc233] bg-clip-text text-transparent">
+                JAY’S{' '}
               </span>
-              <span className="font-display font-bold uppercase text-[10.5px] tracking-[0.2em] text-zinc-400">
-                Gaming Hub
-              </span>
+              <span className="text-zinc-400 font-bold text-xs tracking-[0.14em]">GAMING HUB</span>
             </span>
             <span aria-hidden="true" className="text-zinc-700">·</span>
             <span>{GAMES_CATALOG.length} locally playable games</span>
@@ -1438,7 +2174,7 @@ export default function App() {
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={() => setPaletteOpen(true)}
+              onClick={openPalette}
               className="hover:text-zinc-200 transition-colors cursor-pointer"
             >
               Quick Search (⌘K)
@@ -1446,7 +2182,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                soundFx.nav();
+                soundFx.uiNav();
                 setActiveNav('stealth');
               }}
               className="hover:text-zinc-200 transition-colors cursor-pointer"
@@ -1456,7 +2192,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                soundFx.nav();
+                soundFx.uiNav();
                 setActiveNav('settings');
               }}
               className="hover:text-zinc-200 transition-colors cursor-pointer"

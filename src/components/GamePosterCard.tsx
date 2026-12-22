@@ -2,13 +2,16 @@ import React, { useRef, useState } from 'react';
 import { Play, Star, Trophy } from 'lucide-react';
 import { GameMeta } from '../types';
 import { GAME_SCORE_RULES } from '../utils/progression';
+import { soundFx } from '../utils/sound';
 import { CustomGamePosterArt } from './BrandEmblem';
 
 interface GamePosterCardProps {
   game: GameMeta;
   isFavorite: boolean;
   bestScore?: number;
+  levelBadge?: string | null;
   isSelected?: boolean;
+  entranceIndex?: number;
   variant?: 'poster' | 'tile';
   onPlay: (game: GameMeta) => void;
   onToggleFavorite: (gameId: GameMeta['id']) => void;
@@ -19,7 +22,9 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
   game,
   isFavorite,
   bestScore,
+  levelBadge,
   isSelected = false,
+  entranceIndex,
   onPlay,
   onToggleFavorite,
   onHoverGame,
@@ -49,25 +54,21 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
     }
   };
 
-  const accent = game.accentColor || '#ff6a00';
+  const isSquareIcon = game.id === 'geometry-dash';
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => onHoverGame?.(game)}
+      onMouseEnter={() => {
+        soundFx.uiHover();
+        onHoverGame?.(game);
+      }}
       onMouseLeave={handleMouseLeave}
-      style={
+      className={`game-poster-card group relative rounded-2xl overflow-hidden bg-[#0b0b11] select-none transition-all duration-200 ${
         isSelected
-          ? {
-              boxShadow: `0 0 0 2px ${accent}, 0 24px 50px -14px rgba(0,0,0,0.95), 0 10px 28px -12px ${accent}70`,
-            }
-          : undefined
-      }
-      className={`game-poster-card group relative rounded-2xl overflow-hidden bg-[#0c0c12] select-none transition-all duration-200 ${
-        isSelected
-          ? 'ring-2 ring-[#ff6a00]/85'
-          : 'ring-1 ring-white/[0.1] hover:ring-[#ff6a00]/75 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.88)] hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.95),0_8px_24px_-12px_rgba(245,77,22,0.34)]'
+          ? 'ring-2 ring-[#fde047] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.95),0_0_24px_-6px_rgba(250,204,21,0.52)]'
+          : 'ring-1 ring-white/[0.1] hover:ring-2 hover:ring-[#fde047] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)] hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.96),0_0_28px_-4px_rgba(253,224,71,0.58)]'
       }`}
     >
       <button
@@ -75,9 +76,9 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
         onClick={() => onPlay(game)}
         onFocus={() => onHoverGame?.(game)}
         aria-label={`Play ${game.title}`}
-        className="relative block w-full aspect-[4/3.65] text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a00]"
+        className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde047]"
       >
-        {/* Edge-to-Edge Full-Bleed Collector Artwork */}
+        {/* Edge-to-Edge 1:1 Full-Bleed Artwork — Fits 100% of Box with Zero Cropping on Square Icons */}
         <div className="absolute inset-0 bg-[#08070c]">
           {game.coverImage && !imgFailed ? (
             <img
@@ -105,30 +106,41 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           className="poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
         />
 
-        {/* Crisp Inner Specular Bevel */}
+        {/* Crisp Inner Specular Bevel (Turns Yellow on Hover) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#ff9a42]/45 rounded-2xl transition-colors duration-200"
+          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
         />
 
-        {/* Measured Bottom Contrast Scrim — Keeps Artwork Vivid */}
+        {/* Measured Bottom Contrast Scrim — Compact on Square Icons so Full Icon Artwork Shines */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509]/96 via-[#07060c]/45 via-36% to-transparent"
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
+            isSquareIcon
+              ? 'from-[#050509]/92 via-[#07060c]/26 via-26% to-transparent'
+              : 'from-[#050509]/96 via-[#07060c]/38 via-34% to-transparent'
+          }`}
         />
 
         {/* Overlaid Title, Clean Unboxed Metadata & Instant Play Cue */}
         <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-2 select-none">
           <div className="min-w-0">
-            <h3 className="font-display uppercase text-[19px] sm:text-[23px] font-black tracking-[0.01em] text-white leading-[0.98] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#ff9c47] transition-colors duration-200">
+            <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
               {game.title}
             </h3>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
               <span className="shrink-0">{game.category}</span>
-              {bestScore !== undefined && bestScore > 0 ? (
+              {levelBadge ? (
                 <>
                   <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#ff8a2b] truncate">
+                  <span className="font-mono-num font-bold text-emerald-300 truncate">
+                    {levelBadge}
+                  </span>
+                </>
+              ) : bestScore !== undefined && bestScore > 0 ? (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] truncate">
                     <Trophy className="w-3 h-3 shrink-0" />
                     {bestScore.toLocaleString()}
                   </span>
@@ -136,15 +148,15 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
               ) : GAME_SCORE_RULES[game.id]?.step ? (
                 <>
                   <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="font-mono-num font-bold text-[#ff8a2b] truncate">
+                  <span className="font-mono-num font-bold text-[#facc15] truncate">
                     +{GAME_SCORE_RULES[game.id].xpPerStep} XP/{GAME_SCORE_RULES[game.id].step}pts
                   </span>
                 </>
               ) : (
                 <>
                   <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="font-mono-num font-semibold text-zinc-400 truncate">
-                    Sandbox
+                  <span className="font-mono-num font-bold text-[#facc15] truncate">
+                    +20 XP/25s Play
                   </span>
                 </>
               )}
@@ -159,12 +171,27 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           </span>
         </div>
 
-        {/* Tapered Game-Tinted Bottom Edge Highlight on Hover */}
+        {/* Subtle Non-Hover Gliding Yellow Highlight Beam When This Card Is Spotlighted */}
+        {isSelected && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3 bottom-0 h-[2.5px] overflow-hidden rounded-full"
+          >
+            <span
+              className="hub-selected-beam block h-full w-1/2 rounded-full"
+              style={{
+                background: 'linear-gradient(90deg, transparent, #facc15, #fef9c3, #facc15, transparent)',
+              }}
+            />
+          </div>
+        )}
+
+        {/* Tapered Yellow Bottom Edge Highlight on Hover */}
         <div
           aria-hidden="true"
           className="absolute inset-x-4 bottom-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           style={{
-            background: `linear-gradient(90deg, transparent, ${accent}, transparent)`,
+            background: 'linear-gradient(90deg, transparent, #fde047, transparent)',
           }}
         />
       </button>
@@ -180,8 +207,8 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
         aria-pressed={isFavorite}
         className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-md ${
           isFavorite
-            ? 'bg-black/65 text-[#ff8a2b] opacity-95 hover:bg-[#ff1e2d] hover:text-white ring-1 ring-[#ff6a00]/65 shadow-lg'
-            : 'bg-black/50 text-zinc-200 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[#ff5a00] hover:text-white ring-1 ring-white/15'
+            ? 'bg-black/70 text-[#fde047] opacity-95 hover:bg-[#ff1e2d] hover:text-white ring-1 ring-[#facc15]/80 shadow-lg'
+            : 'bg-black/55 text-zinc-200 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[#facc15] hover:text-[#09080d] ring-1 ring-white/20'
         }`}
       >
         <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />

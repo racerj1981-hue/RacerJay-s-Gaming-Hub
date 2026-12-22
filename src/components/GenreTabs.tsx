@@ -69,8 +69,10 @@ export const GenreTabs: React.FC<GenreTabsProps> = ({
             role="tab"
             aria-selected={active}
             onClick={() => {
-              soundFx.nav();
-              onSelect(cat);
+              if (!active) {
+                soundFx.uiNav();
+                onSelect(cat);
+              }
             }}
             className={`relative z-10 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-200 active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0 ${
               active ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'

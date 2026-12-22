@@ -28,9 +28,12 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
   bestScore,
   onScoreChange,
   onRunEnd,
+  levelProgress,
+  onLevelProgress,
   autostart = false,
   isPausedExternally = false,
 }) => {
+  const savedBestBlind = Math.max(1, levelProgress?.highestLevel ?? 1);
   const [phase, setPhase] = useState<GamePhase>(autostart ? 'playing' : 'title');
   const [blindIndex, setBlindIndex] = useState(0);
   const [deck, setDeck] = useState<PlayingCard[]>([]);
@@ -133,6 +136,13 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
       soundFx.victory();
       setCoins((c) => c + 5 + nextHandsLeft);
       setShopOpen(true);
+      onLevelProgress?.({
+        unlockedLevel: blindIndex + 2,
+        currentLevel: blindIndex + 2,
+        highestLevel: blindIndex + 2,
+        completedLevel: blindIndex + 1,
+        label: 'Blind',
+      });
     } else if (nextHandsLeft <= 0) {
       soundFx.gameOver();
       setPhase('gameover');
@@ -175,6 +185,11 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
           <p className="text-sm text-zinc-300">
             Play poker hands from an 8-card draw, trigger stacking Joker multipliers, and beat escalating Blind scores.
           </p>
+          {savedBestBlind > 1 && (
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.06] border border-white/12 text-xs font-mono-num text-amber-300 font-bold">
+              Saved Milestone: Blind {savedBestBlind} Reached
+            </div>
+          )}
           <button
             type="button"
             data-start="true"

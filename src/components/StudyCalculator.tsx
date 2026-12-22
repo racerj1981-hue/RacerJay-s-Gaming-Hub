@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Delete, RotateCcw } from 'lucide-react';
+import { soundFx } from '../utils/sound';
 
 interface StudyCalculatorProps {
   disguiseMode?: boolean;
@@ -39,23 +40,49 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
     { expr: '9.81 * 4.5', res: '44.145' },
     { expr: '(18 + 24) / 6', res: '7' },
   ]);
+  const justEvaluatedRef = useRef(false);
+
+  const playCalcTap = useCallback(() => {
+    if (!disguiseMode) soundFx.uiClick();
+  }, [disguiseMode]);
 
   const append = useCallback((val: string) => {
+    const isOperator = ['+', '-', '×', '÷', '^'].includes(val);
+    playCalcTap();
     setDisplay((prev) => {
+      const wasEvaluated = justEvaluatedRef.current;
+      justEvaluatedRef.current = false;
+
       if (prev === 'Error') return val === '.' ? '0.' : val;
+
+      // After pressing '=', typing a number/decimal/pi/( starts a fresh calculation,
+      // while typing an operator continues chaining from the previous result.
+      if (wasEvaluated && !isOperator && val !== ')') {
+        return val === '.' ? '0.' : val;
+      }
+
+      // Guard against multiple decimal points within the current number token
+      if (val === '.') {
+        const currentToken = prev.split(/[+\-×÷^()]/).pop() ?? '';
+        if (currentToken.includes('.')) return prev;
+        if (currentToken === '') return prev + '0.';
+      }
+
       if (prev === '0') {
-        if (val === '.' || ['+', '-', '×', '÷', '^'].includes(val)) {
+        if (val === '.' || isOperator) {
           return '0' + val;
         }
         return val;
       }
       return prev + val;
     });
-  }, []);
+  }, [playCalcTap]);
 
   const applyUnary = (op: 'sqrt' | 'sq' | 'sin' | 'cos') => {
+    playCalcTap();
     const num = Number(safeEvaluate(display));
     if (!Number.isFinite(num) || (op === 'sqrt' && num < 0)) {
+      justEvaluatedRef.current = false;
       setDisplay('Error');
       return;
     }
@@ -65,6 +92,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
     if (op === 'sin') out = Math.sin((num * Math.PI) / 180);
     if (op === 'cos') out = Math.cos((num * Math.PI) / 180);
     if (!Number.isFinite(out)) {
+      justEvaluatedRef.current = false;
       setDisplay('Error');
       return;
     }
@@ -73,25 +101,40 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
     setLastExpr(exprLabel);
     setHistory((h) => [{ expr: exprLabel, res: formatted }, ...h].slice(0, 8));
     setDisplay(formatted);
+    justEvaluatedRef.current = true;
   };
 
   const evaluate = useCallback(() => {
+    if (!disguiseMode) soundFx.uiNav();
     setDisplay((curr) => {
       const res = safeEvaluate(curr);
       if (res !== 'Error') {
         setLastExpr(curr);
         setHistory((h) => [{ expr: curr, res }, ...h].slice(0, 8));
+        justEvaluatedRef.current = true;
+      } else {
+        justEvaluatedRef.current = false;
       }
       return res;
     });
-  }, []);
+  }, [disguiseMode]);
 
   const backspace = useCallback(() => {
+    playCalcTap();
+    justEvaluatedRef.current = false;
     setDisplay((prev) => (prev.length <= 1 || prev === 'Error' ? '0' : prev.slice(0, -1)));
-  }, []);
+  }, [playCalcTap]);
+
+  const clearDisplay = useCallback(() => {
+    if (!disguiseMode) soundFx.uiReset();
+    justEvaluatedRef.current = false;
+    setDisplay('0');
+    setLastExpr('');
+  }, [disguiseMode]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       if (e.key === panicKey || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -118,13 +161,12 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
         backspace();
       } else if (e.key === 'Escape') {
         e.preventDefault();
-        setDisplay('0');
-        setLastExpr('');
+        clearDisplay();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [disguiseMode, panicKey, append, evaluate, backspace]);
+  }, [disguiseMode, panicKey, append, evaluate, backspace, clearDisplay]);
 
   const buttons = [
     ['(', ')', '^', '÷'],
@@ -232,10 +274,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => {
-                setDisplay('0');
-                setLastExpr('');
-              }}
+              onClick={clearDisplay}
               aria-label="Clear calculator"
               className={`py-2.5 rounded-xl flex items-center justify-center text-xs font-bold cursor-pointer ${
                 disguiseMode
@@ -302,7 +341,10 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setHistory([])}
+                onClick={() => {
+                  if (!disguiseMode) soundFx.uiReset();
+                  setHistory([]);
+                }}
                 className={`inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                   disguiseMode ? 'text-slate-500 hover:text-slate-800' : 'text-zinc-400 hover:text-[#ff8524]'
                 }`}
@@ -320,6 +362,8 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
                     key={`${item.expr}-${idx}`}
                     type="button"
                     onClick={() => {
+                      playCalcTap();
+                      justEvaluatedRef.current = true;
                       setDisplay(item.res);
                       setLastExpr(item.expr);
                     }}

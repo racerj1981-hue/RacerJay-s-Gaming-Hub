@@ -1,28 +1,55 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
+  BellOff,
   Check,
+  Cloud,
+  CloudOff,
+  Copy,
   Crosshair,
   Download,
+  Flame,
+  Gauge,
+  KeyRound,
+  LogOut,
   Palette,
+  Pencil,
   Play,
+  RefreshCw,
   RotateCcw,
+  Sparkles,
   Trophy,
   Upload,
   Volume2,
   VolumeX,
+  X,
   Zap,
 } from 'lucide-react';
 import { ACHIEVEMENTS, GAMES_CATALOG } from '../data/catalog';
-import { GameMeta, HubSaveData, HubTheme } from '../types';
-import { computeLevelFromXp } from '../utils/storage';
-import { SKILL_BOUNTIES } from '../utils/progression';
-import { getRankTitle } from '../utils/rankCelebration';
+import { FpsBoostMode, GameMeta, HubSaveData, HubTheme } from '../types';
+import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
+import { encodeSaveCode } from '../utils/saveCode';
+import { GAME_SCORE_RULES, SKILL_BOUNTIES, supportsActivePlayXp } from '../utils/progression';
+import { getNextRankTier, getRankTier, HUB_RANK_TIERS } from '../utils/rankCelebration';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
+import { RankBadge } from './RankBadge';
+
+export interface CloudSyncState {
+  signedIn: boolean;
+  displayName: string | null;
+  email: string | null;
+  syncing: boolean;
+  lastSyncedAt: number | null;
+  error: string | null;
+}
 
 interface ProfileViewProps {
   save: HubSaveData;
+  cloudSync: CloudSyncState;
+  onCloudSignIn: () => void;
+  onCloudSignOut: () => void;
+  onCloudSyncNow: () => void;
   onUpdateUsername: (name: string) => void;
   onPlayGame?: (game: GameMeta) => void;
   onOpenReflexTool?: () => void;
@@ -31,27 +58,162 @@ interface ProfileViewProps {
 
 type ProfileSectionTab = 'all' | 'bounties' | 'trophies' | 'leaderboard';
 
+const SHORT_DIVISION_LABELS: Record<string, string> = {
+  'Rookie Driver': 'Rookie',
+  'Street Runner': 'Street',
+  'Track Specialist': 'Track',
+  'Apex Contender': 'Apex',
+  'Pro Circuit Driver': 'Pro',
+  'Grand Prix Legend': 'Legend',
+};
+
+function getTrophyProgress(
+  achievementId: string,
+  save: HubSaveData,
+  unlocked: boolean
+): { label: string; percent: number } {
+  if (unlocked) {
+    return { label: 'Unlocked', percent: 100 };
+  }
+
+  const highScoreValues = Object.values(save.highScores).filter(
+    (v): v is number => typeof v === 'number' && v > 0
+  );
+  const maxScore = highScoreValues.length > 0 ? Math.max(...highScoreValues) : 0;
+  const gamesAt50 = highScoreValues.filter((v) => v >= 50).length;
+  const driveMadBest = save.highScores['drive-mad'] ?? 0;
+
+  switch (achievementId) {
+    case 'first-launch':
+      return {
+        label: `Best ${Math.min(50, maxScore)} / 50 pts`,
+        percent: Math.min(100, Math.round((maxScore / 50) * 100)),
+      };
+    case 'explorer-3':
+      return {
+        label: `${Math.min(3, gamesAt50)} / 3 games scored`,
+        percent: Math.min(100, Math.round((gamesAt50 / 3) * 100)),
+      };
+    case 'collector-fav':
+      return {
+        label: `${Math.min(2, save.favorites.length)} / 2 favorites`,
+        percent: Math.min(100, Math.round((Math.min(2, save.favorites.length) / 2) * 100)),
+      };
+    case 'high-roller':
+      return {
+        label: `Best ${Math.min(500, maxScore).toLocaleString()} / 500 pts`,
+        percent: Math.min(100, Math.round((maxScore / 500) * 100)),
+      };
+    case 'speed-demon':
+      return save.bestReactionMs
+        ? {
+            label: `Best ${save.bestReactionMs}ms · Goal <300ms`,
+            percent: Math.min(95, Math.round((300 / save.bestReactionMs) * 100)),
+          }
+        : { label: 'Goal <300ms in F1 Reflex', percent: 0 };
+    case 'veteran-5':
+      return {
+        label: `${Math.min(5, save.totalGamesPlayed)} / 5 sessions`,
+        percent: Math.min(100, Math.round((save.totalGamesPlayed / 5) * 100)),
+      };
+    case 'bridge-master':
+      return {
+        label: `Drive Mad ${Math.min(300, driveMadBest)} / 300 pts`,
+        percent: Math.min(100, Math.round((driveMadBest / 300) * 100)),
+      };
+    default:
+      return { label: 'In progress', percent: 0 };
+  }
+}
+
 export const ProfileView: React.FC<ProfileViewProps> = ({
   save,
+  cloudSync,
+  onCloudSignIn,
+  onCloudSignOut,
+  onCloudSyncNow,
   onUpdateUsername,
   onPlayGame,
   onOpenReflexTool,
   onPreviewRankCelebration,
 }) => {
+  const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(save.username);
   const [savedNotice, setSavedNotice] = useState(false);
   const [sectionTab, setSectionTab] = useState<ProfileSectionTab>('all');
+  const noticeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!editingName) {
+      setDraftName(save.username);
+    }
+  }, [save.username, editingName]);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
+
   const lvl = computeLevelFromXp(save.xp);
-  const rankTitle = getRankTitle(lvl.level);
+  const rankTier = getRankTier(lvl.level);
+  const nextTier = getNextRankTier(lvl.level);
+  const xpToNext = Math.max(0, lvl.nextLevelXp - lvl.currentLevelXp);
+
+  const activeTierIndex = Math.max(
+    0,
+    HUB_RANK_TIERS.findIndex((t) => t.title === rankTier.title)
+  );
+  const roadmapFillPercent =
+    HUB_RANK_TIERS.length > 1
+      ? Math.round((activeTierIndex / (HUB_RANK_TIERS.length - 1)) * 100)
+      : 100;
+
+  const playCountByGame = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const entry of save.recentPlays) {
+      map.set(entry.gameId, entry.playCount);
+    }
+    return map;
+  }, [save.recentPlays]);
+
+  const favoriteTitle = useMemo(() => {
+    if (save.recentPlays.length > 0) {
+      const top = [...save.recentPlays].sort((a, b) => b.playCount - a.playCount)[0];
+      const found = GAMES_CATALOG.find((g) => g.id === top.gameId);
+      if (found) return found.title;
+    }
+    if (save.favorites.length > 0) {
+      const found = GAMES_CATALOG.find((g) => g.id === save.favorites[0]);
+      if (found) return found.title;
+    }
+    return null;
+  }, [save.recentPlays, save.favorites]);
+
+  const rankedGames = useMemo(() => {
+    return [...GAMES_CATALOG].sort((a, b) => {
+      const scoreDiff = (save.highScores[b.id] ?? 0) - (save.highScores[a.id] ?? 0);
+      if (scoreDiff !== 0) return scoreDiff;
+      const playDiff = (playCountByGame.get(b.id) ?? 0) - (playCountByGame.get(a.id) ?? 0);
+      if (playDiff !== 0) return playDiff;
+      return 0;
+    });
+  }, [save.highScores, playCountByGame]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = draftName.trim();
     if (!cleaned) return;
     onUpdateUsername(cleaned.slice(0, 24));
-    soundFx.click();
+    soundFx.uiCopy();
+    setEditingName(false);
     setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 1800);
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current);
+    }
+    noticeTimerRef.current = window.setTimeout(() => setSavedNotice(false), 1800);
   };
 
   const profileTabs: Array<{ id: ProfileSectionTab; label: string }> = [
@@ -65,20 +227,29 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const showTrophies = sectionTab === 'all' || sectionTab === 'trophies';
   const showLeaderboard = sectionTab === 'all' || sectionTab === 'leaderboard';
 
+  // Radial SVG ring geometry
+  const ringRadius = 45;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringDashOffset = ringCircumference * (1 - Math.max(0, Math.min(100, lvl.progressPercent)) / 100);
+
   return (
     <div className="space-y-7">
-      {/* Page Header */}
+      {/* Page Header & Clean Section Switcher */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]">
+          <div className="flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[#ff8a2b]">
+            <span>Driver Command</span>
+            <span aria-hidden="true" className="text-zinc-600">·</span>
+            <span className="text-zinc-400">Season Telemetry</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]">
             Racer Profile
           </h1>
           <p className="text-sm text-zinc-400">
-            Level up through live Score Milestones, New Personal Bests, Skill Bounties, and Trophies — zero AFK XP.
+            Earn live XP across all {GAMES_CATALOG.length} games via Score Milestones, Active Play XP, Skill Bounties, and Trophies.
           </p>
         </div>
 
-        {/* Clean Section Switcher */}
         <div
           role="tablist"
           aria-label="Filter profile sections"
@@ -93,8 +264,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => {
-                  soundFx.nav();
-                  setSectionTab(tab.id);
+                  if (!active) {
+                    soundFx.uiNav();
+                    setSectionTab(tab.id);
+                  }
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   active
@@ -109,109 +282,298 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       </div>
 
-      {/* Hero Driver License Banner (Seamless Hairline Stat Strip — No Nested Cards) */}
-      <section className="rounded-3xl hub-spotlight-frame overflow-hidden relative">
+      {/* Cinematic Esports / Motorsport Driver License Hero */}
+      <section className="rounded-[28px] hub-spotlight-frame overflow-hidden relative">
+        {/* Rank-Tinted Top Laser Accent */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-br from-[#ff2229]/20 via-[#ff6a00]/12 to-transparent blur-3xl"
+          className="h-[3px] w-full"
+          style={{
+            background: `linear-gradient(90deg, ${rankTier.accentFrom} 0%, ${rankTier.accentTo} 52%, transparent 100%)`,
+          }}
+        />
+
+        {/* Ambient Breathing Rank Aura + Subtle Architectural Grid */}
+        <div
+          aria-hidden="true"
+          className="hub-aura-breathe pointer-events-none absolute -top-28 -right-20 w-[420px] h-[340px] rounded-full blur-3xl"
+          style={{
+            background: `radial-gradient(circle, ${rankTier.accentTo}44 0%, ${rankTier.accentFrom}28 48%, transparent 74%)`,
+          }}
         />
         <div
           aria-hidden="true"
-          className="h-[2px] w-full bg-gradient-to-r from-[#ff2229] via-[#ff6a00] to-transparent"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
+            backgroundSize: '42px 42px',
+            maskImage: 'linear-gradient(135deg, black 0%, transparent 70%)',
+            WebkitMaskImage: 'linear-gradient(135deg, black 0%, transparent 70%)',
+          }}
         />
 
         <div className="relative z-10 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          {/* Left: Driver Identity + Handle Editor */}
-          <div className="lg:col-span-6 flex items-center gap-5">
-            <div className="rounded-2xl ring-2 ring-[#ff6a00]/55 shadow-[0_12px_32px_-8px_rgba(255,42,31,0.55)] shrink-0">
-              <BrandEmblem size={72} className="rounded-2xl" />
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex-1 min-w-0 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold">
-                <span className="text-[#ff8a2b]">{rankTitle}</span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
-                <label htmlFor="racer-handle" className="text-zinc-400">
-                  Driver Handle
-                </label>
+          {/* Left Wing: Animated Dual-Ring Avatar Halo + Sculpted Driver Handle */}
+          <div className="lg:col-span-6 flex items-center gap-5 sm:gap-6">
+            <div className="relative shrink-0 w-[96px] h-[96px] flex items-center justify-center">
+              <svg
+                aria-hidden="true"
+                width="96"
+                height="96"
+                viewBox="0 0 96 96"
+                fill="none"
+                className="absolute inset-0 pointer-events-none"
+              >
+                <g className="hub-orbit-cw">
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r="46"
+                    stroke={rankTier.accentTo}
+                    strokeOpacity="0.6"
+                    strokeWidth="1.5"
+                    strokeDasharray="14 8 4 8"
+                  />
+                </g>
+              </svg>
+              <div
+                className="relative rounded-2xl ring-2 overflow-hidden shadow-[0_14px_34px_-8px_rgba(255,60,20,0.6)]"
+                style={{ borderColor: rankTier.accentTo }}
+              >
+                <BrandEmblem size={76} className="rounded-2xl" />
               </div>
-              <div className="flex items-center gap-2">
-                <input
-                  id="racer-handle"
-                  type="text"
-                  maxLength={24}
-                  value={draftName}
-                  onChange={(e) => setDraftName(e.target.value)}
-                  className="flex-1 min-w-0 rounded-xl bg-black/60 border border-white/12 focus:border-[#ff6a00]/75 focus:ring-2 focus:ring-[#ff5a00]/20 focus:outline-none px-3.5 py-2.5 text-sm font-medium text-white transition-all"
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-2.5 rounded-xl hub-crimson-cta font-bold text-xs cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  {savedNotice ? 'Saved!' : 'Update'}
-                </button>
-              </div>
-            </form>
-          </div>
-
-          {/* Right: Level Progress */}
-          <div className="lg:col-span-6 space-y-3">
-            <div className="flex items-baseline justify-between gap-3">
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-3xl text-white">Level {lvl.level}</span>
-                <span className="text-xs font-semibold text-zinc-400">Next: Level {lvl.level + 1}</span>
-              </div>
-              <span className="font-mono-num text-xs font-bold text-[#ff8a2b]">
-                {lvl.currentLevelXp.toLocaleString()} / {lvl.nextLevelXp.toLocaleString()} XP
+              <span
+                className="absolute -bottom-1.5 right-0 px-2 py-0.5 rounded-md font-mono-num text-[10px] font-black text-[#09080d] shadow-lg"
+                style={{
+                  background: `linear-gradient(135deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                }}
+              >
+                LVL {lvl.level}
               </span>
             </div>
 
-            <div className="h-3 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/10 p-0.5">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#ff2229] via-[#ff6a00] to-[#ffa94d] shadow-[0_0_16px_rgba(255,90,0,0.75)] transition-all duration-300"
-                style={{ width: `${lvl.progressPercent > 0 ? Math.max(4, lvl.progressPercent) : 0}%` }}
-              />
+            <div className="flex-1 min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.14em]">
+                <RankBadge tier={rankTier} level={lvl.level} size="xs" />
+                <span style={{ color: rankTier.accentTo }}>{rankTier.title}</span>
+                {savedNotice && (
+                  <span className="text-emerald-400 font-sans normal-case tracking-normal inline-flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> Saved
+                  </span>
+                )}
+              </div>
+
+              {!editingName ? (
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="font-display text-2xl sm:text-3xl font-black text-white tracking-[-0.02em] truncate">
+                    {save.username}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFx.uiClick();
+                      setDraftName(save.username);
+                      setEditingName(true);
+                    }}
+                    aria-label="Edit driver handle"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.1] text-[11px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Pencil className="w-3 h-3 text-[#ff8a2b]" />
+                    Edit
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex items-center gap-2 max-w-sm">
+                  <label htmlFor="racer-handle" className="sr-only">
+                    Driver Handle
+                  </label>
+                  <input
+                    id="racer-handle"
+                    type="text"
+                    maxLength={24}
+                    autoFocus
+                    value={draftName}
+                    onChange={(e) => setDraftName(e.target.value)}
+                    className="flex-1 min-w-0 rounded-xl bg-black/70 border border-[#ff6a00]/65 focus:border-[#ff8a2b] focus:ring-2 focus:ring-[#ff5a00]/25 focus:outline-none px-3 py-2 text-sm font-semibold text-white transition-all"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3.5 py-2 rounded-xl hub-crimson-cta font-bold text-xs cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraftName(save.username);
+                      setEditingName(false);
+                    }}
+                    aria-label="Cancel editing handle"
+                    className="p-2 rounded-xl hub-glass-btn text-zinc-400 hover:text-white cursor-pointer shrink-0"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              )}
+
+              {/* Unboxed Editorial Telemetry Line */}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
+                <span>
+                  {save.bestReactionMs
+                    ? `Best Reflex ${save.bestReactionMs}ms`
+                    : 'No Reflex Time Yet'}
+                </span>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span>
+                  {favoriteTitle ? `Most Played: ${favoriteTitle}` : 'Ready on the Grid'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Wing: SVG Radial Level Progress Gauge + Shimmering Bar + Preview Level-Up CTA */}
+          <div className="lg:col-span-6 flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
+            {/* Radial Progress Ring */}
+            <div className="relative w-[112px] h-[112px] shrink-0 flex items-center justify-center">
+              <svg
+                width="112"
+                height="112"
+                viewBox="0 0 112 112"
+                className="-rotate-90"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="profileRadialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor={rankTier.accentFrom} />
+                    <stop offset="100%" stopColor={rankTier.accentTo} />
+                  </linearGradient>
+                </defs>
+                {/* Track */}
+                <circle
+                  cx="56"
+                  cy="56"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.09)"
+                  strokeWidth="8"
+                />
+                {/* Active Arc */}
+                <circle
+                  cx="56"
+                  cy="56"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="url(#profileRadialGrad)"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringDashOffset}
+                  style={{
+                    transition: 'stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    filter: `drop-shadow(0 0 10px ${rankTier.accentFrom}99)`,
+                  }}
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span className="font-mono-num text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+                  LVL
+                </span>
+                <span className="font-display font-black text-3xl leading-none text-white tabular-nums">
+                  {lvl.level}
+                </span>
+                <span
+                  className="font-mono-num text-[10px] font-bold mt-0.5"
+                  style={{ color: rankTier.accentTo }}
+                >
+                  {lvl.progressPercent}%
+                </span>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-              <span>{lvl.nextLevelXp - lvl.currentLevelXp} XP remaining until next rank level.</span>
-              {onPreviewRankCelebration && (
-                <button
-                  type="button"
-                  onClick={onPreviewRankCelebration}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff9248] hover:text-white transition-colors cursor-pointer"
+            {/* Linear XP Bar + Preview Level-Up GUI Button */}
+            <div className="flex-1 w-full space-y-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-display font-bold text-base text-white truncate">
+                    Next: Level {lvl.level + 1}
+                  </div>
+                  <div className="text-xs text-zinc-400">
+                    {xpToNext.toLocaleString()} XP needed
+                    {nextTier ? ` · ${nextTier.title} at Lvl ${nextTier.minLevel}` : ' · Max Tier'}
+                  </div>
+                </div>
+                <span
+                  className="font-mono-num text-xs font-bold shrink-0"
+                  style={{ color: rankTier.accentTo }}
                 >
-                  <Award className="w-3.5 h-3.5" />
-                  <span>Replay Rank Celebration</span>
-                </button>
+                  {lvl.currentLevelXp.toLocaleString()} / {lvl.nextLevelXp.toLocaleString()} XP
+                </span>
+              </div>
+
+              <div className="h-2.5 rounded-full bg-black/80 overflow-hidden ring-1 ring-white/12 p-0.5">
+                <div
+                  className="relative h-full rounded-full overflow-hidden transition-all duration-300"
+                  style={{
+                    width: `${lvl.progressPercent > 0 ? Math.max(5, lvl.progressPercent) : 0}%`,
+                    background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                    boxShadow: `0 0 14px ${rankTier.accentFrom}`,
+                  }}
+                >
+                  <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
+                </div>
+              </div>
+
+              {onPreviewRankCelebration && (
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <span className="text-[11px] text-zinc-400">
+                    Rank-ups animate right in the top bar without interrupting gameplay
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onPreviewRankCelebration}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-[#ff5a00]/20 border border-[#ff6a00]/40 hover:border-[#ff8a2b] text-xs font-display font-bold text-[#ff9d52] hover:text-white transition-all cursor-pointer shrink-0"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Test Level-Up FX</span>
+                  </button>
+                </div>
               )}
             </div>
           </div>
         </div>
 
         {/* Hairline-Divided 4-Column Telemetry Strip */}
-        <div className="relative z-10 border-t border-white/[0.07] bg-black/30 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07]">
+        <div className="relative z-10 border-t border-white/[0.08] bg-black/35 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
           <div className="px-6 py-4">
-            <div className="text-xs text-zinc-400">Total XP</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+              Total XP
+            </div>
             <div className="font-mono-num text-xl font-bold text-white mt-0.5">
               {save.xp.toLocaleString()}
             </div>
           </div>
           <div className="px-6 py-4">
-            <div className="text-xs text-zinc-400">Scored Runs</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+              Sessions Played
+            </div>
             <div className="font-mono-num text-xl font-bold text-white mt-0.5">
               {save.totalGamesPlayed.toLocaleString()}
             </div>
           </div>
           <div className="px-6 py-4">
-            <div className="text-xs text-zinc-400">Skill Bounties</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+              Skill Bounties
+            </div>
             <div className="font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5">
               {save.completedBounties.length}
               <span className="text-sm text-zinc-500 font-semibold"> / {SKILL_BOUNTIES.length}</span>
             </div>
           </div>
           <div className="px-6 py-4">
-            <div className="text-xs text-zinc-400">Trophies</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+              Trophies
+            </div>
             <div className="font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5">
               {save.unlockedAchievements.length}
               <span className="text-sm text-zinc-500 font-semibold"> / {ACHIEVEMENTS.length}</span>
@@ -220,7 +582,159 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       </section>
 
-      {/* Skill Bounties — Concrete Score & Reflex Challenges */}
+      {/* Cloud Save Sync Strip (Google Sign-In for Cross-Chromebook Level Sync) */}
+      <section className="rounded-3xl hub-card-glass p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <span
+            className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
+              cloudSync.signedIn
+                ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300'
+                : 'bg-[#ff5a00]/12 border-[#ff6a00]/35 text-[#ff8a2b]'
+            }`}
+          >
+            {cloudSync.signedIn ? <Cloud className="w-5 h-5" /> : <CloudOff className="w-5 h-5" />}
+          </span>
+          <div className="min-w-0">
+            <div className="font-display text-base font-bold text-white flex flex-wrap items-center gap-2">
+              <span>{cloudSync.signedIn ? 'Cloud Save Connected' : 'Cloud Save Across Chromebooks'}</span>
+              {cloudSync.signedIn && cloudSync.lastSyncedAt && (
+                <span className="font-mono-num text-[11px] font-semibold text-emerald-300">
+                  Saved {new Date(cloudSync.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-zinc-400 leading-relaxed max-w-2xl mt-0.5">
+              {cloudSync.signedIn
+                ? `Syncing XP, unlocked levels, and scores to ${cloudSync.displayName || cloudSync.email || 'your Google account'}.`
+                : 'Levels already auto-save on this device. Sign in with Google to carry your levels & XP to any school computer.'}
+            </p>
+            {cloudSync.error && (
+              <p className="text-xs text-rose-400 mt-1">{cloudSync.error}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {cloudSync.signedIn ? (
+            <>
+              <button
+                type="button"
+                disabled={cloudSync.syncing}
+                onClick={onCloudSyncNow}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hub-glass-btn hover:border-emerald-400/60 text-xs font-bold text-zinc-100 cursor-pointer disabled:opacity-60"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-emerald-300 ${cloudSync.syncing ? 'animate-spin' : ''}`} />
+                {cloudSync.syncing ? 'Syncing...' : 'Sync Now'}
+              </button>
+              <button
+                type="button"
+                onClick={onCloudSignOut}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-400 hover:text-white cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              disabled={cloudSync.syncing}
+              onClick={onCloudSignIn}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer disabled:opacity-60"
+            >
+              <Cloud className="w-3.5 h-3.5" />
+              {cloudSync.syncing ? 'Connecting...' : 'Sign in with Google'}
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* 6-Tier Hub Rank Division Roadmap (Shown in Overview) */}
+      {sectionTab === 'all' && (
+        <section className="rounded-3xl hub-card-glass p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <Flame className="w-4 h-4 text-[#ff7a1a]" />
+              <h2 className="font-display text-lg text-white">Hub Rank Divisions</h2>
+            </div>
+            <span className="text-xs text-zinc-400">
+              Score Milestones + Active Play XP on embedded games
+            </span>
+          </div>
+
+          <div className="relative pt-1">
+            {/* Base & Active Connecting Track */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute top-[26px] left-10 right-10 h-[2px] bg-white/[0.1] rounded-full overflow-hidden"
+            >
+              <div
+                className="h-full rounded-full transition-all duration-500"
+                style={{
+                  width: `${roadmapFillPercent}%`,
+                  background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                }}
+              />
+            </div>
+
+            <div className="relative grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-2">
+              {HUB_RANK_TIERS.map((tier, idx) => {
+                const isCleared = idx < activeTierIndex;
+                const isCurrent = idx === activeTierIndex;
+                const isLocked = idx > activeTierIndex;
+                const shortLabel = SHORT_DIVISION_LABELS[tier.title] ?? tier.title;
+
+                return (
+                  <div
+                    key={tier.title}
+                    className={`flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 rounded-2xl p-2.5 sm:py-2.5 sm:px-2 border transition-all ${
+                      isCurrent
+                        ? 'bg-gradient-to-b from-white/[0.06] to-transparent border-[#ff6a00]/45 shadow-[0_12px_28px_-14px_rgba(255,90,0,0.55)]'
+                        : 'bg-white/[0.02] sm:bg-transparent border-white/[0.06] sm:border-transparent'
+                    }`}
+                  >
+                    <div
+                      className={`relative flex items-center justify-center rounded-2xl p-1 transition-transform duration-300 shrink-0 ${
+                        isCurrent ? 'scale-110' : isLocked ? 'opacity-65' : ''
+                      }`}
+                    >
+                      <RankBadge
+                        tier={tier}
+                        level={tier.minLevel}
+                        size="md"
+                        locked={isLocked}
+                        cleared={isCleared}
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div
+                        className={`font-display text-xs font-bold leading-tight ${
+                          isCurrent
+                            ? 'text-white'
+                            : isCleared
+                            ? 'text-zinc-200'
+                            : 'text-zinc-500'
+                        }`}
+                      >
+                        <span className="sm:hidden">{tier.title}</span>
+                        <span className="hidden sm:inline">{shortLabel}</span>
+                      </div>
+                      <div
+                        className="font-mono-num text-[10px] font-semibold mt-0.5"
+                        style={isCurrent ? { color: tier.accentTo } : undefined}
+                      >
+                        {isCurrent ? 'Active Tier' : `Lvl ${tier.minLevel}+`}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Skill Bounties — Concrete Score & Reflex Challenges with Game Cover Art */}
       {showBounties && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -268,10 +782,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
               const tierTopRule =
                 bounty.tier === 'Gold'
-                  ? 'from-amber-400/70 via-amber-300/35 to-transparent'
+                  ? 'from-amber-400/75 via-amber-300/35 to-transparent'
                   : bounty.tier === 'Silver'
-                  ? 'from-slate-300/50 via-slate-400/20 to-transparent'
-                  : 'from-[#ff6a00]/55 via-[#ff2229]/25 to-transparent';
+                  ? 'from-slate-300/55 via-slate-400/20 to-transparent'
+                  : 'from-[#ff6a00]/60 via-[#ff2229]/25 to-transparent';
 
               return (
                 <div
@@ -279,34 +793,51 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   className={`relative rounded-2xl overflow-hidden flex flex-col justify-between transition-all ${
                     completed
                       ? 'bg-gradient-to-br from-[#ff2229]/15 via-[#15141d] to-[#ff6a00]/10 border border-[#ff6a00]/55 shadow-[0_14px_30px_-16px_rgba(255,60,24,0.55)]'
-                      : 'hub-card-glass hover:border-white/15'
+                      : 'hub-card-glass hover:border-white/18'
                   }`}
                 >
                   <div
                     aria-hidden="true"
-                    className={`h-[2px] w-full bg-gradient-to-r ${completed ? 'from-emerald-400 via-emerald-400/50 to-transparent' : tierTopRule}`}
+                    className={`h-[2px] w-full bg-gradient-to-r ${
+                      completed ? 'from-emerald-400 via-emerald-400/50 to-transparent' : tierTopRule
+                    }`}
                   />
 
                   <div className="p-4 flex-1 flex flex-col justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold">
-                            <span className={tierTextColor}>{bounty.tier}</span>
-                            {targetGame && (
-                              <>
-                                <span aria-hidden="true" className="text-zinc-600">·</span>
-                                <span className="text-zinc-400 truncate">{targetGame.title}</span>
-                              </>
-                            )}
+                    <div className="space-y-2.5">
+                      <div className="flex items-start gap-3">
+                        {targetGame?.coverImage ? (
+                          <img
+                            src={targetGame.coverImage}
+                            alt={targetGame.title}
+                            referrerPolicy="no-referrer"
+                            className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+                          />
+                        ) : (
+                          <span className="w-10 h-10 rounded-xl bg-[#ff5a00]/15 border border-[#ff6a00]/35 flex items-center justify-center text-[#ff8a2b] shrink-0">
+                            <Zap className="w-4 h-4" />
+                          </span>
+                        )}
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 text-[11px] font-semibold min-w-0">
+                              <span className={tierTextColor}>{bounty.tier}</span>
+                              {targetGame && (
+                                <>
+                                  <span aria-hidden="true" className="text-zinc-600">·</span>
+                                  <span className="text-zinc-400 truncate">{targetGame.title}</span>
+                                </>
+                              )}
+                            </div>
+                            <span className="font-mono-num text-xs font-bold text-[#ff8a2b] shrink-0">
+                              +{bounty.xpReward} XP
+                            </span>
                           </div>
                           <h3 className="font-display font-bold text-base text-white truncate mt-0.5">
                             {bounty.title}
                           </h3>
                         </div>
-                        <span className="font-mono-num text-xs font-bold text-[#ff8a2b] shrink-0">
-                          +{bounty.xpReward} XP
-                        </span>
                       </div>
                       <p className="text-xs text-zinc-400 leading-relaxed">{bounty.description}</p>
                     </div>
@@ -338,15 +869,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                           </button>
                         ) : null}
                       </div>
-                      <div className="h-1.5 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.07]">
+                      <div className="h-1.5 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.08]">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${
+                          className={`relative h-full rounded-full overflow-hidden transition-all duration-300 ${
                             completed
                               ? 'bg-emerald-400'
                               : 'bg-gradient-to-r from-[#ff2229] to-[#ff7a18]'
                           }`}
                           style={{ width: `${progressPercent}%` }}
-                        />
+                        >
+                          {progressPercent > 0 && !completed && (
+                            <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -357,13 +892,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
-      {/* Trophies / Achievements */}
+      {/* Trophies / Achievements with Live Progress Hints */}
       {showTrophies && (
         <section className="space-y-4">
           <div className="flex items-baseline justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <Award className="w-4 h-4 text-[#ff7a1a]" />
-              <h2 className="font-display text-xl text-white">Trophies</h2>
+              <h2 className="font-display text-xl text-white">Trophy Showcase</h2>
             </div>
             <span className="text-xs font-mono-num text-zinc-400">
               {save.unlockedAchievements.length} of {ACHIEVEMENTS.length} unlocked
@@ -373,41 +908,69 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ACHIEVEMENTS.map((ach) => {
               const unlocked = save.unlockedAchievements.includes(ach.id);
+              const progress = getTrophyProgress(ach.id, save, unlocked);
+
               return (
                 <div
                   key={ach.id}
-                  className={`rounded-2xl p-4 space-y-2.5 transition-all ${
+                  className={`relative rounded-2xl overflow-hidden transition-all ${
                     unlocked
                       ? 'bg-gradient-to-br from-[#ff2229]/16 via-[#16151f] to-[#ff6a00]/12 border border-[#ff6a00]/55 shadow-[0_14px_30px_-16px_rgba(255,50,30,0.6)]'
-                      : 'hub-card-glass opacity-85'
+                      : 'hub-card-glass'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                          unlocked
-                            ? 'hub-crimson-cta text-white'
-                            : 'bg-white/[0.05] border border-white/[0.08] text-zinc-500'
-                        }`}
-                      >
-                        <Award className="w-4 h-4" />
+                  <div
+                    aria-hidden="true"
+                    className={`h-[2px] w-full bg-gradient-to-r ${
+                      unlocked
+                        ? 'from-[#ff2229] via-[#ff8a2b] to-amber-300'
+                        : 'from-white/15 to-transparent'
+                    }`}
+                  />
+                  <div className="p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                            unlocked
+                              ? 'hub-crimson-cta text-white'
+                              : 'bg-white/[0.05] border border-white/[0.08] text-zinc-500'
+                          }`}
+                        >
+                          <Trophy className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-display font-bold text-sm text-white truncate">
+                            {ach.title}
+                          </div>
+                          <div className="text-[11px] font-mono-num text-zinc-400">
+                            {unlocked ? (
+                              <span className="text-emerald-400 font-sans font-semibold inline-flex items-center gap-1">
+                                <Check className="w-3 h-3" /> Unlocked
+                              </span>
+                            ) : (
+                              progress.label
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="font-mono-num text-xs font-bold text-[#ff8a2b] shrink-0">
+                        +{ach.xpReward} XP
                       </span>
-                      <span className="font-display font-bold text-sm text-white truncate">{ach.title}</span>
                     </div>
-                    <span className="font-mono-num text-xs font-bold text-[#ff8a2b] shrink-0">
-                      +{ach.xpReward} XP
-                    </span>
-                  </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">{ach.description}</p>
-                  <div className="text-xs font-semibold pt-0.5">
-                    {unlocked ? (
-                      <span className="text-emerald-400 inline-flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5" /> Unlocked
-                      </span>
-                    ) : (
-                      <span className="text-zinc-500">Locked</span>
-                    )}
+
+                    <p className="text-xs text-zinc-400 leading-relaxed">{ach.description}</p>
+
+                    <div className="h-1 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.06]">
+                      <div
+                        className={`h-full rounded-full transition-all duration-300 ${
+                          unlocked
+                            ? 'bg-gradient-to-r from-emerald-400 to-amber-300'
+                            : 'bg-gradient-to-r from-[#ff2229]/80 to-[#ff7a18]/80'
+                        }`}
+                        style={{ width: `${progress.percent}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
               );
@@ -416,7 +979,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
-      {/* Personal Best Scores Leaderboard */}
+      {/* Personal Best & Activity Leaderboard */}
       {showLeaderboard && (
         <section className="rounded-3xl hub-card-glass overflow-hidden">
           <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex items-center justify-between">
@@ -424,19 +987,34 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <Trophy className="w-4 h-4 text-[#ff7a1a]" />
               <h2 className="font-display text-lg text-white">Personal Best Leaderboard</h2>
             </div>
-            <span className="text-xs font-mono-num text-zinc-400">{GAMES_CATALOG.length} Titles</span>
+            <span className="text-xs font-mono-num text-zinc-400">
+              {GAMES_CATALOG.length} Titles
+            </span>
           </div>
 
           <div className="divide-y divide-white/[0.06]">
-            {GAMES_CATALOG.map((game, index) => {
-              const best = save.highScores[game.id];
+            {rankedGames.map((game, index) => {
+              const best = save.highScores[game.id] ?? 0;
+              const plays = playCountByGame.get(game.id) ?? 0;
+              const savedLevelBadge = formatGameLevelBadge(game.id, save.gameLevels[game.id]);
+              const rule = GAME_SCORE_RULES[game.id];
+              const usesActiveXp = supportsActivePlayXp(game.id);
+              const medalColor =
+                best > 0 && index === 0
+                  ? 'text-amber-300'
+                  : best > 0 && index === 1
+                  ? 'text-slate-200'
+                  : best > 0 && index === 2
+                  ? 'text-[#fb923c]'
+                  : 'text-zinc-500';
+
               return (
                 <div
                   key={game.id}
-                  className="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
+                  className="px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <span className="font-mono-num text-xs font-bold text-zinc-500 w-6 shrink-0">
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                    <span className={`font-mono-num text-xs font-extrabold w-6 shrink-0 ${medalColor}`}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     {game.coverImage ? (
@@ -450,16 +1028,47 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       <BrandEmblem size={44} className="rounded-xl shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <div className="font-display text-sm font-bold text-white truncate">{game.title}</div>
-                      <div className="text-xs text-zinc-400">{game.category}</div>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-display text-sm font-bold text-white truncate">
+                          {game.title}
+                        </span>
+                        {savedLevelBadge && (
+                          <span className="font-mono-num text-[10.5px] font-bold text-emerald-300 shrink-0">
+                            · {savedLevelBadge}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-400">
+                        <span>{game.category}</span>
+                        <span aria-hidden="true" className="text-zinc-600">·</span>
+                        <span className="font-mono-num text-[11px] text-zinc-500">
+                          {rule?.step && !usesActiveXp
+                            ? `+${rule.xpPerStep} XP / ${rule.step} pts`
+                            : usesActiveXp && rule?.step
+                            ? 'Level + Active Play XP'
+                            : '+20 XP / 25s Play'}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-5 shrink-0">
-                    <div className="text-right">
+                  <div className="flex items-center gap-4 sm:gap-5 shrink-0">
+                    {plays > 0 && (
+                      <div className="hidden sm:block text-right">
+                        <div className="text-[11px] text-zinc-500">Runs</div>
+                        <div className="font-mono-num text-xs font-semibold text-zinc-300">
+                          {plays}
+                        </div>
+                      </div>
+                    )}
+                    <div className="text-right min-w-[68px]">
                       <div className="text-[11px] text-zinc-500">Best Score</div>
-                      <div className={`font-mono-num text-sm font-bold ${best ? 'text-[#ff8a2b]' : 'text-zinc-500'}`}>
-                        {best ? best.toLocaleString() : '—'}
+                      <div
+                        className={`font-mono-num text-sm font-bold ${
+                          best > 0 ? 'text-[#ff8a2b]' : 'text-zinc-500'
+                        }`}
+                      >
+                        {best > 0 ? best.toLocaleString() : '—'}
                       </div>
                     </div>
                     {onPlayGame && (
@@ -486,26 +1095,72 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
 interface SettingsViewProps {
   save: HubSaveData;
+  cloudSync: CloudSyncState;
+  fpsBoostActive: boolean;
+  lagHandlerTriggered: boolean;
+  onCloudSignIn: () => void;
+  onCloudSignOut: () => void;
+  onCloudSyncNow: () => void;
   onChangeTheme: (theme: HubTheme) => void;
+  onChangeFpsBoostMode: (mode: FpsBoostMode) => void;
+  onToggleQuietLeveling: () => void;
   onToggleSound: () => void;
   onExportSave: () => void;
   onImportSaveFile: (file: File) => void;
+  onApplySaveCode: (code: string) => { ok: boolean; message: string };
   onResetAll: () => void;
   importFeedback: string | null;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   save,
+  cloudSync,
+  fpsBoostActive,
+  lagHandlerTriggered,
+  onCloudSignIn,
+  onCloudSignOut,
+  onCloudSyncNow,
   onChangeTheme,
+  onChangeFpsBoostMode,
+  onToggleQuietLeveling,
   onToggleSound,
   onExportSave,
   onImportSaveFile,
+  onApplySaveCode,
   onResetAll,
   importFeedback,
 }) => {
   const [confirmReset, setConfirmReset] = useState(false);
+  const [saveCodeInput, setSaveCodeInput] = useState('');
+  const [codeCopied, setCodeCopied] = useState(false);
+  const [codeFeedback, setCodeFeedback] = useState<{ ok: boolean; message: string } | null>(null);
   const lvl = computeLevelFromXp(save.xp);
   const scoredTitles = Object.values(save.highScores).filter((v) => typeof v === 'number' && v > 0).length;
+  const savedLevelCount = Object.values(save.gameLevels).filter(
+    (p) => p && (p.highestLevel > 1 || (p.completedLevels?.length ?? 0) > 0)
+  ).length;
+  const generatedCode = useMemo(() => encodeSaveCode(save), [save]);
+
+  const handleCopySaveCode = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedCode);
+      soundFx.uiCopy();
+      setCodeCopied(true);
+      window.setTimeout(() => setCodeCopied(false), 2200);
+    } catch {
+      soundFx.uiClick();
+      setCodeFeedback({ ok: true, message: 'Select and copy your Save Code from the box below.' });
+    }
+  };
+
+  const handleRestoreSaveCode = (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = onApplySaveCode(saveCodeInput);
+    setCodeFeedback(res);
+    if (res.ok) {
+      setSaveCodeInput('');
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -555,9 +1210,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="h-2.5 w-8 rounded bg-white/10" />
               </div>
               <div className="h-7 w-full rounded-lg bg-gradient-to-r from-[#12121a] via-[#1c1620] to-[#ff5a00]/35 border border-white/10" />
-              <div className="grid grid-cols-5 gap-1.5 flex-1">
-                <div className="rounded bg-white/14 ring-1 ring-[#ff6a00]/70" />
-                <div className="rounded bg-white/10" />
+              <div className="grid grid-cols-4 gap-1.5 flex-1">
+                <div className="rounded bg-white/14 ring-1 ring-[#fde047]/80" />
                 <div className="rounded bg-white/10" />
                 <div className="rounded bg-white/10" />
                 <div className="rounded bg-white/10" />
@@ -574,7 +1228,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 )}
               </div>
               <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                Full-bleed atmospheric stage with floating glass top bar, seamless game spotlight, and 5-column poster gallery.
+                Full-bleed atmospheric stage with floating glass top bar, seamless game spotlight, and 4-column poster gallery.
               </p>
             </div>
           </button>
@@ -624,16 +1278,97 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </section>
 
+      {/* Performance FPS Booster & Quiet Leveling */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Gauge className="w-4 h-4 text-emerald-400" />
+                <h2 className="font-display text-lg text-white">FPS Booster &amp; Lag Handler</h2>
+              </div>
+              {fpsBoostActive && (
+                <span className="font-mono-num text-[11px] font-bold text-emerald-300">
+                  {lagHandlerTriggered && save.fpsBoostMode === 'auto' ? 'Auto-Engaged' : 'Boost Active'}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Automatically trims heavy blur, ambient particles, and extra canvas DPI when frame drops happen so school Chromebooks stay smooth.
+            </p>
+          </div>
+          <div
+            role="group"
+            aria-label="FPS Booster mode"
+            className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/55 border border-white/[0.08]"
+          >
+            {(
+              [
+                { id: 'auto' as FpsBoostMode, label: 'Auto' },
+                { id: 'on' as FpsBoostMode, label: 'Always On' },
+                { id: 'off' as FpsBoostMode, label: 'Off' },
+              ] as const
+            ).map((opt) => {
+              const active = save.fpsBoostMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChangeFpsBoostMode(opt.id)}
+                  className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    active
+                      ? opt.id === 'off'
+                        ? 'bg-white/15 text-white border border-white/20'
+                        : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/55 shadow-[0_6px_18px_-8px_rgba(16,185,129,0.7)]'
+                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <BellOff className="w-4 h-4 text-[#ff8a2b]" />
+              <h2 className="font-display text-lg text-white">Quiet Leveling</h2>
+            </div>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Hide top-bar level meters, XP popups, rank-up ribbons, and level chimes so the level system never bothers you. Your XP and levels still save quietly in your Profile.
+            </p>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              aria-pressed={save.quietLeveling}
+              onClick={onToggleQuietLeveling}
+              className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
+                save.quietLeveling
+                  ? 'border-[#ff6a00]/65 bg-[#ff5a00]/16 hover:bg-[#ff5a00]/26 text-white'
+                  : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300'
+              }`}
+            >
+              <BellOff className={`w-4 h-4 ${save.quietLeveling ? 'text-[#ff8a2b]' : 'text-zinc-500'}`} />
+              {save.quietLeveling ? 'Quiet Leveling: On' : 'Quiet Leveling: Off'}
+            </button>
+          </div>
+        </section>
+      </div>
+
       {/* Audio & Local Save Backup */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
             <h2 className="font-display text-lg text-white">Sound Effects</h2>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Toggle self-contained Web Audio sound effects across the hub and built-in games.
+              Mute or unmute all website UI sounds, built-in arcade audio, and embedded hub games in one click.
             </p>
           </div>
-          <div>
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={onToggleSound}
@@ -650,42 +1385,86 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               )}
               {save.soundEnabled ? 'Sound Effects: On' : 'Sound Effects: Muted'}
             </button>
+            <button
+              type="button"
+              disabled={!save.soundEnabled}
+              onClick={() => soundFx.uiPreview()}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                save.soundEnabled
+                  ? 'hub-glass-btn hover:border-[#ff6a00]/65 text-zinc-200 hover:text-white cursor-pointer'
+                  : 'border border-white/[0.06] bg-white/[0.02] text-zinc-600 cursor-not-allowed'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#ff8a2b]" />
+              Test UI Sounds
+            </button>
           </div>
         </section>
 
         <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
-            <h2 className="font-display text-lg text-white">Local Save Backup</h2>
+            <h2 className="font-display text-lg text-white">Cloud Save &amp; Backup</h2>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Currently storing{' '}
+              Storing{' '}
               <span className="font-mono-num text-zinc-200 font-semibold">
                 Level {lvl.level} ({save.xp.toLocaleString()} XP)
               </span>
-              ,{' '}
+              {', '}
               <span className="font-mono-num text-zinc-200 font-semibold">
-                {scoredTitles} best scores
+                {savedLevelCount} saved {savedLevelCount === 1 ? 'game level' : 'game levels'}
               </span>
-              , and{' '}
+              {', and '}
               <span className="font-mono-num text-zinc-200 font-semibold">
-                {save.favorites.length} favorites
+                {scoredTitles} best {scoredTitles === 1 ? 'score' : 'scores'}
               </span>
-              .
+              {' '}in browser + IndexedDB backup.
             </p>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex flex-wrap gap-2.5">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap gap-2">
+              {cloudSync.signedIn ? (
+                <>
+                  <button
+                    type="button"
+                    disabled={cloudSync.syncing}
+                    onClick={onCloudSyncNow}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/18 border border-emerald-400/50 hover:bg-emerald-500/28 text-emerald-200 text-xs font-bold cursor-pointer disabled:opacity-60"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${cloudSync.syncing ? 'animate-spin' : ''}`} />
+                    {cloudSync.syncing ? 'Syncing Cloud...' : 'Sync Cloud Now'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onCloudSignOut}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  disabled={cloudSync.syncing}
+                  onClick={onCloudSignIn}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer disabled:opacity-60"
+                >
+                  <Cloud className="w-3.5 h-3.5" />
+                  {cloudSync.syncing ? 'Connecting...' : 'Sign in with Google'}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onExportSave}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
-                Export Save (.json)
+                <Download className="w-3.5 h-3.5 text-[#ff8a2b]" />
+                Export (.json)
               </button>
-              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer">
+              <label className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer">
                 <Upload className="w-3.5 h-3.5 text-[#ff8a2b]" />
-                Import Save
+                Import
                 <input
                   type="file"
                   accept="application/json"
@@ -698,10 +1477,90 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 />
               </label>
             </div>
+            {cloudSync.signedIn && (
+              <p className="text-[11px] text-emerald-300 font-medium">
+                Connected as {cloudSync.displayName || cloudSync.email}
+                {cloudSync.lastSyncedAt
+                  ? ` · Last synced ${new Date(cloudSync.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                  : ''}
+              </p>
+            )}
+            {cloudSync.error && <p className="text-xs text-rose-400 font-medium">{cloudSync.error}</p>}
             {importFeedback && <p className="text-xs text-emerald-400 font-medium">{importFeedback}</p>}
           </div>
         </section>
       </div>
+
+      {/* Portable Chromebook Save Code (No Account Required) */}
+      <section className="rounded-3xl hub-card-glass p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <KeyRound className="w-5 h-5 text-[#ff7a1a]" />
+            <div>
+              <h2 className="font-display text-lg text-white leading-tight">Portable Save Code</h2>
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Copy your short <span className="font-mono-num text-zinc-200">RJ1</span> code to transfer levels &amp; XP between school computers without signing in.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopySaveCode}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer shrink-0"
+          >
+            {codeCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            {codeCopied ? 'Save Code Copied' : 'Copy My Save Code'}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <div className="space-y-1.5">
+            <label htmlFor="my-save-code" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+              Your Current Save Code
+            </label>
+            <input
+              id="my-save-code"
+              type="text"
+              readOnly
+              value={generatedCode}
+              onFocus={(e) => e.currentTarget.select()}
+              className="w-full rounded-xl bg-black/60 border border-white/[0.1] px-3.5 py-2.5 font-mono-num text-xs text-zinc-300 focus:border-[#ff6a00]/70 focus:outline-none"
+            />
+          </div>
+
+          <form onSubmit={handleRestoreSaveCode} className="space-y-1.5">
+            <label htmlFor="restore-save-code" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+              Paste Save Code to Restore
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="restore-save-code"
+                type="text"
+                value={saveCodeInput}
+                onChange={(e) => {
+                  setSaveCodeInput(e.target.value);
+                  if (codeFeedback) setCodeFeedback(null);
+                }}
+                placeholder="Paste RJ1-... code here"
+                className="flex-1 min-w-0 rounded-xl bg-black/60 border border-white/[0.1] px-3.5 py-2.5 font-mono-num text-xs text-white placeholder:text-zinc-500 focus:border-[#ff6a00]/70 focus:ring-2 focus:ring-[#ff5a00]/20 focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={!saveCodeInput.trim()}
+                className="px-4 py-2.5 rounded-xl hub-glass-btn hover:border-[#ff6a00]/70 text-xs font-bold text-white cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0"
+              >
+                Restore
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {codeFeedback && (
+          <p className={`text-xs font-medium ${codeFeedback.ok ? 'text-emerald-400' : 'text-rose-400'}`}>
+            {codeFeedback.message}
+          </p>
+        )}
+      </section>
 
       {/* Danger Zone */}
       <section className="rounded-3xl border border-rose-500/25 bg-gradient-to-r from-rose-950/20 via-[#120d12] to-[#0c0c12] p-6 flex flex-wrap items-center justify-between gap-4">
@@ -714,7 +1573,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {!confirmReset ? (
           <button
             type="button"
-            onClick={() => setConfirmReset(true)}
+            onClick={() => {
+              soundFx.uiClick();
+              setConfirmReset(true);
+            }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -734,7 +1596,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setConfirmReset(false)}
+              onClick={() => {
+                soundFx.uiClose();
+                setConfirmReset(false);
+              }}
               className="px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer"
             >
               Cancel

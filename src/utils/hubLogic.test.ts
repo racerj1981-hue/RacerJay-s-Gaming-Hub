@@ -11,11 +11,16 @@ import {
   validateSaveData,
 } from './storage';
 import {
+  ACTIVE_PLAY_INTERVAL_SECONDS,
+  ACTIVE_PLAY_MAX_TICKS_PER_RUN,
   computeReactionSkillXp,
   computeSkillRunXp,
+  evaluateActivePlayXpTick,
   evaluateLiveScoreMilestone,
   evaluateNewBounties,
+  supportsActivePlayXp,
 } from './progression';
+import { validateOvoAssetPath } from './ovoProxy';
 import { evaluatePokerHand, JOKER_POOL, PlayingCard } from './pokerLogic';
 import { canMoveAny, moveGrid, slideLineLeft } from './game2048Logic';
 import { getNextActiveBounty, sortGames } from './hubCatalog';
@@ -286,4 +291,70 @@ test('getNextActiveBounty prioritizes next Bronze bounty and computes live progr
   assert.notEqual(second.bounty.id, 'bounty-drive-mad-150');
   assert.equal(second.bounty.tier, 'Bronze');
 });
+
+test('validateOvoAssetPath allows valid OvO assets and blocks traversal or disallowed files', () => {
+  const validJs = validateOvoAssetPath('/c2runtime.js');
+  assert.equal(validJs.ok, true);
+  if (validJs.ok) {
+    assert.equal(validJs.relativePath, 'c2runtime.js');
+    assert.equal(validJs.contentType, 'application/javascript; charset=utf-8');
+  }
+
+  const validImg = validateOvoAssetPath('images/player-sheet0.png');
+  assert.equal(validImg.ok, true);
+  if (validImg.ok) {
+    assert.equal(validImg.relativePath, 'images/player-sheet0.png');
+    assert.equal(validImg.contentType, 'image/png');
+  }
+
+  assert.equal(validateOvoAssetPath('../server.ts').ok, false);
+  assert.equal(validateOvoAssetPath('images/../../etc/passwd').ok, false);
+  assert.equal(validateOvoAssetPath('shell.sh').ok, false);
+  assert.equal(validateOvoAssetPath('').ok, false);
+});
+
+test('Universal Active Play XP supports embedded games and escalates without double-claiming', () => {
+  assert.equal(supportsActivePlayXp('shiesty'), true);
+  assert.equal(supportsActivePlayXp('geometry-dash'), true);
+  assert.equal(supportsActivePlayXp('ovo'), true);
+  assert.equal(supportsActivePlayXp('nitro-drift'), false);
+
+  // 0 seconds -> 0 XP
+  const t0 = evaluateActivePlayXpTick(0, 0);
+  assert.equal(t0.xpGained, 0);
+  assert.equal(t0.newClaimedTicks, 0);
+  assert.equal(t0.secondsUntilNext, ACTIVE_PLAY_INTERVAL_SECONDS);
+  assert.equal(t0.nextRewardXp, 20);
+
+  // First active play interval -> +20 XP
+  const t1 = evaluateActivePlayXpTick(ACTIVE_PLAY_INTERVAL_SECONDS, 0);
+  assert.equal(t1.xpGained, 20);
+  assert.equal(t1.newClaimedTicks, 1);
+
+  // Repeat same timestamp -> 0 XP (no double claim)
+  const repeat = evaluateActivePlayXpTick(ACTIVE_PLAY_INTERVAL_SECONDS + 4, t1.newClaimedTicks);
+  assert.equal(repeat.xpGained, 0);
+  assert.equal(repeat.newClaimedTicks, 1);
+
+  // Escalation across ticks 3-5 (+25 XP) and 6+ (+30 XP)
+  const t3 = evaluateActivePlayXpTick(ACTIVE_PLAY_INTERVAL_SECONDS * 3, 2);
+  assert.equal(t3.xpGained, 25);
+  assert.equal(t3.newClaimedTicks, 3);
+
+  const t6 = evaluateActivePlayXpTick(ACTIVE_PLAY_INTERVAL_SECONDS * 6, 5);
+  assert.equal(t6.xpGained, 30);
+  assert.equal(t6.newClaimedTicks, 6);
+
+  // Cap enforced cleanly
+  const maxed = evaluateActivePlayXpTick(ACTIVE_PLAY_INTERVAL_SECONDS * 99, ACTIVE_PLAY_MAX_TICKS_PER_RUN);
+  assert.equal(maxed.xpGained, 0);
+  assert.equal(maxed.maxed, true);
+
+  // Active-play sessions with xpEarned > 0 record in history even with score === 0
+  const fresh = createDefaultSave();
+  const gdSession = recordGameSession(fresh, 'geometry-dash', 0, 20, 2000);
+  assert.equal(gdSession.updated.totalGamesPlayed, 1);
+  assert.equal(gdSession.updated.recentPlays[0].gameId, 'geometry-dash');
+});
+
 

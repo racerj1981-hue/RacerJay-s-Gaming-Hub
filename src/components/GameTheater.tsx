@@ -3,19 +3,21 @@ import {
   ArrowLeft,
   ChevronDown,
   EyeOff,
+  Gauge,
   Maximize2,
   Minimize2,
   RotateCcw,
-  Sparkles,
   Star,
   Trophy,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { GameId, GameMeta } from '../types';
+import { GameId, GameLevelProgress, GameMeta, Saved2048State } from '../types';
 import { ShiestyGame } from '../games/ShiestyGame';
 import { DriveMadGame } from '../games/DriveMadGame';
 import { GeometryDashGame } from '../games/GeometryDashGame';
+import { OvoGame } from '../games/OvoGame';
+import { Portal2Game } from '../games/Portal2Game';
 import { NitroDriftGame } from '../games/NitroDriftGame';
 import { RocketBounceGame } from '../games/RocketBounceGame';
 import { JokerDeckGame } from '../games/JokerDeckGame';
@@ -24,33 +26,48 @@ import { MeteorDefenseGame } from '../games/MeteorDefenseGame';
 import { ApexBreakerGame } from '../games/ApexBreakerGame';
 import { TurboSnakeGame } from '../games/TurboSnakeGame';
 import { Game2048Nitro } from '../games/Game2048Nitro';
-import { computeLevelFromXp } from '../utils/storage';
+import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
 import {
+  ACTIVE_PLAY_INTERVAL_SECONDS,
   GAME_SCORE_RULES,
   NEW_BEST_XP_BONUS,
   computeSkillRunXp,
+  evaluateActivePlayXpTick,
   evaluateLiveScoreMilestone,
+  supportsActivePlayXp,
 } from '../utils/progression';
+import { getRankTier, LevelUpEvent } from '../utils/rankCelebration';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
+import { RankBadge } from './RankBadge';
 
 interface GameTheaterProps {
   game: GameMeta;
   allGames: GameMeta[];
   highScores: Partial<Record<GameId, number>>;
+  gameLevels: Partial<Record<GameId, GameLevelProgress>>;
+  saved2048?: Saved2048State | null;
+  ovoSaveSnapshot?: Record<string, string> | null;
   playerXp: number;
   bestScore: number;
   isFavorite: boolean;
   soundEnabled: boolean;
   stealthActive: boolean;
-  pausedByModal?: boolean;
+  fpsBoostActive: boolean;
+  lagHandlerTriggered: boolean;
+  quietLeveling: boolean;
+  recentRankUp?: LevelUpEvent | null;
   autostart?: boolean;
   onSwitchGame: (game: GameMeta) => void;
   onToggleFavorite: () => void;
   onToggleSound: () => void;
+  onToggleFpsBoost: () => void;
   onActivateStealth: () => void;
   onEarnLiveXp: (amount: number, reason: string) => void;
   onCheckLiveBounties: (gameId: GameId, liveScore: number) => void;
+  onLevelProgress: (gameId: GameId, patch: Partial<GameLevelProgress> & { completedLevel?: number }) => void;
+  onSave2048: (state: Saved2048State | null) => void;
+  onSaveOvoSnapshot: (snapshot: Record<string, string>) => void;
   onSessionComplete: (gameId: GameMeta['id'], finalScore: number, xpEarned: number) => void;
   onClose: () => void;
 }
@@ -59,19 +76,29 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   game,
   allGames,
   highScores,
+  gameLevels,
+  saved2048 = null,
+  ovoSaveSnapshot = null,
   playerXp,
   bestScore,
   isFavorite,
   soundEnabled,
   stealthActive,
-  pausedByModal = false,
+  fpsBoostActive,
+  lagHandlerTriggered,
+  quietLeveling,
+  recentRankUp = null,
   autostart = false,
   onSwitchGame,
   onToggleFavorite,
   onToggleSound,
+  onToggleFpsBoost,
   onActivateStealth,
   onEarnLiveXp,
   onCheckLiveBounties,
+  onLevelProgress,
+  onSave2048,
+  onSaveOvoSnapshot,
   onSessionComplete,
   onClose,
 }) => {
@@ -85,25 +112,36 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   const [forceAutostart, setForceAutostart] = useState(autostart);
   const [isNewBest, setIsNewBest] = useState(false);
 
-  // Skill-based live XP & score milestone state (zero passive AFK timers)
+  // Skill-based live XP & score milestone state + Universal Active Play XP for embedded games
   const [sessionXpEarned, setSessionXpEarned] = useState(0);
   const [milestoneInfo, setMilestoneInfo] = useState(() =>
     evaluateLiveScoreMilestone(game.id, 0, 0)
+  );
+  const [activePlayInfo, setActivePlayInfo] = useState(() =>
+    evaluateActivePlayXpTick(0, 0, ACTIVE_PLAY_INTERVAL_SECONDS)
   );
   const [xpBurst, setXpBurst] = useState<{ id: number; label: string } | null>(null);
 
   const recordedRef = useRef(false);
   const maxSessionScoreRef = useRef(0);
+  const sessionXpRef = useRef(0);
   const baselineBestRef = useRef(bestScore);
   const celebratedBestRef = useRef(false);
   const claimedMilestoneStepsRef = useRef(0);
+  const activeSecondsRef = useRef(0);
+  const claimedActiveTicksRef = useRef(0);
+  const lastUserActivityRef = useRef(Date.now());
   const earnXpRef = useRef(onEarnLiveXp);
   earnXpRef.current = onEarnLiveXp;
   const checkBountiesRef = useRef(onCheckLiveBounties);
   checkBountiesRef.current = onCheckLiveBounties;
+  const quietLevelingRef = useRef(quietLeveling);
+  quietLevelingRef.current = quietLeveling;
 
   const levelInfo = computeLevelFromXp(playerXp);
+  const rankTier = getRankTier(levelInfo.level);
   const isScoredGame = GAME_SCORE_RULES[game.id]?.step !== null;
+  const usesActivePlayXp = supportsActivePlayXp(game.id);
 
   useEffect(() => {
     setLiveScore(0);
@@ -112,8 +150,13 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     setForceAutostart(autostart);
     setIsNewBest(false);
     setSessionXpEarned(0);
+    sessionXpRef.current = 0;
     claimedMilestoneStepsRef.current = 0;
+    activeSecondsRef.current = 0;
+    claimedActiveTicksRef.current = 0;
+    lastUserActivityRef.current = Date.now();
     setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
+    setActivePlayInfo(evaluateActivePlayXpTick(0, 0, ACTIVE_PLAY_INTERVAL_SECONDS));
     recordedRef.current = false;
     maxSessionScoreRef.current = 0;
     baselineBestRef.current = bestScore;
@@ -121,13 +164,67 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     setIsFullscreen(Boolean(document.fullscreenElement));
   }, [game.id, autostart]);
 
-  const triggerLiveXp = useCallback((amount: number, reason: string) => {
+  const triggerLiveXp = useCallback((amount: number, reason: string, silentAudio = false) => {
     if (amount <= 0) return;
+    sessionXpRef.current += amount;
     setSessionXpEarned((prev) => prev + amount);
-    setXpBurst({ id: Date.now() + Math.random(), label: `+${amount} XP` });
-    soundFx.xpTick();
+    if (!quietLevelingRef.current) {
+      setXpBurst({ id: Date.now() + Math.random(), label: `+${amount} XP` });
+      if (!silentAudio) {
+        soundFx.xpTick();
+      }
+    }
     earnXpRef.current(amount, reason);
   }, []);
+
+  // Universal Active Play XP Ticker for embedded / external / user-given games (Shiesty, Geometry Dash, OvO, etc.)
+  useEffect(() => {
+    if (!usesActivePlayXp) return;
+
+    const markActive = () => {
+      lastUserActivityRef.current = Date.now();
+    };
+
+    const onMessage = (e: MessageEvent) => {
+      const data = e.data as { type?: string } | null;
+      if (data?.type === 'hub:active-input' || data?.type === 'hub:game-score') {
+        markActive();
+      }
+    };
+
+    window.addEventListener('keydown', markActive, { passive: true, capture: true });
+    window.addEventListener('pointerdown', markActive, { passive: true, capture: true });
+    window.addEventListener('message', onMessage);
+
+    const interval = window.setInterval(() => {
+      if (stealthActive || switcherOpen) return;
+      if (document.visibilityState !== 'visible') return;
+
+      const iframeFocused =
+        document.hasFocus() && document.activeElement?.tagName === 'IFRAME';
+      const recentInput = Date.now() - lastUserActivityRef.current < 15_000;
+      if (!iframeFocused && !recentInput) return;
+
+      activeSecondsRef.current += 1;
+      const tick = evaluateActivePlayXpTick(
+        activeSecondsRef.current,
+        claimedActiveTicksRef.current,
+        ACTIVE_PLAY_INTERVAL_SECONDS
+      );
+      setActivePlayInfo(tick);
+      if (tick.xpGained > 0) {
+        claimedActiveTicksRef.current = tick.newClaimedTicks;
+        triggerLiveXp(tick.xpGained, `${game.title} Active Play`);
+      }
+    }, 1000);
+
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('keydown', markActive, true);
+      window.removeEventListener('pointerdown', markActive, true);
+      window.removeEventListener('message', onMessage);
+    };
+  }, [usesActivePlayXp, stealthActive, switcherOpen, game.title, triggerLiveXp]);
 
   useEffect(() => {
     if (!xpBurst) return;
@@ -180,8 +277,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     ) {
       celebratedBestRef.current = true;
       setIsNewBest(true);
-      soundFx.newBest();
-      triggerLiveXp(NEW_BEST_XP_BONUS, 'New Personal Best!');
+      if (!quietLevelingRef.current) {
+        soundFx.newBest();
+      }
+      triggerLiveXp(NEW_BEST_XP_BONUS, 'New Personal Best!', true);
     }
 
     // Auto-complete any matching Skill Bounties mid-run
@@ -196,13 +295,15 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     const bonusXp = computeSkillRunXp(game, maxSessionScoreRef.current, true);
     if (bonusXp > 0) {
       setSessionXpEarned((prev) => prev + bonusXp);
-      setXpBurst({ id: Date.now(), label: `+${bonusXp} XP` });
+      if (!quietLevelingRef.current) {
+        setXpBurst({ id: Date.now(), label: `+${bonusXp} XP` });
+      }
     }
     onSessionComplete(game.id, maxSessionScoreRef.current, bonusXp);
   };
 
   const handleRestart = () => {
-    soundFx.click();
+    soundFx.uiLaunch();
     setLiveScore(0);
     setIsNewBest(false);
     recordedRef.current = false;
@@ -217,12 +318,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
   const handleSwitch = (target: GameMeta) => {
     setSwitcherOpen(false);
-    if (target.id === game.id) return;
-    if (!recordedRef.current && maxSessionScoreRef.current > 0) {
+    if (target.id === game.id) {
+      soundFx.uiClose();
+      return;
+    }
+    if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0)) {
       const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
       onSessionComplete(game.id, maxSessionScoreRef.current, xp);
     }
-    soundFx.nav();
     onSwitchGame(target);
   };
 
@@ -278,7 +381,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   }, []);
 
   const handleExit = () => {
-    if (!recordedRef.current && maxSessionScoreRef.current > 0) {
+    soundFx.uiClose();
+    if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0)) {
       const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
       onSessionComplete(game.id, maxSessionScoreRef.current, xp);
     }
@@ -353,11 +457,26 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     };
   }, [getNativeFullscreenElement]);
 
-  // Allow Escape (and messages from embedded game iframes) to cleanly exit fullscreen at any time
+  // Exit fullscreen / pointer lock cleanly when Stealth Disguise activates mid-game
+  useEffect(() => {
+    if (stealthActive && (isFullscreen || getNativeFullscreenElement() || document.pointerLockElement)) {
+      exitFullscreenSafe();
+    }
+  }, [stealthActive, isFullscreen, getNativeFullscreenElement, exitFullscreenSafe]);
+
+  // Allow Escape (and messages from embedded game iframes) to cleanly close switcher or exit fullscreen
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && (isFullscreen || getNativeFullscreenElement())) {
-        exitFullscreenSafe();
+      if (e.key === 'Escape') {
+        if (switcherOpen) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setSwitcherOpen(false);
+          return;
+        }
+        if (isFullscreen || getNativeFullscreenElement()) {
+          exitFullscreenSafe();
+        }
       }
     };
     const onMessage = (e: MessageEvent) => {
@@ -374,20 +493,36 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('message', onMessage);
     };
-  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, toggleNativeFullscreen]);
+  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, switcherOpen, toggleNativeFullscreen]);
+
+  const handleCurrentGameLevelProgress = useCallback(
+    (patch: Partial<GameLevelProgress> & { completedLevel?: number }) => {
+      onLevelProgress(game.id, patch);
+    },
+    [game.id, onLevelProgress]
+  );
 
   const sharedProps = {
     bestScore: Math.max(bestScore, liveScore),
     onScoreChange: handleScoreChange,
     onRunEnd: handleRunEnd,
     autostart: forceAutostart,
-    isPausedExternally: stealthActive || switcherOpen || pausedByModal,
+    isPausedExternally: stealthActive || switcherOpen,
+    levelProgress: gameLevels[game.id] ?? null,
+    onLevelProgress: handleCurrentGameLevelProgress,
   };
 
   const renderGame = () => {
     switch (game.id) {
       case 'shiesty':
-        return <ShiestyGame key={`${game.id}-${runKey}`} {...sharedProps} />;
+        return (
+          <ShiestyGame
+            key={`${game.id}-${runKey}`}
+            {...sharedProps}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
+          />
+        );
       case 'drive-mad':
         return (
           <DriveMadGame
@@ -403,8 +538,33 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             {...sharedProps}
             isFullscreen={isFullscreen}
             isNativeFullscreen={isNativeFullscreen}
+            soundEnabled={soundEnabled}
+            fpsBoostActive={fpsBoostActive}
             onToggleFullscreen={toggleFullscreen}
             onToggleNativeFullscreen={toggleNativeFullscreen}
+          />
+        );
+      case 'ovo':
+        return (
+          <OvoGame
+            key={`${game.id}-${runKey}`}
+            {...sharedProps}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
+            savedSnapshot={ovoSaveSnapshot}
+            onSaveSnapshot={onSaveOvoSnapshot}
+          />
+        );
+      case 'portal-2':
+        return (
+          <Portal2Game
+            key={`${game.id}-${runKey}`}
+            autostart={forceAutostart}
+            isFullscreen={isFullscreen}
+            savedProgress={gameLevels['portal-2']}
+            onScoreUpdate={handleScoreChange}
+            onGameOver={(finalScore) => handleRunEnd(finalScore)}
+            onLevelProgress={handleCurrentGameLevelProgress}
           />
         );
       case 'nitro-drift':
@@ -422,14 +582,21 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       case 'turbo-snake':
         return <TurboSnakeGame key={`${game.id}-${runKey}`} {...sharedProps} />;
       case 'nitro-2048':
-        return <Game2048Nitro key={`${game.id}-${runKey}`} {...sharedProps} />;
+        return (
+          <Game2048Nitro
+            key={`${game.id}-${runKey}`}
+            {...sharedProps}
+            saved2048={saved2048}
+            onSave2048={onSave2048}
+          />
+        );
     }
   };
 
   return (
     <div
       ref={stageRef}
-      className="fixed inset-0 z-40 bg-[#030305] flex flex-col"
+      className="hub-theater-enter fixed inset-0 z-40 bg-[#030305] flex flex-col"
       role="dialog"
       aria-label={`Playing ${game.title}`}
     >
@@ -453,8 +620,12 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             <button
               type="button"
               onClick={() => {
-                soundFx.click();
-                setSwitcherOpen((prev) => !prev);
+                setSwitcherOpen((prev) => {
+                  const next = !prev;
+                  if (next) soundFx.uiOpen();
+                  else soundFx.uiClose();
+                  return next;
+                });
               }}
               aria-expanded={switcherOpen}
               aria-haspopup="menu"
@@ -498,6 +669,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                   {allGames.map((item) => {
                     const current = item.id === game.id;
                     const itemBest = highScores[item.id] ?? 0;
+                    const levelBadge = formatGameLevelBadge(item.id, gameLevels[item.id]);
                     return (
                       <button
                         key={item.id}
@@ -524,7 +696,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                             <span className="block font-display text-xs font-bold text-white truncate">
                               {item.title}
                             </span>
-                            <span className="block text-[11px] text-zinc-400">{item.category}</span>
+                            <span className="block text-[11px] text-zinc-400">
+                              {levelBadge ? `${item.category} · ${levelBadge}` : item.category}
+                            </span>
                           </span>
                         </span>
                         {itemBest > 0 ? (
@@ -547,21 +721,36 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {/* Live Skill-Based Score Milestone & Level Meter (No AFK XP) */}
+          {/* Live Skill & Active-Play XP Level Meter (hidden completely when Quiet Leveling is on) */}
+          {!quietLeveling && (
           <div
-            className="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#06060a]/90 border border-[#ff6a00]/30 shadow-inner relative"
+            className={`hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#07070c]/95 shadow-inner relative transition-all duration-300 ${
+              recentRankUp
+                ? 'hub-rankup-flash border border-[#ffb84d]/80'
+                : 'border border-white/[0.12]'
+            }`}
             title={
-              isScoredGame
+              isScoredGame && !usesActivePlayXp
                 ? milestoneInfo.nextTargetScore
-                  ? `Score ${milestoneInfo.nextTargetScore.toLocaleString()} pts to earn +${milestoneInfo.xpPerStep} XP (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
-                  : `All live score milestones cleared this run! (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
-                : `Sandbox mode · Score in hub games & complete Skill Bounties to level up (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP)`
+                  ? `${rankTier.title} · Score ${milestoneInfo.nextTargetScore.toLocaleString()} pts to earn +${milestoneInfo.xpPerStep} XP (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
+                  : `${rankTier.title} · All live score milestones cleared this run! (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
+                : activePlayInfo.maxed
+                ? `${rankTier.title} · Max Active Play XP earned this session! (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP)`
+                : `${rankTier.title} · Play actively to earn +${activePlayInfo.nextRewardXp} XP in ${activePlayInfo.secondsUntilNext}s (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
             }
-            aria-label={`Level ${levelInfo.level}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP, ${sessionXpEarned} XP earned this session`}
+            aria-label={`Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP, ${sessionXpEarned} XP earned this session`}
           >
             <div className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff8a2b] shrink-0" />
-              <span className="font-mono-num text-[11px] font-bold text-white whitespace-nowrap">
+              <RankBadge
+                tier={recentRankUp ? recentRankUp.rankTier : rankTier}
+                level={recentRankUp ? recentRankUp.newLevel : levelInfo.level}
+                size="xs"
+                celebrating={Boolean(recentRankUp)}
+              />
+              <span
+                key={`theater-lvl-${levelInfo.level}`}
+                className="hub-level-bump font-mono-num text-[11px] font-bold text-white whitespace-nowrap"
+              >
                 LVL {levelInfo.level}
               </span>
             </div>
@@ -569,39 +758,71 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             <div className="w-24 space-y-1">
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#facc15] transition-all duration-500 ease-out"
-                  style={{ width: `${Math.max(levelInfo.progressPercent > 0 ? 6 : 0, levelInfo.progressPercent)}%` }}
+                  className="relative h-full overflow-hidden transition-all duration-500 ease-out"
+                  style={{
+                    width: `${Math.max(levelInfo.progressPercent > 0 ? 6 : 0, levelInfo.progressPercent)}%`,
+                    background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                  }}
+                >
+                  <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
+                </div>
+              </div>
+              <div className="h-[2px] rounded-full bg-white/[0.08] overflow-hidden">
+                <div
+                  className="h-full bg-[#ff8a2b] transition-all duration-300 ease-out"
+                  style={{
+                    width: `${
+                      isScoredGame && !usesActivePlayXp
+                        ? milestoneInfo.progressPercent
+                        : activePlayInfo.progressPercent
+                    }%`,
+                  }}
                 />
               </div>
-              {isScoredGame && (
-                <div className="h-[2px] rounded-full bg-white/[0.08] overflow-hidden">
-                  <div
-                    className="h-full bg-[#ff8a2b] transition-all duration-300 ease-out"
-                    style={{ width: `${milestoneInfo.progressPercent}%` }}
-                  />
-                </div>
-              )}
             </div>
 
             <span className="font-mono-num text-[11px] font-bold text-[#ff8a2b] whitespace-nowrap">
-              {isScoredGame
+              {isScoredGame && !usesActivePlayXp
                 ? milestoneInfo.nextTargetScore !== null
                   ? `Next +${milestoneInfo.xpPerStep} XP @ ${milestoneInfo.nextTargetScore.toLocaleString()}`
                   : sessionXpEarned > 0
                   ? `+${sessionXpEarned} XP`
                   : 'Maxed'
-                : `${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP`}
+                : !activePlayInfo.maxed
+                ? `+${activePlayInfo.nextRewardXp} XP · ${activePlayInfo.secondsUntilNext}s`
+                : `+${sessionXpEarned} XP`}
             </span>
 
-            {xpBurst && (
+            {recentRankUp ? (
+              <div
+                key={`theater-rankup-${recentRankUp.timestamp}`}
+                role="status"
+                aria-live="polite"
+                className="hub-rankup-ribbon pointer-events-none absolute right-0 top-[calc(100%+8px)] z-50 flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl bg-[#0b0a11]/95 border border-[#ff9a3c]/60 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.95),0_0_24px_-8px_rgba(255,112,24,0.65)] backdrop-blur-md whitespace-nowrap"
+              >
+                <RankBadge tier={recentRankUp.rankTier} level={recentRankUp.newLevel} size="xs" celebrating />
+                <span className="font-display font-extrabold text-[11px] tracking-[0.08em] uppercase text-[#ffc233]">
+                  {recentRankUp.promotedRankTier ? 'Rank Up' : 'Level Up'}
+                </span>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="font-mono-num text-[11px] font-bold text-white">
+                  LVL {recentRankUp.newLevel}
+                </span>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="text-[11px] font-semibold text-zinc-200">
+                  {recentRankUp.newRankTitle}
+                </span>
+              </div>
+            ) : xpBurst ? (
               <span
                 key={xpBurst.id}
                 className="hub-pop-enter pointer-events-none absolute -bottom-7 right-2 px-2 py-0.5 rounded-lg hub-crimson-cta font-mono-num text-[10px] font-bold whitespace-nowrap shadow-lg"
               >
                 {xpBurst.label}
               </span>
-            )}
+            ) : null}
           </div>
+          )}
 
           {isScoredGame ? (
             <div className="hidden md:flex items-center gap-3 text-xs font-mono-num text-zinc-300 px-3 py-1.5 rounded-xl bg-black/75 border border-white/[0.11] shadow-inner">
@@ -612,7 +833,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
               <span>
                 Best: <strong className="text-white">{Math.max(bestScore, liveScore).toLocaleString()}</strong>
               </span>
-              {sessionXpEarned > 0 && (
+              {!quietLeveling && sessionXpEarned > 0 && (
                 <>
                   <span className="text-zinc-600" aria-hidden="true">·</span>
                   <span className="text-emerald-400 font-bold">+{sessionXpEarned} XP</span>
@@ -624,11 +845,39 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                 </span>
               )}
             </div>
-          ) : (
-            <div className="hidden md:flex items-center gap-2 text-xs font-mono-num text-zinc-400 px-3 py-1.5 rounded-xl bg-black/75 border border-white/[0.11] shadow-inner">
-              <span>Sandbox Mode</span>
+          ) : !quietLeveling ? (
+            <div className="hidden md:flex items-center gap-2 text-xs font-mono-num text-zinc-300 px-3 py-1.5 rounded-xl bg-black/75 border border-white/[0.11] shadow-inner">
+              <span>Active XP</span>
+              {sessionXpEarned > 0 && (
+                <>
+                  <span className="text-zinc-600" aria-hidden="true">·</span>
+                  <span className="text-emerald-400 font-bold">+{sessionXpEarned} XP</span>
+                </>
+              )}
             </div>
-          )}
+          ) : null}
+
+          <button
+            type="button"
+            onClick={onToggleFpsBoost}
+            aria-pressed={fpsBoostActive}
+            title={
+              fpsBoostActive
+                ? lagHandlerTriggered
+                  ? 'FPS Boost Active (Auto Lag Handler) — Click to adjust'
+                  : 'FPS Boost On — Cuts blur & extra GPU work for smoother play'
+                : 'Enable FPS Boost for smoother gameplay on school computers'
+            }
+            aria-label={fpsBoostActive ? 'Disable FPS Boost' : 'Enable FPS Boost'}
+            className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border text-xs font-bold transition-all active:scale-[0.95] cursor-pointer shrink-0 ${
+              fpsBoostActive
+                ? 'border-emerald-400/65 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                : 'border-white/12 bg-white/[0.05] text-zinc-300 hover:border-[#ff6a00] hover:text-white'
+            }`}
+          >
+            <Gauge className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">{fpsBoostActive ? 'FPS Boost' : 'Boost'}</span>
+          </button>
 
           <button
             type="button"
@@ -664,7 +913,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
           <button
             type="button"
-            onClick={toggleFullscreen}
+            onClick={() => {
+              soundFx.uiClick();
+              toggleFullscreen();
+            }}
             title={isFullscreen ? 'Exit Fullscreen (Esc)' : 'Enter Fullscreen'}
             aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
             className={
@@ -696,34 +948,11 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       </div>
       )}
 
-      {/* Main Playable Viewport */}
+      {/* Main Playable Viewport — in fullscreen, 100% of Hub chrome & corner buttons disappear (Esc exits) */}
       <div className="flex-1 min-h-0 relative">
-        {renderGame()}
-
-        {/* Subtle floating corner controls so the player can always leave fullscreen or return to hub in one click */}
-        {isFullscreen && !stealthActive && (
-          <div className="absolute top-3 right-3 z-40 flex items-center gap-1.5 opacity-25 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
-            <button
-              type="button"
-              onClick={handleExit}
-              aria-label="Back to Hub"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#ff8a2b]" />
-              Hub
-            </button>
-            <button
-              type="button"
-              onClick={exitFullscreenSafe}
-              aria-label="Exit Fullscreen Overlay"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b0b10]/85 hover:bg-[#ff5714] backdrop-blur-md border border-white/15 hover:border-[#ff6a00] text-xs font-bold text-white shadow-lg transition-all active:scale-[0.96] cursor-pointer"
-            >
-              <Minimize2 className="w-3.5 h-3.5" />
-              Exit Fullscreen
-            </button>
-          </div>
-        )}
-
+        <div key={`${game.id}-${runKey}`} className="hub-stage-swap w-full h-full">
+          {renderGame()}
+        </div>
       </div>
     </div>
   );

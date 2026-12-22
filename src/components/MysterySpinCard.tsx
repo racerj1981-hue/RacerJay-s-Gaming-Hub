@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dices, Play } from 'lucide-react';
+import { soundFx } from '../utils/sound';
 
 interface MysterySpinCardProps {
   totalGames: number;
@@ -11,12 +12,15 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
   onSpin,
 }) => {
   return (
-    <div className="game-poster-card group relative rounded-2xl overflow-hidden bg-[#0c0c12] ring-1 ring-white/[0.11] hover:ring-[#ff6a00]/80 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.88)] hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.95),0_8px_28px_-10px_rgba(255,90,0,0.38)] select-none transition-all duration-200">
+    <div
+      onMouseEnter={() => soundFx.uiHover()}
+      className="game-poster-card group relative rounded-2xl overflow-hidden bg-[#0b0b11] ring-1 ring-white/[0.11] hover:ring-2 hover:ring-[#fde047] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)] hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.96),0_0_28px_-4px_rgba(253,224,71,0.58)] select-none transition-all duration-200"
+    >
       <button
         type="button"
         onClick={onSpin}
         aria-label={`Mystery Spin: launch a random game from ${totalGames} playable titles`}
-        className="relative block w-full aspect-[4/3.65] text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a00]"
+        className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde047]"
       >
         {/* Bespoke Motorsport-Arcade Vector Dial Backdrop */}
         <div
@@ -24,13 +28,13 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
           className="absolute inset-0 bg-[#09080f] overflow-hidden"
         >
           <svg
-            viewBox="0 0 320 292"
+            viewBox="0 0 320 320"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           >
             <defs>
-              <radialGradient id="mysteryGlow" cx="50%" cy="42%" r="62%">
+              <radialGradient id="mysteryGlow" cx="50%" cy="40%" r="62%">
                 <stop offset="0%" stopColor="#ff5a00" stopOpacity="0.42" />
                 <stop offset="48%" stopColor="#991b1b" stopOpacity="0.22" />
                 <stop offset="100%" stopColor="#07070c" stopOpacity="1" />
@@ -41,32 +45,34 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
                 <stop offset="100%" stopColor="#ffc233" />
               </linearGradient>
             </defs>
-            <rect width="320" height="292" fill="url(#mysteryGlow)" />
+            <rect width="320" height="320" fill="url(#mysteryGlow)" />
             {/* Subtle architectural crosshair grid */}
             <path
-              d="M0 73H320 M0 146H320 M0 219H320 M80 0V292 M160 0V292 M240 0V292"
+              d="M0 80H320 M0 160H320 M0 240H320 M80 0V320 M160 0V320 M240 0V320"
               stroke="white"
               strokeOpacity="0.045"
               strokeWidth="1"
             />
-            {/* Concentric Pit-Stop Telemetry Rings */}
+            {/* Counter-Rotating Pit-Stop Telemetry Rings */}
             <circle
               cx="160"
               cy="126"
               r="78"
               stroke="url(#mysteryRing)"
-              strokeOpacity="0.28"
+              strokeOpacity="0.32"
               strokeWidth="1.5"
               strokeDasharray="6 8"
+              className="hub-spin-slow"
             />
             <circle
               cx="160"
               cy="126"
               r="54"
               stroke="url(#mysteryRing)"
-              strokeOpacity="0.65"
+              strokeOpacity="0.68"
               strokeWidth="2.5"
               strokeDasharray="18 10"
+              className="hub-spin-reverse"
             />
             <circle
               cx="160"
@@ -98,10 +104,10 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
           className="poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
         />
 
-        {/* Crisp Inner Specular Bevel */}
+        {/* Crisp Inner Specular Bevel (Turns Yellow on Hover) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#ff9a42]/45 rounded-2xl transition-colors duration-200"
+          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
         />
 
         {/* Bottom Contrast Scrim */}
@@ -113,13 +119,13 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
         {/* Bottom Title & Play Cue */}
         <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-2 select-none">
           <div className="min-w-0">
-            <h3 className="font-display uppercase text-[19px] sm:text-[23px] font-black tracking-[0.01em] text-white leading-[0.98] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#ff9c47] transition-colors duration-200">
+            <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
               Mystery Spin
             </h3>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 whitespace-nowrap overflow-hidden">
               <span className="shrink-0">Random Launch</span>
               <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-              <span className="font-mono-num font-bold text-[#ff8a2b] truncate">
+              <span className="font-mono-num font-bold text-[#facc15] truncate">
                 {totalGames} games
               </span>
             </div>
@@ -133,10 +139,10 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
           </span>
         </div>
 
-        {/* Tapered Molten Bottom Edge Highlight on Hover */}
+        {/* Tapered Yellow Bottom Edge Highlight on Hover */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff6a00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          className="absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#fde047] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         />
       </button>
     </div>

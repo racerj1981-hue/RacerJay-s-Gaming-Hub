@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>OvO — RacerJay's Gaming Hub</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <style type="text/css">
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: #060609;
+        color: #fff;
+        overflow: hidden;
+        touch-action: none;
+        -ms-touch-action: none;
+        user-select: none;
+      }
+      #c2canvasdiv {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas {
+        touch-action-delay: none;
+        touch-action: none;
+        -ms-touch-action: none;
+        display: block;
+      }
+    </style>
+    <link href="animate.css" rel="stylesheet" type="text/css" />
+    <link href="hmmg_layoutTransition.css" rel="stylesheet" type="text/css" />
+    <link href="jquery.gritter.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div id="fb-root"></div>
+
+    <div id="c2canvasdiv">
+      <canvas id="c2canvas" width="640" height="640">
+        <h1>Your browser does not appear to support HTML5 canvas.</h1>
+      </canvas>
+    </div>
+
+    <script>
+      // School-network safety: stub common ad/analytics globals so blocked scripts never throw
+      window.gtag = window.gtag || function () {};
+      window.dataLayer = window.dataLayer || [];
+      window.PokiSDK = window.PokiSDK || {
+        init: function () { return Promise.resolve(); },
+        gameLoadingStart: function () {},
+        gameLoadingFinished: function () {},
+        gameplayStart: function () {},
+        gameplayStop: function () {},
+        commercialBreak: function () { return Promise.resolve(); },
+        rewardedBreak: function () { return Promise.resolve(false); },
+        setDebug: function () {},
+      };
+    </script>
+
+    <script src="jquery-3.4.1.min.js"></script>
+    <script src="Tween.js"></script>
+    <script src="html2canvas.min.js"></script>
+    <script src="jquery.gritter.js"></script>
+    <script src="howler.js"></script>
+    <script src="c2runtime.js"></script>
+
+    <script>
+      var VERSION =
+        VERSION ||
+        (function () {
+          return {
+            version: function () {
+              return '1.4.4';
+            },
+            skinVersion: function () {
+              return '1.4.4';
+            },
+            replayVersion: function () {
+              return '1.4.4';
+            },
+            textureVersion: function () {
+              return '1.4.4';
+            },
+          };
+        })();
+
+      // Disable offline SW registration inside the Hub iframe so it never conflicts with Hub caching
+      window.C2_RegisterSW = function C2_RegisterSW() {};
+
+      jQuery(document).ready(function () {
+        if (typeof cr_createRuntime === 'function') {
+          cr_createRuntime('c2canvas');
+        }
+        try {
+          window.focus();
+        } catch (e) {}
+      });
+
+      function onVisibilityChanged() {
+        if (typeof cr_setSuspended !== 'function') return;
+        if (
+          document.hidden ||
+          document.mozHidden ||
+          document.webkitHidden ||
+          document.msHidden
+        ) {
+          cr_setSuspended(true);
+        } else {
+          cr_setSuspended(false);
+        }
+      }
+
+      document.addEventListener('visibilitychange', onVisibilityChanged, false);
+      document.addEventListener('mozvisibilitychange', onVisibilityChanged, false);
+      document.addEventListener('webkitvisibilitychange', onVisibilityChanged, false);
+      document.addEventListener('msvisibilitychange', onVisibilityChanged, false);
+
+      // RacerJay's Gaming Hub Live Input, Keyboard Forward, Level Progress & Save Sync Bridge
+      (function initHubBridge() {
+        var lastInputPing = 0;
+        var seenLevels = new Set();
+        var bestHubScore = 0;
+        var highestLevelNum = 1;
+        var lastSnapshotHash = '';
+
+        function postToHub(payload) {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(payload, '*');
+            }
+          } catch (e) {}
+        }
+
+        function pingActiveInput() {
+          var now = Date.now();
+          if (now - lastInputPing < 1200) return;
+          lastInputPing = now;
+          postToHub({ type: 'hub:active-input', gameId: 'ovo', timestamp: now });
+        }
+
+        function collectOvoStorageSnapshot() {
+          var snap = {};
+          var count = 0;
+          try {
+            for (var i = 0; i < window.localStorage.length; i++) {
+              var k = window.localStorage.key(i);
+              if (!k) continue;
+              // Skip Hub's own save key & Firebase keys; capture OvO/Construct2 keys
+              if (
+                k.indexOf('racerjay_') === 0 ||
+                k.indexOf('firebase:') === 0 ||
+                k.indexOf('gd_') === 0
+              ) {
+                continue;
+              }
+              var val = window.localStorage.getItem(k);
+              if (typeof val === 'string' && val.length <= 2400 && count < 40) {
+                snap[k] = val;
+                count++;
+              }
+            }
+          } catch (e) {}
+          return count > 0 ? snap : null;
+        }
+
+        function syncSaveSnapshot(force) {
+          var snap = collectOvoStorageSnapshot();
+          if (!snap) return;
+          var hash = JSON.stringify(snap);
+          if (!force && hash === lastSnapshotHash) return;
+          lastSnapshotHash = hash;
+          postToHub({ type: 'hub:ovo-save-sync', gameId: 'ovo', snapshot: snap });
+        }
+
+        window.addEventListener('message', function (ev) {
+          var d = ev && ev.data;
+          if (!d || typeof d !== 'object') return;
+          if (d.type === 'ovo:key') {
+            pingActiveInput();
+            try {
+              var evType = d.down ? 'keydown' : 'keyup';
+              var evt = new KeyboardEvent(evType, {
+                key: d.key || '',
+                code: d.code || '',
+                keyCode: d.keyCode || 0,
+                which: d.keyCode || 0,
+                bubbles: true,
+                cancelable: true,
+              });
+              document.dispatchEvent(evt);
+              window.dispatchEvent(evt);
+            } catch (e) {}
+          } else if (d.type === 'hub:ovo-restore-save' && d.snapshot && typeof d.snapshot === 'object') {
+            try {
+              Object.keys(d.snapshot).forEach(function (k) {
+                if (!window.localStorage.getItem(k) && typeof d.snapshot[k] === 'string') {
+                  window.localStorage.setItem(k, d.snapshot[k]);
+                }
+              });
+            } catch (e) {}
+          }
+        });
+
+        window.addEventListener('keydown', pingActiveInput, { passive: true, capture: true });
+        window.addEventListener('pointerdown', function () {
+          pingActiveInput();
+          try {
+            window.focus();
+          } catch (e) {}
+        }, { passive: true, capture: true });
+
+        window.addEventListener('pagehide', function () {
+          syncSaveSnapshot(true);
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) syncSaveSnapshot(true);
+        });
+
+        // Poll Construct 2 layout changes to detect real level progression in OvO
+        window.setInterval(function () {
+          try {
+            var rt =
+              typeof cr_getC2Runtime === 'function'
+                ? cr_getC2Runtime()
+                : window.cr_getC2Runtime && window.cr_getC2Runtime();
+            if (!rt || !rt.running_layout) return;
+            var layoutName = String(rt.running_layout.name || '');
+            var match = /^level\s*(\d+)/i.exec(layoutName);
+            if (match) {
+              var lvlNum = Math.max(1, parseInt(match[1], 10) || 1);
+              if (lvlNum > highestLevelNum) highestLevelNum = lvlNum;
+              if (!seenLevels.has(layoutName)) {
+                var hadPrevious = seenLevels.size > 0;
+                seenLevels.add(layoutName);
+                var nextScore = Math.max(seenLevels.size * 100, highestLevelNum * 100);
+                if (nextScore > bestHubScore) {
+                  bestHubScore = nextScore;
+                  postToHub({
+                    type: 'hub:game-score',
+                    gameId: 'ovo',
+                    score: bestHubScore,
+                    levelNumber: highestLevelNum,
+                    milestoneLabel: hadPrevious ? 'OvO ' + layoutName + ' Reached!' : 'OvO ' + layoutName,
+                  });
+                }
+                syncSaveSnapshot(false);
+              }
+            }
+          } catch (e) {}
+        }, 1200);
+
+        window.setInterval(function () {
+          syncSaveSnapshot(false);
+        }, 4500);
+      })();
+    </script>
+  </body>
+</html>

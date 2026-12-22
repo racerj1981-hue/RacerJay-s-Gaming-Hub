@@ -18,6 +18,7 @@ import {
   type GdAssetManifest,
   type GdPayloadEntry,
 } from './src/utils/geometryDashBridge.ts';
+import { validateOvoAssetPath } from './src/utils/ovoProxy.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,6 +30,62 @@ const SHIESTY_UPSTREAMS = [
 
 const GD_WE1_PAYLOAD_UPSTREAM =
   'https://raw.githubusercontent.com/racerj1981-hue/WE1/main/payload/';
+
+const OVO_ASSET_UPSTREAMS = [
+  'https://arjun99ab.github.io/ovo/1.4.4/',
+  'https://raw.githubusercontent.com/Arjun99ab/ovo/main/1.4.4/',
+];
+
+const MAX_OVO_CACHED_FILES = 96;
+const MAX_OVO_CACHE_FILE_BYTES = 2 * 1024 * 1024;
+const ovoAssetCache = new Map<string, { buf: Buffer; contentType: string }>();
+
+function setCachedOvoAsset(key: string, value: { buf: Buffer; contentType: string }): void {
+  if (value.buf.byteLength > MAX_OVO_CACHE_FILE_BYTES) return;
+  if (ovoAssetCache.has(key)) {
+    ovoAssetCache.delete(key);
+  } else if (ovoAssetCache.size >= MAX_OVO_CACHED_FILES) {
+    const oldest = ovoAssetCache.keys().next().value;
+    if (oldest !== undefined) ovoAssetCache.delete(oldest);
+  }
+  ovoAssetCache.set(key, value);
+}
+
+async function fetchOvoAsset(relativePath: string, contentType: string): Promise<Buffer> {
+  const cached = ovoAssetCache.get(relativePath);
+  if (cached) {
+    ovoAssetCache.delete(relativePath);
+    ovoAssetCache.set(relativePath, cached);
+    return cached.buf;
+  }
+
+  let lastError: Error = new Error('OvO upstream fetch failed');
+  const encodedPath = relativePath
+    .split('/')
+    .map((segment) => encodeURIComponent(segment))
+    .join('/');
+
+  for (let i = 0; i < OVO_ASSET_UPSTREAMS.length; i += 1) {
+    try {
+      const upstream = await fetch(`${OVO_ASSET_UPSTREAMS[i]}${encodedPath}`, {
+        headers: { 'User-Agent': 'RacerJaysGamingHub/1.0' },
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      });
+      if (!upstream.ok) {
+        throw new Error(`Upstream HTTP ${upstream.status}`);
+      }
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      setCachedOvoAsset(relativePath, { buf, contentType });
+      return buf;
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+      if (i + 1 < OVO_ASSET_UPSTREAMS.length) {
+        await sleep(180);
+      }
+    }
+  }
+  throw lastError;
+}
 
 function loadGdManifestData(): {
   allowedFiles: Set<string>;
@@ -308,6 +365,7 @@ async function startServer() {
   app.use(
     [
       '/games/shiesty/index.html',
+      '/games/ovo/index.html',
       '/games/geometry-dash/index.html',
       '/games/geometry-dash/gd_local_bridge.js',
       '/games/geometry-dash/gd_assets.js',
@@ -319,6 +377,58 @@ async function startServer() {
       next();
     }
   );
+
+  // Health/probe endpoint for OvO 1.4.4 same-origin proxy
+  app.get('/games/ovo/ping.json', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.json({ ok: true, version: 'ovo-1.4.4' });
+  });
+
+  // Disable third-party ad config requests in OvO cleanly (prevents 502 & speeds up boot)
+  app.get('/games/ovo/adconfig.json', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.json({ enabled: false, ads: [] });
+  });
+
+  // Same-origin proxy for OvO 1.4.4 runtime & media assets (serves local index.html from public/games/ovo/)
+  app.use('/games/ovo', async (req: Request, res: Response, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    const rel = req.path.replace(/^\/+/, '');
+    if (!rel || rel === 'index.html' || rel === 'ping.json') {
+      next();
+      return;
+    }
+    const validation = validateOvoAssetPath(rel);
+    if (!validation.ok) {
+      res.status(validation.status).type('text/plain').send(validation.error);
+      return;
+    }
+    try {
+      const buf = await fetchOvoAsset(validation.relativePath, validation.contentType);
+      if (res.writableEnded || res.destroyed) return;
+      res.status(200);
+      res.setHeader('Content-Type', validation.contentType);
+      res.setHeader('Content-Length', String(buf.byteLength));
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      if (req.method === 'HEAD') {
+        res.end();
+      } else {
+        res.send(buf);
+      }
+    } catch (err) {
+      if (res.writableEnded || res.destroyed) return;
+      const message = err instanceof Error ? err.message : 'OvO asset fetch failed';
+      if (!res.headersSent) {
+        res.status(502).type('text/plain').send(message);
+      } else {
+        res.end();
+      }
+    }
+  });
 
   // Health/probe endpoint for Geometry Dash 2 MB chunked proxy
   app.get('/games/geometry-dash/ping.json', (_req: Request, res: Response) => {

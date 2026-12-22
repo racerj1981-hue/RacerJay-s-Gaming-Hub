@@ -2,6 +2,8 @@ export type GameId =
   | 'shiesty'
   | 'drive-mad'
   | 'geometry-dash'
+  | 'ovo'
+  | 'portal-2'
   | 'nitro-drift'
   | 'rocket-bounce'
   | 'joker-deck'
@@ -14,6 +16,8 @@ export type GameId =
 export type GameCategory = 'All' | 'Racing' | 'Arcade' | 'Action' | 'Strategy' | 'Puzzle';
 
 export type HubTheme = 'amber' | 'midnight';
+
+export type FpsBoostMode = 'auto' | 'on' | 'off';
 
 export type NavSection =
   | 'games'
@@ -75,6 +79,24 @@ export interface RecentPlayEntry {
   bestScore: number;
 }
 
+export interface GameLevelProgress {
+  /** Highest unlocked level/stage/wave/blind (1-indexed). */
+  unlockedLevel: number;
+  /** Currently active or last-selected level/stage (1-indexed). */
+  currentLevel: number;
+  /** Highest cleared/reached level/stage/wave/blind (1-indexed). */
+  highestLevel: number;
+  /** Optional list of cleared stage numbers (e.g., Drive Mad 1..10). */
+  completedLevels?: number[];
+  /** Optional human-readable label (e.g. "Stage", "Wave", "Blind", "Level"). */
+  label?: string;
+}
+
+export interface Saved2048State {
+  score: number;
+  grid: number[][];
+}
+
 export interface HubSaveData {
   version: number;
   username: string;
@@ -86,9 +108,14 @@ export interface HubSaveData {
   favorites: GameId[];
   recentPlays: RecentPlayEntry[];
   highScores: Partial<Record<GameId, number>>;
+  gameLevels: Partial<Record<GameId, GameLevelProgress>>;
   totalGamesPlayed: number;
   unlockedAchievements: string[];
   completedBounties: string[];
   notesText: string;
   bestReactionMs: number | null;
+  saved2048?: Saved2048State | null;
+  ovoSaveSnapshot?: Record<string, string> | null;
+  fpsBoostMode: FpsBoostMode;
+  quietLeveling: boolean;
 }

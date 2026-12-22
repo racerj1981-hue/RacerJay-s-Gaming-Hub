@@ -6,53 +6,60 @@ interface ShiestyGameProps {
   onScoreChange: (score: number) => void;
   onRunEnd: (finalScore: number) => void;
   isPausedExternally?: boolean;
+  soundEnabled?: boolean;
+  isFullscreen?: boolean;
 }
 
-type ShiestySource = 'checking' | 'official' | 'proxy';
+type ShiestySource = 'checking' | 'proxy' | 'official';
 
 const OFFICIAL_URL = 'https://shiestyvr.com/play/';
-const OFFICIAL_PROBE_URL = 'https://shiestyvr.com/play/Build/ShiestyVR-Browser.loader.js';
-const PROXY_URL = './games/shiesty/index.html?v=2026-11-11h';
+const PROXY_PING_URL = './games/shiesty/Build/ping.json';
+const PROXY_URL = './games/shiesty/index.html?v=2026-11-11j';
 
 export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   isPausedExternally = false,
+  soundEnabled = true,
+  isFullscreen = false,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const initialMutedRef = useRef(!soundEnabled);
+  const soundEnabledRef = useRef(soundEnabled);
+  soundEnabledRef.current = soundEnabled;
 
   const [source, setSource] = useState<ShiestySource>('checking');
   const [reloadNonce, setReloadNonce] = useState(0);
 
-  // Auto-detect whether official shiestyvr.com is reachable on this network;
-  // if reachable, embed the official GitHub Pages/Fastly CDN build directly (fastest, zero proxy overhead).
-  // If blocked (e.g. school filter), fall back seamlessly to the Hub's same-origin chunked proxy.
+  // School-computer first: probe our same-origin chunked Hub Proxy FIRST (2 MB .webp slices,
+  // zero third-party domains blocked by Linewize/GoGuardian/Securly). Only fall back to
+  // Official CDN if running as a static build without the Hub backend.
   useEffect(() => {
     let cancelled = false;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = window.setTimeout(() => {
       controller?.abort();
-    }, 2800);
+    }, 2400);
 
-    fetch(OFFICIAL_PROBE_URL, {
+    fetch(PROXY_PING_URL, {
       method: 'GET',
-      mode: 'cors',
-      credentials: 'omit',
+      credentials: 'same-origin',
       cache: 'no-store',
       signal: controller?.signal,
     })
       .then((res) => {
         window.clearTimeout(timer);
-        if (cancelled) return;
+        if (!res.ok) throw new Error('Proxy unavailable');
         const ct = (res.headers.get('content-type') || '').toLowerCase();
-        if (res.ok && !ct.includes('text/html')) {
-          setSource('official');
-        } else {
-          setSource('proxy');
-        }
+        if (!ct.includes('application/json')) throw new Error('Non-JSON ping');
+        return res.json();
+      })
+      .then((data: { ok?: boolean }) => {
+        if (cancelled) return;
+        setSource(data?.ok ? 'proxy' : 'official');
       })
       .catch(() => {
         window.clearTimeout(timer);
         if (!cancelled) {
-          setSource('proxy');
+          setSource('official');
         }
       });
 
@@ -70,9 +77,22 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
     }
   }, [isPausedExternally]);
 
-  const iframeSrc = source === 'official' ? OFFICIAL_URL : PROXY_URL;
+  // Keep embedded iframe audio synchronized with Hub mute button
+  useEffect(() => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        { type: 'hub:set-muted', muted: !soundEnabled },
+        '*'
+      );
+    } catch {
+      // Ignore cross-frame messaging errors
+    }
+  }, [soundEnabled]);
 
-  const switchSource = (next: 'official' | 'proxy') => {
+  const proxyUrlWithMute = initialMutedRef.current ? `${PROXY_URL}&muted=1` : PROXY_URL;
+  const iframeSrc = source === 'official' ? OFFICIAL_URL : proxyUrlWithMute;
+
+  const switchSource = (next: 'proxy' | 'official') => {
     setSource(next);
     setReloadNonce((n) => n + 1);
   };
@@ -83,7 +103,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
         <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-zinc-300 bg-[#08080b]">
           <div className="w-8 h-8 rounded-full border-2 border-[#ff5714]/30 border-t-[#ff5714] animate-spin" />
           <p className="text-sm font-medium tracking-wide text-zinc-400">
-            Finding fastest Shiesty server…
+            Connecting to school-safe Shiesty server…
           </p>
         </div>
       ) : (
@@ -92,34 +112,33 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
           ref={iframeRef}
           src={iframeSrc}
           title="Shiesty Open Source"
-          allow="xr-spatial-tracking; gamepad; autoplay"
+          allow="xr-spatial-tracking; gamepad; autoplay; fullscreen"
+          onLoad={() => {
+            try {
+              iframeRef.current?.contentWindow?.postMessage(
+                { type: 'hub:set-muted', muted: !soundEnabledRef.current },
+                '*'
+              );
+            } catch {
+              // Ignore cross-frame messaging errors
+            }
+          }}
           className="w-full h-full border-0 block bg-[#060609]"
         />
       )}
 
-      {/* Subtle corner server switcher so the player can flip between Official CDN, Hub Proxy, or Standalone tab */}
+      {/* Subtle corner server switcher (hidden completely in fullscreen) */}
+      {!isFullscreen && (
       <div
         role="group"
         aria-label="Shiesty server source"
-        className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg"
+        className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg opacity-55 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200"
       >
-        <button
-          type="button"
-          onClick={() => switchSource('official')}
-          aria-pressed={source === 'official'}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            source === 'official'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
-        >
-          <Globe className="w-3 h-3" />
-          Official
-        </button>
         <button
           type="button"
           onClick={() => switchSource('proxy')}
           aria-pressed={source === 'proxy'}
+          title="Same-origin 2 MB chunked proxy (school-network safe)"
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
             source === 'proxy'
               ? 'bg-[#ff5714] text-white'
@@ -129,8 +148,22 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
           <Server className="w-3 h-3" />
           Hub Proxy
         </button>
+        <button
+          type="button"
+          onClick={() => switchSource('official')}
+          aria-pressed={source === 'official'}
+          title="Direct official CDN"
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+            source === 'official'
+              ? 'bg-[#ff5714] text-white'
+              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+          }`}
+        >
+          <Globe className="w-3 h-3" />
+          Official
+        </button>
         <a
-          href={OFFICIAL_URL}
+          href={iframeSrc}
           target="_blank"
           rel="noopener noreferrer"
           title="Open Shiesty in a full browser tab"
@@ -140,6 +173,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
           New Tab
         </a>
       </div>
+      )}
     </div>
   );
 };

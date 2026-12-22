@@ -12,11 +12,15 @@ export interface ScoreMilestoneConfig {
 }
 
 export const NEW_BEST_XP_BONUS = 25;
+export const ACTIVE_PLAY_INTERVAL_SECONDS = 25;
+export const ACTIVE_PLAY_MAX_TICKS_PER_RUN = 16;
 
 export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   shiesty: { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
   'drive-mad': { step: 100, xpPerStep: 12, maxStepsPerRun: 10, minQualifyingScore: 50 },
   'geometry-dash': { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
+  ovo: { step: 100, xpPerStep: 20, maxStepsPerRun: 12, minQualifyingScore: 100 },
+  'portal-2': { step: 150, xpPerStep: 20, maxStepsPerRun: 10, minQualifyingScore: 100 },
   'nitro-drift': { step: 150, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 100 },
   'rocket-bounce': { step: 125, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 75 },
   'joker-deck': { step: 300, xpPerStep: 15, maxStepsPerRun: 10, minQualifyingScore: 150 },
@@ -26,6 +30,80 @@ export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   'turbo-snake': { step: 75, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 40 },
   'nitro-2048': { step: 250, xpPerStep: 12, maxStepsPerRun: 10, minQualifyingScore: 120 },
 };
+
+/**
+ * Returns true for embedded / external / user-provided games that should charge
+ * universal Active Play XP while actively focused & played (so leveling works
+ * even when a game doesn't expose a native score counter).
+ */
+export function supportsActivePlayXp(gameId: GameId): boolean {
+  const rule = GAME_SCORE_RULES[gameId];
+  return !rule || rule.step === null || gameId === 'ovo';
+}
+
+/**
+ * Evaluates live Active Play XP ticks for embedded / external games.
+ * Requires verified active gameplay seconds (0 active seconds = 0 XP).
+ * Rewards escalate smoothly across consecutive active play intervals:
+ * Ticks 1-2: +20 XP, Ticks 3-5: +25 XP, Ticks 6+: +30 XP.
+ */
+export function evaluateActivePlayXpTick(
+  activeSeconds: number,
+  claimedTicks: number,
+  intervalSec = ACTIVE_PLAY_INTERVAL_SECONDS
+): {
+  xpGained: number;
+  newClaimedTicks: number;
+  secondsUntilNext: number;
+  progressPercent: number;
+  nextRewardXp: number;
+  maxed: boolean;
+} {
+  const safeInterval = Math.max(5, Math.floor(intervalSec));
+  const safeSeconds = Math.max(0, Math.floor(activeSeconds));
+  const safeClaimed = Math.max(0, Math.min(ACTIVE_PLAY_MAX_TICKS_PER_RUN, Math.floor(claimedTicks)));
+
+  const rewardForTick = (tickNumber: number): number => {
+    if (tickNumber <= 2) return 20;
+    if (tickNumber <= 5) return 25;
+    return 30;
+  };
+
+  const reachedTicks = Math.min(ACTIVE_PLAY_MAX_TICKS_PER_RUN, Math.floor(safeSeconds / safeInterval));
+  const deltaTicks = Math.max(0, reachedTicks - safeClaimed);
+  let xpGained = 0;
+  for (let i = 1; i <= deltaTicks; i += 1) {
+    xpGained += rewardForTick(safeClaimed + i);
+  }
+  const newClaimedTicks = safeClaimed + deltaTicks;
+
+  if (newClaimedTicks >= ACTIVE_PLAY_MAX_TICKS_PER_RUN) {
+    return {
+      xpGained,
+      newClaimedTicks,
+      secondsUntilNext: 0,
+      progressPercent: 100,
+      nextRewardXp: 0,
+      maxed: true,
+    };
+  }
+
+  const secondsIntoCurrent = safeSeconds - newClaimedTicks * safeInterval;
+  const secondsUntilNext = Math.max(1, safeInterval - secondsIntoCurrent);
+  const progressPercent = Math.max(
+    0,
+    Math.min(100, Math.round((secondsIntoCurrent / safeInterval) * 100))
+  );
+
+  return {
+    xpGained,
+    newClaimedTicks,
+    secondsUntilNext,
+    progressPercent,
+    nextRewardXp: rewardForTick(newClaimedTicks + 1),
+    maxed: false,
+  };
+}
 
 export const SKILL_BOUNTIES: SkillBounty[] = [
   {
@@ -144,6 +222,24 @@ export const SKILL_BOUNTIES: SkillBounty[] = [
     targetScore: 2048,
     xpReward: 100,
     tier: 'Gold',
+  },
+  {
+    id: 'bounty-ovo-300',
+    title: 'Parkour Runner',
+    description: 'Reach Level 3+ (300 pts) in OvO Parkour.',
+    gameId: 'ovo',
+    targetScore: 300,
+    xpReward: 60,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-portal2-450',
+    title: 'Thinking With Portals',
+    description: 'Clear 3+ Aperture Test Chambers (450 pts) in Portal 2.',
+    gameId: 'portal-2',
+    targetScore: 450,
+    xpReward: 70,
+    tier: 'Silver',
   },
   {
     id: 'bounty-reaction-260',
