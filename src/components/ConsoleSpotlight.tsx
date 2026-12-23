@@ -10,6 +10,7 @@ interface ConsoleSpotlightProps {
   featuredGames?: GameMeta[];
   bestScore?: number;
   isFavorite: boolean;
+  autoCycleEnabled?: boolean;
   onPlay: (game: GameMeta) => void;
   onToggleFavorite: (gameId: GameId) => void;
   onLaunchRandom: () => void;
@@ -23,6 +24,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
   featuredGames = [],
   bestScore,
   isFavorite,
+  autoCycleEnabled = true,
   onPlay,
   onToggleFavorite,
   onLaunchRandom,
@@ -34,9 +36,9 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
   const featuredIndex = featuredGames.findIndex((g) => g.id === game.id);
   const canCycle = featuredGames.length > 1 && Boolean(onSelectSpotlight);
 
-  // Subtle auto-rotation through featured showcase titles (pauses on hover/focus or reduced motion)
+  // Subtle auto-rotation through featured showcase titles (pauses on hover/focus, reduced motion, or user setting)
   useEffect(() => {
-    if (!canCycle || paused) return;
+    if (!canCycle || paused || !autoCycleEnabled) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -53,7 +55,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
     }, AUTO_CYCLE_MS);
 
     return () => window.clearInterval(timer);
-  }, [canCycle, paused, featuredGames, game.id, onSelectSpotlight]);
+  }, [canCycle, paused, autoCycleEnabled, featuredGames, game.id, onSelectSpotlight]);
 
   const stepSpotlight = (dir: -1 | 1) => {
     if (!canCycle || !onSelectSpotlight) return;
@@ -161,12 +163,12 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
         </div>
       )}
 
-      {/* Precision Racing-Gold Bottom Laser Edge */}
+      {/* Precision Racing-Ember Bottom Accent Edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] opacity-90 transition-all duration-500"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] opacity-80 transition-all duration-500"
         style={{
-          background: 'linear-gradient(90deg, #ff2229 0%, #ff6a00 28%, #facc15 62%, transparent 96%)',
+          background: 'linear-gradient(90deg, #ff2229 0%, #ff6a00 24%, #facc15 52%, transparent 88%)',
         }}
       />
 
@@ -207,15 +209,17 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
           </div>
 
           {canCycle && (
-            <div className="hidden sm:flex items-center gap-1.5">
-              <span className="font-mono-num text-[11px] font-semibold text-zinc-200 px-2.5 py-1 rounded-lg bg-black/55 border border-white/10 backdrop-blur-md">
-                {String(Math.max(1, featuredIndex + 1)).padStart(2, '0')} / {String(featuredGames.length).padStart(2, '0')}
+            <div className="hidden sm:flex items-center gap-2">
+              <span className="font-mono-num text-xs font-bold tracking-wider text-white pr-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.95),0_0_14px_rgba(0,0,0,0.85)]">
+                {String(Math.max(1, featuredIndex + 1)).padStart(2, '0')}
+                <span className="text-zinc-300 mx-1">/</span>
+                {String(featuredGames.length).padStart(2, '0')}
               </span>
               <button
                 type="button"
                 onClick={() => stepSpotlight(-1)}
                 aria-label="Previous featured game"
-                className="w-8 h-8 rounded-lg bg-black/55 hover:bg-black/80 border border-white/12 text-zinc-300 hover:text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-black/55 hover:bg-black/80 border border-white/14 hover:border-white/25 text-zinc-300 hover:text-white flex items-center justify-center backdrop-blur-md transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -223,7 +227,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                 type="button"
                 onClick={() => stepSpotlight(1)}
                 aria-label="Next featured game"
-                className="w-8 h-8 rounded-lg bg-black/55 hover:bg-black/80 border border-white/12 text-zinc-300 hover:text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-black/55 hover:bg-black/80 border border-white/14 hover:border-white/25 text-zinc-300 hover:text-white flex items-center justify-center backdrop-blur-md transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -272,10 +276,10 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                 type="button"
                 onClick={() => onToggleFavorite(game.id)}
                 aria-pressed={isFavorite}
-                className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
+                className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap backdrop-blur-md ${
                   isFavorite
-                    ? 'border-[#ff6a00]/70 bg-[#ff5714]/20 text-[#ffa654] hover:bg-[#ff5714]/30'
-                    : 'border-white/15 bg-black/50 text-zinc-200 hover:bg-black/70 hover:text-white'
+                    ? 'border-[#ff6a00]/65 bg-[#ff5714]/20 text-[#ffa654] hover:bg-[#ff5714]/30'
+                    : 'border-white/14 bg-black/50 text-zinc-200 hover:bg-black/75 hover:border-white/25 hover:text-white'
                 }`}
               >
                 <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
@@ -285,15 +289,15 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
               <button
                 type="button"
                 onClick={onLaunchRandom}
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/70 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/75 hover:border-white/25 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap"
               >
                 <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
                 Surprise Me
               </button>
             </div>
 
-            <p className="text-xs text-zinc-400 font-medium tracking-wide truncate max-w-[540px]">
-              Controls: <span className="text-zinc-200/90">{game.controls}</span>
+            <p className="text-xs text-zinc-400/90 font-medium tracking-wide truncate max-w-[540px]">
+              {game.controls}
             </p>
           </div>
 
@@ -350,7 +354,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                     <span className="absolute inset-x-1 bottom-1 z-[2] text-[8.5px] font-display font-bold tracking-tight text-white truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] text-left">
                       {item.title}
                     </span>
-                    {active && !paused && (
+                    {active && !paused && autoCycleEnabled && (
                       <span
                         key={`${item.id}-progress`}
                         aria-hidden="true"

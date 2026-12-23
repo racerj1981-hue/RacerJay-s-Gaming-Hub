@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Cpu, Zap } from 'lucide-react';
 import { GameLoadingScreen } from '../components/GameLoadingScreen';
-import { SlopeLiteCanvas } from './SlopeLiteCanvas';
 
 interface SlopeGameProps {
   bestScore: number;
@@ -21,18 +19,9 @@ const SLOPE_FORWARD_CODES = new Set([
   'Enter',
 ]);
 
-const SLOPE_CONTROLS = [
-  { key: 'A / D', label: 'Steer Left & Right' },
-  { key: '← / →', label: 'Arrow Steering' },
-  { key: 'Space', label: 'Instant Restart' },
-];
-
-type SlopeMode = 'checking' | 'webgl-neutral' | 'webgl-static' | 'lite';
+type SlopeSource = 'checking' | 'neutral' | 'static';
 
 export const SlopeGame: React.FC<SlopeGameProps> = ({
-  bestScore,
-  onScoreChange,
-  onRunEnd,
   isPausedExternally = false,
   soundEnabled = true,
   isFullscreen = false,
@@ -42,12 +31,12 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
 
-  const [mode, setMode] = useState<SlopeMode>('checking');
+  const [source, setSource] = useState<SlopeSource>('checking');
   const [loadProgress, setLoadProgress] = useState<number>(6);
-  const [loadStatus, setLoadStatus] = useState<string>('Connecting to school-safe Slope module…');
+  const [loadStatus, setLoadStatus] = useState<string>('Loading Slope…');
   const [isReady, setIsReady] = useState<boolean>(false);
 
-  // Prefer neutral school-safe /m/p1/ endpoint (2 MB .webp slices, zero .unityweb URLs or gaming keywords)
+  // Prefer neutral school-safe /m/p1/ endpoint (2 MB .webp slices, zero .unityweb URLs)
   useEffect(() => {
     let cancelled = false;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -68,11 +57,11 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
       })
       .then((data: { ok?: boolean }) => {
         if (cancelled) return;
-        setMode(data?.ok ? 'webgl-neutral' : 'webgl-static');
+        setSource(data?.ok ? 'neutral' : 'static');
       })
       .catch(() => {
         window.clearTimeout(timer);
-        if (!cancelled) setMode('webgl-static');
+        if (!cancelled) setSource('static');
       });
 
     return () => {
@@ -82,7 +71,7 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
     };
   }, []);
 
-  // Listen for live Unity WebGL progress, ready notifications, and automatic WebGL fallback
+  // Listen for live Unity WebGL progress & ready notifications
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (iframeRef.current && e.source !== iframeRef.current.contentWindow) return;
@@ -103,10 +92,7 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
         }
       } else if (data.type === 'hub:game-ready') {
         setLoadProgress(100);
-        setLoadStatus('Neon Track Ready');
-        setIsReady(true);
-      } else if (data.type === 'hub:slope-fallback') {
-        setMode('lite');
+        setLoadStatus('Ready');
         setIsReady(true);
       }
     };
@@ -126,9 +112,9 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
     }
   }, [soundEnabled]);
 
-  // Forward steering/restart keys from the Hub parent window into Slope so controls work immediately
+  // Forward steering/restart keys from the Hub parent window into Slope
   useEffect(() => {
-    if (isPausedExternally || mode === 'lite') return;
+    if (isPausedExternally) return;
 
     const forwardKey = (e: KeyboardEvent, down: boolean) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -166,22 +152,10 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
       window.removeEventListener('keydown', onDown);
       window.removeEventListener('keyup', onUp);
     };
-  }, [isPausedExternally, mode]);
+  }, [isPausedExternally]);
 
-  const baseDir = mode === 'webgl-neutral' ? './m/p1' : './games/slope';
-  const iframeSrc = `${baseDir}/index.html?v=slope-3${initialMutedRef.current ? '&muted=1' : ''}`;
-
-  const switchMode = (next: 'webgl-neutral' | 'lite') => {
-    if (next === 'lite') {
-      setMode('lite');
-      setIsReady(true);
-    } else {
-      setIsReady(false);
-      setLoadProgress(10);
-      setLoadStatus('Connecting to school-safe Slope module…');
-      setMode('webgl-neutral');
-    }
-  };
+  const baseDir = source === 'neutral' ? './m/p1' : './games/slope';
+  const iframeSrc = `${baseDir}/index.html?v=slope-4${initialMutedRef.current ? '&muted=1' : ''}`;
 
   return (
     <div
@@ -189,20 +163,12 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
         isFullscreen ? '' : 'rounded-xl'
       }`}
     >
-      {mode === 'lite' ? (
-        <SlopeLiteCanvas
-          bestScore={bestScore}
-          onScoreChange={onScoreChange}
-          onRunEnd={onRunEnd}
-          isPausedExternally={isPausedExternally}
-          soundEnabled={soundEnabled}
-        />
-      ) : mode !== 'checking' ? (
+      {source !== 'checking' && (
         <iframe
-          key={mode}
+          key={source}
           ref={iframeRef}
           src={iframeSrc}
-          title="Slope — 3D Neon Speed Runner"
+          title="Slope"
           allow="autoplay; fullscreen; gamepad"
           onLoad={() => {
             setLoadProgress((prev) => Math.max(prev, 16));
@@ -218,63 +184,14 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
           }}
           className="w-full h-full flex-1 border-0 bg-[#040706]"
         />
-      ) : null}
+      )}
 
       <GameLoadingScreen
-        visible={mode !== 'lite' && !isReady}
+        visible={!isReady}
         title="Slope"
-        subtitle="High-speed 3D neon downhill ball runner · Local WebGL"
-        accentColor="#10b981"
-        coverImage="./src/assets/images/slope_neon_cover_1798036188623.jpg"
-        badgeLabel="School-Safe · 2 MB Slices"
         progress={loadProgress}
         statusText={loadStatus}
-        tip="Stay centered on narrow neon bridges and use gentle taps as speed climbs."
-        controls={SLOPE_CONTROLS}
       />
-
-      {/* Discreet corner mode switch (hidden in fullscreen) so WebGL-restricted Chromebooks always work */}
-      {!isFullscreen && (
-        <div
-          role="group"
-          aria-label="Slope rendering mode"
-          className="absolute bottom-3 left-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg opacity-55 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200"
-        >
-          <button
-            type="button"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              switchMode('webgl-neutral');
-            }}
-            aria-pressed={mode !== 'lite'}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-              mode !== 'lite'
-                ? 'bg-emerald-500 text-black'
-                : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <Cpu className="w-3 h-3" />
-            WebGL 3D
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              switchMode('lite');
-            }}
-            aria-pressed={mode === 'lite'}
-            title="Zero-WebGL instant mode for locked-down or slower school Chromebooks"
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-              mode === 'lite'
-                ? 'bg-emerald-500 text-black'
-                : 'text-zinc-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <Zap className="w-3 h-3" />
-            School Instant
-          </button>
-        </div>
-      )}
     </div>
   );
 };

@@ -11,7 +11,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { GameId, GameLevelProgress, GameMeta, Saved2048State } from '../types';
+import { CornerDockAutoHideMode, GameId, GameLevelProgress, GameMeta, Saved2048State } from '../types';
 import { ShiestyGame } from '../games/ShiestyGame';
 import { DriveMadGame } from '../games/DriveMadGame';
 import { GeometryDashGame } from '../games/GeometryDashGame';
@@ -55,6 +55,7 @@ interface GameTheaterProps {
   soundEnabled: boolean;
   stealthActive: boolean;
   quietLeveling: boolean;
+  cornerDockAutoHide?: CornerDockAutoHideMode;
   recentRankUp?: LevelUpEvent | null;
   autostart?: boolean;
   onSwitchGame: (game: GameMeta) => void;
@@ -83,6 +84,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   soundEnabled,
   stealthActive,
   quietLeveling,
+  cornerDockAutoHide = 'normal',
   recentRankUp = null,
   autostart = false,
   onSwitchGame,
@@ -516,6 +518,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             {...sharedProps}
             soundEnabled={soundEnabled}
             isFullscreen={isFullscreen}
+            cornerDockAutoHide={cornerDockAutoHide}
           />
         );
       case 'drive-mad':
@@ -554,6 +557,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             {...sharedProps}
             soundEnabled={soundEnabled}
             isFullscreen={isFullscreen}
+            cornerDockAutoHide={cornerDockAutoHide}
             savedSnapshot={ovoSaveSnapshot}
             onSaveSnapshot={onSaveOvoSnapshot}
           />

@@ -123,168 +123,115 @@
       position: fixed;
       inset: 0;
       z-index: 10;
-      overflow: auto;
       display: flex;
-      padding: 18px;
-      background:
-        linear-gradient(rgba(8, 8, 11, 0.8), rgba(8, 8, 11, 0.96)),
-        url("./shiesty-key-art.jpg") center / cover no-repeat,
-        var(--bg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #0b0b0f;
     }
     #overlay.hidden { display: none; }
     .card {
-      width: min(660px, 100%);
+      width: min(360px, 100%);
       margin: auto;
-      background: linear-gradient(180deg, rgba(17, 17, 25, 0.94) 0%, rgba(10, 10, 15, 0.97) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 106, 0, 0.28);
-      border-radius: 22px;
-      padding: 26px 28px 24px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 84px -24px rgba(0, 0, 0, 0.96), 0 0 44px -22px rgba(255, 87, 20, 0.45);
-    }
-    .top {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 10px;
     }
-    .top img {
-      width: 136px;
-      height: auto;
-      display: block;
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #ffffff;
+      animation: shiestySpin 0.8s linear infinite;
+      margin-bottom: 16px;
     }
-    .credit {
-      color: var(--dim);
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
+    .spinner.done { display: none; }
+    @keyframes shiestySpin {
+      to { transform: rotate(360deg); }
     }
     h1 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 24px;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin: 6px 0 4px;
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin: 0 0 16px;
+      text-align: center;
     }
     .bar {
       position: relative;
-      height: 11px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 99px;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
       overflow: hidden;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
-    }
-    @keyframes barSheen {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(260%); }
     }
     .bar > i {
-      position: relative;
       display: block;
       height: 100%;
       width: 0%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent-red), var(--accent), #ff9e40);
-      box-shadow: 0 0 18px rgba(255, 87, 20, 0.75);
-      transition: width 0.22s ease;
-      overflow: hidden;
-    }
-    .bar > i::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      animation: barSheen 2s ease-in-out infinite;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.2s ease-out;
     }
     #status {
-      margin: 10px 0 18px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #e4e4e7;
+      width: 100%;
+      margin: 10px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a1a1aa;
       min-height: 18px;
+      text-align: center;
     }
     #status.err {
-      color: #ff8f8f;
+      color: #fca5a5;
       white-space: pre-wrap;
       user-select: text;
       -webkit-user-select: text;
     }
-    h2 {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--dim);
-      margin: 0 0 10px;
-      font-weight: 700;
-    }
-    .keys {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 6px 16px;
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-    .keys b {
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-    }
     .actions {
+      width: 100%;
       display: flex;
+      justify-content: center;
       gap: 10px;
+      margin-top: 18px;
     }
     button {
-      width: 100%;
       border: 0;
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 10px;
+      padding: 10px 22px;
       cursor: pointer;
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-      background: linear-gradient(135deg, var(--accent-red), var(--accent));
-      color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 20px -6px rgba(224, 40, 31, 0.55);
-      transition: filter 150ms ease, transform 120ms ease;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0b0b0f;
+      transition: opacity 150ms ease, transform 120ms ease;
     }
-    button:hover:not(:disabled) { filter: brightness(1.07); }
-    button:active:not(:disabled) { transform: scale(0.985); }
+    button:hover:not(:disabled) { opacity: 0.9; }
+    button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled {
-      background: #1b1b22;
-      color: #6b6b78;
-      box-shadow: none;
-      cursor: default;
+      display: none;
     }
     #retry {
       display: none;
       width: auto;
       white-space: nowrap;
-      background: #1f1f27;
-      box-shadow: none;
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     #entervr {
       margin-top: 10px;
-      background: #22222c;
-      border: 1px solid var(--line);
-      box-shadow: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: none;
     }
-    #vrkeys { display: none; }
-    body.vr-ok #entervr { display: block; }
-    body.vr-ok #vrkeys { display: grid; }
+    body.vr-ok #entervr:not(:disabled) { display: inline-block; }
     #vrfloat {
       position: fixed;
       right: 16px;
@@ -296,18 +243,6 @@
       display: none;
     }
     body.vr-ok.playing #vrfloat { display: block; }
-    .note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--dim);
-      line-height: 1.5;
-    }
-    @media (max-width: 540px) {
-      .card { padding: 18px; }
-      h1 { font-size: 20px; }
-      .keys { font-size: 12.5px; gap: 5px 12px; }
-      .top img { width: 112px; }
-    }
   </style>
 </head>
 <body>
@@ -315,39 +250,15 @@
   <button id="vrfloat" type="button">Enter VR</button>
   <div id="overlay">
     <div class="card">
-      <div class="top">
-        <img src="./shiesty-logo.webp" alt="Shiesty" width="617" height="303">
-        <span class="credit">Open Source by Stripes</span>
-      </div>
-      <h1>Play Shiesty in your browser</h1>
-      <div class="sub">Open-world crime sandbox with keyboard and mouse. No headset needed.</div>
+      <div id="loaderSpin" class="spinner" aria-hidden="true"></div>
+      <h1>Shiesty</h1>
       <div class="bar"><i id="fill"></i></div>
-      <div id="status">Starting…</div>
-      <h2>Controls</h2>
-      <div class="keys">
-        <b>Mouse / WASD</b><span>Camera &amp; run · Shift sprint · Space jump (hold to keep jumping)</span>
-        <b>Mouse wheel</b><span>Zoom camera · scroll all the way in for first person</span>
-        <b>Left / Right click</b><span>Fire / punch · Grab or let go</span>
-        <b>G / 1 2 3</b><span>Pick up or drop gun · Belt slots</span>
-        <b>E</b><span>Enter or exit car (WASD drive, Space handbrake, H horn)</span>
-        <b>B / P</b><span>Backpack / Phone</span>
-        <b>Tab or M</b><span>Menu · F fly · PgUp / PgDn change map</span>
-        <b>Esc</b><span>Free the mouse (click the game to lock it again)</span>
-      </div>
-      <h2 id="vrhead" hidden>In the headset</h2>
-      <div class="keys" id="vrkeys">
-        <b>Arms</b><span>Push off the ground and walls with your hands to move</span>
-        <b>Grip / Trigger</b><span>Grab · Fire or punch</span>
-        <b>Left stick click</b><span>Menu (point with right hand, trigger to press)</span>
-      </div>
+      <div id="status">Loading…</div>
       <div class="actions">
-        <button id="play" type="button" disabled>Loading…</button>
+        <button id="play" type="button" disabled>Play</button>
         <button id="retry" type="button">Retry</button>
       </div>
       <button id="entervr" type="button" disabled>Enter VR</button>
-      <div class="note">
-        First launch downloads ~307 MB from the official Stripes open-source release and saves it in your browser cache for fast repeat starts.
-      </div>
     </div>
   </div>
   <script>
@@ -387,8 +298,11 @@
         } catch (e) {}
       }
 
+      var loaderSpin = document.getElementById("loaderSpin");
+
       function fail(msg) {
         failed = true;
+        if (loaderSpin) loaderSpin.classList.add("done");
         status.className = "err";
         status.textContent = msg;
         play.textContent = "Could not start";
@@ -903,7 +817,8 @@
       document.addEventListener("onVRSupportedCheck", function (e) {
         var ok = !!(e.detail && e.detail.supported);
         document.body.classList.toggle("vr-ok", ok);
-        document.getElementById("vrhead").hidden = !ok;
+        var vrh = document.getElementById("vrhead");
+        if (vrh) vrh.hidden = !ok;
       });
 
       function startVr() {
@@ -979,11 +894,12 @@
               URL.revokeObjectURL(urls.dataUrl);
               if (urls.revokeCodeUrl) URL.revokeObjectURL(urls.codeUrl);
               window.unityInstance = instance;
+              if (loaderSpin) loaderSpin.classList.add("done");
               setBar(1);
-              status.textContent = "Ready to play!";
+              status.textContent = "Ready";
               play.disabled = false;
               enterVr.disabled = false;
-              play.textContent = "Play Shiesty";
+              play.textContent = "Play";
               play.focus();
               notifyParent("ready");
               play.addEventListener("click", function () {

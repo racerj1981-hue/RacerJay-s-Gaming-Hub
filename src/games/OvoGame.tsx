@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Globe, Server } from 'lucide-react';
-import { GameLevelProgress } from '../types';
+import { CornerDockAutoHideMode, GameLevelProgress } from '../types';
+import { getCornerDockTimings } from '../utils/preferences';
 import { GameLoadingScreen } from '../components/GameLoadingScreen';
+import { AutoHideCornerDock } from '../components/AutoHideCornerDock';
 
 interface OvoGameProps {
   bestScore: number;
@@ -10,6 +12,7 @@ interface OvoGameProps {
   isPausedExternally?: boolean;
   soundEnabled?: boolean;
   isFullscreen?: boolean;
+  cornerDockAutoHide?: CornerDockAutoHideMode;
   savedSnapshot?: Record<string, string> | null;
   onSaveSnapshot?: (snapshot: Record<string, string>) => void;
   onLevelProgress?: (patch: Partial<GameLevelProgress> & { completedLevel?: number }) => void;
@@ -20,13 +23,6 @@ type OvoSource = 'checking' | 'proxy' | 'direct';
 const PROXY_PING_URL = './m/o1/ping.json';
 const PROXY_URL = './m/o1/index.html?v=ovo-1.4.4e';
 const DIRECT_URL = 'https://arjun99ab.github.io/ovo/1.4.4/';
-
-const OVO_CONTROLS = [
-  { key: 'Arrows / WASD', label: 'Sprint & Climb' },
-  { key: 'Up / W', label: 'Jump & Wall Kick' },
-  { key: 'Down / S', label: 'Slide & Dive Smash' },
-  { key: 'R', label: 'Quick Restart' },
-];
 
 const OVO_FORWARD_CODES = new Set([
   'ArrowLeft',
@@ -47,10 +43,12 @@ export const OvoGame: React.FC<OvoGameProps> = ({
   isPausedExternally = false,
   soundEnabled = true,
   isFullscreen = false,
+  cornerDockAutoHide = 'normal',
   savedSnapshot,
   onSaveSnapshot,
   onLevelProgress,
 }) => {
+  const dockTimings = getCornerDockTimings(cornerDockAutoHide);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const initialMutedRef = useRef(!soundEnabled);
   const soundEnabledRef = useRef(soundEnabled);
@@ -293,60 +291,55 @@ export const OvoGame: React.FC<OvoGameProps> = ({
       <GameLoadingScreen
         visible={!isReady}
         title="OvO"
-        subtitle="High-speed minimalist parkour speedrun platformer · v1.4.4"
-        accentColor="#ff7a18"
-        coverImage="./src/assets/images/cover_ovo_parkour_1797958300962.jpg"
-        badgeLabel={source === 'direct' ? 'Direct CDN · Parkour Engine' : 'Hub Proxy · Cloud Level Sync'}
         progress={loadProgress}
         statusText={loadStatus}
-        tip="Chain Down-Slide into Jump for huge speed boosts across gaps and laser corridors."
-        controls={OVO_CONTROLS}
       />
 
-      {/* Subtle corner server switcher (hidden completely in fullscreen) */}
+      {/* Auto-hiding bottom-left server switcher (reappears on hover, hidden in fullscreen) */}
       {!isFullscreen && (
-      <div
-        role="group"
-        aria-label="OvO server source"
-        className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg opacity-45 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200"
-      >
-        <button
-          type="button"
-          onClick={() => switchSource('proxy')}
-          aria-pressed={source === 'proxy'}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            source === 'proxy'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
+        <AutoHideCornerDock
+          ariaLabel="OvO server source"
+          initialDelayMs={dockTimings.initialDelayMs}
+          leaveDelayMs={dockTimings.leaveDelayMs}
+          startHidden={dockTimings.startHidden}
         >
-          <Server className="w-3 h-3" />
-          Hub Proxy
-        </button>
-        <button
-          type="button"
-          onClick={() => switchSource('direct')}
-          aria-pressed={source === 'direct'}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            source === 'direct'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
-        >
-          <Globe className="w-3 h-3" />
-          Direct
-        </button>
-        <a
-          href="https://github.com/skymen/ovo"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="OvO Open Source Repository (skymen/ovo)"
-          className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-        >
-          <ExternalLink className="w-3 h-3" />
-          Source
-        </a>
-      </div>
+          <button
+            type="button"
+            onClick={() => switchSource('proxy')}
+            aria-pressed={source === 'proxy'}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+              source === 'proxy'
+                ? 'bg-[#ff5714] text-white'
+                : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <Server className="w-3 h-3" />
+            Hub Proxy
+          </button>
+          <button
+            type="button"
+            onClick={() => switchSource('direct')}
+            aria-pressed={source === 'direct'}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+              source === 'direct'
+                ? 'bg-[#ff5714] text-white'
+                : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <Globe className="w-3 h-3" />
+            Direct
+          </button>
+          <a
+            href="https://github.com/skymen/ovo"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="OvO Open Source Repository (skymen/ovo)"
+            className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            <ExternalLink className="w-3 h-3" />
+            Source
+          </a>
+        </AutoHideCornerDock>
       )}
     </div>
   );

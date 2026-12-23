@@ -330,19 +330,23 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
                     type="button"
                     disabled={shopOpen}
                     onClick={() => toggleCard(card.id)}
-                    className={`w-[70px] sm:w-[80px] h-[104px] sm:h-[116px] rounded-xl bg-gradient-to-b from-white to-zinc-100 border-2 flex flex-col justify-between p-2 transition-all duration-150 cursor-pointer disabled:opacity-50 ${
-                      isSelected
-                        ? '-translate-y-3.5 border-[#ff6a00] shadow-[0_14px_28px_-6px_rgba(255,46,30,0.65)] ring-2 ring-[#ff6a00]/40'
-                        : 'border-zinc-300 hover:-translate-y-1.5 hover:shadow-lg'
-                    }`}
+                    className="group relative w-[70px] sm:w-[80px] h-[104px] sm:h-[116px] cursor-pointer disabled:opacity-50 focus-visible:outline-none"
                   >
-                    <div className={`text-left font-bold leading-none text-base ${isRed ? 'text-red-600' : 'text-zinc-900'}`}>
-                      {getRankLabel(card.rank)}
-                      <span className="block text-sm">{SUIT_SYMBOL[card.suit]}</span>
-                    </div>
-                    <div className={`text-center text-2xl leading-none ${isRed ? 'text-red-600' : 'text-zinc-900'}`}>
-                      {SUIT_SYMBOL[card.suit]}
-                    </div>
+                    <span
+                      className={`w-full h-full rounded-xl bg-gradient-to-b from-white to-zinc-100 border-2 flex flex-col justify-between p-2 transition-all duration-150 ${
+                        isSelected
+                          ? '-translate-y-3.5 border-[#ff6a00] shadow-[0_14px_28px_-6px_rgba(255,46,30,0.65)] ring-2 ring-[#ff6a00]/40'
+                          : 'border-zinc-300 group-hover:-translate-y-1.5 group-hover:shadow-lg'
+                      }`}
+                    >
+                      <span className={`text-left font-bold leading-none text-base ${isRed ? 'text-red-600' : 'text-zinc-900'}`}>
+                        {getRankLabel(card.rank)}
+                        <span className="block text-sm">{SUIT_SYMBOL[card.suit]}</span>
+                      </span>
+                      <span className={`text-center text-2xl leading-none ${isRed ? 'text-red-600' : 'text-zinc-900'}`}>
+                        {SUIT_SYMBOL[card.suit]}
+                      </span>
+                    </span>
                   </button>
                 );
               })}

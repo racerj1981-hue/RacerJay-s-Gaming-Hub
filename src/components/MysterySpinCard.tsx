@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dices, Play } from 'lucide-react';
+import { Dices } from 'lucide-react';
 import { soundFx } from '../utils/sound';
 
 interface MysterySpinCardProps {
@@ -13,15 +13,17 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
 }) => {
   return (
     <div
+      data-game-card-hit="mystery-spin"
       onMouseEnter={() => soundFx.uiHover()}
-      className="game-poster-card group relative rounded-2xl overflow-hidden bg-[#0b0b11] ring-1 ring-white/[0.11] hover:ring-2 hover:ring-[#fde047] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)] hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.96),0_0_28px_-4px_rgba(253,224,71,0.58)] select-none transition-all duration-200"
+      className="game-poster-hit group relative rounded-2xl select-none"
     >
-      <button
-        type="button"
-        onClick={onSpin}
-        aria-label={`Mystery Spin: launch a random game from ${totalGames} playable titles`}
-        className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde047]"
-      >
+      <div className="game-poster-visual relative rounded-2xl overflow-hidden bg-[#0b0b11] ring-1 ring-white/[0.11] group-hover:ring-2 group-hover:ring-[#fde047] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)] group-hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.96),0_0_28px_-4px_rgba(253,224,71,0.58)] transition-[box-shadow,border-color,transform] duration-200">
+        <button
+          type="button"
+          onClick={onSpin}
+          aria-label={`Mystery Spin: launch a random game from ${totalGames} playable titles`}
+          className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde047]"
+        >
         {/* Bespoke Motorsport-Arcade Vector Dial Backdrop */}
         <div
           aria-hidden="true"
@@ -116,8 +118,8 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509]/96 via-[#07060c]/35 via-36% to-transparent"
         />
 
-        {/* Bottom Title & Play Cue */}
-        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-2 select-none">
+        {/* Bottom Title & Metadata */}
+        <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none">
           <div className="min-w-0">
             <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
               Mystery Spin
@@ -130,13 +132,6 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
               </span>
             </div>
           </div>
-
-          <span
-            aria-hidden="true"
-            className="w-9 h-9 rounded-full hub-crimson-cta flex items-center justify-center shrink-0 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 transition-all duration-200"
-          >
-            <Play className="w-4 h-4 fill-current translate-x-[1px]" />
-          </span>
         </div>
 
         {/* Tapered Yellow Bottom Edge Highlight on Hover */}
@@ -144,7 +139,8 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
           aria-hidden="true"
           className="absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#fde047] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         />
-      </button>
+        </button>
+      </div>
     </div>
   );
 };

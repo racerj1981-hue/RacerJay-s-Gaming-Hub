@@ -19,6 +19,28 @@ export type GameCategory = 'All' | 'Racing' | 'Arcade' | 'Action' | 'Strategy' |
 
 export type HubTheme = 'amber' | 'midnight';
 
+export type HubAccentId = 'ember' | 'gold' | 'cobalt' | 'emerald' | 'crimson';
+
+export type GridDensity = 'comfortable' | 'large' | 'compact';
+
+export type CornerDockAutoHideMode = 'fast' | 'normal' | 'relaxed' | 'hover-only';
+
+export type GameSortPreference = 'featured' | 'most-played' | 'top-score' | 'alphabetical';
+
+export interface HubPreferences {
+  accent: HubAccentId;
+  gridDensity: GridDensity;
+  showSpotlight: boolean;
+  autoCycleSpotlight: boolean;
+  cardTiltEnabled: boolean;
+  ambientEffects: boolean;
+  reducedMotion: boolean;
+  uiVolume: number;
+  hoverSounds: boolean;
+  cornerDockAutoHide: CornerDockAutoHideMode;
+  defaultSortMode: GameSortPreference;
+}
+
 export type NavSection =
   | 'games'
   | 'favorites'
@@ -117,4 +139,5 @@ export interface HubSaveData {
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
   quietLeveling: boolean;
+  preferences: HubPreferences;
 }

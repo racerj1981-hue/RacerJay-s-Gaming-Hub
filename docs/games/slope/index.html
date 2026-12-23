@@ -50,68 +50,51 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 18px;
-        background: radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.14) 0%, #040706 70%);
-        transition: opacity 0.35s ease;
+        gap: 14px;
+        background: #0b0b0f;
+        transition: opacity 0.25s ease;
         pointer-events: none;
       }
       #slopeLoader.hidden {
         opacity: 0;
       }
-      .slope-badge {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .slope-orb {
-        width: 42px;
-        height: 42px;
+      .slope-spinner {
+        width: 32px;
+        height: 32px;
         border-radius: 999px;
-        background: radial-gradient(circle at 32% 28%, #a7f3d0 0%, #10b981 42%, #064e3b 100%);
-        box-shadow: 0 0 28px rgba(16, 185, 129, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.45);
-        animation: orbPulse 1.6s ease-in-out infinite;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-top-color: #ffffff;
+        animation: slopeSpin 0.8s linear infinite;
       }
-      @keyframes orbPulse {
-        0%, 100% {
-          transform: scale(1);
-          box-shadow: 0 0 24px rgba(16, 185, 129, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.45);
-        }
-        50% {
-          transform: scale(1.07);
-          box-shadow: 0 0 38px rgba(52, 211, 153, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.65);
+      @keyframes slopeSpin {
+        to {
+          transform: rotate(360deg);
         }
       }
       .slope-title {
-        font-size: 32px;
-        font-weight: 900;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #ecfdf5;
-        text-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #ffffff;
       }
       .slope-track {
         width: min(320px, 78vw);
-        height: 9px;
+        height: 8px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(16, 185, 129, 0.32);
+        background: rgba(255, 255, 255, 0.1);
         overflow: hidden;
-        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
       }
       #slopeBarFill {
         width: 4%;
         height: 100%;
         border-radius: 999px;
-        background: linear-gradient(90deg, #059669 0%, #34d399 65%, #a7f3d0 100%);
-        box-shadow: 0 0 16px rgba(52, 211, 153, 0.7);
-        transition: width 0.14s ease-out;
+        background: #ffffff;
+        transition: width 0.16s ease-out;
       }
       #slopeStatus {
         font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #6ee7b7;
+        font-weight: 500;
+        color: #a1a1aa;
       }
     </style>
   </head>
@@ -119,14 +102,12 @@
     <div class="webgl-content">
       <div id="gameContainer"></div>
       <div id="slopeLoader" aria-live="polite">
-        <div class="slope-badge">
-          <div class="slope-orb" aria-hidden="true"></div>
-          <div class="slope-title">SLOPE</div>
-        </div>
+        <div class="slope-spinner" aria-hidden="true"></div>
+        <div class="slope-title">Slope</div>
         <div class="slope-track">
           <div id="slopeBarFill"></div>
         </div>
-        <div id="slopeStatus">Loading WebGL Track · 0%</div>
+        <div id="slopeStatus">Loading… 0%</div>
       </div>
     </div>
 
@@ -310,18 +291,19 @@
           }
         }
 
-        function triggerFallback(reason) {
-          postSlopeLoad('hub:slope-fallback', { reason: String(reason || 'WebGL unavailable') });
+        function reportWebGLError(reason) {
+          var msg = String(reason || 'WebGL is unavailable in this browser.');
+          postSlopeLoad('hub:load-progress', { progress: 0, status: msg });
           var st = document.getElementById('slopeStatus');
-          if (st) st.textContent = String(reason || 'Switching to Instant School Mode…');
+          if (st) st.textContent = msg;
         }
 
         if (!hasWebGLSupport()) {
-          triggerFallback('WebGL disabled on this device');
+          reportWebGLError('WebGL is disabled in this browser.');
           return;
         }
 
-        postSlopeLoad('hub:load-progress', { progress: 8, status: 'Connecting to school-safe Slope module…' });
+        postSlopeLoad('hub:load-progress', { progress: 8, status: 'Loading Slope…' });
 
         function openCacheSafe() {
           try {
@@ -403,7 +385,7 @@
               },
             });
           } catch (err) {
-            triggerFallback(err && err.message ? err.message : 'Unity WebGL failed to boot');
+            reportWebGLError(err && err.message ? err.message : 'Unity WebGL failed to boot');
           }
         }
 

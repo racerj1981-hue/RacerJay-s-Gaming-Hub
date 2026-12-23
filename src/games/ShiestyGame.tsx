@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Globe, Server } from 'lucide-react';
+import { CornerDockAutoHideMode } from '../types';
+import { getCornerDockTimings } from '../utils/preferences';
 import { GameLoadingScreen } from '../components/GameLoadingScreen';
+import { AutoHideCornerDock } from '../components/AutoHideCornerDock';
 
 interface ShiestyGameProps {
   bestScore: number;
@@ -9,6 +12,7 @@ interface ShiestyGameProps {
   isPausedExternally?: boolean;
   soundEnabled?: boolean;
   isFullscreen?: boolean;
+  cornerDockAutoHide?: CornerDockAutoHideMode;
 }
 
 type ShiestySource = 'checking' | 'proxy' | 'official';
@@ -17,19 +21,13 @@ const OFFICIAL_URL = 'https://shiestyvr.com/play/';
 const PROXY_PING_URL = './m/s1/Build/ping.json';
 const PROXY_URL = './m/s1/index.html?v=2026-12-23a';
 
-const SHIESTY_CONTROLS = [
-  { key: 'WASD', label: 'Run & Drive' },
-  { key: 'Mouse', label: 'Aim & Fire' },
-  { key: 'E', label: 'Enter / Exit Car' },
-  { key: 'G', label: 'Equip Gun' },
-  { key: 'Tab', label: 'Menu' },
-];
-
 export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   isPausedExternally = false,
   soundEnabled = true,
   isFullscreen = false,
+  cornerDockAutoHide = 'normal',
 }) => {
+  const dockTimings = getCornerDockTimings(cornerDockAutoHide);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const initialMutedRef = useRef(!soundEnabled);
   const soundEnabledRef = useRef(soundEnabled);
@@ -135,66 +133,61 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
       <GameLoadingScreen
         visible={source === 'checking' || !iframeLoaded}
         title="Shiesty"
-        subtitle="Open-world 3D crime sandbox · Stripes Open Source WebGL"
-        accentColor="#ff5714"
-        coverImage="./games/shiesty/shiesty-key-art.jpg"
-        badgeLabel={source === 'official' ? 'Official CDN · Unity WebGL' : 'Hub Proxy · 2 MB School-Safe Slices'}
         progress={source === 'checking' ? null : 68}
         statusText={
           source === 'checking'
-            ? 'Connecting to school-safe Shiesty server…'
-            : 'Launching Shiesty WebGL Sandbox Launcher…'
+            ? 'Connecting to server…'
+            : 'Loading Shiesty…'
         }
-        tip="First launch caches game data in your browser so repeat sessions boot in seconds."
-        controls={SHIESTY_CONTROLS}
       />
 
-      {/* Subtle corner server switcher (hidden completely in fullscreen) */}
+      {/* Auto-hiding bottom-left server switcher (reappears on hover, hidden in fullscreen) */}
       {!isFullscreen && (
-      <div
-        role="group"
-        aria-label="Shiesty server source"
-        className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg opacity-55 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200"
-      >
-        <button
-          type="button"
-          onClick={() => switchSource('proxy')}
-          aria-pressed={source === 'proxy'}
-          title="Same-origin 2 MB chunked proxy (school-network safe)"
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            source === 'proxy'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
+        <AutoHideCornerDock
+          ariaLabel="Shiesty server source"
+          initialDelayMs={dockTimings.initialDelayMs}
+          leaveDelayMs={dockTimings.leaveDelayMs}
+          startHidden={dockTimings.startHidden}
         >
-          <Server className="w-3 h-3" />
-          Hub Proxy
-        </button>
-        <button
-          type="button"
-          onClick={() => switchSource('official')}
-          aria-pressed={source === 'official'}
-          title="Direct official CDN"
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-            source === 'official'
-              ? 'bg-[#ff5714] text-white'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
-          }`}
-        >
-          <Globe className="w-3 h-3" />
-          Official
-        </button>
-        <a
-          href={iframeSrc}
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Open Shiesty in a full browser tab"
-          className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-        >
-          <ExternalLink className="w-3 h-3" />
-          New Tab
-        </a>
-      </div>
+          <button
+            type="button"
+            onClick={() => switchSource('proxy')}
+            aria-pressed={source === 'proxy'}
+            title="Same-origin 2 MB chunked proxy (school-network safe)"
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+              source === 'proxy'
+                ? 'bg-[#ff5714] text-white'
+                : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <Server className="w-3 h-3" />
+            Hub Proxy
+          </button>
+          <button
+            type="button"
+            onClick={() => switchSource('official')}
+            aria-pressed={source === 'official'}
+            title="Direct official CDN"
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+              source === 'official'
+                ? 'bg-[#ff5714] text-white'
+                : 'text-zinc-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <Globe className="w-3 h-3" />
+            Official
+          </button>
+          <a
+            href={iframeSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open Shiesty in a full browser tab"
+            className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            <ExternalLink className="w-3 h-3" />
+            New Tab
+          </a>
+        </AutoHideCornerDock>
       )}
     </div>
   );

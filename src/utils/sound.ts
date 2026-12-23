@@ -23,9 +23,12 @@ class ArcadeSoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private uiBus: AudioNode | null = null;
+  private uiGainNode: GainNode | null = null;
   private uiNoiseBuffer: AudioBuffer | null = null;
   private lastHoverAt = 0;
   private _enabled = true;
+  private _uiVolume = 80;
+  private _hoverSoundsEnabled = true;
 
   public get enabled(): boolean {
     return this._enabled;
@@ -49,6 +52,31 @@ class ArcadeSoundEngine {
         this.ctx.resume().catch(() => {});
       }
     }
+  }
+
+  public get uiVolume(): number {
+    return this._uiVolume;
+  }
+
+  public set uiVolume(val: number) {
+    const clamped = Number.isFinite(val) ? Math.max(0, Math.min(100, Math.round(val))) : 80;
+    this._uiVolume = clamped;
+    if (this.uiGainNode && this.ctx) {
+      const targetGain = (clamped / 100) * 1.15;
+      try {
+        this.uiGainNode.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.015);
+      } catch {
+        this.uiGainNode.gain.value = targetGain;
+      }
+    }
+  }
+
+  public get hoverSoundsEnabled(): boolean {
+    return this._hoverSoundsEnabled;
+  }
+
+  public set hoverSoundsEnabled(val: boolean) {
+    this._hoverSoundsEnabled = Boolean(val);
   }
 
   private ensureContext(): AudioContext | null {
@@ -92,7 +120,8 @@ class ArcadeSoundEngine {
     filter.Q.value = 0.65;
 
     const uiGain = ctx.createGain();
-    uiGain.gain.value = 0.92;
+    uiGain.gain.value = (this._uiVolume / 100) * 1.15;
+    this.uiGainNode = uiGain;
 
     if (typeof ctx.createDynamicsCompressor === 'function') {
       const comp = ctx.createDynamicsCompressor();
@@ -201,7 +230,7 @@ class ArcadeSoundEngine {
 
   /** Ultra-subtle, throttled crystalline tick when gliding across game tiles */
   public uiHover(): void {
-    if (!this.enabled) return;
+    if (!this.enabled || !this._hoverSoundsEnabled || this._uiVolume <= 0) return;
     const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
     if (!shouldAllowHoverTick(nowMs, this.lastHoverAt, 68)) return;
     this.lastHoverAt = nowMs;

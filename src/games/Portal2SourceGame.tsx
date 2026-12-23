@@ -40,15 +40,6 @@ interface Portal2SourceGameProps {
   onLevelProgress?: (patch: Partial<GameLevelProgress> & { completedLevel?: number }) => void;
 }
 
-const P2_SOURCE_CONTROLS = [
-  { key: 'WASD', label: 'Move' },
-  { key: 'Mouse / Arrows', label: 'Look Around' },
-  { key: 'Click / Q / 1', label: 'Blue Portal' },
-  { key: 'Right Click / E / 2', label: 'Orange Portal' },
-  { key: 'F', label: 'Carry Cube' },
-  { key: 'Tab', label: '.vmf Archive' },
-];
-
 function detectSoftwareWebGL(): boolean {
   try {
     const c = document.createElement('canvas');
@@ -1524,18 +1515,11 @@ export const Portal2SourceGame: React.FC<Portal2SourceGameProps> = ({
         </div>
       )}
 
-      {/* AAA Polished Loading Screen while WebGL PBR Environment & .vmf Chamber Compile */}
       <GameLoadingScreen
         visible={!isSceneReady}
         title="Portal 2: Source"
-        subtitle={`${activeChamber.title} · Three.js 3D Source Chamber`}
-        accentColor="#38bdf8"
-        coverImage="./src/assets/images/portal2_source_cover_1798036957740.jpg"
-        badgeLabel={`Source .vmf Engine · ${activeChamber.vmfFile}`}
         progress={loadProgress}
         statusText={loadStatus}
-        tip="Aim at white Aperture tiles to deploy Blue (Left-Click) & Orange (Right-Click / E) portals."
-        controls={P2_SOURCE_CONTROLS}
       />
     </div>
   );

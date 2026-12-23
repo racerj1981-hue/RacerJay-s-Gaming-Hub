@@ -27,6 +27,7 @@ import {
   GameId,
   GameLevelProgress,
   GameMeta,
+  HubPreferences,
   HubSaveData,
   HubTheme,
   NavSection,
@@ -82,8 +83,14 @@ import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
 import { CommandPalette } from './components/CommandPalette';
 import { RankBadge } from './components/RankBadge';
-import { CloudSyncState, ProfileView, SettingsView } from './components/ProfileAndSettings';
+import { CloudSyncState, ProfileView } from './components/ProfileAndSettings';
+import { SettingsSection } from './components/SettingsSection';
 import { GameSortMode, sortGames } from './utils/hubCatalog';
+import {
+  createDefaultPreferences,
+  getLibraryGridClasses,
+  getLibraryGridColumnCount,
+} from './utils/preferences';
 import consoleBackdropUrl from './assets/images/console_arcade_backdrop_1797474630443.jpg';
 
 const CATEGORIES: GameCategory[] = ['All', 'Racing', 'Arcade', 'Action', 'Strategy', 'Puzzle'];
@@ -94,7 +101,7 @@ export default function App() {
   const [selectedTool, setSelectedTool] = useState<ToolId>('calculator');
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<GameCategory>('All');
-  const [sortMode, setSortMode] = useState<GameSortMode>('featured');
+  const [sortMode, setSortMode] = useState<GameSortMode>(() => save.preferences.defaultSortMode);
   const [spotlightGameId, setSpotlightGameId] = useState<GameId>('shiesty');
   const [activeGame, setActiveGame] = useState<GameMeta | null>(null);
   const [autoStartGame, setAutoStartGame] = useState(false);
@@ -242,11 +249,17 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  // Persist save changes & sync audio + theme + tab cloak
+  // Persist save changes & sync audio + theme + visual preferences + tab cloak
   useEffect(() => {
     persistHubSave(save);
     soundFx.enabled = save.soundEnabled;
+    soundFx.uiVolume = save.preferences.uiVolume;
+    soundFx.hoverSoundsEnabled = save.preferences.hoverSounds;
     document.documentElement.dataset.hubTheme = save.theme;
+    document.documentElement.dataset.hubAccent = save.preferences.accent;
+    document.documentElement.dataset.cardTilt = save.preferences.cardTiltEnabled ? 'true' : 'false';
+    document.documentElement.dataset.ambientEffects = save.preferences.ambientEffects ? 'true' : 'false';
+    document.documentElement.dataset.reducedMotion = save.preferences.reducedMotion ? 'true' : 'false';
     applyTabCloak(save.cloakPresetId, stealthActive);
   }, [save, stealthActive]);
 
@@ -777,6 +790,58 @@ export default function App() {
     updateSave((prev) => ({ ...prev, theme }));
   };
 
+  const handleUpdatePreferences = useCallback(
+    (patch: Partial<HubPreferences>) => {
+      if (patch.uiVolume !== undefined) {
+        soundFx.uiVolume = patch.uiVolume;
+      }
+      if (patch.hoverSounds !== undefined) {
+        soundFx.hoverSoundsEnabled = patch.hoverSounds;
+      }
+      if (patch.defaultSortMode !== undefined) {
+        setSortMode(patch.defaultSortMode);
+      }
+      updateSave((prev) => ({
+        ...prev,
+        preferences: {
+          ...prev.preferences,
+          ...patch,
+        },
+      }));
+    },
+    [updateSave]
+  );
+
+  const handleResetPreferences = useCallback(() => {
+    const defaults = createDefaultPreferences();
+    soundFx.uiVolume = defaults.uiVolume;
+    soundFx.hoverSoundsEnabled = defaults.hoverSounds;
+    soundFx.uiReset();
+    setSortMode(defaults.defaultSortMode);
+    updateSave((prev) => ({
+      ...prev,
+      preferences: defaults,
+    }));
+    showToast('Preferences reset to defaults');
+  }, [showToast, updateSave]);
+
+  const handleSelectCloakPreset = useCallback(
+    (presetId: string) => {
+      soundFx.uiClick();
+      updateSave((prev) => ({ ...prev, cloakPresetId: presetId }));
+      showToast('Tab cloak updated');
+    },
+    [showToast, updateSave]
+  );
+
+  const handleChangePanicKey = useCallback(
+    (key: string) => {
+      updateSave((prev) => ({ ...prev, panicKey: key }));
+      showToast(`Panic key set to ${key}`);
+    },
+    [showToast, updateSave]
+  );
+
   const handleExportSave = () => {
     soundFx.uiCopy();
     const blob = new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' });
@@ -933,7 +998,7 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className={getLibraryGridClasses(save.preferences.gridDensity, 'console')}>
               {filteredGames.map((game, idx) => (
                 <div
                   key={`fav-${category}-${game.id}`}
@@ -960,15 +1025,8 @@ export default function App() {
         <StealthCenter
           activePresetId={save.cloakPresetId}
           panicKey={save.panicKey}
-          onSelectPreset={(presetId) => {
-            soundFx.uiClick();
-            setSave((prev) => ({ ...prev, cloakPresetId: presetId }));
-            showToast('Tab cloak updated');
-          }}
-          onChangePanicKey={(key) => {
-            setSave((prev) => ({ ...prev, panicKey: key }));
-            showToast(`Panic key set to ${key}`);
-          }}
+          onSelectPreset={handleSelectCloakPreset}
+          onChangePanicKey={handleChangePanicKey}
           onActivateStealth={activateStealth}
         />
       )}
@@ -1004,15 +1062,19 @@ export default function App() {
       )}
 
       {activeNav === 'settings' && (
-        <SettingsView
+        <SettingsSection
           save={save}
           cloudSync={cloudSyncState}
           onCloudSignIn={handleCloudSignIn}
           onCloudSignOut={handleCloudSignOut}
           onCloudSyncNow={handleCloudSyncNow}
           onChangeTheme={handleThemeChange}
+          onUpdatePreferences={handleUpdatePreferences}
+          onResetPreferences={handleResetPreferences}
           onToggleQuietLeveling={handleToggleQuietLeveling}
           onToggleSound={toggleSound}
+          onSelectCloakPreset={handleSelectCloakPreset}
+          onChangePanicKey={handleChangePanicKey}
           onExportSave={handleExportSave}
           onImportSaveFile={handleImportSaveFile}
           onApplySaveCode={handleApplySaveCode}
@@ -1020,7 +1082,10 @@ export default function App() {
             const fresh = createDefaultSave();
             lastCelebratedLevelRef.current = computeLevelFromXp(fresh.xp).level;
             setRecentRankUp(null);
+            setSortMode(fresh.preferences.defaultSortMode);
             soundFx.enabled = fresh.soundEnabled;
+            soundFx.uiVolume = fresh.preferences.uiVolume;
+            soundFx.hoverSoundsEnabled = fresh.preferences.hoverSounds;
             soundFx.uiReset();
             updateSave(fresh);
             showToast('All hub data reset');
@@ -1155,6 +1220,7 @@ export default function App() {
           soundEnabled={save.soundEnabled}
           stealthActive={stealthActive}
           quietLeveling={save.quietLeveling}
+          cornerDockAutoHide={save.preferences.cornerDockAutoHide}
           recentRankUp={recentRankUp}
           autostart={autoStartGame}
           onSwitchGame={(nextGame) => launchGame(nextGame, false)}
@@ -1225,6 +1291,7 @@ export default function App() {
       { id: 'tools', label: 'Tools', icon: Wrench },
       { id: 'stealth', label: 'Stealth', icon: Shield },
       { id: 'profile', label: 'Profile', icon: User },
+      { id: 'settings', label: 'Settings', icon: Settings },
     ];
     const deckActiveIndex = deckNavItems.findIndex((item) => item.id === activeNav);
 
@@ -1373,7 +1440,7 @@ export default function App() {
                     </div>
                     {renderGenreTabs()}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
+                  <div className={getLibraryGridClasses(save.preferences.gridDensity, 'deck')}>
                     {filteredGames.map((game, idx) => (
                       <div
                         key={`deck-${category}-${game.id}`}
@@ -1591,6 +1658,7 @@ export default function App() {
     { id: 'profile', label: 'Profile' },
     { id: 'tools', label: 'Tools' },
     { id: 'stealth', label: 'Stealth' },
+    { id: 'settings', label: 'Settings' },
   ];
 
   const spotlightGame =
@@ -1648,9 +1716,9 @@ export default function App() {
 
       {/* Floating 3-Zone Glassmorphic Console Top Bar */}
       <header className="sticky top-0 z-30 hub-console-topbar">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-[64px] sm:h-[76px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 sm:gap-6">
+        <div className="max-w-[1380px] mx-auto px-3 sm:px-8 h-[64px] sm:h-[76px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-6">
           {/* Zone 1: Clean Modern Brand Lockup */}
-          <div className="flex items-center gap-3 shrink-0 justify-self-start">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 justify-self-start min-w-0">
             <button
               type="button"
               onClick={openMobileMenu}
@@ -1678,15 +1746,18 @@ export default function App() {
           <nav
             ref={topNavRef}
             aria-label="Main navigation"
-            className="relative hidden md:flex items-center justify-center gap-7 h-full justify-self-center"
+            className="relative hidden md:flex items-center justify-center gap-6 h-full justify-self-center"
           >
             {navGlider.ready && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#ff2229] via-[#ff6a00] to-[#ffc233] shadow-[0_0_12px_rgba(255,106,0,0.85)] transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
                   width: `${navGlider.width}px`,
                   transform: `translateX(${navGlider.left}px)`,
+                  background:
+                    'linear-gradient(90deg, var(--hub-red), var(--hub-accent), var(--hub-accent-bright))',
+                  boxShadow: '0 0 12px rgba(var(--hub-accent-glow), 0.85)',
                 }}
               />
             )}
@@ -1715,13 +1786,13 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Compact Utility Cluster (Level, Search Trigger on Mobile, Stealth, Settings) */}
-          <div className="flex items-center gap-2 shrink-0 justify-self-end">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0 justify-self-end">
             <button
               type="button"
               onClick={openPalette}
               aria-label="Search games"
               title="Quick Launcher (Ctrl+K)"
-              className="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -1799,9 +1870,9 @@ export default function App() {
               aria-pressed={!save.soundEnabled}
               title={save.soundEnabled ? 'Mute all hub & game audio' : 'Unmute hub & game audio'}
               aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                 save.soundEnabled
-                  ? 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[#ff8a2b] hover:text-white'
+                  ? 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[var(--hub-accent-bright)] hover:text-white'
                   : 'border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20'
               }`}
             >
@@ -1831,7 +1902,7 @@ export default function App() {
               onClick={activateStealth}
               title={`Instant Stealth (${save.panicKey})`}
               aria-label="Activate Stealth Mode"
-              className="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
             >
               <EyeOff className="w-4 h-4" />
             </button>
@@ -1844,9 +1915,9 @@ export default function App() {
               }}
               aria-label="Settings"
               title="Settings"
-              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+              className={`flex md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
                 activeNav === 'settings'
-                  ? 'border-[#ff6a00]/65 bg-[#ff5714]/15 text-[#ff8a2b]'
+                  ? 'border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/15 text-[var(--hub-accent-bright)]'
                   : 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white'
               }`}
             >
@@ -1862,12 +1933,13 @@ export default function App() {
           {activeNav === 'games' ? (
             <div className="space-y-6">
               {/* Dynamic Seamless Edge-to-Edge Cinematic Spotlight */}
-              {!searchQuery && category === 'All' && (
+              {!searchQuery && category === 'All' && save.preferences.showSpotlight && (
                 <ConsoleSpotlight
                   game={spotlightGame}
                   featuredGames={GAMES_CATALOG.slice(0, 5)}
                   bestScore={save.highScores[spotlightGame.id]}
                   isFavorite={save.favorites.includes(spotlightGame.id)}
+                  autoCycleEnabled={save.preferences.autoCycleSpotlight && !save.preferences.reducedMotion}
                   onPlay={launchGame}
                   onToggleFavorite={toggleFavorite}
                   onLaunchRandom={launchRandomGame}
@@ -1948,14 +2020,14 @@ export default function App() {
               )}
 
               {/* Library Filter Bar + Balanced 4-Column Collector Grid */}
-              <section className="space-y-5 pt-1">
+              <section className="space-y-5 pt-4 border-t border-white/[0.06]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 flex-wrap">
                     <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white pr-1">
                       Game Library
                     </h2>
                     {renderGenreTabs()}
-                    <span className="text-xs font-mono-num text-zinc-500 hidden sm:inline">
+                    <span className="text-xs font-mono-num text-zinc-400 hidden sm:inline">
                       {filteredGames.length} {filteredGames.length === 1 ? 'game' : 'games'}
                     </span>
                   </div>
@@ -2035,7 +2107,7 @@ export default function App() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                  <div className={getLibraryGridClasses(save.preferences.gridDensity, 'console')}>
                     {filteredGames.map((game, idx) => (
                       <div
                         key={`${category}-${sortMode}-${game.id}`}
@@ -2054,7 +2126,9 @@ export default function App() {
                         />
                       </div>
                     ))}
-                    {!searchQuery && category === 'All' && filteredGames.length % 4 !== 0 && (
+                    {!searchQuery &&
+                      category === 'All' &&
+                      filteredGames.length % getLibraryGridColumnCount(save.preferences.gridDensity) !== 0 && (
                       <div
                         className="hub-grid-slot"
                         style={{ animationDelay: `${Math.min(filteredGames.length, 11) * 36}ms` }}

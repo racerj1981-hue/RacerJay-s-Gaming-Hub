@@ -9,6 +9,7 @@ import {
   Saved2048State,
 } from '../types';
 import { evaluateNewBounties } from './progression';
+import { createDefaultPreferences, validatePreferences } from './preferences';
 import { saveHubToIndexedDb } from './saveCode';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
@@ -34,6 +35,7 @@ export function createDefaultSave(): HubSaveData {
     saved2048: null,
     ovoSaveSnapshot: null,
     quietLeveling: false,
+    preferences: createDefaultPreferences(),
   };
 }
 
@@ -614,6 +616,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
   const saved2048 = validateSaved2048(obj.saved2048);
   const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
   const quietLeveling = typeof obj.quietLeveling === 'boolean' ? obj.quietLeveling : false;
+  const preferences = validatePreferences(obj.preferences);
 
   return {
     version: DEFAULT_HUB_SAVE_VERSION,
@@ -635,6 +638,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     saved2048,
     ovoSaveSnapshot,
     quietLeveling,
+    preferences,
   };
 }
 
