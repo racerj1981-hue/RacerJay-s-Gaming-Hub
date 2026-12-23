@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CornerDockAutoHideMode, GameId, GameLevelProgress, GameMeta, Saved2048State } from '../types';
 import { ShiestyGame } from '../games/ShiestyGame';
+import { DriveMadOriginalGame } from '../games/DriveMadOriginalGame';
 import { DriveMadGame } from '../games/DriveMadGame';
 import { GeometryDashGame } from '../games/GeometryDashGame';
 import { SlopeGame } from '../games/SlopeGame';
@@ -114,9 +115,6 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   const [milestoneInfo, setMilestoneInfo] = useState(() =>
     evaluateLiveScoreMilestone(game.id, 0, 0)
   );
-  const [activePlayInfo, setActivePlayInfo] = useState(() =>
-    evaluateActivePlayXpTick(0, 0, ACTIVE_PLAY_INTERVAL_SECONDS)
-  );
   const [xpBurst, setXpBurst] = useState<{ id: number; label: string } | null>(null);
 
   const recordedRef = useRef(false);
@@ -153,7 +151,6 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     claimedActiveTicksRef.current = 0;
     lastUserActivityRef.current = Date.now();
     setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
-    setActivePlayInfo(evaluateActivePlayXpTick(0, 0, ACTIVE_PLAY_INTERVAL_SECONDS));
     recordedRef.current = false;
     maxSessionScoreRef.current = 0;
     baselineBestRef.current = bestScore;
@@ -208,10 +205,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         claimedActiveTicksRef.current,
         ACTIVE_PLAY_INTERVAL_SECONDS
       );
-      setActivePlayInfo(tick);
       if (tick.xpGained > 0) {
         claimedActiveTicksRef.current = tick.newClaimedTicks;
-        triggerLiveXp(tick.xpGained, `${game.title} Active Play`);
+        triggerLiveXp(tick.xpGained, `${game.title} Play Bonus`);
       }
     }, 1000);
 
@@ -521,6 +517,15 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             cornerDockAutoHide={cornerDockAutoHide}
           />
         );
+      case 'drive-mad-original':
+        return (
+          <DriveMadOriginalGame
+            key={`${game.id}-${runKey}`}
+            {...sharedProps}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
+          />
+        );
       case 'drive-mad':
         return (
           <DriveMadGame
@@ -631,9 +636,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             type="button"
             onClick={handleExit}
             aria-label="Back to Hub"
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-4 h-4 text-[#ff8a2b]" />
+            <ArrowLeft className="w-4 h-4 text-[var(--hub-accent-bright)]" />
             <span className="hidden sm:inline">Back to Hub</span>
             <span className="sm:hidden">Hub</span>
           </button>
@@ -659,6 +664,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                 <img
                   src={game.coverImage}
                   alt={game.title}
+                  referrerPolicy="no-referrer"
                   className="hidden sm:block w-8 h-8 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
                 />
               ) : (
@@ -670,7 +676,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                     {game.title}
                   </h2>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#ff8524] shrink-0 transition-transform duration-200 ${
+                    className={`w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0 transition-transform duration-200 ${
                       switcherOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -701,8 +707,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                         onClick={() => handleSwitch(item)}
                         className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${
                           current
-                            ? 'bg-gradient-to-r from-[#ff1e2d]/25 to-[#ff6a00]/18 border border-[#ff6a00]/55 text-white'
-                            : 'border border-transparent hover:bg-white/[0.06] text-zinc-200'
+                            ? 'bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]'
+                            : 'border border-transparent hover:bg-white/[0.05] text-zinc-200'
                         }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
@@ -710,6 +716,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                             <img
                               src={item.coverImage}
                               alt={item.title}
+                              referrerPolicy="no-referrer"
                               className="w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
                             />
                           ) : (
@@ -725,12 +732,12 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                           </span>
                         </span>
                         {itemBest > 0 ? (
-                          <span className="inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[#ff8524] shrink-0">
+                          <span className="inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] shrink-0">
                             <Trophy className="w-3 h-3" />
                             {itemBest.toLocaleString()}
                           </span>
                         ) : current ? (
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff8524] shrink-0">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] shrink-0">
                             Playing
                           </span>
                         ) : null}
@@ -744,24 +751,22 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {/* Live Skill & Active-Play XP Level Meter (hidden completely when Quiet Leveling is on) */}
+          {/* Clean Level Progress Meter (hidden completely when Quiet Leveling is on) */}
           {!quietLeveling && (
           <div
-            className={`hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#07070c]/95 shadow-inner relative transition-all duration-300 ${
+            className={`hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${
               recentRankUp
                 ? 'hub-rankup-flash border border-[#ffb84d]/80'
-                : 'border border-white/[0.12]'
+                : 'border border-white/[0.09]'
             }`}
             title={
               isScoredGame && !usesActivePlayXp
                 ? milestoneInfo.nextTargetScore
-                  ? `${rankTier.title} · Score ${milestoneInfo.nextTargetScore.toLocaleString()} pts to earn +${milestoneInfo.xpPerStep} XP (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
-                  : `${rankTier.title} · All live score milestones cleared this run! (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
-                : activePlayInfo.maxed
-                ? `${rankTier.title} · Max Active Play XP earned this session! (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP)`
-                : `${rankTier.title} · Play actively to earn +${activePlayInfo.nextRewardXp} XP in ${activePlayInfo.secondsUntilNext}s (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
+                  ? `${rankTier.title} · Score ${milestoneInfo.nextTargetScore.toLocaleString()} pts for +${milestoneInfo.xpPerStep} XP (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
+                  : `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`
+                : `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`
             }
-            aria-label={`Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP, ${sessionXpEarned} XP earned this session`}
+            aria-label={`Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP`}
           >
             <div className="flex items-center gap-1.5">
               <RankBadge
@@ -778,43 +783,25 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
               </span>
             </div>
 
-            <div className="w-24 space-y-1">
+            <div className="w-20">
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                 <div
                   className="relative h-full overflow-hidden transition-all duration-500 ease-out"
                   style={{
-                    width: `${Math.max(levelInfo.progressPercent > 0 ? 6 : 0, levelInfo.progressPercent)}%`,
+                    width: `${Math.max(levelInfo.progressPercent > 0 ? 8 : 0, levelInfo.progressPercent)}%`,
                     background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
                   }}
                 >
                   <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
                 </div>
               </div>
-              <div className="h-[2px] rounded-full bg-white/[0.08] overflow-hidden">
-                <div
-                  className="h-full bg-[#ff8a2b] transition-all duration-300 ease-out"
-                  style={{
-                    width: `${
-                      isScoredGame && !usesActivePlayXp
-                        ? milestoneInfo.progressPercent
-                        : activePlayInfo.progressPercent
-                    }%`,
-                  }}
-                />
-              </div>
             </div>
 
-            <span className="font-mono-num text-[11px] font-bold text-[#ff8a2b] whitespace-nowrap">
-              {isScoredGame && !usesActivePlayXp
-                ? milestoneInfo.nextTargetScore !== null
-                  ? `Next +${milestoneInfo.xpPerStep} XP @ ${milestoneInfo.nextTargetScore.toLocaleString()}`
-                  : sessionXpEarned > 0
-                  ? `+${sessionXpEarned} XP`
-                  : 'Maxed'
-                : !activePlayInfo.maxed
-                ? `+${activePlayInfo.nextRewardXp} XP · ${activePlayInfo.secondsUntilNext}s`
-                : `+${sessionXpEarned} XP`}
-            </span>
+            {sessionXpEarned > 0 && (
+              <span className="font-mono-num text-[11px] font-bold text-emerald-400 whitespace-nowrap">
+                +{sessionXpEarned} XP
+              </span>
+            )}
 
             {recentRankUp ? (
               <div
@@ -847,45 +834,29 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </div>
           )}
 
-          {isScoredGame ? (
-            <div className="hidden md:flex items-center gap-3 text-xs font-mono-num text-zinc-300 px-3 py-1.5 rounded-xl bg-black/75 border border-white/[0.11] shadow-inner">
+          {isScoredGame && (
+            <div className="hidden md:flex items-center gap-2.5 text-xs font-mono-num text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]">
               <span>
-                Score: <strong className="text-[#ff8524]">{liveScore.toLocaleString()}</strong>
+                Score <strong className="text-[var(--hub-accent-bright)]">{liveScore.toLocaleString()}</strong>
               </span>
               <span className="text-zinc-600" aria-hidden="true">/</span>
               <span>
-                Best: <strong className="text-white">{Math.max(bestScore, liveScore).toLocaleString()}</strong>
+                Best <strong className="text-white">{Math.max(bestScore, liveScore).toLocaleString()}</strong>
               </span>
-              {!quietLeveling && sessionXpEarned > 0 && (
-                <>
-                  <span className="text-zinc-600" aria-hidden="true">·</span>
-                  <span className="text-emerald-400 font-bold">+{sessionXpEarned} XP</span>
-                </>
-              )}
               {isNewBest && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                   <Trophy className="w-3 h-3" /> New Best
                 </span>
               )}
             </div>
-          ) : !quietLeveling ? (
-            <div className="hidden md:flex items-center gap-2 text-xs font-mono-num text-zinc-300 px-3 py-1.5 rounded-xl bg-black/75 border border-white/[0.11] shadow-inner">
-              <span>Active XP</span>
-              {sessionXpEarned > 0 && (
-                <>
-                  <span className="text-zinc-600" aria-hidden="true">·</span>
-                  <span className="text-emerald-400 font-bold">+{sessionXpEarned} XP</span>
-                </>
-              )}
-            </div>
-          ) : null}
+          )}
 
           <button
             type="button"
             onClick={handleRestart}
             title="Restart Game"
             aria-label={`Restart ${game.title}`}
-            className="hidden sm:flex w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0"
+            className="hidden sm:flex w-9 h-9 rounded-xl border border-white/10 bg-white/[0.04] hover:border-[var(--hub-accent-border)] hover:bg-white/[0.08] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -897,7 +868,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0 ${
               isFavorite
                 ? 'hub-crimson-cta border-transparent'
-                : 'border-white/12 bg-white/[0.05] text-zinc-300 hover:border-[#ff6a00] hover:text-[#ff8524]'
+                : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-[var(--hub-accent-border)] hover:text-[var(--hub-accent-bright)]'
             }`}
           >
             <Star className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
@@ -907,9 +878,13 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-            className="w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0"
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0 ${
+              soundEnabled
+                ? 'border-white/10 bg-white/[0.04] hover:border-[var(--hub-accent-border)] text-[var(--hub-accent-bright)] hover:text-white'
+                : 'border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20'
+            }`}
           >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-[#ff7a1a]" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
+            {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
 
           <button
@@ -923,7 +898,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             className={
               isFullscreen
                 ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shadow-md shrink-0'
-                : 'hidden sm:flex w-9 h-9 rounded-xl border border-white/12 bg-white/[0.05] hover:border-[#ff6a00] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0'
+                : 'hidden sm:flex w-9 h-9 rounded-xl border border-white/10 bg-white/[0.04] hover:border-[var(--hub-accent-border)] hover:bg-white/[0.08] text-zinc-300 hover:text-white items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0'
             }
           >
             {isFullscreen ? (
@@ -940,7 +915,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             type="button"
             onClick={onActivateStealth}
             aria-label="Activate Stealth Mode"
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-[#ff6a00]/70 bg-black/75 hover:bg-gradient-to-r hover:from-[#ff1e2d] hover:to-[#ff6a00] text-xs font-bold text-[#ff8524] hover:text-white hover:border-transparent transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-[var(--hub-accent-border)] bg-white/[0.04] hover:bg-[var(--hub-accent)] text-xs font-bold text-[var(--hub-accent-bright)] hover:text-white hover:border-transparent transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap shrink-0"
           >
             <EyeOff className="w-3.5 h-3.5" />
             <span className="hidden xs:inline sm:inline">Stealth</span>

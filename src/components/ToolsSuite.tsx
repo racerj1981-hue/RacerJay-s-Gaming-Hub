@@ -203,7 +203,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
             }}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
-            <Shield className="w-3.5 h-3.5 text-[#ff8524]" />
+            <Shield className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
             Tab Cloak
           </button>
           <button
@@ -211,7 +211,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
             onClick={onLaunchRandom}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
-            <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
+            <Dices className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
             Surprise Me
           </button>
           <button
@@ -248,7 +248,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
               }}
               className={`group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden ${
                 active
-                  ? 'bg-gradient-to-br from-[#ff2229]/16 via-[#16151f] to-[#ff6a00]/10 border border-[#ff6a00]/60 shadow-[0_14px_32px_-16px_rgba(255,64,20,0.6)]'
+                  ? 'bg-white/[0.06] border border-[var(--hub-accent-border)] shadow-[0_14px_32px_-16px_rgba(var(--hub-accent-glow),0.55)]'
                   : 'hub-card-glass hover:border-white/20'
               }`}
             >
@@ -256,7 +256,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                 className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                   active
                     ? 'hub-crimson-cta text-white'
-                    : 'bg-white/[0.05] border border-white/[0.08] text-zinc-300 group-hover:text-[#ff8524]'
+                    : 'bg-white/[0.05] border border-white/[0.08] text-zinc-300 group-hover:text-[var(--hub-accent-bright)]'
                 }`}
               >
                 <Icon className="w-5 h-5" />
@@ -270,7 +270,10 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff6a00] to-transparent"
+                  className="absolute inset-x-4 bottom-0 h-[2px]"
+                  style={{
+                    background: 'linear-gradient(90deg, transparent, var(--hub-accent-bright), transparent)',
+                  }}
                 />
               )}
             </button>
@@ -287,7 +290,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
             <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.09] flex items-center justify-center">
-                  <FileText className="w-4 h-4 text-[#ff8524]" />
+                  <FileText className="w-4 h-4 text-[var(--hub-accent-bright)]" />
                 </span>
                 <div>
                   <h2 className="font-display text-base font-bold text-white leading-tight">
@@ -346,7 +349,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                 rows={12}
                 placeholder="Write study formulas, game strategies, or quick reminders here..."
                 aria-label="Study Notes Scratchpad"
-                className="w-full rounded-2xl bg-[#07070c] border border-white/[0.08] focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5a00]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
+                className="w-full rounded-2xl bg-[#07070c] border border-white/[0.08] focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
               />
             </div>
           </div>
@@ -375,7 +378,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                 <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
                 <div className="text-right">
                   <div className="text-[11px] text-zinc-500">Personal Best</div>
-                  <div className="text-sm font-bold text-[#ff8a2b]">
+                  <div className="text-sm font-bold text-[var(--hub-accent-bright)]">
                     {bestReactionMs !== null ? `${bestReactionMs} ms` : '—'}
                   </div>
                 </div>
@@ -426,7 +429,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                     ? 'bg-gradient-to-r from-emerald-400 to-emerald-500 text-zinc-950 shadow-[0_0_48px_-4px_rgba(16,185,129,0.8)] scale-[1.01]'
                     : lightState === 'false-start'
                     ? 'bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-[0_0_36px_-6px_rgba(244,63,94,0.75)]'
-                    : 'bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[#ff6a00]/75 text-white shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]'
+                    : 'bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[var(--hub-accent-border)] text-white shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]'
                 }`}
               >
                 {lightState === 'idle' && (
@@ -459,7 +462,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                     <span className="font-mono-num text-3xl sm:text-4xl text-white">
                       {lastMs} ms
                     </span>
-                    <span className="text-xs font-sans font-semibold text-[#ff8a2b]">
+                    <span className="text-xs font-sans font-semibold text-[var(--hub-accent-bright)]">
                       {reflexTier} · Click or press Space to run again
                     </span>
                   </span>

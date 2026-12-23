@@ -61,6 +61,27 @@ service cloud.firestore {
         || (data.ovoSaveSnapshot is map && data.ovoSaveSnapshot.size() <= 40);
     }
 
+    function isValidOptionalDailyStreak(data) {
+      return !('dailyStreak' in data)
+        || data.dailyStreak == null
+        || (data.dailyStreak is map
+          && data.dailyStreak.keys().hasAll(['currentStreak', 'bestStreak', 'lastClaimDate', 'totalDaysClaimed'])
+          && data.dailyStreak.keys().hasOnly(['currentStreak', 'bestStreak', 'lastClaimDate', 'totalDaysClaimed'])
+          && data.dailyStreak.currentStreak is number
+          && data.dailyStreak.currentStreak >= 0
+          && data.dailyStreak.currentStreak <= 36500
+          && data.dailyStreak.bestStreak is number
+          && data.dailyStreak.bestStreak >= 0
+          && data.dailyStreak.bestStreak <= 36500
+          && data.dailyStreak.totalDaysClaimed is number
+          && data.dailyStreak.totalDaysClaimed >= 0
+          && data.dailyStreak.totalDaysClaimed <= 36500
+          && (data.dailyStreak.lastClaimDate == null
+            || (data.dailyStreak.lastClaimDate is string
+              && data.dailyStreak.lastClaimDate.size() == 10
+              && data.dailyStreak.lastClaimDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))));
+    }
+
     // Pillar 2: Standalone Validation Blueprint (Anti-Update-Gap)
     function isValidHubSave(data, userId) {
       return data.keys().hasAll([
@@ -99,6 +120,7 @@ service cloud.firestore {
           'bestReactionMs',
           'saved2048',
           'ovoSaveSnapshot',
+          'dailyStreak',
           'createdAt',
           'updatedAt'
         ])
@@ -137,6 +159,7 @@ service cloud.firestore {
         && isValidOptionalReaction(data)
         && isValidOptionalSaved2048(data)
         && isValidOptionalOvoSnapshot(data)
+        && isValidOptionalDailyStreak(data)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -162,6 +185,7 @@ service cloud.firestore {
           'bestReactionMs',
           'saved2048',
           'ovoSaveSnapshot',
+          'dailyStreak',
           'updatedAt'
         ]);
     }

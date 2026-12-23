@@ -20,6 +20,11 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'CLICK', action: 'Fire / Grab' },
     { key: 'E', action: 'Enter Car' },
   ],
+  'drive-mad-original': [
+    { key: 'D / →', action: 'Accelerate' },
+    { key: 'A / ←', action: 'Reverse & Balance' },
+    { key: 'R / SPACE', action: 'Retry' },
+  ],
   'drive-mad': [
     { key: 'D / →', action: 'Gas & Wheelie' },
     { key: 'A / ←', action: 'Reverse & Tilt' },

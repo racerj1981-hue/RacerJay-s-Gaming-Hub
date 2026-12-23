@@ -17,6 +17,21 @@ export const GAMES_CATALOG: GameMeta[] = [
     estimatedSession: '5-20 min',
   },
   {
+    id: 'drive-mad-original',
+    title: 'Drive Mad Original',
+    tagline: 'Official Fancade WASM physics build (Arham43-ops/Drive-Mad-Game)',
+    description:
+      'Drive through 100+ iconic Fancade monster truck physics levels with collapsing bridges, ramps, and wild vehicles—hosted 100% locally for instant school-network play.',
+    category: 'Racing',
+    controls: 'D / W / → Gas · A / S / ← Reverse & Balance · R / Space Retry',
+    heroImage: './src/assets/images/drive_mad_original_cover_1798056154916.jpg',
+    coverImage: './src/assets/images/drive_mad_original_cover_1798056154916.jpg',
+    accentColor: '#ff5a00',
+    featured: true,
+    xpPerRun: 45,
+    estimatedSession: '5-20 min',
+  },
+  {
     id: 'drive-mad',
     title: 'Drive Mad',
     tagline: 'Voxel monster truck physics across bridges, ramps & seesaws',

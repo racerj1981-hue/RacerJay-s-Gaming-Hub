@@ -132,6 +132,12 @@ test('encodeSaveCode and decodeSaveCode round-trip levels, scores, and XP cleanl
       unlockedAchievements: ['first-launch', 'bridge-master'],
       completedBounties: ['drive-mad-300'],
       bestReactionMs: 218,
+      dailyStreak: {
+        currentStreak: 4,
+        bestStreak: 7,
+        lastClaimDate: '2026-12-23',
+        totalDaysClaimed: 12,
+      },
     },
     'drive-mad',
     { unlockedLevel: 5, currentLevel: 5, highestLevel: 5, completedLevels: [1, 2, 3, 4] }
@@ -148,6 +154,10 @@ test('encodeSaveCode and decodeSaveCode round-trip levels, scores, and XP cleanl
   assert.equal(restored.gameLevels['drive-mad']?.unlockedLevel, 5);
   assert.deepEqual(restored.gameLevels['drive-mad']?.completedLevels, [1, 2, 3, 4]);
   assert.equal(restored.bestReactionMs, 218);
+  assert.equal(restored.dailyStreak.currentStreak, 4);
+  assert.equal(restored.dailyStreak.bestStreak, 7);
+  assert.equal(restored.dailyStreak.lastClaimDate, '2026-12-23');
+  assert.equal(restored.dailyStreak.totalDaysClaimed, 12);
 
   // Invalid codes must fail closed
   assert.equal(decodeSaveCode('INVALID-CODE'), null);
@@ -205,6 +215,8 @@ test('Firestore cloudSave payload flattens 2048 grid and enforces security rule 
   assert.equal(parsed.saved2048?.score, 2048);
   assert.deepEqual(parsed.saved2048?.grid[0], [2, 4, 8, 16]);
   assert.equal(parsed.gameLevels['drive-mad']?.unlockedLevel, 5);
+  assert.equal(payload.dailyStreak.currentStreak, 0);
+  assert.equal(parsed.dailyStreak.currentStreak, 0);
 
   // Fingerprint stays stable for identical saves
   const fp1 = computeCloudSaveFingerprint(parsed);

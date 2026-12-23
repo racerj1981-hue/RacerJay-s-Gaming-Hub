@@ -10,6 +10,13 @@ import {
 } from '../types';
 import { evaluateNewBounties } from './progression';
 import { createDefaultPreferences, validatePreferences } from './preferences';
+import {
+  claimDailyLoginStreak,
+  createDefaultDailyStreak,
+  getLocalDateKey,
+  mergeDailyStreaks,
+  validateDailyStreak,
+} from './dailyStreak';
 import { saveHubToIndexedDb } from './saveCode';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
@@ -34,14 +41,25 @@ export function createDefaultSave(): HubSaveData {
     bestReactionMs: null,
     saved2048: null,
     ovoSaveSnapshot: null,
+    dailyStreak: createDefaultDailyStreak(),
     quietLeveling: false,
     preferences: createDefaultPreferences(),
   };
 }
 
 /**
- * Computes player level from total XP.
- * Level 1: 0-99, Level 2: 100-249, Level 3: 250-449, etc. (100 + 50*(lvl-1) per level)
+ * Returns the XP required to advance from `level` to `level + 1`.
+ * Progressive quadratic curve makes higher ranks genuinely rewarding to earn:
+ * Lvl 1->2: 250 XP, Lvl 2->3: 425 XP, Lvl 3->4: 650 XP, Lvl 4->5: 925 XP, Lvl 5->6: 1,250 XP...
+ */
+export function getXpRequiredForLevel(level: number): number {
+  const safeLevel = Math.max(1, Math.floor(level));
+  const step = safeLevel - 1;
+  return 250 + step * 150 + step * step * 25;
+}
+
+/**
+ * Computes player level from total XP using the progressive quadratic curve.
  */
 export function computeLevelFromXp(xp: number): {
   level: number;
@@ -52,12 +70,12 @@ export function computeLevelFromXp(xp: number): {
   const safeXp = Math.max(0, Math.floor(xp));
   let level = 1;
   let remaining = safeXp;
-  let required = 100;
+  let required = getXpRequiredForLevel(level);
 
   while (remaining >= required) {
     remaining -= required;
     level += 1;
-    required = 100 + (level - 1) * 50;
+    required = getXpRequiredForLevel(level);
   }
 
   return {
@@ -65,6 +83,53 @@ export function computeLevelFromXp(xp: number): {
     currentLevelXp: remaining,
     nextLevelXp: required,
     progressPercent: Math.min(100, Math.round((remaining / required) * 100)),
+  };
+}
+
+/**
+ * Claims today's consecutive daily login streak bonus XP and detects level-ups.
+ */
+export function claimDailyLoginBonus(
+  save: HubSaveData,
+  todayKey: string = getLocalDateKey()
+): {
+  updated: HubSaveData;
+  claimed: boolean;
+  xpGained: number;
+  newStreakCount: number;
+  leveledUp: boolean;
+  prevLevel: number;
+  newLevel: number;
+} {
+  const prevInfo = computeLevelFromXp(save.xp);
+  const res = claimDailyLoginStreak(save.dailyStreak, todayKey);
+  if (!res.claimed) {
+    return {
+      updated: save,
+      claimed: false,
+      xpGained: 0,
+      newStreakCount: res.newStreakCount,
+      leveledUp: false,
+      prevLevel: prevInfo.level,
+      newLevel: prevInfo.level,
+    };
+  }
+
+  const nextXp = save.xp + res.xpGained;
+  const nextInfo = computeLevelFromXp(nextXp);
+
+  return {
+    updated: {
+      ...save,
+      xp: nextXp,
+      dailyStreak: res.updatedStreak,
+    },
+    claimed: true,
+    xpGained: res.xpGained,
+    newStreakCount: res.newStreakCount,
+    leveledUp: nextInfo.level > prevInfo.level,
+    prevLevel: prevInfo.level,
+    newLevel: nextInfo.level,
   };
 }
 
@@ -329,6 +394,7 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     notesText: primary.notesText.length >= secondary.notesText.length ? primary.notesText : secondary.notesText,
     saved2048,
     ovoSaveSnapshot,
+    dailyStreak: mergeDailyStreaks(primary.dailyStreak, secondary.dailyStreak),
   };
 }
 
@@ -615,6 +681,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
 
   const saved2048 = validateSaved2048(obj.saved2048);
   const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
+  const dailyStreak = validateDailyStreak(obj.dailyStreak);
   const quietLeveling = typeof obj.quietLeveling === 'boolean' ? obj.quietLeveling : false;
   const preferences = validatePreferences(obj.preferences);
 
@@ -637,6 +704,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     bestReactionMs,
     saved2048,
     ovoSaveSnapshot,
+    dailyStreak,
     quietLeveling,
     preferences,
   };

@@ -31,33 +31,37 @@ import {
   stepDriveMadWorld,
 } from './driveMadEngine';
 
-test('XP level curve scales cleanly across levels', () => {
-  const l1 = computeLevelFromXp(45);
+test('XP level curve scales cleanly and progressively harder across levels', () => {
+  // Level 1 -> 2 requires 250 XP
+  const l1 = computeLevelFromXp(120);
   assert.equal(l1.level, 1);
-  assert.equal(l1.currentLevelXp, 45);
-  assert.equal(l1.nextLevelXp, 100);
+  assert.equal(l1.currentLevelXp, 120);
+  assert.equal(l1.nextLevelXp, 250);
 
-  const l2 = computeLevelFromXp(100);
+  // Level 2 -> 3 requires 425 XP (total 675 XP)
+  const l2 = computeLevelFromXp(250);
   assert.equal(l2.level, 2);
   assert.equal(l2.currentLevelXp, 0);
-  assert.equal(l2.nextLevelXp, 150);
+  assert.equal(l2.nextLevelXp, 425);
 
-  const l3 = computeLevelFromXp(275);
+  // Level 3 -> 4 requires 650 XP (total 1,325 XP)
+  const l3 = computeLevelFromXp(700);
   assert.equal(l3.level, 3);
   assert.equal(l3.currentLevelXp, 25);
+  assert.equal(l3.nextLevelXp, 650);
 });
 
 test('awardLiveXp increments XP in real time from 0 and detects level-ups accurately', () => {
   const initial = createDefaultSave(); // starts at 0 XP (Level 1)
   assert.equal(initial.xp, 0);
 
-  const tick1 = awardLiveXp(initial, 40);
-  assert.equal(tick1.updated.xp, 40);
+  const tick1 = awardLiveXp(initial, 120);
+  assert.equal(tick1.updated.xp, 120);
   assert.equal(tick1.leveledUp, false);
   assert.equal(tick1.newLevel, 1);
 
-  const levelCrossing = awardLiveXp(tick1.updated, 70); // 110 XP -> Level 2
-  assert.equal(levelCrossing.updated.xp, 110);
+  const levelCrossing = awardLiveXp(tick1.updated, 140); // 260 XP -> Level 2 (threshold 250)
+  assert.equal(levelCrossing.updated.xp, 260);
   assert.equal(levelCrossing.leveledUp, true);
   assert.equal(levelCrossing.prevLevel, 1);
   assert.equal(levelCrossing.newLevel, 2);
@@ -131,7 +135,8 @@ test('filterGames filters by search query, category, and favorites', () => {
   assert.equal(jokerMatches[0].id, 'joker-deck');
 
   const racingGames = filterGames(GAMES_CATALOG, '', 'Racing');
-  assert.equal(racingGames.length, 2);
+  assert.equal(racingGames.length, 3);
+  assert.ok(racingGames.some((g) => g.id === 'drive-mad-original'));
   assert.ok(racingGames.some((g) => g.id === 'drive-mad'));
   assert.ok(racingGames.some((g) => g.id === 'nitro-drift'));
 

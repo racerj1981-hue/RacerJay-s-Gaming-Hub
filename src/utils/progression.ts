@@ -17,6 +17,7 @@ export const ACTIVE_PLAY_MAX_TICKS_PER_RUN = 16;
 
 export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   shiesty: { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
+  'drive-mad-original': { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
   'drive-mad': { step: 100, xpPerStep: 12, maxStepsPerRun: 10, minQualifyingScore: 50 },
   'geometry-dash': { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
   slope: { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },

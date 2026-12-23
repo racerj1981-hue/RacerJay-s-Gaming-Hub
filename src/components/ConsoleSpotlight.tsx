@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Dices, Play, Star, Trophy } from 'lucide-react';
 import { GameId, GameMeta } from '../types';
-import { GAME_SCORE_RULES } from '../utils/progression';
 import { soundFx } from '../utils/sound';
 import { CustomGamePosterArt } from './BrandEmblem';
 
@@ -30,7 +29,6 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
   onLaunchRandom,
   onSelectSpotlight,
 }) => {
-  const rule = GAME_SCORE_RULES[game.id];
   const [paused, setPaused] = useState(false);
 
   const featuredIndex = featuredGames.findIndex((g) => g.id === game.id);
@@ -163,12 +161,13 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
         </div>
       )}
 
-      {/* Precision Racing-Ember Bottom Accent Edge */}
+      {/* Precision Bottom Accent Edge */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] opacity-80 transition-all duration-500"
         style={{
-          background: 'linear-gradient(90deg, #ff2229 0%, #ff6a00 24%, #facc15 52%, transparent 88%)',
+          background:
+            'linear-gradient(90deg, var(--hub-red) 0%, var(--hub-accent) 26%, var(--hub-accent-bright) 52%, transparent 88%)',
         }}
       />
 
@@ -189,14 +188,6 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
             </span>
             <span aria-hidden="true" className="text-zinc-600">·</span>
             <span className="font-mono-num text-zinc-300/90">{game.estimatedSession}</span>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            {rule?.step ? (
-              <span className="font-mono-num text-zinc-200/90">
-                +{rule.xpPerStep} XP every {rule.step} pts
-              </span>
-            ) : (
-              <span className="font-mono-num text-zinc-200/90">+20 XP / 25s Active Play</span>
-            )}
             {bestScore !== undefined && bestScore > 0 && (
               <>
                 <span aria-hidden="true" className="text-zinc-600">·</span>
@@ -278,7 +269,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                 aria-pressed={isFavorite}
                 className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap backdrop-blur-md ${
                   isFavorite
-                    ? 'border-[#ff6a00]/65 bg-[#ff5714]/20 text-[#ffa654] hover:bg-[#ff5714]/30'
+                    ? 'border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/20 text-[var(--hub-accent-bright)] hover:bg-[var(--hub-accent)]/30'
                     : 'border-white/14 bg-black/50 text-zinc-200 hover:bg-black/75 hover:border-white/25 hover:text-white'
                 }`}
               >
@@ -291,7 +282,7 @@ export const ConsoleSpotlight: React.FC<ConsoleSpotlightProps> = ({
                 onClick={onLaunchRandom}
                 className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/75 hover:border-white/25 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap"
               >
-                <Dices className="w-3.5 h-3.5 text-[#ff8524]" />
+                <Dices className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
                 Surprise Me
               </button>
             </div>

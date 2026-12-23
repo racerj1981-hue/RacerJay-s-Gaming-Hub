@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Calculator, CornerDownLeft, EyeOff, Gamepad2, Search, Shuffle, Trophy, X } from 'lucide-react';
+import { Calculator, CornerDownLeft, EyeOff, Gamepad2, Search, Settings, Shuffle, Trophy, X } from 'lucide-react';
 import { GAMES_CATALOG } from '../data/catalog';
 import { GameId, GameMeta } from '../types';
 import { soundFx } from '../utils/sound';
@@ -11,6 +11,7 @@ interface CommandPaletteProps {
   onLaunchGame: (game: GameMeta) => void;
   onLaunchRandom: () => void;
   onOpenCalculator: () => void;
+  onOpenSettings?: () => void;
   onActivateStealth: () => void;
 }
 
@@ -21,6 +22,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onLaunchGame,
   onLaunchRandom,
   onOpenCalculator,
+  onOpenSettings,
   onActivateStealth,
 }) => {
   const [query, setQuery] = useState('');
@@ -86,8 +88,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           onClose();
         },
       },
+      ...(onOpenSettings
+        ? [
+            {
+              id: 'settings',
+              label: 'Open Hub Settings & Preferences',
+              hint: 'Customize',
+              icon: Settings,
+              run: () => {
+                onOpenSettings();
+                onClose();
+              },
+            },
+          ]
+        : []),
     ],
-    [onLaunchRandom, onActivateStealth, onOpenCalculator, onClose]
+    [onLaunchRandom, onActivateStealth, onOpenCalculator, onOpenSettings, onClose]
   );
 
   const showQuickActions = !q;
@@ -130,12 +146,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       >
         <div
           aria-hidden="true"
-          className="h-[2px] w-full bg-gradient-to-r from-[#ff2229] via-[#ff6a00] to-transparent"
+          className="h-[2px] w-full"
+          style={{
+            background: 'linear-gradient(90deg, var(--hub-red), var(--hub-accent), transparent)',
+          }}
         />
 
         {/* Search Input Bar */}
         <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.08] hub-carbon-strip">
-          <Search className="w-4 h-4 text-[#ff8524] shrink-0" />
+          <Search className="w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -195,14 +214,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onClick={() => act.run()}
                     className={`w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
                       active
-                        ? 'bg-gradient-to-r from-[#ff2229]/18 to-[#ff6a00]/12 border-[#ff6a00]/50 text-white'
+                        ? 'bg-white/[0.08] border-[var(--hub-accent-border)] text-white'
                         : 'border-transparent text-zinc-200 hover:bg-white/[0.04]'
                     }`}
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                          active ? 'hub-crimson-cta text-white' : 'bg-white/[0.06] text-[#ff8a2b]'
+                          active ? 'hub-crimson-cta text-white' : 'bg-white/[0.06] text-[var(--hub-accent-bright)]'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -242,7 +261,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   }}
                   className={`w-full px-3 py-2 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
                     active
-                      ? 'bg-gradient-to-r from-[#ff2229]/18 to-[#ff6a00]/12 border-[#ff6a00]/50 text-white'
+                      ? 'bg-white/[0.08] border-[var(--hub-accent-border)] text-white'
                       : 'border-transparent text-zinc-200 hover:bg-white/[0.04]'
                   }`}
                 >
@@ -256,7 +275,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       />
                     ) : (
                       <span className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
-                        <Gamepad2 className="w-4 h-4 text-[#ff6a00]" />
+                        <Gamepad2 className="w-4 h-4 text-[var(--hub-accent-bright)]" />
                       </span>
                     )}
                     <span className="min-w-0 text-left">
@@ -269,7 +288,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
                   <span className="flex items-center gap-3 shrink-0">
                     {best && best > 0 ? (
-                      <span className="inline-flex items-center gap-1 font-mono-num text-xs font-bold text-[#ff8a2b]">
+                      <span className="inline-flex items-center gap-1 font-mono-num text-xs font-bold text-[var(--hub-accent-bright)]">
                         <Trophy className="w-3 h-3" />
                         {best.toLocaleString()}
                       </span>

@@ -1,6 +1,7 @@
 import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
-import { GameId, GameLevelProgress, HubSaveData } from '../types';
+import { DailyLoginStreak, GameId, GameLevelProgress, HubSaveData } from '../types';
+import { validateDailyStreak } from './dailyStreak';
 import { validateSaveData } from './storage';
 
 const HUB_SAVES_COLLECTION = 'hubSaves';
@@ -23,6 +24,7 @@ export interface FirestoreHubSaveDoc {
   bestReactionMs: number | null;
   saved2048: { score: number; cells: number[] } | null;
   ovoSaveSnapshot: Record<string, string> | null;
+  dailyStreak: DailyLoginStreak;
   createdAt: unknown;
   updatedAt: unknown;
 }
@@ -110,6 +112,7 @@ export function buildFirestoreHubSavePayload(
     bestReactionMs,
     saved2048,
     ovoSaveSnapshot,
+    dailyStreak: validateDailyStreak(save.dailyStreak),
     createdAt: options.createdAt,
     updatedAt: options.updatedAt,
   };
@@ -160,6 +163,7 @@ export function computeCloudSaveFingerprint(save: HubSaveData): string {
     r: save.bestReactionMs,
     k: save.saved2048 ?? null,
     o: save.ovoSaveSnapshot ?? null,
+    d: save.dailyStreak ?? null,
   });
 }
 

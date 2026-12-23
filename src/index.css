@@ -48,8 +48,10 @@
 
 /* Live User-Selectable Hub Accent Palettes */
 :root {
+  --hub-accent-glow: 255, 90, 0;
+  --hub-accent-border: rgba(255, 106, 0, 0.56);
   --hub-cta-grad: linear-gradient(135deg, #e52620 0%, #f75214 55%, #ff7315 100%);
-  --hub-cta-shadow: rgba(235, 52, 24, 0.58);
+  --hub-cta-shadow: rgba(235, 52, 24, 0.54);
   --hub-cta-shadow-hover: rgba(247, 82, 20, 0.68);
   --hub-arena-glow: rgba(255, 84, 22, 0.12);
   --hub-arena-glow-2: rgba(250, 204, 21, 0.035);
@@ -62,6 +64,8 @@
   --hub-accent-bright: #fde047;
   --hub-red: #d97706;
   --hub-border: rgba(250, 204, 21, 0.48);
+  --hub-accent-glow: 250, 204, 21;
+  --hub-accent-border: rgba(250, 204, 21, 0.58);
   --hub-cta-grad: linear-gradient(135deg, #b45309 0%, #eab308 55%, #facc15 100%);
   --hub-cta-shadow: rgba(234, 179, 8, 0.45);
   --hub-cta-shadow-hover: rgba(250, 204, 21, 0.6);
@@ -76,6 +80,8 @@
   --hub-accent-bright: #38bdf8;
   --hub-red: #2563eb;
   --hub-border: rgba(56, 189, 248, 0.48);
+  --hub-accent-glow: 59, 130, 246;
+  --hub-accent-border: rgba(56, 189, 248, 0.58);
   --hub-cta-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0ea5e9 100%);
   --hub-cta-shadow: rgba(37, 99, 235, 0.55);
   --hub-cta-shadow-hover: rgba(56, 189, 248, 0.65);
@@ -90,6 +96,8 @@
   --hub-accent-bright: #34d399;
   --hub-red: #059669;
   --hub-border: rgba(52, 211, 153, 0.48);
+  --hub-accent-glow: 16, 185, 129;
+  --hub-accent-border: rgba(52, 211, 153, 0.58);
   --hub-cta-grad: linear-gradient(135deg, #047857 0%, #059669 52%, #10b981 100%);
   --hub-cta-shadow: rgba(16, 185, 129, 0.48);
   --hub-cta-shadow-hover: rgba(52, 211, 153, 0.62);
@@ -104,6 +112,8 @@
   --hub-accent-bright: #fb7185;
   --hub-red: #be123c;
   --hub-border: rgba(251, 113, 133, 0.48);
+  --hub-accent-glow: 225, 29, 72;
+  --hub-accent-border: rgba(251, 113, 133, 0.58);
   --hub-cta-grad: linear-gradient(135deg, #9f1239 0%, #e11d48 55%, #f43f5e 100%);
   --hub-cta-shadow: rgba(225, 29, 72, 0.55);
   --hub-cta-shadow-hover: rgba(244, 63, 94, 0.68);
@@ -198,32 +208,32 @@ img {
 
 /* Architectural Obsidian Glass Card (Single-Elevation Depth) */
 .hub-card-glass {
-  background: linear-gradient(180deg, rgba(19, 19, 27, 0.9) 0%, rgba(11, 11, 16, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.095);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(180deg, rgba(19, 19, 28, 0.88) 0%, rgba(10, 10, 16, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 42px -22px rgba(0, 0, 0, 0.92);
+    inset 0 1px 0 rgba(255, 255, 255, 0.085),
+    0 20px 44px -22px rgba(0, 0, 0, 0.94);
 }
 
 /* Seamless Cinematic Spotlight Stage */
 .hub-spotlight-frame {
-  background: linear-gradient(125deg, rgba(13, 13, 20, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(125deg, rgba(13, 13, 21, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.115);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.13),
     0 36px 84px -24px rgba(0, 0, 0, 0.97),
-    0 12px 36px -22px rgba(255, 90, 0, 0.18);
+    0 14px 40px -22px rgba(var(--hub-accent-glow), 0.22);
 }
 
 /* Precision Milled Hardware Active Segment (Genre Tabs & Layout Switch) */
 .hub-segment-active {
-  background: linear-gradient(180deg, #272733 0%, #1c1c25 100%);
+  background: linear-gradient(180deg, #272734 0%, #1b1b26 100%);
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 2px 6px rgba(0, 0, 0, 0.65);
+    0 2px 8px rgba(0, 0, 0, 0.68);
 }
 
 /* Tactile Mechanical Keycap */
@@ -231,7 +241,7 @@ img {
   background: linear-gradient(180deg, #24232e 0%, #13131b 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom-width: 3px;
-  border-bottom-color: rgba(255, 106, 0, 0.52);
+  border-bottom-color: var(--hub-accent-border);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 4px 10px -2px rgba(0, 0, 0, 0.78);
@@ -1003,8 +1013,10 @@ img {
 /* Crisp Keyboard Focus Ring Across Interactive Controls */
 button:focus-visible,
 a:focus-visible,
-select:focus-visible {
-  outline: 2px solid rgba(253, 224, 71, 0.85);
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--hub-accent-bright);
   outline-offset: 2px;
 }
 

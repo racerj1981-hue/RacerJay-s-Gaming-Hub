@@ -1,5 +1,6 @@
 export type GameId =
   | 'shiesty'
+  | 'drive-mad-original'
   | 'drive-mad'
   | 'geometry-dash'
   | 'slope'
@@ -119,6 +120,13 @@ export interface Saved2048State {
   grid: number[][];
 }
 
+export interface DailyLoginStreak {
+  currentStreak: number;
+  bestStreak: number;
+  lastClaimDate: string | null;
+  totalDaysClaimed: number;
+}
+
 export interface HubSaveData {
   version: number;
   username: string;
@@ -138,6 +146,7 @@ export interface HubSaveData {
   bestReactionMs: number | null;
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
+  dailyStreak: DailyLoginStreak;
   quietLeveling: boolean;
   preferences: HubPreferences;
 }

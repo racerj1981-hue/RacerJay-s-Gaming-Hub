@@ -17,6 +17,7 @@ interface CompactSavePayload {
   a: string[];
   b: string[];
   r: number | null;
+  d?: [number, number, string | null, number];
 }
 
 function toBase64Url(str: string): string {
@@ -73,6 +74,12 @@ export function encodeSaveCode(save: HubSaveData): string {
     a: save.unlockedAchievements.slice(0, 30),
     b: save.completedBounties.slice(0, 30),
     r: save.bestReactionMs,
+    d: [
+      save.dailyStreak.currentStreak,
+      save.dailyStreak.bestStreak,
+      save.dailyStreak.lastClaimDate,
+      save.dailyStreak.totalDaysClaimed,
+    ],
   };
 
   return `${SAVE_CODE_PREFIX}${toBase64Url(JSON.stringify(payload))}`;
@@ -115,6 +122,14 @@ export function decodeSaveCode(rawCode: string): HubSaveData | null {
       unlockedAchievements: parsed.a,
       completedBounties: parsed.b,
       bestReactionMs: parsed.r ?? null,
+      dailyStreak: Array.isArray(parsed.d)
+        ? {
+            currentStreak: Number(parsed.d[0]) || 0,
+            bestStreak: Number(parsed.d[1]) || 0,
+            lastClaimDate: typeof parsed.d[2] === 'string' ? parsed.d[2] : null,
+            totalDaysClaimed: Number(parsed.d[3]) || 0,
+          }
+        : undefined,
     });
   } catch {
     return null;

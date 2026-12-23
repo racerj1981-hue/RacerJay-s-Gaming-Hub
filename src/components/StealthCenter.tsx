@@ -62,7 +62,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
               </p>
             </div>
             <span className="text-xs font-mono-num text-zinc-400">
-              Active preset: <strong className="text-[#ff8a2b]">{activePreset.label}</strong>
+              Active preset: <strong className="text-[var(--hub-accent-bright)]">{activePreset.label}</strong>
             </span>
           </div>
 
@@ -119,7 +119,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
                 aria-pressed={active}
                 className={`text-left rounded-2xl p-4 border transition-all cursor-pointer space-y-2.5 ${
                   active
-                    ? 'border-[#ff6a00]/80 bg-gradient-to-br from-[#ff2229]/15 via-[#15141e] to-[#ff6a00]/10 shadow-[0_12px_28px_-14px_rgba(255,70,20,0.6)]'
+                    ? 'border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]'
                     : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
                 }`}
               >
@@ -140,7 +140,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
                     </span>
                   </div>
                   {active && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff8a2b] shrink-0">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--hub-accent-bright)] shrink-0">
                       <Check className="w-3.5 h-3.5" /> Active
                     </span>
                   )}
@@ -156,7 +156,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
       {/* Mechanical Panic Key Selector */}
       <section className="rounded-3xl hub-card-glass p-6 space-y-4">
         <div className="flex items-center gap-2.5">
-          <Keyboard className="w-5 h-5 text-[#ff7a1a]" />
+          <Keyboard className="w-5 h-5 text-[var(--hub-accent-bright)]" />
           <div>
             <h2 className="font-display text-lg text-white leading-tight">Instant Panic Key</h2>
             <p className="text-xs text-zinc-400 mt-0.5">
@@ -179,13 +179,13 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
                 aria-pressed={selected}
                 className={`p-4 rounded-2xl border text-left flex items-center gap-4 transition-all cursor-pointer ${
                   selected
-                    ? 'border-[#ff6a00]/80 bg-gradient-to-br from-[#ff2229]/15 via-[#15141e] to-[#ff6a00]/10 shadow-[0_12px_28px_-14px_rgba(255,70,20,0.6)]'
+                    ? 'border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]'
                     : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
                 }`}
               >
                 <span
                   className={`w-11 h-11 rounded-xl font-mono-num text-sm font-bold flex items-center justify-center shrink-0 ${
-                    selected ? 'hub-crimson-cta text-white' : 'hub-keycap text-[#ff8a2b]'
+                    selected ? 'hub-crimson-cta text-white' : 'hub-keycap text-[var(--hub-accent-bright)]'
                   }`}
                 >
                   {opt.badge}
@@ -229,7 +229,7 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
           return (
             <div key={item.title} className="p-6 space-y-2">
               <div className="flex items-center gap-2.5">
-                <Icon className="w-4 h-4 text-[#ff8a2b] shrink-0" />
+                <Icon className="w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" />
                 <h3 className="font-display text-sm font-bold text-white">{item.title}</h3>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed">{item.detail}</p>

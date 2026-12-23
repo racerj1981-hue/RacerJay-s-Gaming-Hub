@@ -57,7 +57,7 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0 flex items-baseline gap-2">
-              <span className="font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[#ff9c47] transition-colors truncate">
+              <span className="font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate">
                 {rankTier.title}
               </span>
               <span
@@ -117,8 +117,11 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
               <div className="flex items-center gap-2">
                 <div className="relative flex-1 h-1 rounded-full bg-white/[0.08] overflow-hidden max-w-[140px]">
                   <div
-                    className="relative h-full rounded-full overflow-hidden bg-gradient-to-r from-[#ff2229] to-[#ff8a2b] transition-all duration-300"
-                    style={{ width: `${nextBounty.progressPercent}%` }}
+                    className="relative h-full rounded-full overflow-hidden transition-all duration-300"
+                    style={{
+                      width: `${nextBounty.progressPercent}%`,
+                      background: 'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright))',
+                    }}
                   >
                     <span
                       aria-hidden="true"
@@ -162,9 +165,9 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
                 ? `Play ${bountyGame.title} for ${nextBounty.bounty.title} bounty`
                 : 'Open F1 Reflex Tester'
             }
-            className="px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
           >
-            <Play className="w-3 h-3 fill-current text-[#ff8a2b]" />
+            <Play className="w-3 h-3 fill-current text-[var(--hub-accent-bright)]" />
             Go
           </button>
         )}
@@ -182,15 +185,15 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
               src={dailyPickGame.coverImage}
               alt={dailyPickGame.title}
               referrerPolicy="no-referrer"
-              className="w-11 h-11 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-2 group-hover:ring-[#fde047] group-hover:scale-105 group-hover:shadow-[0_0_16px_-4px_rgba(250,204,21,0.55)] transition-all duration-200 shrink-0"
+              className="w-11 h-11 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-2 group-hover:ring-[var(--hub-accent-bright)] group-hover:scale-105 transition-all duration-200 shrink-0"
             />
           )}
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#facc15]">
-              <Flame className="w-3 h-3 shrink-0 text-[#ff8a2b]" />
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--hub-accent-bright)]">
+              <Flame className="w-3 h-3 shrink-0 text-[var(--hub-accent)]" />
               <span className="truncate">Today’s Pick · +15 Bonus XP</span>
             </div>
-            <div className="font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[#fde047] transition-colors truncate">
+            <div className="font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate">
               {dailyPickGame.title}
             </div>
           </div>
@@ -200,16 +203,16 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
           type="button"
           onClick={onOpenReflexTool}
           title="Test your F1 start reaction speed for bonus XP"
-          className="px-3 py-2 rounded-xl hub-glass-btn hover:border-[#ff6a00]/65 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+          className="px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
         >
           {save.bestReactionMs !== null ? (
             <>
-              <Timer className="w-3.5 h-3.5 text-[#ff8a2b]" />
+              <Timer className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
               <span className="font-mono-num text-white">{save.bestReactionMs}ms</span>
             </>
           ) : (
             <>
-              <Sparkles className="w-3.5 h-3.5 text-[#ff8a2b]" />
+              <Sparkles className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
               <span>Reflex</span>
             </>
           )}

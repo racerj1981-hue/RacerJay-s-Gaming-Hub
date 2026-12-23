@@ -84,6 +84,10 @@
           "type": "object",
           "description": "Snapshot map of OvO localStorage save keys for cross-device level restore."
         },
+        "dailyStreak": {
+          "type": "object",
+          "description": "Daily login streak bonus state containing currentStreak, bestStreak, lastClaimDate (YYYY-MM-DD or null), and totalDaysClaimed."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",

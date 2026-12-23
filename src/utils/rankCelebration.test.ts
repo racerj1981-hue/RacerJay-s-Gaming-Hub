@@ -24,10 +24,10 @@ test('getRankTitle and getNextRankTier map levels across all hub rank tiers', ()
 });
 
 test('detectRankUpEvent returns null when XP stays in the same level and detects single + multi-level jumps', () => {
-  assert.equal(detectRankUpEvent(0, 99, 'Drive Mad'), null);
-  assert.equal(detectRankUpEvent(100, 100, 'Drive Mad'), null);
+  assert.equal(detectRankUpEvent(0, 249, 'Drive Mad'), null);
+  assert.equal(detectRankUpEvent(250, 250, 'Drive Mad'), null);
 
-  const lvl2 = detectRankUpEvent(85, 115, 'Drive Mad · Score Milestone', 12345);
+  const lvl2 = detectRankUpEvent(230, 265, 'Drive Mad · Score Milestone', 12345);
   assert.ok(lvl2);
   assert.equal(lvl2.prevLevel, 1);
   assert.equal(lvl2.newLevel, 2);
@@ -36,19 +36,19 @@ test('detectRankUpEvent returns null when XP stays in the same level and detects
   assert.equal(lvl2.newRankTitle, 'Street Runner');
   assert.equal(lvl2.promotedRankTier, true);
   assert.equal(lvl2.currentLevelXp, 15);
-  assert.equal(lvl2.nextLevelXp, 150);
+  assert.equal(lvl2.nextLevelXp, 425);
   assert.equal(lvl2.source, 'Drive Mad · Score Milestone');
 
-  // Level 2 -> 3 stays in Street Runner tier
-  const lvl3 = detectRankUpEvent(200, 260, 'Skill Bounty');
+  // Level 2 -> 3 stays in Street Runner tier (threshold 675 XP)
+  const lvl3 = detectRankUpEvent(600, 690, 'Skill Bounty');
   assert.ok(lvl3);
   assert.equal(lvl3.prevLevel, 2);
   assert.equal(lvl3.newLevel, 3);
   assert.equal(lvl3.promotedRankTier, false);
   assert.equal(lvl3.newRankTitle, 'Street Runner');
 
-  // Multi-level jump (Level 1 -> Level 4 Track Specialist)
-  const jump = detectRankUpEvent(0, 460, 'Big Trophy');
+  // Multi-level jump (Level 1 -> Level 4 Track Specialist at 1,325 XP)
+  const jump = detectRankUpEvent(0, 1340, 'Big Trophy');
   assert.ok(jump);
   assert.equal(jump.prevLevel, 1);
   assert.equal(jump.newLevel, 4);

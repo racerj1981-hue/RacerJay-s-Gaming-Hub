@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Star, Trophy } from 'lucide-react';
 import { GameMeta } from '../types';
-import { GAME_SCORE_RULES } from '../utils/progression';
 import { soundFx } from '../utils/sound';
 import { CustomGamePosterArt } from './BrandEmblem';
 
@@ -132,43 +131,34 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
 
           {/* Overlaid Title & Clean Unboxed Metadata */}
           <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none">
-            <div className="min-w-0">
-              <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
-                {game.title}
-              </h3>
-              <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
-                <span className="shrink-0">{game.category}</span>
-                {levelBadge ? (
-                  <>
-                    <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                    <span className="font-mono-num font-bold text-emerald-300 truncate">
-                      {levelBadge}
-                    </span>
-                  </>
-                ) : bestScore !== undefined && bestScore > 0 ? (
-                  <>
-                    <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                    <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] truncate">
-                      <Trophy className="w-3 h-3 shrink-0" />
-                      {bestScore.toLocaleString()}
-                    </span>
-                  </>
-                ) : GAME_SCORE_RULES[game.id]?.step ? (
-                  <>
-                    <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                    <span className="font-mono-num font-bold text-[#facc15] truncate">
-                      +{GAME_SCORE_RULES[game.id].xpPerStep} XP/{GAME_SCORE_RULES[game.id].step}pts
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                    <span className="font-mono-num font-bold text-[#facc15] truncate">
-                      +20 XP/25s Play
-                    </span>
-                  </>
-                )}
-              </div>
+            <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
+              {game.title}
+            </h3>
+            <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
+              <span className="shrink-0">{game.category}</span>
+              {levelBadge ? (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="font-mono-num font-bold text-emerald-300 truncate">
+                    {levelBadge}
+                  </span>
+                </>
+              ) : bestScore !== undefined && bestScore > 0 ? (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] truncate">
+                    <Trophy className="w-3 h-3 shrink-0" />
+                    {bestScore.toLocaleString()}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="font-mono-num text-zinc-400 truncate">
+                    {game.estimatedSession}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 

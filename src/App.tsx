@@ -37,12 +37,14 @@ import {
 import {
   applyTabCloak,
   awardLiveXp,
+  claimDailyLoginBonus,
   computeLevelFromXp,
   createDefaultSave,
   evaluateNewAchievements,
   filterGames,
   formatGameLevelBadge,
   getAchievementXpReward,
+  getXpRequiredForLevel,
   loadHubSave,
   mergeHubSaves,
   persistHubSave,
@@ -208,7 +210,8 @@ export default function App() {
     const previewPrevLevel = Math.max(1, previewNewLevel - 1);
     const prevTier = getRankTier(previewPrevLevel);
     const tier = getRankTier(previewNewLevel);
-    const previewXpInfo = isFreshStarter ? computeLevelFromXp(125) : info;
+    const previewLevel2Xp = getXpRequiredForLevel(1) + 25;
+    const previewXpInfo = isFreshStarter ? computeLevelFromXp(previewLevel2Xp) : info;
     const previewEvent: LevelUpEvent = {
       prevLevel: previewPrevLevel,
       newLevel: previewNewLevel,
@@ -218,7 +221,7 @@ export default function App() {
       promotedRankTier: isFreshStarter || tier.title !== prevTier.title,
       rankTier: tier,
       nextTier: getNextRankTier(previewNewLevel),
-      totalXp: isFreshStarter ? Math.max(125, save.xp) : save.xp,
+      totalXp: isFreshStarter ? Math.max(previewLevel2Xp, save.xp) : save.xp,
       currentLevelXp: previewXpInfo.currentLevelXp,
       nextLevelXp: previewXpInfo.nextLevelXp,
       progressPercent: previewXpInfo.progressPercent,
@@ -228,6 +231,23 @@ export default function App() {
     soundFx.levelUp(previewEvent.promotedRankTier);
     setRecentRankUp(previewEvent);
   }, [save.xp]);
+
+  const handleClaimDailyBonus = useCallback(() => {
+    const current = saveRef.current;
+    const prevXp = current.xp;
+    const res = claimDailyLoginBonus(current);
+    if (!res.claimed) {
+      showToast('Daily streak bonus already claimed today');
+      return;
+    }
+    updateSave(res.updated);
+    if (res.leveledUp) {
+      triggerRankUpIfReached(prevXp, res.updated.xp, `Day ${res.newStreakCount} Login Streak`);
+    } else {
+      soundFx.xpTick();
+    }
+    showToast(`Day ${res.newStreakCount} Streak Bonus: +${res.xpGained} XP!`);
+  }, [showToast, triggerRankUpIfReached, updateSave]);
 
   useEffect(() => {
     if (!recentRankUp) return;
@@ -1055,6 +1075,7 @@ export default function App() {
             updateSave((prev) => ({ ...prev, username: name }));
             showToast(`Handle updated to ${name}`);
           }}
+          onClaimDailyBonus={handleClaimDailyBonus}
           onPlayGame={launchGame}
           onOpenReflexTool={() => openTool('reaction')}
           onPreviewRankCelebration={handlePreviewRankCelebration}
@@ -1247,6 +1268,10 @@ export default function App() {
         onLaunchGame={(game) => launchGame(game)}
         onLaunchRandom={launchRandomGame}
         onOpenCalculator={() => openTool('calculator')}
+        onOpenSettings={() => {
+          soundFx.uiNav();
+          setActiveNav('settings');
+        }}
         onActivateStealth={activateStealth}
       />
 
@@ -1262,7 +1287,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="hub-toast-enter fixed bottom-6 left-1/2 z-50 inline-flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-2xl hub-cabinet border-[#ff6a00]/55 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.95)]"
+          className="hub-toast-enter fixed bottom-6 left-1/2 z-50 inline-flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-2xl hub-cabinet border-[var(--hub-accent-border)] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.95)]"
         >
           <span className="w-6 h-6 rounded-lg hub-crimson-cta flex items-center justify-center shrink-0">
             {toast.toLowerCase().includes('achievement') || toast.toLowerCase().includes('bounty') ? (
@@ -1336,7 +1361,7 @@ export default function App() {
                     active ? 'text-white' : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#ff7a1a]'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[var(--hub-accent-bright)]'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -1346,7 +1371,7 @@ export default function App() {
               onClick={() => openTool('calculator')}
               className="w-full h-[42px] flex items-center gap-3 px-3.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white hover:bg-white/[0.05] transition-all active:scale-[0.97] cursor-pointer"
             >
-              <Calculator className="w-4 h-4 text-[#ff7a1a] shrink-0" />
+              <Calculator className="w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" />
               <span>Calculator</span>
             </button>
           </nav>
@@ -1354,10 +1379,10 @@ export default function App() {
           <button
             type="button"
             onClick={openPalette}
-            className="w-full py-2.5 px-3.5 rounded-xl hub-card-glass hover:border-[#ff6a00]/60 text-xs font-bold text-zinc-200 hover:text-white flex items-center justify-between transition-all cursor-pointer"
+            className="w-full py-2.5 px-3.5 rounded-xl hub-card-glass hover:border-[var(--hub-accent-border)] text-xs font-bold text-zinc-200 hover:text-white flex items-center justify-between transition-all cursor-pointer"
           >
             <span>Quick Launch</span>
-            <span className="px-1.5 py-0.5 rounded hub-keycap font-mono-num text-[10px] text-[#ff8524]">⌘K</span>
+            <span className="px-1.5 py-0.5 rounded hub-keycap font-mono-num text-[10px] text-[var(--hub-accent-bright)]">⌘K</span>
           </button>
         </aside>
 
@@ -1677,22 +1702,22 @@ export default function App() {
           draggable={false}
           className="w-full h-full object-cover object-center opacity-60 scale-105"
         />
-        {/* Steady Studio Overhead Molten-Gold Atmospheric Glow */}
+        {/* Steady Studio Overhead Accent-Matched Atmospheric Glow */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-all duration-500"
           style={{
             background:
-              'radial-gradient(ellipse 68% 54% at 50% 0%, rgba(255, 92, 20, 0.16) 0%, rgba(250, 204, 21, 0.06) 38%, transparent 74%)',
+              'radial-gradient(ellipse 68% 54% at 50% 0%, rgba(var(--hub-accent-glow), 0.17) 0%, rgba(var(--hub-accent-glow), 0.05) 38%, transparent 74%)',
           }}
         />
-        {/* Subtle Ambient Rising Arena Ember Motes */}
+        {/* Subtle Ambient Rising Arena Motes */}
         {[
-          { left: '12%', top: '76%', size: 4, dur: '9.5s', delay: '0s', color: '#facc15' },
-          { left: '26%', top: '84%', size: 3, dur: '11s', delay: '2.1s', color: '#ff5a00' },
-          { left: '44%', top: '72%', size: 3.5, dur: '8.5s', delay: '4.4s', color: '#fde047' },
-          { left: '61%', top: '82%', size: 4, dur: '10.5s', delay: '1.3s', color: '#ff6a00' },
-          { left: '78%', top: '78%', size: 3, dur: '9.2s', delay: '3.6s', color: '#facc15' },
-          { left: '89%', top: '86%', size: 3.5, dur: '12s', delay: '5.2s', color: '#ff8a2b' },
+          { left: '12%', top: '76%', size: 4, dur: '9.5s', delay: '0s', bright: true },
+          { left: '26%', top: '84%', size: 3, dur: '11s', delay: '2.1s', bright: false },
+          { left: '44%', top: '72%', size: 3.5, dur: '8.5s', delay: '4.4s', bright: true },
+          { left: '61%', top: '82%', size: 4, dur: '10.5s', delay: '1.3s', bright: false },
+          { left: '78%', top: '78%', size: 3, dur: '9.2s', delay: '3.6s', bright: true },
+          { left: '89%', top: '86%', size: 3.5, dur: '12s', delay: '5.2s', bright: false },
         ].map((mote, i) => (
           <span
             key={i}
@@ -1703,8 +1728,8 @@ export default function App() {
                 top: mote.top,
                 width: mote.size,
                 height: mote.size,
-                backgroundColor: mote.color,
-                boxShadow: `0 0 10px ${mote.color}`,
+                backgroundColor: mote.bright ? 'var(--hub-accent-bright)' : 'var(--hub-accent)',
+                boxShadow: '0 0 10px rgba(var(--hub-accent-glow), 0.85)',
                 '--mote-dur': mote.dur,
                 '--mote-delay': mote.delay,
               } as React.CSSProperties
@@ -2042,7 +2067,7 @@ export default function App() {
                           setSortMode(e.target.value as GameSortMode);
                         }}
                         aria-label="Sort games"
-                        className="appearance-none h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] focus:border-[#ff6a00]/65 focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
+                        className="appearance-none h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
                       >
                         <option value="featured" className="bg-[#0e0e14] text-white">Featured</option>
                         <option value="most-played" className="bg-[#0e0e14] text-white">Most Played</option>
@@ -2060,7 +2085,7 @@ export default function App() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Filter library..."
                         aria-label="Search games"
-                        className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[#ff6a00]/65 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+                        className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                         {searchQuery ? (

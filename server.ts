@@ -809,6 +809,27 @@ async function startServer() {
     res.status(404).type('text/plain').send('Module asset not found');
   });
 
+  // Neutral /m/d1/ ping + static handler for Drive Mad Original (school-network friendly)
+  app.get('/m/d1/ping.json', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ ok: true, module: 'd1' });
+  });
+
+  app.use('/m/d1', (req: Request, res: Response, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    const rel = req.path.replace(/^\/+/, '') || 'index.html';
+    if (rel === 'ping.json') {
+      next();
+      return;
+    }
+    const rootDir = resolveGameStaticDir('drive-mad-original');
+    if (sendConfinedStaticFile(res, rootDir, rel, { noStore: rel === 'index.html' })) return;
+    res.status(404).type('text/plain').send('Module asset not found');
+  });
+
   // Neutral numeric chunk endpoint (?f=0..7&s=start&e=end)
   app.get('/api/asset-chunk', async (req: Request, res: Response) => {
     const file = resolveShiestyFileByIndex(req.query.f);
