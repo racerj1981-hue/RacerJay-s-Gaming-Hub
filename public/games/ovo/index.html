@@ -146,6 +146,8 @@
       // School-network safety: stub common ad/analytics globals so blocked scripts never throw
       window.gtag = window.gtag || function () {};
       window.dataLayer = window.dataLayer || [];
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.googletag = window.googletag || { cmd: [] };
       window.PokiSDK = window.PokiSDK || {
         init: function () { return Promise.resolve(); },
         gameLoadingStart: function () {},
@@ -189,12 +191,31 @@
       window.C2_RegisterSW = function C2_RegisterSW() {};
 
       jQuery(document).ready(function () {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              { type: 'hub:load-progress', gameId: 'ovo', progress: 72, status: 'Booting Construct 2 Parkour Engine…' },
+              '*'
+            );
+          }
+        } catch (e) {}
         if (typeof cr_createRuntime === 'function') {
           cr_createRuntime('c2canvas');
         }
         try {
           window.focus();
         } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(
+                { type: 'hub:load-progress', gameId: 'ovo', progress: 100, status: 'Parkour Course Ready' },
+                '*'
+              );
+              window.parent.postMessage({ type: 'hub:game-ready', gameId: 'ovo' }, '*');
+            }
+          } catch (e) {}
+        }, 280);
       });
 
       function onVisibilityChanged() {

@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ChevronDown,
   EyeOff,
-  Gauge,
   Maximize2,
   Minimize2,
   RotateCcw,
@@ -16,8 +15,10 @@ import { GameId, GameLevelProgress, GameMeta, Saved2048State } from '../types';
 import { ShiestyGame } from '../games/ShiestyGame';
 import { DriveMadGame } from '../games/DriveMadGame';
 import { GeometryDashGame } from '../games/GeometryDashGame';
+import { SlopeGame } from '../games/SlopeGame';
 import { OvoGame } from '../games/OvoGame';
 import { Portal2Game } from '../games/Portal2Game';
+import { Portal2SourceGame } from '../games/Portal2SourceGame';
 import { NitroDriftGame } from '../games/NitroDriftGame';
 import { RocketBounceGame } from '../games/RocketBounceGame';
 import { JokerDeckGame } from '../games/JokerDeckGame';
@@ -53,15 +54,12 @@ interface GameTheaterProps {
   isFavorite: boolean;
   soundEnabled: boolean;
   stealthActive: boolean;
-  fpsBoostActive: boolean;
-  lagHandlerTriggered: boolean;
   quietLeveling: boolean;
   recentRankUp?: LevelUpEvent | null;
   autostart?: boolean;
   onSwitchGame: (game: GameMeta) => void;
   onToggleFavorite: () => void;
   onToggleSound: () => void;
-  onToggleFpsBoost: () => void;
   onActivateStealth: () => void;
   onEarnLiveXp: (amount: number, reason: string) => void;
   onCheckLiveBounties: (gameId: GameId, liveScore: number) => void;
@@ -84,15 +82,12 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   isFavorite,
   soundEnabled,
   stealthActive,
-  fpsBoostActive,
-  lagHandlerTriggered,
   quietLeveling,
   recentRankUp = null,
   autostart = false,
   onSwitchGame,
   onToggleFavorite,
   onToggleSound,
-  onToggleFpsBoost,
   onActivateStealth,
   onEarnLiveXp,
   onCheckLiveBounties,
@@ -431,12 +426,12 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, requestNativeFullscreen]);
 
   const toggleNativeFullscreen = useCallback(() => {
-    if (getNativeFullscreenElement()) {
+    if (getNativeFullscreenElement() || isFullscreen) {
       exitFullscreenSafe();
       return;
     }
     requestNativeFullscreen();
-  }, [exitFullscreenSafe, getNativeFullscreenElement, requestNativeFullscreen]);
+  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, requestNativeFullscreen]);
 
   useEffect(() => {
     const onFs = () => {
@@ -539,9 +534,17 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             isFullscreen={isFullscreen}
             isNativeFullscreen={isNativeFullscreen}
             soundEnabled={soundEnabled}
-            fpsBoostActive={fpsBoostActive}
             onToggleFullscreen={toggleFullscreen}
             onToggleNativeFullscreen={toggleNativeFullscreen}
+          />
+        );
+      case 'slope':
+        return (
+          <SlopeGame
+            key={`${game.id}-${runKey}`}
+            {...sharedProps}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
           />
         );
       case 'ovo':
@@ -564,6 +567,20 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             savedProgress={gameLevels['portal-2']}
             onScoreUpdate={handleScoreChange}
             onGameOver={(finalScore) => handleRunEnd(finalScore)}
+            onLevelProgress={handleCurrentGameLevelProgress}
+          />
+        );
+      case 'portal-2-source':
+        return (
+          <Portal2SourceGame
+            key={`${game.id}-${runKey}`}
+            bestScore={Math.max(bestScore, liveScore)}
+            onScoreChange={handleScoreChange}
+            onRunEnd={handleRunEnd}
+            isPausedExternally={stealthActive || switcherOpen}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
+            levelProgress={gameLevels['portal-2-source']}
             onLevelProgress={handleCurrentGameLevelProgress}
           />
         );
@@ -596,7 +613,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   return (
     <div
       ref={stageRef}
-      className="hub-theater-enter fixed inset-0 z-40 bg-[#030305] flex flex-col"
+      className={`hub-theater-stage fixed inset-0 z-40 bg-[#030305] flex flex-col ${
+        isFullscreen ? 'w-screen h-screen bg-black' : 'hub-theater-enter'
+      }`}
       role="dialog"
       aria-label={`Playing ${game.title}`}
     >
@@ -859,28 +878,6 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
           <button
             type="button"
-            onClick={onToggleFpsBoost}
-            aria-pressed={fpsBoostActive}
-            title={
-              fpsBoostActive
-                ? lagHandlerTriggered
-                  ? 'FPS Boost Active (Auto Lag Handler) — Click to adjust'
-                  : 'FPS Boost On — Cuts blur & extra GPU work for smoother play'
-                : 'Enable FPS Boost for smoother gameplay on school computers'
-            }
-            aria-label={fpsBoostActive ? 'Disable FPS Boost' : 'Enable FPS Boost'}
-            className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border text-xs font-bold transition-all active:scale-[0.95] cursor-pointer shrink-0 ${
-              fpsBoostActive
-                ? 'border-emerald-400/65 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                : 'border-white/12 bg-white/[0.05] text-zinc-300 hover:border-[#ff6a00] hover:text-white'
-            }`}
-          >
-            <Gauge className="w-3.5 h-3.5" />
-            <span className="hidden xl:inline">{fpsBoostActive ? 'FPS Boost' : 'Boost'}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleRestart}
             title="Restart Game"
             aria-label={`Restart ${game.title}`}
@@ -949,8 +946,11 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       )}
 
       {/* Main Playable Viewport — in fullscreen, 100% of Hub chrome & corner buttons disappear (Esc exits) */}
-      <div className="flex-1 min-h-0 relative">
-        <div key={`${game.id}-${runKey}`} className="hub-stage-swap w-full h-full">
+      <div className="flex-1 min-h-0 w-full h-full relative">
+        <div
+          key={`${game.id}-${runKey}`}
+          className={`w-full h-full ${isFullscreen ? '' : 'hub-stage-swap'}`}
+        >
           {renderGame()}
         </div>
       </div>

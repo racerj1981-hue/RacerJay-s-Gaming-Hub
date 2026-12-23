@@ -30,6 +30,11 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'CLICK', action: 'Jump / Menu' },
     { key: 'ESC', action: 'Pause' },
   ],
+  slope: [
+    { key: 'A / D', action: 'Steer Left / Right' },
+    { key: '← / →', action: 'Arrow Steer' },
+    { key: 'SPACE', action: 'Quick Restart' },
+  ],
   ovo: [
     { key: 'ARROWS', action: 'Run & Jump' },
     { key: 'DOWN', action: 'Slide / Dive' },
@@ -39,6 +44,11 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'WASD', action: 'Move & Jump' },
     { key: 'L / R CLICK', action: 'Blue / Orange Portal' },
     { key: 'F', action: 'Carry Cube' },
+  ],
+  'portal-2-source': [
+    { key: 'WASD', action: '3D Move & Jump' },
+    { key: 'LMB / E', action: 'Blue / Orange Portal' },
+    { key: 'TAB', action: 'Source .vmf Maps' },
   ],
   'nitro-drift': [
     { key: 'A / D', action: 'Steer' },

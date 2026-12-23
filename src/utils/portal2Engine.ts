@@ -1,3 +1,5 @@
+import { getHttportalPreset, HttpCubeMeta } from './httportal';
+
 export const CHAMBER_WIDTH = 960;
 export const CHAMBER_HEIGHT = 540;
 
@@ -34,6 +36,7 @@ export interface CubeSpawnDef {
   id: string;
   x: number;
   y: number;
+  httpMeta?: HttpCubeMeta;
 }
 
 export interface ChamberDef {
@@ -46,6 +49,7 @@ export interface ChamberDef {
   buttons: FloorButtonDef[];
   door: ExitDoorDef;
   cubes: CubeSpawnDef[];
+  isHttportalChamber?: boolean;
 }
 
 export interface PortalInstance {
@@ -68,6 +72,7 @@ export interface CubeState {
   spawnY: number;
   held: boolean;
   teleportCooldown: number;
+  httpMeta?: HttpCubeMeta;
 }
 
 export interface PlayerState {
@@ -403,11 +408,12 @@ export function createChamberState(chamberIndex: number): Portal2State {
       y: c.y,
       vx: 0,
       vy: 0,
-      size: 28,
+      size: c.httpMeta ? 32 : 28,
       spawnX: c.x,
       spawnY: c.y,
       held: false,
       teleportCooldown: 0,
+      httpMeta: c.httpMeta,
     })),
     portals: { blue: null, orange: null },
     pressedButtonIds: [],
@@ -422,6 +428,119 @@ export function createChamberState(chamberIndex: number): Portal2State {
     statusMessage: chamber.title,
     statusTimer: 2.8,
   };
+}
+
+export function createHttportalChamberState(
+  preset: 'starter' | 'card' | 'empty' = 'starter'
+): Portal2State {
+  const presetCubes = preset === 'empty' ? [] : getHttportalPreset(preset);
+  const chamber: ChamberDef = {
+    number: 9,
+    title: 'HTTPortal · HTTP/1.1 Server Lab',
+    subtitle: 'p2r3/HTTPortal — Arrange & stack HTML Weighted Cubes in-chamber, then run GET to serve a live webpage.',
+    hint: 'Carry (F), stack modifiers above tags, portal cubes between shelves, or run script newElement(H1) in the console.',
+    isHttportalChamber: true,
+    playerSpawn: { x: 135, y: 420 },
+    blocks: [
+      { x: 0, y: 0, w: 960, h: 32, type: 'metal' },
+      { x: 0, y: 32, w: 32, h: 508, type: 'metal' },
+      { x: 928, y: 32, w: 32, h: 508, type: 'metal' },
+      // Solid laboratory floor
+      { x: 32, y: 468, w: 896, h: 72, type: 'metal' },
+      // Left & right portalable walls (lower + upper tiers)
+      { x: 32, y: 284, w: 28, h: 184, type: 'portalable' },
+      { x: 900, y: 284, w: 28, h: 184, type: 'portalable' },
+      { x: 32, y: 76, w: 28, h: 184, type: 'portalable' },
+      { x: 900, y: 76, w: 28, h: 184, type: 'portalable' },
+      // Wide upper DOM shelf (Row 1) so HTML cubes sit neatly in top-to-bottom order
+      { x: 180, y: 260, w: 600, h: 24, type: 'metal' },
+      // Portalable ceiling & floor strips for quick vertical flings
+      { x: 360, y: 32, w: 240, h: 24, type: 'portalable' },
+      { x: 640, y: 468, w: 160, h: 24, type: 'portalable' },
+    ],
+    buttons: [],
+    door: { id: 'http-sandbox-door', x: -200, y: -200, w: 0, h: 0, requiredButtonIds: ['never'] },
+    cubes: presetCubes,
+  };
+
+  return {
+    chamberIndex: -1,
+    chamber,
+    player: {
+      x: chamber.playerSpawn.x,
+      y: chamber.playerSpawn.y,
+      vx: 0,
+      vy: 0,
+      w: 24,
+      h: 42,
+      onGround: false,
+      facing: 1,
+      teleportCooldown: 0,
+      holdingCubeId: null,
+    },
+    cubes: presetCubes.map((c) => ({
+      id: c.id,
+      x: c.x,
+      y: c.y,
+      vx: 0,
+      vy: 0,
+      size: 32,
+      spawnX: c.x,
+      spawnY: c.y,
+      held: false,
+      teleportCooldown: 0,
+      httpMeta: c.httpMeta,
+    })),
+    portals: { blue: null, orange: null },
+    pressedButtonIds: [],
+    doorOpen: false,
+    doorOpenProgress: 0,
+    chamberCleared: false,
+    portalsFired: 0,
+    deaths: 0,
+    elapsedSec: 0,
+    sparks: [],
+    beams: [],
+    statusMessage: 'HTTPortal Server Listening · Port 3000',
+    statusTimer: 3.0,
+  };
+}
+
+let httpCubeCounter = 100;
+
+/**
+ * Spawns a new HTTPortal cube in front of the player (auto-picked up if hands are free,
+ * matching spawnHeldCube() in p2r3/HTTPortal).
+ */
+export function spawnHttpCube(state: Portal2State, meta: HttpCubeMeta): CubeState {
+  httpCubeCounter += 1;
+  const p = state.player;
+  const spawnX = Math.max(82, Math.min(CHAMBER_WIDTH - 82, p.x + p.facing * 42));
+  const spawnY = Math.max(76, Math.min(444, p.y - 10));
+  const autoHold = !p.holdingCubeId;
+
+  const cube: CubeState = {
+    id: `http-cube-${httpCubeCounter}`,
+    x: spawnX,
+    y: spawnY,
+    vx: 0,
+    vy: 0,
+    size: 32,
+    spawnX,
+    spawnY,
+    held: autoHold,
+    teleportCooldown: 0,
+    httpMeta: meta,
+  };
+
+  if (autoHold) {
+    p.holdingCubeId = cube.id;
+  }
+  state.cubes.push(cube);
+  addSparks(state, spawnX, spawnY, meta.color, 10);
+  state.statusMessage = `Spawned ${meta.label}`;
+  state.statusTimer = 2.0;
+  return cube;
 }
 
 function normalToVec(normal: PortalNormal): { nx: number; ny: number } {
@@ -600,8 +719,13 @@ export function toggleCarryCube(state: Portal2State): 'picked' | 'dropped' | 'no
     const cube = state.cubes.find((c) => c.id === p.holdingCubeId);
     if (cube) {
       cube.held = false;
-      cube.vx = p.vx * 0.7 + p.facing * 90;
-      cube.vy = Math.min(p.vy * 0.5, -40);
+      if (state.chamber.isHttportalChamber) {
+        cube.vx = p.vx * 0.35 + p.facing * 26;
+        cube.vy = Math.min(p.vy * 0.3, -15);
+      } else {
+        cube.vx = p.vx * 0.7 + p.facing * 90;
+        cube.vy = Math.min(p.vy * 0.5, -40);
+      }
     }
     p.holdingCubeId = null;
     return 'dropped';
@@ -940,6 +1064,52 @@ export function stepPortal2(state: Portal2State, input: Portal2Input, rawDt: num
       cube.vx = 0;
       cube.vy = 0;
       addSparks(state, cube.spawnX, cube.spawnY, '#f472b6', 10);
+    }
+  }
+
+  // Cube-on-cube stacking support (essential for stacking HTTPortal modifier cubes atop element cubes!)
+  if (state.cubes.length > 1) {
+    for (let pass = 0; pass < 2; pass += 1) {
+      for (let i = 0; i < state.cubes.length; i += 1) {
+        const a = state.cubes[i];
+        if (a.held) continue;
+        for (let j = i + 1; j < state.cubes.length; j += 1) {
+          const b = state.cubes[j];
+          if (b.held) continue;
+          const halfA = a.size / 2;
+          const halfB = b.size / 2;
+          const minDistX = halfA + halfB;
+          const minDistY = halfA + halfB;
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const overlapX = minDistX - Math.abs(dx);
+          const overlapY = minDistY - Math.abs(dy);
+          if (overlapX > 0 && overlapY > 0) {
+            if (overlapY <= overlapX + 4) {
+              // Vertical stacking: upper cube rests cleanly on top of lower cube
+              if (a.y < b.y) {
+                a.y = b.y - minDistY;
+                if (a.vy > 0) a.vy = 0;
+                a.vx *= 0.8;
+              } else {
+                b.y = a.y - minDistY;
+                if (b.vy > 0) b.vy = 0;
+                b.vx *= 0.8;
+              }
+            } else {
+              // Side-by-side separation
+              const push = overlapX * 0.5;
+              if (dx >= 0) {
+                a.x += push;
+                b.x -= push;
+              } else {
+                a.x -= push;
+                b.x += push;
+              }
+            }
+          }
+        }
+      }
     }
   }
 

@@ -1,6 +1,5 @@
 import { ACHIEVEMENTS, CLOAK_PRESETS, DEFAULT_HUB_SAVE_VERSION, GAMES_CATALOG } from '../data/catalog';
 import {
-  FpsBoostMode,
   GameCategory,
   GameId,
   GameLevelProgress,
@@ -34,7 +33,6 @@ export function createDefaultSave(): HubSaveData {
     bestReactionMs: null,
     saved2048: null,
     ovoSaveSnapshot: null,
-    fpsBoostMode: 'auto',
     quietLeveling: false,
   };
 }
@@ -217,6 +215,14 @@ export function formatGameLevelBadge(
     if (cleared >= 8) return 'All 8 Chambers';
     if (progress.unlockedLevel > 1 || cleared > 0) {
       return `Chamber ${Math.min(8, progress.unlockedLevel)}/8`;
+    }
+    return null;
+  }
+  if (gameId === 'portal-2-source') {
+    const cleared = progress.completedLevels?.length ?? 0;
+    if (cleared >= 6) return 'All 6 Chambers';
+    if (progress.unlockedLevel > 1 || cleared > 0) {
+      return `Chamber ${Math.min(6, progress.unlockedLevel)}/6`;
     }
     return null;
   }
@@ -607,10 +613,6 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
 
   const saved2048 = validateSaved2048(obj.saved2048);
   const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
-  const fpsBoostMode: FpsBoostMode =
-    obj.fpsBoostMode === 'on' || obj.fpsBoostMode === 'off' || obj.fpsBoostMode === 'auto'
-      ? obj.fpsBoostMode
-      : 'auto';
   const quietLeveling = typeof obj.quietLeveling === 'boolean' ? obj.quietLeveling : false;
 
   return {
@@ -632,7 +634,6 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     bestReactionMs,
     saved2048,
     ovoSaveSnapshot,
-    fpsBoostMode,
     quietLeveling,
   };
 }
@@ -660,7 +661,7 @@ export function persistHubSave(save: HubSaveData): void {
 }
 
 export const SITE_ICON_URL = './assets/aistudio/unnamed_6dc64acd.png';
-export const SITE_FAVICON_URL = './favicon.svg';
+export const SITE_FAVICON_URL = './favicon.svg?v=2';
 
 export function applyTabCloak(presetId: string, stealthActive: boolean): void {
   if (typeof document === 'undefined') return;

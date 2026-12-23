@@ -1,10 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronRight, Play, RotateCcw } from 'lucide-react';
+import { ChevronRight, Globe, Play, RotateCcw, Terminal } from 'lucide-react';
+import { ConsoleLogEntry, HttportalPanel } from '../components/HttportalPanel';
 import { GameLevelProgress } from '../types';
+import {
+  buildHttpFromCubes,
+  BuiltHttpResult,
+  HttpCubeMeta,
+  parseHttportalCommand,
+} from '../utils/httportal';
 import {
   CHAMBER_HEIGHT,
   CHAMBER_WIDTH,
   createChamberState,
+  createHttportalChamberState,
   firePortalShot,
   PORTAL_CHAMBERS,
   Portal2Input,
@@ -12,10 +20,10 @@ import {
   PortalColor,
   PortalInstance,
   raycastPortalSurface,
+  spawnHttpCube,
   stepPortal2,
   toggleCarryCube,
 } from '../utils/portal2Engine';
-import { getOptimalCanvasDpr } from '../utils/fpsMonitor';
 import { soundFx } from '../utils/sound';
 
 interface Portal2GameProps {
@@ -57,6 +65,17 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
   const [started, setStarted] = useState(autostart);
   const [chamberIndex, setChamberIndex] = useState(initialChamberIdx);
   const [unlockedChamber, setUnlockedChamber] = useState(initialUnlocked);
+  const [httportalMode, setHttportalMode] = useState(false);
+  const [httpBuilt, setHttpBuilt] = useState<BuiltHttpResult>(() => buildHttpFromCubes([]));
+  const [httpLogs, setHttpLogs] = useState<ConsoleLogEntry[]>([
+    {
+      id: 1,
+      kind: 'info',
+      text: 'HTTPortal (p2r3/HTTPortal) ready on localhost:3000. Stack cubes or run script newElement(H1) / GET.',
+    },
+  ]);
+  const httpLogIdRef = useRef(2);
+  const lastHttpSigRef = useRef('');
   const [clearedBanner, setClearedBanner] = useState<{
     chamberNumber: number;
     hasNext: boolean;
@@ -70,9 +89,28 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
   const onLevelProgressRef = useRef(onLevelProgress);
   onLevelProgressRef.current = onLevelProgress;
 
+  const appendHttpLog = useCallback((kind: ConsoleLogEntry['kind'], text: string) => {
+    httpLogIdRef.current += 1;
+    const id = httpLogIdRef.current;
+    setHttpLogs((prev) => [...prev.slice(-36), { id, kind, text }]);
+  }, []);
+
+  const syncHttpDocument = useCallback((force = false) => {
+    const st = stateRef.current;
+    if (!st.chamber.isHttportalChamber) return null;
+    const built = buildHttpFromCubes(st.cubes);
+    const sig = `${built.html}|${built.elementCount}|${built.modifierCount}|${built.attachments.length}`;
+    if (force || sig !== lastHttpSigRef.current) {
+      lastHttpSigRef.current = sig;
+      setHttpBuilt(built);
+    }
+    return built;
+  }, []);
+
   const loadChamber = useCallback((idx: number) => {
     const safe = Math.max(0, Math.min(PORTAL_CHAMBERS.length - 1, idx));
     stateRef.current = createChamberState(safe);
+    setHttportalMode(false);
     setChamberIndex(safe);
     setClearedBanner(null);
     onLevelProgressRef.current?.({
@@ -81,10 +119,98 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
     });
   }, []);
 
+  const enterHttportalMode = useCallback(
+    (preset: 'starter' | 'card' | 'empty' = 'starter') => {
+      stateRef.current = createHttportalChamberState(preset);
+      setHttportalMode(true);
+      setStarted(true);
+      setClearedBanner(null);
+      lastHttpSigRef.current = '';
+      syncHttpDocument(true);
+    },
+    [syncHttpDocument]
+  );
+
+  const handleQuickSpawnHttpCube = useCallback(
+    (meta: HttpCubeMeta) => {
+      if (!stateRef.current.chamber.isHttportalChamber) {
+        enterHttportalMode('starter');
+      }
+      spawnHttpCube(stateRef.current, meta);
+      soundFx.tone(520, 0.08, 'triangle', 0.11);
+      syncHttpDocument(true);
+      appendHttpLog('info', `Spawned cube ${meta.label} (press F to drop/stack)`);
+    },
+    [appendHttpLog, enterHttportalMode, syncHttpDocument]
+  );
+
+  const handleTriggerHttpGet = useCallback(() => {
+    const built = syncHttpDocument(true);
+    if (!built) return;
+    soundFx.tone(660, 0.09, 'sine', 0.12);
+    stateRef.current.statusMessage = `GET / HTTP/1.1 · 200 OK (${built.contentLength} B)`;
+    stateRef.current.statusTimer = 2.2;
+    appendHttpLog('cmd', 'GET / HTTP/1.1');
+    appendHttpLog('http', built.httpResponse);
+  }, [appendHttpLog, syncHttpDocument]);
+
+  const handleRunHttpCommand = useCallback(
+    (raw: string) => {
+      appendHttpLog('cmd', raw);
+      const parsed = parseHttportalCommand(raw);
+      if (parsed.type === 'spawn') {
+        spawnHttpCube(stateRef.current, parsed.meta);
+        soundFx.tone(520, 0.08, 'triangle', 0.11);
+        syncHttpDocument(true);
+        appendHttpLog('info', `Spawned ${parsed.meta.label} — press F to place or stack.`);
+      } else if (parsed.type === 'get') {
+        const built = syncHttpDocument(true);
+        if (built) {
+          soundFx.tone(660, 0.09, 'sine', 0.12);
+          stateRef.current.statusMessage = `GET / HTTP/1.1 · 200 OK (${built.contentLength} B)`;
+          stateRef.current.statusTimer = 2.2;
+          appendHttpLog('http', built.httpResponse);
+        }
+      } else if (parsed.type === 'clear') {
+        stateRef.current.cubes = [];
+        stateRef.current.player.holdingCubeId = null;
+        soundFx.uiClick();
+        syncHttpDocument(true);
+        appendHttpLog('info', 'Cleared all HTTPortal cubes from chamber.');
+      } else if (parsed.type === 'preset') {
+        enterHttportalMode(parsed.name);
+        soundFx.uiLaunch();
+        appendHttpLog('info', `Loaded HTTPortal "${parsed.name}" cube layout.`);
+      } else if (parsed.type === 'help') {
+        appendHttpLog(
+          'info',
+          [
+            'Commands (p2r3/HTTPortal):',
+            '  script newElement(H1)       -> opening tag cube',
+            '  script newElement(-H1)      -> closing tag cube',
+            '  script newElement("Hello!") -> plaintext cube',
+            '  script newModifier("style", "color: #22d3ee")',
+            '  GET                         -> serve chamber HTML',
+            '  preset starter | preset card | clear',
+          ].join('\n')
+        );
+      } else {
+        soundFx.tone(180, 0.09, 'sawtooth', 0.08);
+        appendHttpLog('err', parsed.message);
+      }
+    },
+    [appendHttpLog, enterHttportalMode, syncHttpDocument]
+  );
+
   const handleRestartChamber = useCallback(() => {
     soundFx.uiClick();
+    if (stateRef.current.chamber.isHttportalChamber) {
+      enterHttportalMode('starter');
+      appendHttpLog('info', 'Reset HTTPortal chamber to starter layout.');
+      return;
+    }
     loadChamber(stateRef.current.chamberIndex);
-  }, [loadChamber]);
+  }, [appendHttpLog, enterHttportalMode, loadChamber]);
 
   const handleNextChamber = useCallback(() => {
     soundFx.uiLaunch();
@@ -112,6 +238,12 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
   // Keyboard bindings
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      // Never hijack typing inside the HTTPortal developer console input
+      const target = e.target;
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return;
+      }
+
       if (!started) {
         if (e.code === 'Space' || e.code === 'Enter') {
           e.preventDefault();
@@ -167,6 +299,16 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
       window.removeEventListener('keyup', onKeyUp);
     };
   }, [started, fireAtPointer, handleNextChamber, handleRestartChamber]);
+
+  // Periodically sync live HTTPortal webpage preview when cubes are moved/stacked/portaled
+  useEffect(() => {
+    if (!httportalMode) return;
+    syncHttpDocument(true);
+    const id = window.setInterval(() => {
+      syncHttpDocument(false);
+    }, 220);
+    return () => window.clearInterval(id);
+  }, [httportalMode, syncHttpDocument]);
 
   // Main physics + canvas render loop
   useEffect(() => {
@@ -280,8 +422,8 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
         }
       }
 
-      // Sync canvas backing size with optimal DPR (respects FPS Booster)
-      const dpr = getOptimalCanvasDpr(2);
+      // Sync canvas backing size with crisp DPR
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
       const targetW = Math.round(CHAMBER_WIDTH * dpr);
       const targetH = Math.round(CHAMBER_HEIGHT * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -290,15 +432,25 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // 1. Clean Aperture Laboratory Background
+      // 1. Clean Aperture Laboratory Background with Overhead Test-Chamber Illumination
       const bgGrad = ctx.createLinearGradient(0, 0, 0, CHAMBER_HEIGHT);
-      bgGrad.addColorStop(0, '#141923');
-      bgGrad.addColorStop(1, '#0c1017');
+      bgGrad.addColorStop(0, '#161d29');
+      bgGrad.addColorStop(0.55, '#111620');
+      bgGrad.addColorStop(1, '#0a0e15');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, CHAMBER_WIDTH, CHAMBER_HEIGHT);
 
+      // Overhead Aperture fluorescent light cones
+      for (const lx of [240, 480, 720]) {
+        const lightGrad = ctx.createRadialGradient(lx, 32, 8, lx, 150, 210);
+        lightGrad.addColorStop(0, 'rgba(186, 230, 253, 0.085)');
+        lightGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+        ctx.fillStyle = lightGrad;
+        ctx.fillRect(lx - 210, 32, 420, 320);
+      }
+
       // Subtle architectural test-chamber wall grid
-      ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.038)';
       ctx.lineWidth = 1;
       for (let gx = 32; gx < CHAMBER_WIDTH; gx += 48) {
         ctx.beginPath();
@@ -315,10 +467,16 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
 
       // Subtle chamber number watermark on back wall
       ctx.save();
-      ctx.font = '900 124px system-ui, -apple-system, sans-serif';
-      ctx.fillStyle = 'rgba(255,255,255,0.032)';
+      ctx.font = st.chamber.isHttportalChamber
+        ? '900 92px system-ui, -apple-system, sans-serif'
+        : '900 124px system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.036)';
       ctx.textAlign = 'center';
-      ctx.fillText(`0${st.chamber.number}`, CHAMBER_WIDTH / 2, 235);
+      ctx.fillText(
+        st.chamber.isHttportalChamber ? 'HTTP/1.1' : `0${st.chamber.number}`,
+        CHAMBER_WIDTH / 2,
+        232
+      );
       ctx.restore();
 
       // 2. Indicator wiring from Floor Buttons -> Exit Door
@@ -403,37 +561,39 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
         }
       }
 
-      // 4. Exit Chamberlock Door
-      ctx.save();
-      ctx.fillStyle = '#090d14';
-      ctx.fillRect(door.x, door.y, door.w, door.h);
-      // Warm exit elevator glow when open
-      if (st.doorOpenProgress > 0.05) {
-        const doorGlow = ctx.createRadialGradient(
-          door.x + door.w / 2,
-          door.y + door.h / 2,
-          4,
-          door.x + door.w / 2,
-          door.y + door.h / 2,
-          door.h * 0.7
-        );
-        doorGlow.addColorStop(0, `rgba(34,211,238,${0.48 * st.doorOpenProgress})`);
-        doorGlow.addColorStop(1, 'rgba(34,211,238,0)');
-        ctx.fillStyle = doorGlow;
+      // 4. Exit Chamberlock Door (omitted in open HTTPortal sandbox)
+      if (door.w > 0 && door.h > 0) {
+        ctx.save();
+        ctx.fillStyle = '#090d14';
         ctx.fillRect(door.x, door.y, door.w, door.h);
+        // Warm exit elevator glow when open
+        if (st.doorOpenProgress > 0.05) {
+          const doorGlow = ctx.createRadialGradient(
+            door.x + door.w / 2,
+            door.y + door.h / 2,
+            4,
+            door.x + door.w / 2,
+            door.y + door.h / 2,
+            door.h * 0.7
+          );
+          doorGlow.addColorStop(0, `rgba(34,211,238,${0.48 * st.doorOpenProgress})`);
+          doorGlow.addColorStop(1, 'rgba(34,211,238,0)');
+          ctx.fillStyle = doorGlow;
+          ctx.fillRect(door.x, door.y, door.w, door.h);
+        }
+        // Sliding door shutters
+        const shutterW = (door.w / 2) * (1 - st.doorOpenProgress * 0.88);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(door.x, door.y, shutterW, door.h);
+        ctx.fillRect(door.x + door.w - shutterW, door.y, shutterW, door.h);
+        // Door frame + status light
+        ctx.strokeStyle = st.doorOpen ? '#22d3ee' : '#fb923c';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(door.x, door.y, door.w, door.h);
+        ctx.fillStyle = st.doorOpen ? '#22d3ee' : '#fb923c';
+        ctx.fillRect(door.x + door.w / 2 - 12, door.y - 8, 24, 5);
+        ctx.restore();
       }
-      // Sliding door shutters
-      const shutterW = (door.w / 2) * (1 - st.doorOpenProgress * 0.88);
-      ctx.fillStyle = '#334155';
-      ctx.fillRect(door.x, door.y, shutterW, door.h);
-      ctx.fillRect(door.x + door.w - shutterW, door.y, shutterW, door.h);
-      // Door frame + status light
-      ctx.strokeStyle = st.doorOpen ? '#22d3ee' : '#fb923c';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(door.x, door.y, door.w, door.h);
-      ctx.fillStyle = st.doorOpen ? '#22d3ee' : '#fb923c';
-      ctx.fillRect(door.x + door.w / 2 - 12, door.y - 8, 24, 5);
-      ctx.restore();
 
       // 5. Heavy-Duty Floor Buttons
       for (const btn of st.chamber.buttons) {
@@ -457,7 +617,7 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
       if (started && aimHit && !st.chamberCleared) {
         const canPlace = aimHit.block.type === 'portalable';
         ctx.save();
-        ctx.strokeStyle = canPlace ? 'rgba(34,211,238,0.28)' : 'rgba(148,163,184,0.18)';
+        ctx.strokeStyle = canPlace ? 'rgba(34,211,238,0.32)' : 'rgba(148,163,184,0.18)';
         ctx.lineWidth = 1.25;
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
@@ -465,13 +625,29 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
         ctx.lineTo(aimHit.x, aimHit.y);
         ctx.stroke();
 
-        // Target reticle
+        // Impact surface marker
         ctx.setLineDash([]);
         ctx.beginPath();
         ctx.arc(aimHit.x, aimHit.y, canPlace ? 5.5 : 3.5, 0, Math.PI * 2);
         ctx.strokeStyle = canPlace ? '#22d3ee' : '#94a3b8';
         ctx.lineWidth = 1.8;
         ctx.stroke();
+
+        // Signature dual-arc Aperture Portal Gun crosshair at cursor
+        ctx.translate(aimX, aimY);
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 11, Math.PI * 0.65, Math.PI * 1.35);
+        ctx.strokeStyle = st.portals.blue ? '#22d3ee' : 'rgba(34,211,238,0.45)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 11, -Math.PI * 0.35, Math.PI * 0.35);
+        ctx.strokeStyle = st.portals.orange ? '#fb923c' : 'rgba(251,146,60,0.45)';
+        ctx.stroke();
+        ctx.fillStyle = canPlace ? '#f8fafc' : 'rgba(148,163,184,0.65)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
@@ -488,7 +664,7 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
         ctx.restore();
       }
 
-      // 9. Weighted Storage / Companion Cubes
+      // 9. Weighted Storage / Companion / HTTPortal DOM Cubes
       for (const cube of st.cubes) {
         const half = cube.size / 2;
         if (cube.held) {
@@ -504,22 +680,67 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
         }
         ctx.save();
         ctx.translate(cube.x, cube.y);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(-half, -half, cube.size, cube.size);
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(-half, -half, cube.size, cube.size);
-        // Corner bumpers
-        ctx.fillStyle = '#475569';
-        ctx.fillRect(-half, -half, 6, 6);
-        ctx.fillRect(half - 6, -half, 6, 6);
-        ctx.fillRect(-half, half - 6, 6, 6);
-        ctx.fillRect(half - 6, half - 6, 6, 6);
-        // Pink Companion Cube core
-        ctx.beginPath();
-        ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#f472b6';
-        ctx.fill();
+        if (cube.httpMeta) {
+          // HTTPortal DOM / Text / Modifier Cube styled with authentic domtypes.nut RGB
+          ctx.fillStyle = cube.httpMeta.color;
+          ctx.fillRect(-half, -half, cube.size, cube.size);
+          // Subtle inner sheen + Aperture chassis outline
+          ctx.fillStyle = 'rgba(15,23,42,0.28)';
+          ctx.fillRect(-half + 4, -half + 4, cube.size - 8, cube.size - 8);
+          ctx.strokeStyle = cube.httpMeta.kind === 'modifier' ? '#fb923c' : '#e2e8f0';
+          ctx.lineWidth = cube.held ? 2.8 : 2;
+          ctx.strokeRect(-half, -half, cube.size, cube.size);
+          // Corner bumpers
+          ctx.fillStyle = 'rgba(15,23,42,0.75)';
+          ctx.fillRect(-half, -half, 5, 5);
+          ctx.fillRect(half - 5, -half, 5, 5);
+          ctx.fillRect(-half, half - 5, 5, 5);
+          ctx.fillRect(half - 5, half - 5, 5, 5);
+          // Center glyph
+          ctx.font = '700 10px ui-monospace, SFMono-Regular, monospace';
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const shortGlyph =
+            cube.httpMeta.kind === 'modifier'
+              ? 'MOD'
+              : cube.httpMeta.kind === 'text'
+              ? 'TXT'
+              : `${cube.httpMeta.closing ? '/' : ''}${(cube.httpMeta.tag ?? '').slice(0, 3)}`;
+          ctx.fillText(shortGlyph, 0, 0.5);
+
+          // Floating ent_messages tag label (matching p2r3/HTTPortal ent_messages overlay)
+          ctx.font = '700 10px ui-monospace, SFMono-Regular, monospace';
+          const lbl = cube.httpMeta.label;
+          const lblW = Math.min(130, ctx.measureText(lbl).width + 10);
+          ctx.fillStyle = 'rgba(8, 12, 20, 0.88)';
+          ctx.fillRect(-lblW / 2, -half - 17, lblW, 14);
+          ctx.strokeStyle =
+            cube.httpMeta.kind === 'modifier'
+              ? 'rgba(251,146,60,0.65)'
+              : 'rgba(34,211,238,0.5)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-lblW / 2, -half - 17, lblW, 14);
+          ctx.fillStyle = cube.httpMeta.kind === 'modifier' ? '#fdba74' : '#f8fafc';
+          ctx.fillText(lbl, 0, -half - 10, lblW - 6);
+        } else {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(-half, -half, cube.size, cube.size);
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(-half, -half, cube.size, cube.size);
+          // Corner bumpers
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(-half, -half, 6, 6);
+          ctx.fillRect(half - 6, -half, 6, 6);
+          ctx.fillRect(-half, half - 6, 6, 6);
+          ctx.fillRect(half - 6, half - 6, 6, 6);
+          // Pink Companion Cube core
+          ctx.beginPath();
+          ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#f472b6';
+          ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -601,7 +822,7 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
     };
   };
 
-  const currentChamber = PORTAL_CHAMBERS[chamberIndex];
+  const currentChamber = httportalMode ? stateRef.current.chamber : PORTAL_CHAMBERS[chamberIndex];
 
   return (
     <div className="relative w-full h-full bg-[#090d14] flex flex-col items-center justify-center select-none overflow-hidden">
@@ -620,7 +841,7 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
             <div className="flex items-center gap-1">
               {PORTAL_CHAMBERS.map((ch, idx) => {
                 const locked = ch.number > unlockedChamber;
-                const active = idx === chamberIndex;
+                const active = !httportalMode && idx === chamberIndex;
                 return (
                   <button
                     key={ch.number}
@@ -647,6 +868,23 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
             </div>
             <button
               type="button"
+              onClick={() => {
+                soundFx.uiLaunch();
+                enterHttportalMode('starter');
+              }}
+              aria-pressed={httportalMode}
+              title="Open HTTPortal Lab (p2r3/HTTPortal — build & serve HTML webpages using Portal 2 cubes)"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono-num text-[11px] font-bold transition-all cursor-pointer ${
+                httportalMode
+                  ? 'bg-gradient-to-r from-cyan-400 to-orange-400 text-slate-950 shadow-sm'
+                  : 'bg-cyan-400/12 hover:bg-cyan-400/22 border border-cyan-400/30 text-cyan-300'
+              }`}
+            >
+              <Terminal className="w-3.5 h-3.5" />
+              <span>HTTPortal</span>
+            </button>
+            <button
+              type="button"
               onClick={handleRestartChamber}
               title="Reset chamber (R)"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 font-semibold cursor-pointer"
@@ -658,84 +896,123 @@ export const Portal2Game: React.FC<Portal2GameProps> = ({
         </div>
       )}
 
-      {/* Main 16:9 Aperture Test Chamber Canvas */}
-      <div className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          onMouseMove={(e) => toCanvasCoords(e.clientX, e.clientY)}
-          onMouseDown={(e) => {
-            if (!started) {
-              setStarted(true);
-              return;
-            }
-            toCanvasCoords(e.clientX, e.clientY);
-            if (e.button === 2 || e.shiftKey) {
-              e.preventDefault();
-              fireAtPointer('orange');
-            } else if (e.button === 0) {
-              fireAtPointer('blue');
-            }
-          }}
-          onContextMenu={(e) => e.preventDefault()}
-          className="w-full h-full object-contain cursor-crosshair block"
-        />
+      {/* Main Split Stage: 16:9 Aperture Test Chamber Canvas + Optional HTTPortal Server Drawer */}
+      <div className="relative flex-1 w-full min-h-0 flex flex-col lg:flex-row overflow-hidden">
+        <div className="relative flex-1 min-w-0 min-h-0 flex items-center justify-center overflow-hidden">
+          <canvas
+            ref={canvasRef}
+            onMouseMove={(e) => toCanvasCoords(e.clientX, e.clientY)}
+            onMouseDown={(e) => {
+              if (!started) {
+                setStarted(true);
+                return;
+              }
+              toCanvasCoords(e.clientX, e.clientY);
+              if (e.button === 2 || e.shiftKey) {
+                e.preventDefault();
+                fireAtPointer('orange');
+              } else if (e.button === 0) {
+                fireAtPointer('blue');
+              }
+            }}
+            onContextMenu={(e) => e.preventDefault()}
+            className="w-full h-full object-contain cursor-crosshair block"
+          />
 
-        {/* Start Overlay */}
-        {!started && (
-          <div className="absolute inset-0 bg-[#070b12]/80 flex items-center justify-center p-6 z-20">
-            <div className="max-w-md w-full rounded-2xl bg-[#0e1522]/95 border border-cyan-400/35 p-6 text-center space-y-4 shadow-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono-num font-bold uppercase tracking-[0.18em] text-cyan-300">
-                <span>Aperture Enrichment Center</span>
+          {/* Start Overlay */}
+          {!started && (
+            <div className="absolute inset-0 bg-[#070b12]/80 flex items-center justify-center p-6 z-20">
+              <div className="max-w-md w-full rounded-2xl bg-[#0e1522]/95 border border-cyan-400/35 p-6 text-center space-y-4 shadow-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-mono-num font-bold uppercase tracking-[0.18em] text-cyan-300">
+                  <span>Aperture Enrichment Center</span>
+                </div>
+                <h2 className="font-display text-3xl font-black text-white tracking-tight">
+                  Portal 2 · Test Chambers
+                </h2>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  Fire <span className="text-cyan-300 font-bold">Blue (Left-Click / Q)</span> and{' '}
+                  <span className="text-orange-400 font-bold">Orange (Right-Click / E)</span> portals
+                  onto white panels. Jump into floor portals to fling across gaps, press{' '}
+                  <span className="text-white font-bold">F</span> to carry Weighted Cubes, or launch{' '}
+                  <span className="text-cyan-300 font-bold">HTTPortal</span> to serve HTML with cubes.
+                </p>
+                <div className="space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFx.uiLaunch();
+                      setStarted(true);
+                    }}
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-orange-400 hover:brightness-110 text-slate-950 font-display font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    Enter Chamber 0{currentChamber.number}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFx.uiLaunch();
+                      enterHttportalMode('starter');
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-cyan-400/35 text-cyan-200 font-mono-num font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  >
+                    <Globe className="w-4 h-4 text-cyan-300" />
+                    Launch HTTPortal Server Lab (p2r3/HTTPortal)
+                  </button>
+                </div>
               </div>
-              <h2 className="font-display text-3xl font-black text-white tracking-tight">
-                Portal 2 · Test Chambers
-              </h2>
-              <p className="text-xs text-zinc-300 leading-relaxed">
-                Fire <span className="text-cyan-300 font-bold">Blue (Left-Click / Q)</span> and{' '}
-                <span className="text-orange-400 font-bold">Orange (Right-Click / E)</span> portals
-                onto white panels. Jump into floor portals to fling across gaps and press{' '}
-                <span className="text-white font-bold">F</span> to carry Weighted Cubes.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  soundFx.uiLaunch();
-                  setStarted(true);
-                }}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-orange-400 hover:brightness-110 text-slate-950 font-display font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Play className="w-4 h-4 fill-current" />
-                Enter Chamber 0{currentChamber.number}
-              </button>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Chamber Cleared Overlay */}
-        {clearedBanner && (
-          <div className="absolute inset-0 bg-[#070b12]/75 flex items-center justify-center p-6 z-20">
-            <div className="max-w-sm w-full rounded-2xl bg-[#0e1522]/95 border border-cyan-400/45 p-6 text-center space-y-4 shadow-2xl">
-              <div className="text-xs font-mono-num font-bold uppercase tracking-[0.18em] text-cyan-300">
-                Chamber 0{clearedBanner.chamberNumber} Cleared · {clearedBanner.elapsed}s
+          {/* Chamber Cleared Overlay */}
+          {clearedBanner && (
+            <div className="absolute inset-0 bg-[#070b12]/75 flex items-center justify-center p-6 z-20">
+              <div className="max-w-sm w-full rounded-2xl bg-[#0e1522]/95 border border-cyan-400/45 p-6 text-center space-y-4 shadow-2xl">
+                <div className="text-xs font-mono-num font-bold uppercase tracking-[0.18em] text-cyan-300">
+                  Chamber 0{clearedBanner.chamberNumber} Cleared · {clearedBanner.elapsed}s
+                </div>
+                <h3 className="font-display text-2xl font-black text-white">
+                  {clearedBanner.hasNext ? 'Test Complete!' : 'All 8 Chambers Mastered!'}
+                </h3>
+                <p className="text-xs text-zinc-300">
+                  {clearedBanner.hasNext
+                    ? 'Progress saved automatically. Ready for the next Aperture test chamber.'
+                    : 'Outstanding work, Test Subject. All Aperture chambers are unlocked and saved.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleNextChamber}
+                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-orange-400 hover:brightness-110 text-slate-950 font-display font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>{clearedBanner.hasNext ? `Next: Chamber 0${clearedBanner.chamberNumber + 1}` : 'Replay from Chamber 01'}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
-              <h3 className="font-display text-2xl font-black text-white">
-                {clearedBanner.hasNext ? 'Test Complete!' : 'All 8 Chambers Mastered!'}
-              </h3>
-              <p className="text-xs text-zinc-300">
-                {clearedBanner.hasNext
-                  ? 'Progress saved automatically. Ready for the next Aperture test chamber.'
-                  : 'Outstanding work, Test Subject. All Aperture chambers are unlocked and saved.'}
-              </p>
-              <button
-                type="button"
-                onClick={handleNextChamber}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-orange-400 hover:brightness-110 text-slate-950 font-display font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>{clearedBanner.hasNext ? `Next: Chamber 0${clearedBanner.chamberNumber + 1}` : 'Replay from Chamber 01'}</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
             </div>
-          </div>
+          )}
+        </div>
+
+        {/* HTTPortal Live Server Preview & Developer Console Drawer (hidden in fullscreen) */}
+        {httportalMode && !isFullscreen && (
+          <HttportalPanel
+            built={httpBuilt}
+            logs={httpLogs}
+            onRunCommand={handleRunHttpCommand}
+            onQuickSpawn={handleQuickSpawnHttpCube}
+            onTriggerGet={handleTriggerHttpGet}
+            onLoadPreset={(preset) => {
+              soundFx.uiClick();
+              enterHttportalMode(preset);
+              appendHttpLog('info', `Loaded HTTPortal "${preset}" cube layout.`);
+            }}
+            onClearCubes={() => {
+              soundFx.uiClick();
+              stateRef.current.cubes = [];
+              stateRef.current.player.holdingCubeId = null;
+              syncHttpDocument(true);
+              appendHttpLog('info', 'Cleared all cubes from chamber.');
+            }}
+          />
         )}
       </div>
     </div>

@@ -41,7 +41,7 @@ export const BrandEmblem: React.FC<{
   return (
     <div
       style={{ width: size, height: size }}
-      className={`relative shrink-0 rounded-xl overflow-hidden ring-1 ring-white/20 shadow-[0_8px_22px_-6px_rgba(255,58,20,0.52)] bg-[#141418] ${className}`}
+      className={`relative shrink-0 rounded-[11px] overflow-hidden shadow-[0_8px_22px_-6px_rgba(255,58,20,0.52)] ${className}`}
     >
       <img
         src={SITE_ICON_URL}
@@ -49,7 +49,7 @@ export const BrandEmblem: React.FC<{
         referrerPolicy="no-referrer"
         draggable={false}
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover object-center select-none"
+        className="w-full h-full object-cover object-center scale-[1.03] select-none block"
       />
       {animated && (
         <span
@@ -59,7 +59,7 @@ export const BrandEmblem: React.FC<{
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/25"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/18"
       />
     </div>
   );
@@ -89,21 +89,21 @@ export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false
   }
 
   return (
-    <span className="inline-flex items-center gap-3 sm:gap-3.5 select-none group whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-3 select-none group whitespace-nowrap shrink-0">
       <span className="relative inline-flex items-center justify-center shrink-0">
-        {/* Soft Ambient Molten Backlight Behind Icon */}
+        {/* Crisp Ambient Molten Backlight Behind Icon */}
         <span
           aria-hidden="true"
-          className="hub-icon-glow pointer-events-none absolute -inset-1.5 rounded-[17px] bg-gradient-to-tr from-[#ff2229]/45 via-[#ff6a00]/45 to-[#ffc233]/35 blur-md group-hover:opacity-95 transition-opacity duration-300"
+          className="hub-icon-glow pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-tr from-[#ff2229]/40 via-[#ff6a00]/40 to-[#ffc233]/30 blur-[8px] group-hover:opacity-95 transition-opacity duration-300"
         />
         <BrandEmblem
-          size={46}
+          size={42}
           animated
-          className="relative z-10 !w-10 !h-10 sm:!w-[46px] sm:!h-[46px] rounded-[13px] ring-1 ring-[#ff8a2b]/55 shadow-[0_10px_28px_-6px_rgba(255,58,20,0.68)] transition-all duration-300 ease-out group-hover:scale-[1.07] group-hover:-rotate-2 group-hover:ring-[#ffc233]/80"
+          className="relative z-10 !w-9 !h-9 sm:!w-[42px] sm:!h-[42px] rounded-[11px] shadow-[0_8px_24px_-6px_rgba(255,58,20,0.65)] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
         />
       </span>
       <span className="relative inline-flex flex-col justify-center leading-none py-0.5">
-        <span className="font-display font-extrabold text-[18px] sm:text-[23px] tracking-[0.03em] leading-none drop-shadow-[0_2px_12px_rgba(255,68,20,0.34)] transition-transform duration-300 ease-out group-hover:translate-x-0.5">
+        <span className="font-display font-extrabold text-[18px] sm:text-[22px] tracking-[0.03em] leading-none drop-shadow-[0_2px_12px_rgba(255,68,20,0.34)] transition-transform duration-300 ease-out group-hover:translate-x-0.5">
           <span className="hub-brand-chrome-text">RACER</span>
           <span className="hub-brand-fire-text">JAY’S</span>
         </span>

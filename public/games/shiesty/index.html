@@ -133,13 +133,15 @@
     }
     #overlay.hidden { display: none; }
     .card {
-      width: min(650px, 100%);
+      width: min(660px, 100%);
       margin: auto;
-      background: rgba(15, 15, 20, 0.94);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px 26px 22px;
-      box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.92);
+      background: linear-gradient(180deg, rgba(17, 17, 25, 0.94) 0%, rgba(10, 10, 15, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 106, 0, 0.28);
+      border-radius: 22px;
+      padding: 26px 28px 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 84px -24px rgba(0, 0, 0, 0.96), 0 0 44px -22px rgba(255, 87, 20, 0.45);
     }
     .top {
       display: flex;
@@ -173,24 +175,42 @@
       margin-bottom: 18px;
     }
     .bar {
-      height: 10px;
-      background: #07070a;
-      border: 1px solid var(--line);
+      position: relative;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 99px;
       overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+    @keyframes barSheen {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
     }
     .bar > i {
+      position: relative;
       display: block;
       height: 100%;
       width: 0%;
       border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent-red), var(--accent));
+      background: linear-gradient(90deg, var(--accent-red), var(--accent), #ff9e40);
+      box-shadow: 0 0 18px rgba(255, 87, 20, 0.75);
       transition: width 0.22s ease;
+      overflow: hidden;
+    }
+    .bar > i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: barSheen 2s ease-in-out infinite;
     }
     #status {
-      margin: 8px 0 18px;
+      margin: 10px 0 18px;
       font-size: 13px;
-      color: var(--muted);
+      font-weight: 600;
+      color: #e4e4e7;
       min-height: 18px;
     }
     #status.err {
@@ -333,7 +353,7 @@
   <script>
     (function () {
       var NAME = "ShiestyVR-Browser";
-      var BUILD = "2026-11-11h";
+      var BUILD = "2026-12-23a";
       var SLICE_SIZE = 2 * 1024 * 1024; // 2 MB slices for same-origin Cloud Run + Linewize proxy
       var LOCAL_BUILD = "./Build/";
       var DATA_FILES = [
@@ -345,7 +365,9 @@
         { index: 5, name: NAME + ".data.part05", size: 47185920 },
         { index: 6, name: NAME + ".data.part06", size: 24170329 }
       ];
+      var WASM_FILE = { index: 7, name: NAME + ".wasm.unityweb", size: 13910963 };
       var DATA_BYTES = 307285849;
+      var TOTAL_PACK_BYTES = DATA_BYTES + WASM_FILE.size;
 
       var overlay = document.getElementById("overlay");
       var fill = document.getElementById("fill");
@@ -564,41 +586,61 @@
             return { ok: false, reason: "Non-JSON (" + (ct || "unknown") + ")" };
           }
           return res.json().then(function (data) {
-            return data && data.ok ? { ok: true, reason: "" } : { ok: false, reason: "Invalid ping" };
+            return data && data.ok
+              ? { ok: true, slicedWasm: !!data.slicedWasm, reason: "" }
+              : { ok: false, slicedWasm: false, reason: "Invalid ping" };
           });
         }).catch(function (err) {
-          return { ok: false, reason: err && err.message ? err.message : "Unreachable" };
+          return { ok: false, slicedWasm: false, reason: err && err.message ? err.message : "Unreachable" };
         });
       }
 
-      function updateProgress(loadedArr, downloadStart) {
+      function updateProgress(loadedArr, downloadStart, totalBytes) {
+        var denom = totalBytes || DATA_BYTES;
         var sum = 0;
         for (var i = 0; i < loadedArr.length; i++) sum += loadedArr[i];
-        var pct = Math.min(100, Math.round((sum / DATA_BYTES) * 100));
-        setBar((0.88 * sum) / DATA_BYTES);
+        var pct = Math.min(100, Math.round((sum / denom) * 100));
+        setBar((0.88 * sum) / denom);
         if (!failed && sum > 0) {
           var elapsedSec = Math.max(0.3, (performance.now() - downloadStart) / 1000);
           var speed = (sum / 1048576 / elapsedSec).toFixed(1);
           status.textContent =
-            "Downloading game… " + formatMb(sum) + " / " + formatMb(DATA_BYTES) + " MB (" + pct + "% · " + speed + " MB/s)";
+            "Downloading game… " + formatMb(sum) + " / " + formatMb(denom) + " MB (" + pct + "% · " + speed + " MB/s)";
         }
       }
 
-      // PATH A: Same-origin 2 MB WebP-typed chunks (works on Cloud Run 32 MB limit & Linewize)
-      function downloadViaServerChunks() {
-        var slices = [];
+      // PATH A: Same-origin 2 MB WebP-typed chunks for BOTH data (0..6) AND wasm (7) — zero .unityweb/.wasm URLs!
+      function downloadViaServerChunks(useSlicedWasm) {
+        var dataSlices = [];
         DATA_FILES.forEach(function (file) {
           for (var start = 0; start < file.size; start += SLICE_SIZE) {
             var end = Math.min(file.size - 1, start + SLICE_SIZE - 1);
-            slices.push({
+            dataSlices.push({
               fileIndex: file.index,
               name: file.name,
               start: start,
               end: end,
-              len: end - start + 1
+              len: end - start + 1,
+              kind: "data"
             });
           }
         });
+        var wasmSlices = [];
+        if (useSlicedWasm) {
+          for (var ws = 0; ws < WASM_FILE.size; ws += SLICE_SIZE) {
+            var we = Math.min(WASM_FILE.size - 1, ws + SLICE_SIZE - 1);
+            wasmSlices.push({
+              fileIndex: WASM_FILE.index,
+              name: WASM_FILE.name,
+              start: ws,
+              end: we,
+              len: we - ws + 1,
+              kind: "wasm"
+            });
+          }
+        }
+        var slices = dataSlices.concat(wasmSlices);
+        var totalExpectedBytes = useSlicedWasm ? TOTAL_PACK_BYTES : DATA_BYTES;
 
         var cacheName = "shiesty-slices-" + BUILD;
         var loaded = new Array(slices.length).fill(0);
@@ -606,7 +648,7 @@
 
         return openCache(cacheName).then(function (cache) {
           if (!failed) {
-            status.textContent = "Downloading game… 0 / " + formatMb(DATA_BYTES) + " MB (0%)";
+            status.textContent = "Downloading game… 0 / " + formatMb(totalExpectedBytes) + " MB (0%)";
           }
 
           function fetchChunk(slice, idx) {
@@ -620,7 +662,7 @@
                 return cached.blob().then(function (b) {
                   if (b.size === slice.len) {
                     loaded[idx] = b.size;
-                    updateProgress(loaded, downloadStart);
+                    updateProgress(loaded, downloadStart, totalExpectedBytes);
                     return b;
                   }
                   return fetchLive();
@@ -635,15 +677,15 @@
               function run() {
                 attempt++;
                 loaded[idx] = 0;
-                return fetchWithTimeout(url, { credentials: "same-origin" }, attempt === 1 ? 15000 : 20000)
+                return fetchWithTimeout(url, { credentials: "same-origin" }, attempt === 1 ? 22000 : 28000)
                   .then(function (out) {
                     var res = out.res;
                     if (!res.ok) throw new Error("Server HTTP " + res.status);
                     var ct = (res.headers.get("content-type") || "").toLowerCase();
                     if (ct.indexOf("text/html") !== -1) throw new Error("HTML response (blocked/redirected)");
-                    return readAllWithStallTimeout(res, out.controller, 15000, function (n) {
+                    return readAllWithStallTimeout(res, out.controller, 22000, function (n) {
                       loaded[idx] = n;
-                      updateProgress(loaded, downloadStart);
+                      updateProgress(loaded, downloadStart, totalExpectedBytes);
                     });
                   })
                   .then(function (blob) {
@@ -659,8 +701,8 @@
                     return blob;
                   })
                   .catch(function (err) {
-                    if (attempt < 2) {
-                      return sleep(350).then(run);
+                    if (attempt < 4) {
+                      return sleep(450 * attempt).then(run);
                     }
                     throw err;
                   });
@@ -683,11 +725,20 @@
               });
             }
             return Promise.all([worker(), worker(), worker()]).then(function () {
-              var dataBlob = new Blob(results, { type: "application/octet-stream" });
+              var dataCount = dataSlices.length;
+              var dataBlob = new Blob(results.slice(0, dataCount), { type: "application/octet-stream" });
+              var wasmBlob = useSlicedWasm
+                ? new Blob(results.slice(dataCount), { type: "application/octet-stream" })
+                : null;
               results.length = 0;
               return {
                 dataBlob: dataBlob,
-                codeUrl: LOCAL_BUILD + NAME + ".wasm.unityweb?v=" + BUILD,
+                wasmBlob: wasmBlob,
+                codeUrl: wasmBlob ? URL.createObjectURL(wasmBlob) : LOCAL_BUILD + NAME + ".wasm.unityweb?v=" + BUILD,
+                frameworkUrl: useSlicedWasm
+                  ? LOCAL_BUILD + "runtime.js?v=" + BUILD
+                  : LOCAL_BUILD + NAME + ".framework.js.unityweb?v=" + BUILD,
+                revokeCodeUrl: !!wasmBlob,
                 cacheName: cacheName
               };
             });
@@ -811,7 +862,7 @@
       function getData() {
         return probeServer().then(function (probe) {
           var downloadPromise = probe.ok
-            ? downloadViaServerChunks().catch(function (err) {
+            ? downloadViaServerChunks(!!probe.slicedWasm).catch(function (err) {
                 var reason = err && err.message ? err.message : String(err);
                 return downloadViaDirectMirrors(reason);
               })
@@ -830,7 +881,9 @@
               dataBlob = null;
               return {
                 dataUrl: URL.createObjectURL(unpackedData),
-                codeUrl: pkg.codeUrl
+                codeUrl: pkg.codeUrl,
+                frameworkUrl: pkg.frameworkUrl || (LOCAL_BUILD + NAME + ".framework.js.unityweb?v=" + BUILD),
+                revokeCodeUrl: !!pkg.revokeCodeUrl
               };
             });
           });
@@ -907,7 +960,7 @@
             setBar(0.92);
             return createUnityInstance(canvas, {
               dataUrl: urls.dataUrl,
-              frameworkUrl: LOCAL_BUILD + NAME + ".framework.js.unityweb?v=" + BUILD,
+              frameworkUrl: urls.frameworkUrl,
               codeUrl: urls.codeUrl,
               streamingAssetsUrl: "StreamingAssets",
               companyName: "VirtualStripes",
@@ -924,6 +977,7 @@
               setBar(0.92 + 0.08 * p);
             }).then(function (instance) {
               URL.revokeObjectURL(urls.dataUrl);
+              if (urls.revokeCodeUrl) URL.revokeObjectURL(urls.codeUrl);
               window.unityInstance = instance;
               setBar(1);
               status.textContent = "Ready to play!";

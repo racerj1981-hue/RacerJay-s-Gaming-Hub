@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Globe, Server } from 'lucide-react';
+import { GameLoadingScreen } from '../components/GameLoadingScreen';
 
 interface ShiestyGameProps {
   bestScore: number;
@@ -13,8 +14,16 @@ interface ShiestyGameProps {
 type ShiestySource = 'checking' | 'proxy' | 'official';
 
 const OFFICIAL_URL = 'https://shiestyvr.com/play/';
-const PROXY_PING_URL = './games/shiesty/Build/ping.json';
-const PROXY_URL = './games/shiesty/index.html?v=2026-11-11j';
+const PROXY_PING_URL = './m/s1/Build/ping.json';
+const PROXY_URL = './m/s1/index.html?v=2026-12-23a';
+
+const SHIESTY_CONTROLS = [
+  { key: 'WASD', label: 'Run & Drive' },
+  { key: 'Mouse', label: 'Aim & Fire' },
+  { key: 'E', label: 'Enter / Exit Car' },
+  { key: 'G', label: 'Equip Gun' },
+  { key: 'Tab', label: 'Menu' },
+];
 
 export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   isPausedExternally = false,
@@ -28,6 +37,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
 
   const [source, setSource] = useState<ShiestySource>('checking');
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
 
   // School-computer first: probe our same-origin chunked Hub Proxy FIRST (2 MB .webp slices,
   // zero third-party domains blocked by Linewize/GoGuardian/Securly). Only fall back to
@@ -94,19 +104,13 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
 
   const switchSource = (next: 'proxy' | 'official') => {
     setSource(next);
+    setIframeLoaded(false);
     setReloadNonce((n) => n + 1);
   };
 
   return (
     <div className="w-full h-full bg-[#060609] relative overflow-hidden select-none">
-      {source === 'checking' ? (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-zinc-300 bg-[#08080b]">
-          <div className="w-8 h-8 rounded-full border-2 border-[#ff5714]/30 border-t-[#ff5714] animate-spin" />
-          <p className="text-sm font-medium tracking-wide text-zinc-400">
-            Connecting to school-safe Shiesty server…
-          </p>
-        </div>
-      ) : (
+      {source !== 'checking' && (
         <iframe
           key={`${source}-${reloadNonce}`}
           ref={iframeRef}
@@ -114,6 +118,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
           title="Shiesty Open Source"
           allow="xr-spatial-tracking; gamepad; autoplay; fullscreen"
           onLoad={() => {
+            setIframeLoaded(true);
             try {
               iframeRef.current?.contentWindow?.postMessage(
                 { type: 'hub:set-muted', muted: !soundEnabledRef.current },
@@ -126,6 +131,23 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
           className="w-full h-full border-0 block bg-[#060609]"
         />
       )}
+
+      <GameLoadingScreen
+        visible={source === 'checking' || !iframeLoaded}
+        title="Shiesty"
+        subtitle="Open-world 3D crime sandbox · Stripes Open Source WebGL"
+        accentColor="#ff5714"
+        coverImage="./games/shiesty/shiesty-key-art.jpg"
+        badgeLabel={source === 'official' ? 'Official CDN · Unity WebGL' : 'Hub Proxy · 2 MB School-Safe Slices'}
+        progress={source === 'checking' ? null : 68}
+        statusText={
+          source === 'checking'
+            ? 'Connecting to school-safe Shiesty server…'
+            : 'Launching Shiesty WebGL Sandbox Launcher…'
+        }
+        tip="First launch caches game data in your browser so repeat sessions boot in seconds."
+        controls={SHIESTY_CONTROLS}
+      />
 
       {/* Subtle corner server switcher (hidden completely in fullscreen) */}
       {!isFullscreen && (

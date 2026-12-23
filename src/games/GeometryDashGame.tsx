@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Save, Server } from 'lucide-react';
+import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Save, Server, Zap } from 'lucide-react';
+import { GameLevelProgress } from '../types';
+import { GameLoadingScreen } from '../components/GameLoadingScreen';
+import { GeometryDashLiteCanvas } from './GeometryDashLiteCanvas';
 
 interface GeometryDashGameProps {
   bestScore: number;
@@ -9,19 +12,64 @@ interface GeometryDashGameProps {
   isFullscreen?: boolean;
   isNativeFullscreen?: boolean;
   soundEnabled?: boolean;
-  fpsBoostActive?: boolean;
+  levelProgress?: GameLevelProgress | null;
+  onLevelProgress?: (patch: Partial<GameLevelProgress> & { completedLevel?: number }) => void;
   onToggleFullscreen?: () => void;
   onToggleNativeFullscreen?: () => void;
 }
 
 type GdSource = 'checking' | 'proxy' | 'direct';
 type GdQuality = 'high' | 'standard' | 'performance';
+type GdEngineMode = 'native' | 'instant';
 
 interface GdIframeWindow extends Window {
   __gdClearAssetCache?: () => Promise<void>;
 }
 
-const GD_PROXY_PING_URL = './games/geometry-dash/ping.json';
+interface GdLoadTelemetry {
+  phase: 'checking' | 'loading' | 'booting' | 'playing' | 'error';
+  wasmPct: number;
+  dataPct: number;
+  bootPct: number;
+  wasmText: string;
+  dataText: string;
+  trace: string;
+  unsupportedBrowser: boolean;
+}
+
+// Neutral same-origin school-safe path (zero gaming keywords in URL) with legacy fallback
+const GD_NEUTRAL_PING_URL = './m/g1/ping.json';
+const GD_LEGACY_PING_URL = './games/geometry-dash/ping.json';
+
+function detectNativeGdSupport(): { supported: boolean; reason: string } {
+  try {
+    const wa = typeof WebAssembly !== 'undefined' ? (WebAssembly as unknown as Record<string, unknown>) : null;
+    const hasJspi = Boolean(wa && typeof wa.Suspending === 'function' && typeof wa.promising === 'function');
+    if (!hasJspi) {
+      return { supported: false, reason: 'ChromeOS LTS / No JSPI detected' };
+    }
+    if (typeof DecompressionStream !== 'function') {
+      return { supported: false, reason: 'No DecompressionStream API' };
+    }
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2');
+    if (!gl) {
+      return { supported: false, reason: 'WebGL2 disabled on device' };
+    }
+    const lose = gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return { supported: true, reason: '' };
+  } catch {
+    return { supported: false, reason: 'Restricted browser runtime' };
+  }
+}
+
+const GD_CONTROLS = [
+  { key: 'Space / Click', label: 'Jump & Fly' },
+  { key: 'A / D', label: 'Platformer Move' },
+  { key: 'R', label: 'Restart Level' },
+  { key: 'Esc', label: 'Pause' },
+];
 
 const GD_FORWARD_CODES = new Set([
   'KeyA',
@@ -54,11 +102,15 @@ function detectDefaultQuality(): GdQuality {
 }
 
 export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
+  bestScore,
+  onScoreChange,
+  onRunEnd,
   isPausedExternally = false,
   isFullscreen = false,
   isNativeFullscreen = false,
   soundEnabled = true,
-  fpsBoostActive = false,
+  levelProgress,
+  onLevelProgress,
   onToggleFullscreen,
   onToggleNativeFullscreen,
 }) => {
@@ -66,23 +118,50 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   const initialMutedRef = useRef(!soundEnabled);
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
-  const manualQualityRef = useRef(false);
-  // School-computer first: probe our same-origin 2 MB .webp Hub Proxy first so school
-  // filters (Linewize/GoGuardian/Securly) never block GitHub CDN. Falls back to Direct on static hosts.
+  const isFullscreenRef = useRef(isFullscreen);
+  isFullscreenRef.current = isFullscreen;
+
+  // Auto-detect school Chromebooks lacking JSPI (Chrome < 137) or WebGL2 and boot School Instant Mode immediately
+  const [nativeSupport] = useState(() => detectNativeGdSupport());
+  const [engineMode, setEngineMode] = useState<GdEngineMode>(() =>
+    nativeSupport.supported ? 'native' : 'instant'
+  );
+  const [autoFallbackReason, setAutoFallbackReason] = useState<string>(
+    nativeSupport.supported ? '' : nativeSupport.reason
+  );
+
+  // School-computer first: probe our neutral same-origin 2 MB .webp Hub Proxy first
   const [source, setSource] = useState<GdSource>('checking');
+  const [routeBase, setRouteBase] = useState<string>('./m/g1');
   const [explicitSource, setExplicitSource] = useState(false);
   const [activeMode, setActiveMode] = useState<'proxy' | 'direct'>('proxy');
-  const [quality, setQuality] = useState<GdQuality>(() =>
-    fpsBoostActive ? 'performance' : detectDefaultQuality()
-  );
+  const [quality, setQuality] = useState<GdQuality>(() => detectDefaultQuality());
   const [isPlaying, setIsPlaying] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [clearingCache, setClearingCache] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [gdLoad, setGdLoad] = useState<GdLoadTelemetry>({
+    phase: 'checking',
+    wasmPct: 0,
+    dataPct: 0,
+    bootPct: 0,
+    wasmText: '0%',
+    dataText: '0%',
+    trace: 'Connecting to school-safe Geometry Dash server…',
+    unsupportedBrowser: false,
+  });
 
   const syncIframeMute = useCallback((muted: boolean) => {
     try {
       iframeRef.current?.contentWindow?.postMessage({ type: 'hub:set-muted', muted }, '*');
+    } catch {
+      // Ignore cross-frame messaging errors
+    }
+  }, []);
+
+  const syncIframeFullscreen = useCallback((active: boolean) => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage({ type: 'hub:fullscreen', active }, '*');
     } catch {
       // Ignore cross-frame messaging errors
     }
@@ -93,51 +172,87 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   }, [soundEnabled, syncIframeMute]);
 
   useEffect(() => {
-    if (fpsBoostActive && !manualQualityRef.current && quality === 'high') {
-      setQuality('performance');
-      setIsPlaying(false);
-      setReloadNonce((n) => n + 1);
+    syncIframeFullscreen(isFullscreen);
+    if (isFullscreen && engineMode === 'native') {
+      window.setTimeout(() => {
+        try {
+          iframeRef.current?.focus();
+        } catch {
+          // Ignore focus errors
+        }
+      }, 60);
     }
-  }, [fpsBoostActive, quality]);
+  }, [isFullscreen, engineMode, syncIframeFullscreen]);
 
   useEffect(() => {
+    if (engineMode !== 'native') return;
     let cancelled = false;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = window.setTimeout(() => controller?.abort(), 2400);
 
-    fetch(GD_PROXY_PING_URL, {
-      method: 'GET',
-      credentials: 'same-origin',
-      cache: 'no-store',
-      signal: controller?.signal,
-    })
-      .then((res) => {
-        window.clearTimeout(timer);
+    const probeUrl = (url: string) =>
+      fetch(url, {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal: controller?.signal,
+      }).then((res) => {
         if (!res.ok) throw new Error('GD proxy unavailable');
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         if (!ct.includes('application/json')) throw new Error('Non-JSON ping');
-        return res.json();
-      })
-      .then((data: { ok?: boolean }) => {
+        return res.json() as Promise<{ ok?: boolean }>;
+      });
+
+    probeUrl(GD_NEUTRAL_PING_URL)
+      .then((data) => {
+        window.clearTimeout(timer);
         if (cancelled) return;
         const chosen = data?.ok ? 'proxy' : 'direct';
+        setRouteBase('./m/g1');
         setSource(chosen);
         setActiveMode(chosen);
+        setGdLoad((prev) => ({
+          ...prev,
+          phase: 'loading',
+          trace: chosen === 'proxy' ? 'Starting school-safe chunk download…' : 'Connecting to GitHub CDN…',
+        }));
       })
-      .catch(() => {
-        window.clearTimeout(timer);
-        if (!cancelled) {
-          setSource('direct');
-          setActiveMode('direct');
-        }
-      });
+      .catch(() =>
+        probeUrl(GD_LEGACY_PING_URL)
+          .then((data) => {
+            window.clearTimeout(timer);
+            if (cancelled) return;
+            const chosen = data?.ok ? 'proxy' : 'direct';
+            setRouteBase('./games/geometry-dash');
+            setSource(chosen);
+            setActiveMode(chosen);
+            setGdLoad((prev) => ({
+              ...prev,
+              phase: 'loading',
+              trace: chosen === 'proxy' ? 'Starting Hub Proxy download…' : 'Connecting to GitHub CDN…',
+            }));
+          })
+          .catch(() => {
+            window.clearTimeout(timer);
+            if (!cancelled) {
+              setRouteBase('./games/geometry-dash');
+              setSource('direct');
+              setActiveMode('direct');
+              setGdLoad((prev) => ({
+                ...prev,
+                phase: 'loading',
+                trace: 'Connecting to GitHub CDN…',
+              }));
+            }
+          })
+      );
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
       controller?.abort();
     };
-  }, []);
+  }, [engineMode]);
 
   const focusGameCanvas = useCallback(() => {
     const iframe = iframeRef.current;
@@ -164,6 +279,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
 
   // Flush Geometry Dash IDBFS saves when leaving or backgrounding the tab
   useEffect(() => {
+    if (engineMode !== 'native') return;
     const flushOnHide = () => requestSaveNow(false);
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') flushOnHide();
@@ -175,9 +291,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       window.removeEventListener('pagehide', flushOnHide);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [requestSaveNow]);
+  }, [engineMode, requestSaveNow]);
 
   useEffect(() => {
+    if (engineMode !== 'native') return;
     const handleMessage = (event: MessageEvent) => {
       if (iframeRef.current && event.source !== iframeRef.current.contentWindow) return;
       const data = event.data;
@@ -185,6 +302,31 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       if (data.activeMode === 'direct' || data.activeMode === 'proxy') {
         setActiveMode(data.activeMode);
       }
+      const unsupportedBrowser =
+        data.jspiSupported === false ||
+        data.webgl2Supported === false ||
+        data.decompressionSupported === false;
+      if (unsupportedBrowser) {
+        setAutoFallbackReason('Browser lacks WASM JSPI / WebGL2');
+        setEngineMode('instant');
+        return;
+      }
+      setGdLoad({
+        phase:
+          data.phase === 'playing' ||
+          data.phase === 'booting' ||
+          data.phase === 'error' ||
+          data.phase === 'loading'
+            ? data.phase
+            : 'loading',
+        wasmPct: typeof data.wasmPct === 'number' ? data.wasmPct : 0,
+        dataPct: typeof data.dataPct === 'number' ? data.dataPct : 0,
+        bootPct: typeof data.bootPct === 'number' ? data.bootPct : 0,
+        wasmText: typeof data.wasmText === 'string' ? data.wasmText : '0%',
+        dataText: typeof data.dataText === 'string' ? data.dataText : '0%',
+        trace: typeof data.trace === 'string' && data.trace ? data.trace : 'Streaming Geometry Dash files…',
+        unsupportedBrowser,
+      });
       setIsPlaying((prev) => {
         const nextPlaying = data.phase === 'playing';
         if (nextPlaying && !prev) {
@@ -195,9 +337,10 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [focusGameCanvas]);
+  }, [engineMode, focusGameCanvas]);
 
   useEffect(() => {
+    if (engineMode !== 'native') return;
     if (isPausedExternally) {
       requestSaveNow(false);
       if (document.pointerLockElement) {
@@ -208,12 +351,11 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     if (isPlaying) {
       focusGameCanvas();
     }
-  }, [isPausedExternally, isPlaying, focusGameCanvas, requestSaveNow]);
+  }, [engineMode, isPausedExternally, isPlaying, focusGameCanvas, requestSaveNow]);
 
   // Forward A/D/W/S/Space/Arrow keys from the parent Hub window straight into Geometry Dash
-  // so controls work immediately even when focus was on the top Hub GUI bar.
   useEffect(() => {
-    if (isPausedExternally) return;
+    if (engineMode !== 'native' || isPausedExternally) return;
 
     const forwardKey = (e: KeyboardEvent, down: boolean) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -265,31 +407,44 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
     };
-  }, [isPausedExternally]);
+  }, [engineMode, isPausedExternally]);
 
   const effectiveSource = source === 'direct' ? 'direct' : 'proxy';
   const jobs = effectiveSource === 'direct' ? 6 : 3;
   const explicitParam = explicitSource ? '&explicit=1' : '';
-  const effectsParam = quality === 'performance' || fpsBoostActive ? 'reduced' : 'full';
+  const effectsParam = quality === 'performance' ? 'reduced' : 'full';
   const mutedParam = initialMutedRef.current ? '&muted=1' : '';
-  const iframeSrc = `./games/geometry-dash/index.html?source=${effectiveSource}${explicitParam}&jobs=${jobs}&quality=${quality}&effects=${effectsParam}${mutedParam}&v=we1-15`;
+  const iframeSrc = `${routeBase}/index.html?source=${effectiveSource}${explicitParam}&jobs=${jobs}&quality=${quality}&effects=${effectsParam}${mutedParam}&v=we1-17`;
+
+  const resetLoadState = (nextTrace: string) => {
+    setIsPlaying(false);
+    setGdLoad({
+      phase: 'loading',
+      wasmPct: 0,
+      dataPct: 0,
+      bootPct: 0,
+      wasmText: '0%',
+      dataText: '0%',
+      trace: nextTrace,
+      unsupportedBrowser: false,
+    });
+  };
 
   const switchSource = (next: 'proxy' | 'direct') => {
     requestSaveNow(false);
     setSource(next);
     setExplicitSource(true);
     setActiveMode(next);
-    setIsPlaying(false);
+    resetLoadState(next === 'proxy' ? 'Switching to School-Safe Hub Proxy…' : 'Switching to Direct CDN…');
     setReloadNonce((n) => n + 1);
   };
 
   const cycleQuality = () => {
     requestSaveNow(false);
-    manualQualityRef.current = true;
     const order: GdQuality[] = ['high', 'standard', 'performance'];
     const next = order[(order.indexOf(quality) + 1) % order.length];
     setQuality(next);
-    setIsPlaying(false);
+    resetLoadState(`Applying ${next === 'high' ? '1080p' : next === 'standard' ? '720p' : '540p'} resolution…`);
     setReloadNonce((n) => n + 1);
   };
 
@@ -310,7 +465,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     } finally {
       setClearingCache(false);
       setActiveMode(effectiveSource);
-      setIsPlaying(false);
+      resetLoadState('Re-streaming fresh Geometry Dash assets…');
       setReloadNonce((n) => n + 1);
     }
   };
@@ -318,16 +473,74 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   const handleFullscreenClick = onToggleNativeFullscreen ?? onToggleFullscreen;
   const showingNativeExit = onToggleNativeFullscreen ? isNativeFullscreen : isFullscreen;
 
+  const combinedGdProgress =
+    source === 'checking'
+      ? null
+      : gdLoad.phase === 'booting'
+      ? Math.max(88, Math.min(99, gdLoad.bootPct))
+      : Math.round(gdLoad.wasmPct * 0.3 + gdLoad.dataPct * 0.7);
+
+  const showGdLoader =
+    engineMode === 'native' &&
+    (source === 'checking' || (!isPlaying && gdLoad.phase !== 'error' && !gdLoad.unsupportedBrowser));
+
+  if (engineMode === 'instant') {
+    const rightControls = (
+      <div className="flex items-center gap-1 rounded-xl bg-[#090c14]/88 backdrop-blur-md border border-white/10 p-1 shadow-lg">
+        {nativeSupport.supported && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              setEngineMode('native');
+              setSource('checking');
+              resetLoadState('Switching to Geometry Dash 2.209 WASM…');
+            }}
+            title="Switch back to Native Geometry Dash 2.209 WASM"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold text-zinc-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <Server className="w-3 h-3 text-amber-400" />
+            Native 2.209
+          </button>
+        )}
+        {handleFullscreenClick && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              handleFullscreenClick();
+            }}
+            title={showingNativeExit ? 'Exit Fullscreen (Esc)' : 'Enter Fullscreen'}
+            className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            {showingNativeExit ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+            {showingNativeExit ? 'Exit FS' : 'FS'}
+          </button>
+        )}
+      </div>
+    );
+
+    return (
+      <div className="w-full h-full bg-[#060914] relative overflow-hidden select-none">
+        <GeometryDashLiteCanvas
+          bestScore={bestScore}
+          onScoreChange={onScoreChange}
+          onRunEnd={onRunEnd}
+          isPausedExternally={isPausedExternally}
+          isFullscreen={isFullscreen}
+          soundEnabled={soundEnabled}
+          levelProgress={levelProgress}
+          onLevelProgress={onLevelProgress}
+          autoActivatedReason={autoFallbackReason}
+          extraRightControls={rightControls}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="w-full h-full bg-[#000000] relative overflow-hidden select-none">
-      {source === 'checking' ? (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-zinc-300 bg-[#08080b]">
-          <div className="w-8 h-8 rounded-full border-2 border-[#ff5714]/30 border-t-[#ff5714] animate-spin" />
-          <p className="text-sm font-medium tracking-wide text-zinc-400">
-            Connecting to school-safe Geometry Dash server…
-          </p>
-        </div>
-      ) : (
+      {source !== 'checking' && (
         <iframe
           key={`${effectiveSource}-${quality}-${reloadNonce}`}
           ref={iframeRef}
@@ -337,10 +550,74 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           onLoad={() => {
             focusGameCanvas();
             syncIframeMute(!soundEnabledRef.current);
+            syncIframeFullscreen(isFullscreenRef.current);
           }}
           allow="autoplay; fullscreen; gamepad"
           className="w-full h-full border-0 block bg-black"
         />
+      )}
+
+      <GameLoadingScreen
+        visible={showGdLoader}
+        title="Geometry Dash"
+        subtitle="Native WASM Web Port · GD 2.209 · Persistent IDBFS Saves"
+        accentColor="#f5b800"
+        coverImage="./assets/aistudio/images__2__6e102e4e.jpg"
+        badgeLabel={activeMode === 'proxy' ? `Hub Proxy · 2 MB Slices · ${qualityLabel}` : `Direct CDN · ${qualityLabel}`}
+        progress={combinedGdProgress}
+        statusText={
+          gdLoad.phase === 'booting'
+            ? `Initializing Cocos2d & WebGL2 Runtime (${gdLoad.bootPct}%)…`
+            : gdLoad.trace
+        }
+        subMetrics={
+          source === 'checking'
+            ? undefined
+            : [
+                { label: 'WASM Runtime', value: gdLoad.wasmText, pct: gdLoad.wasmPct },
+                {
+                  label: 'Game Assets',
+                  value: gdLoad.dataText,
+                  pct: gdLoad.phase === 'booting' ? 100 : gdLoad.dataPct,
+                },
+              ]
+        }
+        tip="Slow school Wi-Fi or blocked download? Click School Instant in the top-right bar to play 4 full levels immediately with zero download."
+        controls={GD_CONTROLS}
+      />
+
+      {/* Instant fallback prompt if Native WASM fails on a restricted school network */}
+      {gdLoad.phase === 'error' && !isPlaying && (
+        <div className="absolute inset-0 z-25 flex items-center justify-center bg-black/80 backdrop-blur-md p-6">
+          <div className="hub-game-modal max-w-md w-full rounded-2xl p-6 text-center">
+            <h3 className="font-display text-xl font-black text-white">
+              Native Download Blocked by Network
+            </h3>
+            <p className="mt-2 text-sm text-zinc-400">
+              Your school filter interrupted the Geometry Dash 2.209 stream. Launch School Instant Mode instead — it runs 100% locally with zero download!
+            </p>
+            <div className="mt-5 flex items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setAutoFallbackReason('Network fallback');
+                  setEngineMode('instant');
+                }}
+                className="hub-crimson-cta flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+              >
+                <Zap className="w-4 h-4" />
+                Play School Instant Mode
+              </button>
+              <button
+                type="button"
+                onClick={() => switchSource(activeMode === 'proxy' ? 'direct' : 'proxy')}
+                className="hub-glass-btn px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+              >
+                Retry Stream
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Compact top-right controls (completely hidden in fullscreen so nothing floats over the game) */}
@@ -352,6 +629,20 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
           isPlaying ? 'opacity-0 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
         }`}
       >
+        <button
+          type="button"
+          onClick={(e) => {
+            e.currentTarget.blur();
+            requestSaveNow(false);
+            setAutoFallbackReason('');
+            setEngineMode('instant');
+          }}
+          title="Play zero-download HTML5 Canvas Geometry Dash (works on every school Chromebook)"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400/15 text-amber-300 hover:bg-amber-400/25 border border-amber-400/30 transition-colors cursor-pointer"
+        >
+          <Zap className="w-3 h-3" />
+          School Instant
+        </button>
         <button
           type="button"
           onClick={(e) => {

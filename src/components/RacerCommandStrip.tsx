@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Flame, Play, Sparkles, Target, Timer } from 'lucide-react';
+import { ChevronRight, Flame, Play, Sparkles, Timer } from 'lucide-react';
 import { GAMES_CATALOG, ACHIEVEMENTS } from '../data/catalog';
 import { GameMeta, HubSaveData } from '../types';
 import { getNextActiveBounty } from '../utils/hubCatalog';
@@ -7,6 +7,7 @@ import { getRankTier } from '../utils/rankCelebration';
 import { computeLevelFromXp } from '../utils/storage';
 import { soundFx } from '../utils/sound';
 import { RankBadge } from './RankBadge';
+import { BountyTierCrest } from './ProfileIcons';
 
 interface RacerCommandStripProps {
   save: HubSaveData;
@@ -45,12 +46,13 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
         className="group flex items-center gap-3.5 px-5 py-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
       >
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-white/12 shadow-inner transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2"
+          className="relative w-[52px] h-[52px] rounded-xl flex items-center justify-center shrink-0 border shadow-inner transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2"
           style={{
-            background: `radial-gradient(circle at 35% 30%, ${rankTier.accentTo}26 0%, ${rankTier.accentFrom}12 58%, rgba(8,8,13,0.9) 100%)`,
+            borderColor: `${rankTier.accentTo}40`,
+            background: `radial-gradient(circle at 38% 30%, ${rankTier.accentTo}2e 0%, ${rankTier.accentFrom}14 58%, rgba(8,8,13,0.92) 100%)`,
           }}
         >
-          <RankBadge tier={rankTier} level={levelInfo.level} size="md" className="scale-[0.92]" />
+          <RankBadge tier={rankTier} level={levelInfo.level} size="md" className="scale-[0.94]" />
         </div>
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
@@ -58,7 +60,10 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
               <span className="font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[#ff9c47] transition-colors truncate">
                 {rankTier.title}
               </span>
-              <span className="font-mono-num text-[11px] font-bold text-[#ff8a2b] shrink-0">
+              <span
+                className="font-mono-num text-[11px] font-bold shrink-0"
+                style={{ color: rankTier.accentTo }}
+              >
                 LVL {levelInfo.level}
               </span>
             </div>
@@ -93,8 +98,8 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
       {/* Segment 2: Next Actionable Skill Bounty */}
       <div className="group/bounty flex items-center justify-between gap-3.5 px-5 py-4 hover:bg-white/[0.02] transition-colors">
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <div className="w-11 h-11 rounded-xl bg-[#ff5a00]/12 border border-[#ff6a00]/25 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/bounty:scale-110">
-            <Target className="w-5 h-5 text-[#ff8a2b]" />
+          <div className="shrink-0 transition-transform duration-200 group-hover/bounty:scale-108">
+            <BountyTierCrest tier={nextBounty?.bounty.tier ?? 'Gold'} size={46} />
           </div>
           {nextBounty ? (
             <div className="min-w-0 flex-1 space-y-1">

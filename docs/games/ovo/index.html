@@ -57,9 +57,97 @@
     </div>
 
     <script>
+      // RacerJay's Gaming Hub Master Mute Interceptor (WebAudio + Howler + HTML5 Audio)
+      (function () {
+        var isMuted = false;
+        try {
+          var qs = new URLSearchParams(window.location.search);
+          isMuted = qs.get('muted') === '1';
+        } catch (e) {}
+
+        var masterGains = [];
+        var ctxGainMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+        var origConnect = window.AudioNode && window.AudioNode.prototype && window.AudioNode.prototype.connect;
+
+        function getMasterGain(ctx) {
+          if (!ctx) return null;
+          if (ctxGainMap && ctxGainMap.has(ctx)) return ctxGainMap.get(ctx);
+          if (ctx.__rjMasterGain) return ctx.__rjMasterGain;
+          try {
+            var g = ctx.createGain();
+            g.gain.value = isMuted ? 0 : 1;
+            origConnect.call(g, ctx.destination);
+            ctx.__rjMasterGain = g;
+            if (ctxGainMap) ctxGainMap.set(ctx, g);
+            masterGains.push(g);
+            return g;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        if (origConnect) {
+          window.AudioNode.prototype.connect = function (dest) {
+            try {
+              if (dest && dest.context && dest === dest.context.destination && this !== dest.context.__rjMasterGain) {
+                var mg = getMasterGain(dest.context);
+                if (mg) {
+                  var args = Array.prototype.slice.call(arguments);
+                  args[0] = mg;
+                  return origConnect.apply(this, args);
+                }
+              }
+            } catch (e) {}
+            return origConnect.apply(this, arguments);
+          };
+        }
+
+        function setHubMuted(muted) {
+          isMuted = !!muted;
+          for (var i = 0; i < masterGains.length; i++) {
+            try {
+              var g = masterGains[i];
+              if (g && g.gain) g.gain.value = isMuted ? 0 : 1;
+            } catch (e) {}
+          }
+          try {
+            if (window.Howler && typeof window.Howler.mute === 'function') {
+              window.Howler.mute(isMuted);
+            }
+          } catch (e) {}
+          try {
+            document.querySelectorAll('audio, video').forEach(function (el) {
+              el.muted = isMuted;
+            });
+          } catch (e) {}
+        }
+
+        if (window.HTMLMediaElement && window.HTMLMediaElement.prototype) {
+          var origPlay = window.HTMLMediaElement.prototype.play;
+          window.HTMLMediaElement.prototype.play = function () {
+            try { this.muted = isMuted; } catch (e) {}
+            return origPlay.apply(this, arguments);
+          };
+        }
+
+        window.addEventListener('message', function (ev) {
+          var d = ev && ev.data;
+          if (!d || typeof d !== 'object') return;
+          if (d.type === 'hub:set-muted') {
+            setHubMuted(d.muted);
+          }
+        });
+        window.addEventListener('load', function () {
+          if (isMuted) setHubMuted(true);
+        });
+        window.__rjSetMuted = setHubMuted;
+      })();
+
       // School-network safety: stub common ad/analytics globals so blocked scripts never throw
       window.gtag = window.gtag || function () {};
       window.dataLayer = window.dataLayer || [];
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.googletag = window.googletag || { cmd: [] };
       window.PokiSDK = window.PokiSDK || {
         init: function () { return Promise.resolve(); },
         gameLoadingStart: function () {},
@@ -103,12 +191,31 @@
       window.C2_RegisterSW = function C2_RegisterSW() {};
 
       jQuery(document).ready(function () {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              { type: 'hub:load-progress', gameId: 'ovo', progress: 72, status: 'Booting Construct 2 Parkour Engine…' },
+              '*'
+            );
+          }
+        } catch (e) {}
         if (typeof cr_createRuntime === 'function') {
           cr_createRuntime('c2canvas');
         }
         try {
           window.focus();
         } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(
+                { type: 'hub:load-progress', gameId: 'ovo', progress: 100, status: 'Parkour Course Ready' },
+                '*'
+              );
+              window.parent.postMessage({ type: 'hub:game-ready', gameId: 'ovo' }, '*');
+            }
+          } catch (e) {}
+        }, 280);
       });
 
       function onVisibilityChanged() {

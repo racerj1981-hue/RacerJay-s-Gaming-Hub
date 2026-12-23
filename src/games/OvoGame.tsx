@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Globe, Server } from 'lucide-react';
 import { GameLevelProgress } from '../types';
+import { GameLoadingScreen } from '../components/GameLoadingScreen';
 
 interface OvoGameProps {
   bestScore: number;
@@ -16,9 +17,16 @@ interface OvoGameProps {
 
 type OvoSource = 'checking' | 'proxy' | 'direct';
 
-const PROXY_PING_URL = './games/ovo/ping.json';
-const PROXY_URL = './games/ovo/index.html?v=ovo-1.4.4c';
+const PROXY_PING_URL = './m/o1/ping.json';
+const PROXY_URL = './m/o1/index.html?v=ovo-1.4.4e';
 const DIRECT_URL = 'https://arjun99ab.github.io/ovo/1.4.4/';
+
+const OVO_CONTROLS = [
+  { key: 'Arrows / WASD', label: 'Sprint & Climb' },
+  { key: 'Up / W', label: 'Jump & Wall Kick' },
+  { key: 'Down / S', label: 'Slide & Dive Smash' },
+  { key: 'R', label: 'Quick Restart' },
+];
 
 const OVO_FORWARD_CODES = new Set([
   'ArrowLeft',
@@ -49,6 +57,10 @@ export const OvoGame: React.FC<OvoGameProps> = ({
   soundEnabledRef.current = soundEnabled;
   const [source, setSource] = useState<OvoSource>('checking');
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [loadProgress, setLoadProgress] = useState<number | null>(null);
+  const [loadStatus, setLoadStatus] = useState<string>('Connecting to school-safe OvO server…');
+  const [isReady, setIsReady] = useState<boolean>(false);
+  const readyFallbackRef = useRef<number | null>(null);
   const onScoreChangeRef = useRef(onScoreChange);
   onScoreChangeRef.current = onScoreChange;
   const onSaveSnapshotRef = useRef(onSaveSnapshot);
@@ -80,12 +92,17 @@ export const OvoGame: React.FC<OvoGameProps> = ({
       })
       .then((data: { ok?: boolean }) => {
         if (cancelled) return;
-        setSource(data?.ok ? 'proxy' : 'direct');
+        const chosen = data?.ok ? 'proxy' : 'direct';
+        setSource(chosen);
+        setLoadProgress(28);
+        setLoadStatus(chosen === 'proxy' ? 'Loading OvO v1.4.4 via Hub Proxy…' : 'Loading OvO via Direct CDN…');
       })
       .catch(() => {
         window.clearTimeout(timer);
         if (!cancelled) {
           setSource('direct');
+          setLoadProgress(28);
+          setLoadStatus('Loading OvO via Direct CDN…');
         }
       });
 
@@ -93,6 +110,12 @@ export const OvoGame: React.FC<OvoGameProps> = ({
       cancelled = true;
       window.clearTimeout(timer);
       controller?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (readyFallbackRef.current) window.clearTimeout(readyFallbackRef.current);
     };
   }, []);
 
@@ -111,7 +134,7 @@ export const OvoGame: React.FC<OvoGameProps> = ({
     }
   }, [source]);
 
-  // Listen for live OvO level scores, level numbers, and save snapshots from the bridge
+  // Listen for live OvO level scores, level numbers, save snapshots, and ready events from the bridge
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (iframeRef.current && e.source !== iframeRef.current.contentWindow) return;
@@ -120,11 +143,27 @@ export const OvoGame: React.FC<OvoGameProps> = ({
         gameId?: string;
         score?: number;
         levelNumber?: number;
+        progress?: number;
+        status?: string;
         snapshot?: Record<string, string>;
       } | null;
       if (!data || typeof data !== 'object') return;
 
-      if (data.type === 'hub:game-score' && data.gameId === 'ovo' && typeof data.score === 'number') {
+      if (data.type === 'hub:load-progress' && data.gameId === 'ovo') {
+        if (typeof data.progress === 'number') {
+          setLoadProgress(Math.max(0, Math.min(100, Math.round(data.progress))));
+        }
+        if (typeof data.status === 'string' && data.status) {
+          setLoadStatus(data.status);
+        }
+      } else if (data.type === 'hub:game-ready' && data.gameId === 'ovo') {
+        if (readyFallbackRef.current) {
+          window.clearTimeout(readyFallbackRef.current);
+          readyFallbackRef.current = null;
+        }
+        setLoadProgress(100);
+        setIsReady(true);
+      } else if (data.type === 'hub:game-score' && data.gameId === 'ovo' && typeof data.score === 'number') {
         onScoreChangeRef.current(Math.max(0, Math.round(data.score)));
         if (typeof data.levelNumber === 'number' && data.levelNumber >= 1) {
           onLevelProgressRef.current?.({
@@ -208,19 +247,15 @@ export const OvoGame: React.FC<OvoGameProps> = ({
 
   const switchSource = (next: 'proxy' | 'direct') => {
     setSource(next);
+    setIsReady(false);
+    setLoadProgress(22);
+    setLoadStatus(next === 'proxy' ? 'Switching to School-Safe Hub Proxy…' : 'Switching to Direct CDN…');
     setReloadNonce((n) => n + 1);
   };
 
   return (
     <div className="w-full h-full bg-[#060609] relative overflow-hidden select-none">
-      {source === 'checking' ? (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-zinc-300 bg-[#08080b]">
-          <div className="w-8 h-8 rounded-full border-2 border-[#ff5714]/30 border-t-[#ff5714] animate-spin" />
-          <p className="text-sm font-medium tracking-wide text-zinc-400">
-            Loading school-safe OvO Parkour (v1.4.4)…
-          </p>
-        </div>
-      ) : (
+      {source !== 'checking' && (
         <iframe
           key={`${source}-${reloadNonce}`}
           ref={iframeRef}
@@ -228,6 +263,13 @@ export const OvoGame: React.FC<OvoGameProps> = ({
           title="OvO — Open Source Parkour Platformer"
           allow="gamepad; autoplay; fullscreen"
           onLoad={() => {
+            setLoadProgress((prev) => Math.max(prev ?? 0, 82));
+            setLoadStatus('Initializing Parkour Levels & Saves…');
+            if (readyFallbackRef.current) window.clearTimeout(readyFallbackRef.current);
+            readyFallbackRef.current = window.setTimeout(() => {
+              setLoadProgress(100);
+              setIsReady(true);
+            }, source === 'proxy' ? 900 : 650);
             try {
               iframeRef.current?.focus();
               iframeRef.current?.contentWindow?.postMessage(
@@ -247,6 +289,19 @@ export const OvoGame: React.FC<OvoGameProps> = ({
           className="w-full h-full border-0 block bg-[#060609]"
         />
       )}
+
+      <GameLoadingScreen
+        visible={!isReady}
+        title="OvO"
+        subtitle="High-speed minimalist parkour speedrun platformer · v1.4.4"
+        accentColor="#ff7a18"
+        coverImage="./src/assets/images/cover_ovo_parkour_1797958300962.jpg"
+        badgeLabel={source === 'direct' ? 'Direct CDN · Parkour Engine' : 'Hub Proxy · Cloud Level Sync'}
+        progress={loadProgress}
+        statusText={loadStatus}
+        tip="Chain Down-Slide into Jump for huge speed boosts across gaps and laser corridors."
+        controls={OVO_CONTROLS}
+      />
 
       {/* Subtle corner server switcher (hidden completely in fullscreen) */}
       {!isFullscreen && (

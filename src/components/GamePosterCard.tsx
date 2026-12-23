@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Play, Star, Trophy } from 'lucide-react';
+import { Star, Trophy } from 'lucide-react';
 import { GameMeta } from '../types';
 import { GAME_SCORE_RULES } from '../utils/progression';
 import { soundFx } from '../utils/sound';
@@ -122,8 +122,8 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           }`}
         />
 
-        {/* Overlaid Title, Clean Unboxed Metadata & Instant Play Cue */}
-        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-2 select-none">
+        {/* Overlaid Title & Clean Unboxed Metadata */}
+        <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none">
           <div className="min-w-0">
             <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
               {game.title}
@@ -162,13 +162,6 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
               )}
             </div>
           </div>
-
-          <span
-            aria-hidden="true"
-            className="w-9 h-9 rounded-full hub-crimson-cta flex items-center justify-center shrink-0 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 transition-all duration-200"
-          >
-            <Play className="w-4 h-4 fill-current translate-x-[1px]" />
-          </span>
         </div>
 
         {/* Subtle Non-Hover Gliding Yellow Highlight Beam When This Card Is Spotlighted */}

@@ -1,48 +1,219 @@
 import React, { useId } from 'react';
-import { RankTier } from '../utils/rankCelebration';
+import { HUB_RANK_TIERS, RankTier } from '../utils/rankCelebration';
 
-export type RankBadgeSize = 'xs' | 'sm' | 'md' | 'lg';
-
-interface RankBadgeProps {
+export interface RankBadgeProps {
   tier: RankTier;
   level?: number;
-  size?: RankBadgeSize;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   locked?: boolean;
   cleared?: boolean;
   celebrating?: boolean;
-  showLevelNumber?: boolean;
   className?: string;
 }
 
-const SIZE_PX: Record<RankBadgeSize, number> = {
-  xs: 22,
-  sm: 28,
-  md: 42,
-  lg: 58,
+const SIZE_PX: Record<NonNullable<RankBadgeProps['size']>, number> = {
+  xs: 26,
+  sm: 32,
+  md: 50,
+  lg: 68,
 };
 
-function getTierIndex(tierTitle: string): number {
-  switch (tierTitle) {
-    case 'Rookie Driver':
-      return 0;
-    case 'Street Runner':
-      return 1;
-    case 'Track Specialist':
-      return 2;
-    case 'Apex Contender':
-      return 3;
-    case 'Pro Circuit Driver':
-      return 4;
-    case 'Grand Prix Legend':
-      return 5;
-    default:
-      return 0;
-  }
+interface MetallicStops {
+  rimLight: string;
+  rimMid: string;
+  rimDeep: string;
+  rimBounce: string;
+  plateTop: string;
+  plateBottom: string;
+  coreBright: string;
+  coreMid: string;
+  wingLight: string;
+  wingDark: string;
+  glow: string;
+}
+
+const TIER_METALS: MetallicStops[] = [
+  // 0: Rookie Driver — Forged Copper-Bronze
+  {
+    rimLight: '#fed7aa',
+    rimMid: '#ea580c',
+    rimDeep: '#7c2d12',
+    rimBounce: '#fdba74',
+    plateTop: '#1e1613',
+    plateBottom: '#0b0809',
+    coreBright: '#ffedd5',
+    coreMid: '#f97316',
+    wingLight: '#fdba74',
+    wingDark: '#9a3412',
+    glow: 'rgba(249, 115, 22, 0.5)',
+  },
+  // 1: Street Runner — Burnished Titanium-Silver & Ember
+  {
+    rimLight: '#f8fafc',
+    rimMid: '#94a3b8',
+    rimDeep: '#334155',
+    rimBounce: '#fcd34d',
+    plateTop: '#171923',
+    plateBottom: '#090a10',
+    coreBright: '#fef3c7',
+    coreMid: '#f97316',
+    wingLight: '#e2e8f0',
+    wingDark: '#475569',
+    glow: 'rgba(245, 158, 11, 0.52)',
+  },
+  // 2: Track Specialist — Anodized Cobalt-Cyan & Titanium
+  {
+    rimLight: '#bae6fd',
+    rimMid: '#0ea5e9',
+    rimDeep: '#0c4a6e',
+    rimBounce: '#67e8f9',
+    plateTop: '#0d1b2a',
+    plateBottom: '#060c14',
+    coreBright: '#ecfeff',
+    coreMid: '#22d3ee',
+    wingLight: '#7dd3fc',
+    wingDark: '#0369a1',
+    glow: 'rgba(56, 189, 248, 0.55)',
+  },
+  // 3: Apex Contender — Championship Forged Amber-Gold
+  {
+    rimLight: '#fef9c3',
+    rimMid: '#f59e0b',
+    rimDeep: '#78350f',
+    rimBounce: '#fde047',
+    plateTop: '#21190d',
+    plateBottom: '#0b0806',
+    coreBright: '#fffbeb',
+    coreMid: '#fbbf24',
+    wingLight: '#fde68a',
+    wingDark: '#b45309',
+    glow: 'rgba(251, 191, 36, 0.6)',
+  },
+  // 4: Pro Circuit Driver — Armored Crimson-Ruby & Gold
+  {
+    rimLight: '#fecaca',
+    rimMid: '#ef4444',
+    rimDeep: '#7f1d1d',
+    rimBounce: '#fbbf24',
+    plateTop: '#220e14',
+    plateBottom: '#0b0608',
+    coreBright: '#fef08a',
+    coreMid: '#f43f5e',
+    wingLight: '#fde047',
+    wingDark: '#b91c1c',
+    glow: 'rgba(239, 68, 68, 0.62)',
+  },
+  // 5: Grand Prix Legend — Imperial Solar-Gold & Platinum
+  {
+    rimLight: '#ffffff',
+    rimMid: '#fde047',
+    rimDeep: '#92400e',
+    rimBounce: '#fef08a',
+    plateTop: '#241b0a',
+    plateBottom: '#0c0804',
+    coreBright: '#ffffff',
+    coreMid: '#facc15',
+    wingLight: '#fef9c3',
+    wingDark: '#d97706',
+    glow: 'rgba(250, 204, 21, 0.72)',
+  },
+];
+
+const LOCKED_TIER_METALS: MetallicStops[] = [
+  // 0: Locked Bronze
+  {
+    rimLight: '#9a7560',
+    rimMid: '#5c3c2a',
+    rimDeep: '#261812',
+    rimBounce: '#7a523c',
+    plateTop: '#161314',
+    plateBottom: '#0a090c',
+    coreBright: '#a87d63',
+    coreMid: '#6e452e',
+    wingLight: '#7a5540',
+    wingDark: '#332018',
+    glow: 'rgba(234, 88, 12, 0.16)',
+  },
+  // 1: Locked Steel-Ember
+  {
+    rimLight: '#94a3b8',
+    rimMid: '#475569',
+    rimDeep: '#1e293b',
+    rimBounce: '#a17a3c',
+    plateTop: '#14161e',
+    plateBottom: '#0a0b10',
+    coreBright: '#b8945c',
+    coreMid: '#7c5328',
+    wingLight: '#7c8ca3',
+    wingDark: '#2c3748',
+    glow: 'rgba(148, 163, 184, 0.16)',
+  },
+  // 2: Locked Cobalt-Cyan
+  {
+    rimLight: '#6ca9c9',
+    rimMid: '#1f5a7a',
+    rimDeep: '#0d2638',
+    rimBounce: '#4589ab',
+    plateTop: '#0e1722',
+    plateBottom: '#080c12',
+    coreBright: '#7ec8e3',
+    coreMid: '#247399',
+    wingLight: '#5893b2',
+    wingDark: '#14384f',
+    glow: 'rgba(56, 189, 248, 0.18)',
+  },
+  // 3: Locked Championship Gold
+  {
+    rimLight: '#bfa362',
+    rimMid: '#705824',
+    rimDeep: '#2b200c',
+    rimBounce: '#9e813c',
+    plateTop: '#191610',
+    plateBottom: '#0a0907',
+    coreBright: '#cfb36e',
+    coreMid: '#8a6b25',
+    wingLight: '#9e8240',
+    wingDark: '#3d2d10',
+    glow: 'rgba(251, 191, 36, 0.18)',
+  },
+  // 4: Locked Crimson-Ruby
+  {
+    rimLight: '#b8686d',
+    rimMid: '#6e282d',
+    rimDeep: '#2b1014',
+    rimBounce: '#9e7c3e',
+    plateTop: '#1a1114',
+    plateBottom: '#0b080a',
+    coreBright: '#c9856b',
+    coreMid: '#873038',
+    wingLight: '#9e7b40',
+    wingDark: '#471a1e',
+    glow: 'rgba(239, 68, 68, 0.18)',
+  },
+  // 5: Locked Solar-Gold Legend
+  {
+    rimLight: '#d4c38e',
+    rimMid: '#806929',
+    rimDeep: '#2e240c',
+    rimBounce: '#b89f54',
+    plateTop: '#1c180f',
+    plateBottom: '#0c0a07',
+    coreBright: '#e0d3a4',
+    coreMid: '#9c7f2d',
+    wingLight: '#b39b52',
+    wingDark: '#453512',
+    glow: 'rgba(250, 204, 21, 0.2)',
+  },
+];
+
+function getTierIndex(tier: RankTier): number {
+  const idx = HUB_RANK_TIERS.findIndex((t) => t.title === tier.title);
+  return idx >= 0 ? idx : 0;
 }
 
 /**
- * Sculpted metallic esports / motorsport rank crest with 6 distinct division silhouettes.
- * Crisp at every scale from 22px top-bar HUD to 58px Driver License & Rank Roadmap.
+ * Multi-layered motorsport sculpted rank emblem across all 6 Hub Divisions.
+ * Engineered to read crisply from 26px top-bar pills up to 68px profile showcases.
  */
 export const RankBadge: React.FC<RankBadgeProps> = ({
   tier,
@@ -51,271 +222,433 @@ export const RankBadge: React.FC<RankBadgeProps> = ({
   locked = false,
   cleared = false,
   celebrating = false,
-  showLevelNumber = false,
   className = '',
 }) => {
   const uid = useId().replace(/:/g, '');
+  const tierIdx = getTierIndex(tier);
   const px = SIZE_PX[size];
-  const tierIdx = getTierIndex(tier.title);
+  const m = locked
+    ? LOCKED_TIER_METALS[tierIdx] ?? LOCKED_TIER_METALS[0]
+    : TIER_METALS[tierIdx] ?? TIER_METALS[0];
 
-  const gradRim = `rb-rim-${uid}`;
-  const gradCore = `rb-core-${uid}`;
-  const gradSpec = `rb-spec-${uid}`;
-  const gradEmblem = `rb-emb-${uid}`;
+  const rimGrad = `rb-rim-${uid}`;
+  const plateGrad = `rb-plate-${uid}`;
+  const coreGrad = `rb-core-${uid}`;
+  const wingGrad = `rb-wing-${uid}`;
+  const glareGrad = `rb-glare-${uid}`;
+  const auraGrad = `rb-aura-${uid}`;
+  const crestClip = `rb-clip-${uid}`;
 
-  const rimFrom = locked ? '#3f3f46' : tier.accentFrom;
-  const rimTo = locked ? '#71717a' : tier.accentTo;
-  const coreTop = locked ? '#18181f' : '#1b1620';
-  const coreBot = locked ? '#0b0b0f' : '#08070c';
-  const emblemColor = locked ? '#52525b' : tier.crestColor;
+  const renderTierShape = () => {
+    switch (tierIdx) {
+      case 0:
+        // Tier 0 — Rookie Driver: Forged Bronze Shield with Twin Speed Chevrons & Rivet Crown
+        return (
+          <>
+            <clipPath id={crestClip}>
+              <path d="M32 6 L52 13 L50 35 C49 46 41 53 32 58 C23 53 15 46 14 35 L12 13 Z" />
+            </clipPath>
+            {/* Outer shadow + sculpted bevel rim */}
+            <path
+              d="M32 6 L52 13 L50 35 C49 46 41 53 32 58 C23 53 15 46 14 35 L12 13 Z"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            {/* Top rivet cap bar */}
+            <path d="M22 10.2 L32 6.8 L42 10.2 L39 13.5 L25 13.5 Z" fill={m.rimLight} opacity="0.7" />
+            {/* Recessed inner carbon-obsidian shield */}
+            <path
+              d="M32 11.5 L47 16.8 L45.4 34.4 C44.6 43 38.6 48.8 32 52.8 C25.4 48.8 19.4 43 18.6 34.4 L17 16.8 Z"
+              fill={`url(#${plateGrad})`}
+              stroke={m.rimLight}
+              strokeOpacity="0.35"
+              strokeWidth="0.9"
+            />
+            {/* Inner vertical speed seam */}
+            <line x1="32" y1="13" x2="32" y2="51" stroke={m.rimLight} strokeOpacity="0.1" strokeWidth="1" />
+            {/* Twin sculpted bronze chevrons */}
+            <path
+              d="M22.5 29.5 L32 21 L41.5 29.5 L41.5 34.5 L32 26.2 L22.5 34.5 Z"
+              fill={`url(#${coreGrad})`}
+            />
+            <path
+              d="M24.5 38 L32 31.5 L39.5 38 L39.5 42.2 L32 35.8 L24.5 42.2 Z"
+              fill={`url(#${coreGrad})`}
+              opacity="0.82"
+            />
+            {/* Top apex diamond pip */}
+            <polygon points="32,14.5 34.8,17.5 32,20.5 29.2,17.5" fill={m.coreBright} />
+            {/* Diagonal glass glare */}
+            <path
+              d="M10 10 L35 6 L18 52 L8 44 Z"
+              fill={`url(#${glareGrad})`}
+              clipPath={`url(#${crestClip})`}
+            />
+          </>
+        );
+
+      case 1:
+        // Tier 1 — Street Runner: Titanium Aero Blade Shield with Glowing Ember Twin Blades
+        return (
+          <>
+            <clipPath id={crestClip}>
+              <path d="M32 5 L53 14 L50 37 L32 58 L14 37 L11 14 Z" />
+            </clipPath>
+            {/* Swept titanium side stabilizers */}
+            <path
+              d="M13 18 L5 23 L8 31 L14 33 Z M51 18 L59 23 L56 31 L50 33 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            {/* Primary armored blade shield */}
+            <path
+              d="M32 5 L53 14 L50 37 L32 58 L14 37 L11 14 Z"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            {/* Inner bevel chamfer */}
+            <path
+              d="M32 10.5 L47.8 17.5 L45.3 35.2 L32 52 L18.7 35.2 L16.2 17.5 Z"
+              fill={`url(#${plateGrad})`}
+              stroke={m.rimLight}
+              strokeOpacity="0.4"
+              strokeWidth="0.9"
+            />
+            {/* Twin glowing ember aero chevrons */}
+            <path
+              d="M21 26 L32 17.5 L43 26 L40.5 30 L32 23.2 L23.5 30 Z"
+              fill={`url(#${coreGrad})`}
+            />
+            <path
+              d="M22.5 34.5 L32 26.8 L41.5 34.5 L39 38.5 L32 32.5 L25 38.5 Z"
+              fill={`url(#${coreGrad})`}
+            />
+            {/* Central ignition spear */}
+            <polygon points="32,37 36,43 32,48.5 28,43" fill={m.coreBright} />
+            <path
+              d="M9 10 L36 4 L19 52 L8 42 Z"
+              fill={`url(#${glareGrad})`}
+              clipPath={`url(#${crestClip})`}
+            />
+          </>
+        );
+
+      case 2:
+        // Tier 2 — Track Specialist: Anodized Cobalt-Cyan Winged Octagon + Apex Diamond Core
+        return (
+          <>
+            <clipPath id={crestClip}>
+              <polygon points="32,6 49,15 51,37 32,57 13,37 15,15" />
+            </clipPath>
+            {/* Dual swept precision racing wings */}
+            <path
+              d="M15 20 L3.5 14 L6.5 25 L13.5 27 Z M13.5 29 L5.5 30 L9.5 38 L15 37 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M49 20 L60.5 14 L57.5 25 L50.5 27 Z M50.5 29 L58.5 30 L54.5 38 L49 37 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            {/* Main faceted cobalt crest */}
+            <polygon
+              points="32,6 49,15 51,37 32,57 13,37 15,15"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="2.3"
+              strokeLinejoin="round"
+            />
+            {/* Inner recessed tech plate */}
+            <polygon
+              points="32,11.5 44.5,18.2 46,35 32,50.8 18,35 19.5,18.2"
+              fill={`url(#${plateGrad})`}
+              stroke={m.rimLight}
+              strokeOpacity="0.45"
+              strokeWidth="0.9"
+            />
+            {/* Track crosshair reticle lines */}
+            <line x1="21" y1="31" x2="43" y2="31" stroke={m.rimMid} strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="32" y1="16" x2="32" y2="46" stroke={m.rimMid} strokeOpacity="0.35" strokeWidth="1" />
+            {/* Faceted electric cyan apex crystal */}
+            <polygon points="32,18.5 42,31 32,43.5 22,31" fill={`url(#${coreGrad})`} />
+            <polygon points="32,18.5 42,31 32,31" fill="#ffffff" opacity="0.45" />
+            <polygon points="32,24 36.8,31 32,38 27.2,31" fill={m.plateTop} opacity="0.55" />
+            <polygon points="32,26.8 34.8,31 32,35.2 29.2,31" fill={m.coreBright} />
+            <path
+              d="M11 8 L38 5 L20 52 L9 44 Z"
+              fill={`url(#${glareGrad})`}
+              clipPath={`url(#${crestClip})`}
+            />
+          </>
+        );
+
+      case 3:
+        // Tier 3 — Apex Contender: Forged Championship Gold Winged Crest + Illuminated 4-Point Star
+        return (
+          <>
+            <clipPath id={crestClip}>
+              <path d="M32 5 L50 13 L52 35 L32 58 L12 35 L14 13 Z" />
+            </clipPath>
+            {/* Layered twin-tier golden aero wings */}
+            <path
+              d="M15 17 L2.5 11 L6 23 L13 25 Z M13.5 27 L4.5 28 L8.5 37 L14.5 36.5 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M49 17 L61.5 11 L58 23 L51 25 Z M50.5 27 L59.5 28 L55.5 37 L49.5 36.5 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            {/* Forged gold keystone top fin */}
+            <polygon
+              points="26,9 32,3 38,9 35,12 29,12"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            {/* Armored gold crest body */}
+            <path
+              d="M32 6.5 L50 14 L51.5 35.5 L32 58 L12.5 35.5 L14 14 Z"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="2.3"
+              strokeLinejoin="round"
+            />
+            {/* Recessed obsidian inner plate */}
+            <path
+              d="M32 12 L45.2 17.8 L46.4 33.8 L32 51.5 L17.6 33.8 L18.8 17.8 Z"
+              fill={`url(#${plateGrad})`}
+              stroke={m.rimLight}
+              strokeOpacity="0.48"
+              strokeWidth="0.95"
+            />
+            {/* Lower gold chevron cradle */}
+            <path
+              d="M21 37.5 L32 45.5 L43 37.5 L41 41.5 L32 48.2 L23 41.5 Z"
+              fill={`url(#${coreGrad})`}
+              opacity="0.88"
+            />
+            {/* Radiant 4-point Apex Star centerpiece */}
+            <path
+              d="M32 16 L35.8 26.2 L45.5 29.5 L35.8 32.8 L32 43 L28.2 32.8 L18.5 29.5 L28.2 26.2 Z"
+              fill={`url(#${coreGrad})`}
+            />
+            <polygon points="32,23.5 34.5,29.5 32,35.5 29.5,29.5" fill={m.coreBright} />
+            <path
+              d="M10 8 L38 5 L20 53 L8 43 Z"
+              fill={`url(#${glareGrad})`}
+              clipPath={`url(#${crestClip})`}
+            />
+          </>
+        );
+
+      case 4:
+        // Tier 4 — Pro Circuit Driver: Crimson-Ruby & Gold Armored Hex Crest + Triple Chevrons
+        return (
+          <>
+            <clipPath id={crestClip}>
+              <polygon points="32,6 51,16 51,39 32,58 13,39 13,16" />
+            </clipPath>
+            {/* Gold-trimmed sweeping circuit wings */}
+            <path
+              d="M14 17 L2 10 L5.5 22.5 L13.5 24.5 Z M13 26.5 L3 27 L7 36.5 L13.5 35.5 Z M14 38 L7 43 L13 48 L19 44 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M50 17 L62 10 L58.5 22.5 L50.5 24.5 Z M51 26.5 L61 27 L57 36.5 L50.5 35.5 Z M50 38 L57 43 L51 48 L45 44 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            {/* Armored crimson hex frame */}
+            <polygon
+              points="32,6 51,16 51,39 32,58 13,39 13,16"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            {/* Inner gold trim bevel */}
+            <polygon
+              points="32,11 46,18.6 46,36.8 32,51.8 18,36.8 18,18.6"
+              fill={`url(#${plateGrad})`}
+              stroke={m.rimBounce}
+              strokeOpacity="0.72"
+              strokeWidth="1.2"
+            />
+            {/* Ruby keystone crown diamond */}
+            <polygon points="32,13.5 36.5,18 32,22.5 27.5,18" fill={`url(#${coreGrad})`} />
+            <polygon points="32,15.5 34.3,18 32,20.5 29.7,18" fill="#ffffff" opacity="0.8" />
+            {/* Triple Pro-Circuit speed chevrons */}
+            <path d="M22 27.5 L32 21.5 L42 27.5 L42 31.2 L32 25.4 L22 31.2 Z" fill={m.rimBounce} />
+            <path d="M22 34.5 L32 28.5 L42 34.5 L42 38.2 L32 32.4 L22 38.2 Z" fill={`url(#${coreGrad})`} />
+            <path d="M24 41.2 L32 36 L40 41.2 L40 44.5 L32 39.5 L24 44.5 Z" fill={m.rimBounce} opacity="0.9" />
+            <path
+              d="M11 8 L39 5 L20 53 L9 44 Z"
+              fill={`url(#${glareGrad})`}
+              clipPath={`url(#${crestClip})`}
+            />
+          </>
+        );
+
+      case 5:
+      default:
+        // Tier 5 — Grand Prix Legend: Imperial Solar-Gold & Platinum Crowned Crest + Prismatic Jewel
+        return (
+          <>
+            <clipPath id={crestClip}>
+              <path d="M32 13 L51 20 L49.5 41 L32 60 L14.5 41 L13 20 Z" />
+            </clipPath>
+            {/* Three-tiered Imperial Golden Sweeping Wings */}
+            <path
+              d="M15 21 L2 12 L5 24 L13.5 26 Z M13.5 28.5 L2.5 28 L6.5 37.5 L14 36.5 Z M15 39.5 L7.5 44 L14 50 L20.5 46 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M49 21 L62 12 L59 24 L50.5 26 Z M50.5 28.5 L61.5 28 L57.5 37.5 L50 36.5 Z M49 39.5 L56.5 44 L50 50 L43.5 46 Z"
+              fill={`url(#${wingGrad})`}
+              stroke="#050509"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            {/* Sculpted 3-spire Royal Racing Crown */}
+            <path
+              d="M21 15 L19.5 6.5 L26.5 11.2 L32 3.5 L37.5 11.2 L44.5 6.5 L43 15 Z"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <circle cx="32" cy="4.2" r="1.8" fill="#ffffff" />
+            <circle cx="20" cy="7.2" r="1.2" fill={m.coreBright} />
+            <circle cx="44" cy="7.2" r="1.2" fill={m.coreBright} />
+            {/* Main Imperial Shield Frame */}
+            <path
+              d="M32 13 L51 20 L49.5 41 L32 60 L14.5 41 L13 20 Z"
+              fill={`url(#${rimGrad})`}
+              stroke="#050509"
+              strokeWidth="2.3"
+              strokeLinejoin="round"
+            />
+            {/* Recessed inner obsidian-gold chamber */}
+            <path
+              d="M32 18 L46 23.2 L44.8 39 L32 54 L19.2 39 L18 23.2 Z"
+              fill={`url(#${plateGrad})`}
+              stroke={m.rimLight}
+              strokeOpacity="0.6"
+              strokeWidth="1.1"
+            />
+            {/* Radiating solar flare ticks */}
+            <path
+              d="M32 20.5 L35.2 29.8 L44.5 33.5 L35.2 37.2 L32 46.8 L28.8 37.2 L19.5 33.5 L28.8 29.8 Z"
+              fill={`url(#${coreGrad})`}
+            />
+            {/* Prismatic platinum-diamond jewel core */}
+            <polygon points="32,26 38.2,33.5 32,41 25.8,33.5" fill="#ffffff" opacity="0.92" />
+            <polygon points="32,26 38.2,33.5 32,33.5" fill="#fef08a" />
+            <polygon points="32,29.5 35.2,33.5 32,37.5 28.8,33.5" fill={m.coreMid} />
+            {/* Bottom legend chevron */}
+            <path d="M24 44.5 L32 50.5 L40 44.5 L38.5 47.6 L32 52.5 L25.5 47.6 Z" fill={m.coreBright} opacity="0.85" />
+            <path
+              d="M11 13 L40 11 L21 56 L10 47 Z"
+              fill={`url(#${glareGrad})`}
+              clipPath={`url(#${crestClip})`}
+            />
+          </>
+        );
+    }
+  };
 
   return (
     <span
       className={`relative inline-flex items-center justify-center shrink-0 select-none ${
-        celebrating ? 'hub-badge-celebrate' : ''
+        celebrating ? 'hub-crest-celebrate' : ''
       } ${className}`}
       style={{ width: px, height: px }}
-      aria-hidden="true"
+      title={level ? `${tier.title} · Level ${level}` : tier.title}
     >
       <svg
         width={px}
         height={px}
         viewBox="0 0 64 64"
         fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full overflow-visible"
-        style={
-          !locked
-            ? {
-                filter: celebrating
-                  ? `drop-shadow(0 0 12px ${tier.accentTo}cc)`
-                  : `drop-shadow(0 4px 10px ${tier.accentFrom}44)`,
-              }
-            : undefined
-        }
+        aria-hidden="true"
+        className="overflow-visible block"
       >
         <defs>
-          <linearGradient id={gradRim} x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={rimTo} />
-            <stop offset="48%" stopColor={rimFrom} />
-            <stop offset="100%" stopColor={locked ? '#27272a' : '#7f1d1d'} />
+          <linearGradient id={rimGrad} x1="8%" y1="4%" x2="92%" y2="96%">
+            <stop offset="0%" stopColor={m.rimLight} />
+            <stop offset="36%" stopColor={m.rimMid} />
+            <stop offset="72%" stopColor={m.rimDeep} />
+            <stop offset="100%" stopColor={m.rimBounce} />
           </linearGradient>
-          <linearGradient id={gradCore} x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={coreTop} />
-            <stop offset="100%" stopColor={coreBot} />
+
+          <linearGradient id={plateGrad} x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stopColor={m.plateTop} />
+            <stop offset="100%" stopColor={m.plateBottom} />
           </linearGradient>
-          <linearGradient id={gradSpec} x1="12" y1="8" x2="48" y2="34" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity={locked ? 0.14 : 0.36} />
-            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.04" />
+
+          <linearGradient id={coreGrad} x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stopColor={m.coreBright} />
+            <stop offset="55%" stopColor={m.coreMid} />
+            <stop offset="100%" stopColor={m.rimMid} />
+          </linearGradient>
+
+          <linearGradient id={wingGrad} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={m.wingLight} />
+            <stop offset="100%" stopColor={m.wingDark} />
+          </linearGradient>
+
+          <linearGradient id={glareGrad} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.34" />
+            <stop offset="45%" stopColor="#ffffff" stopOpacity="0.06" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id={gradEmblem} x1="20" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={locked ? '#71717a' : '#fff7ed'} />
-            <stop offset="45%" stopColor={emblemColor} />
-            <stop offset="100%" stopColor={rimFrom} />
-          </linearGradient>
+
+          <radialGradient id={auraGrad} cx="50%" cy="48%" r="52%">
+            <stop offset="0%" stopColor={m.coreMid} stopOpacity={locked ? 0.08 : 0.42} />
+            <stop offset="100%" stopColor={m.coreMid} stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* Tier 0: Rookie Driver — Chamfered Bronze-Ember Shield */}
-        {tierIdx === 0 && (
-          <g>
-            <path
-              d="M32 4L54 13V31C54 45.2 44.3 54.8 32 60C19.7 54.8 10 45.2 10 31V13L32 4Z"
-              fill={`url(#${gradRim})`}
-            />
-            <path
-              d="M32 8.2L50 15.8V30.8C50 42.6 42 50.8 32 55.4C22 50.8 14 42.6 14 30.8V15.8L32 8.2Z"
-              fill={`url(#${gradCore})`}
-            />
-            <path
-              d="M32 8.2L50 15.8V26L14 33V15.8L32 8.2Z"
-              fill={`url(#${gradSpec})`}
-            />
-            {!showLevelNumber && (
-              <>
-                <path
-                  d="M21 34L32 23L43 34L39.2 37.8L32 30.6L24.8 37.8L21 34Z"
-                  fill={`url(#${gradEmblem})`}
-                />
-                <circle cx="32" cy="43" r="2.6" fill={rimTo} opacity={locked ? 0.45 : 0.9} />
-              </>
-            )}
-          </g>
-        )}
+        {/* Soft ambient tier halo */}
+        {!locked && <circle cx="32" cy="33" r="30" fill={`url(#${auraGrad})`} />}
 
-        {/* Tier 1: Street Runner — Dual-Bevel Chevron Shield with Twin Stripes */}
-        {tierIdx === 1 && (
-          <g>
-            <path
-              d="M32 3L56 14L53 38L32 60L11 38L8 14L32 3Z"
-              fill={`url(#${gradRim})`}
-            />
-            <path
-              d="M32 7.5L51.5 16.5L49 36.4L32 54.8L15 36.4L12.5 16.5L32 7.5Z"
-              fill={`url(#${gradCore})`}
-            />
-            <path
-              d="M32 7.5L51.5 16.5L50 28L13.5 34L12.5 16.5L32 7.5Z"
-              fill={`url(#${gradSpec})`}
-            />
-            {!showLevelNumber && (
-              <>
-                <path
-                  d="M20.5 30.5L32 19.5L43.5 30.5L40 34L32 26.3L24 34L20.5 30.5Z"
-                  fill={`url(#${gradEmblem})`}
-                />
-                <path
-                  d="M22.5 39.5L32 30.5L41.5 39.5L38.3 42.6L32 36.6L25.7 42.6L22.5 39.5Z"
-                  fill={`url(#${gradEmblem})`}
-                  opacity="0.9"
-                />
-              </>
-            )}
-          </g>
-        )}
+        {renderTierShape()}
 
-        {/* Tier 2: Track Specialist — Precision Racing Octagon with Twin Side Wings */}
-        {tierIdx === 2 && (
-          <g>
-            <path d="M4 22L12 18V42L4 36V22Z" fill={rimFrom} opacity={locked ? 0.5 : 0.9} />
-            <path d="M60 22L52 18V42L60 36V22Z" fill={rimTo} opacity={locked ? 0.5 : 0.9} />
-            <path
-              d="M21 6H43L55 18V41L43 57H21L9 41V18L21 6Z"
-              fill={`url(#${gradRim})`}
-            />
-            <path
-              d="M23 10H41L51 20V39.5L41 53H23L13 39.5V20L23 10Z"
-              fill={`url(#${gradCore})`}
-            />
-            <path
-              d="M23 10H41L51 20V29L13 34V20L23 10Z"
-              fill={`url(#${gradSpec})`}
-            />
-            {!showLevelNumber && (
-              <>
-                <polygon
-                  points="32,16 44,31 32,46 20,31"
-                  fill="none"
-                  stroke={`url(#${gradEmblem})`}
-                  strokeWidth="3.2"
-                />
-                <polygon points="32,22 38,31 32,40 26,31" fill={`url(#${gradEmblem})`} />
-              </>
-            )}
-          </g>
-        )}
-
-        {/* Tier 3: Apex Contender — Gold-Trimmed Winged Diamond Crest */}
-        {tierIdx === 3 && (
-          <g>
-            <path
-              d="M3 20L17 15L14 39L5 33L3 20Z"
-              fill={`url(#${gradRim})`}
-              opacity={locked ? 0.45 : 0.92}
-            />
-            <path
-              d="M61 20L47 15L50 39L59 33L61 20Z"
-              fill={`url(#${gradRim})`}
-              opacity={locked ? 0.45 : 0.92}
-            />
-            <path
-              d="M32 4L54 22L46 50L32 60L18 50L10 22L32 4Z"
-              fill={`url(#${gradRim})`}
-            />
-            <path
-              d="M32 8.6L49.5 23.2L42.8 47L32 54.8L21.2 47L14.5 23.2L32 8.6Z"
-              fill={`url(#${gradCore})`}
-            />
-            <path
-              d="M32 8.6L49.5 23.2L47 32L16.5 34L14.5 23.2L32 8.6Z"
-              fill={`url(#${gradSpec})`}
-            />
-            {!showLevelNumber && (
-              <>
-                <path
-                  d="M32 16L36.5 26.5L47 28L38.8 35L41.2 45.5L32 39.8L22.8 45.5L25.2 35L17 28L27.5 26.5L32 16Z"
-                  fill={`url(#${gradEmblem})`}
-                />
-              </>
-            )}
-          </g>
-        )}
-
-        {/* Tier 4: Pro Circuit Driver — Armored Crimson-Gold Hex Crest with Crown Fin */}
-        {tierIdx === 4 && (
-          <g>
-            <path d="M22 8L32 2L42 8H22Z" fill={rimTo} />
-            <path d="M3 24L13 15V45L3 36V24Z" fill={`url(#${gradRim})`} opacity={locked ? 0.45 : 0.9} />
-            <path d="M61 24L51 15V45L61 36V24Z" fill={`url(#${gradRim})`} opacity={locked ? 0.45 : 0.9} />
-            <polygon points="32,5 54,17 54,45 32,59 10,45 10,17" fill={`url(#${gradRim})`} />
-            <polygon points="32,9.5 50,19.5 50,42.5 32,54 14,42.5 14,19.5" fill={`url(#${gradCore})`} />
-            <polygon points="32,9.5 50,19.5 50,29 14,34 14,19.5" fill={`url(#${gradSpec})`} />
-            {!showLevelNumber && (
-              <>
-                <path
-                  d="M21 25L32 15.5L43 25L39.5 28.5L32 22L24.5 28.5L21 25Z"
-                  fill={`url(#${gradEmblem})`}
-                />
-                <path
-                  d="M20 34L32 24.5L44 34L40.5 37.5L32 31L23.5 37.5L20 34Z"
-                  fill={`url(#${gradEmblem})`}
-                />
-                <polygon points="32,37 37,43 32,48.5 27,43" fill={rimTo} />
-              </>
-            )}
-          </g>
-        )}
-
-        {/* Tier 5: Grand Prix Legend — Imperial Solar-Gold Crowned Hex Crest with Twin Wing Blades */}
-        {tierIdx === 5 && (
-          <g>
-            <path
-              d="M17 11L23 3L32 9L41 3L47 11H17Z"
-              fill={`url(#${gradEmblem})`}
-            />
-            <path d="M2 19L14 14L12 31L4 28L2 19Z" fill={rimTo} opacity={locked ? 0.45 : 0.95} />
-            <path d="M62 19L50 14L52 31L60 28L62 19Z" fill={rimTo} opacity={locked ? 0.45 : 0.95} />
-            <path d="M5 33L13 31L14 45L6 41L5 33Z" fill={rimFrom} opacity={locked ? 0.45 : 0.85} />
-            <path d="M59 33L51 31L50 45L58 41L59 33Z" fill={rimFrom} opacity={locked ? 0.45 : 0.85} />
-            <polygon points="32,8 53,19 50,45 32,60 14,45 11,19" fill={`url(#${gradRim})`} />
-            <polygon points="32,12.5 48.8,21.5 46.2,43 32,55 17.8,43 15.2,21.5" fill={`url(#${gradCore})`} />
-            <polygon points="32,12.5 48.8,21.5 47.5,31 16.2,35 15.2,21.5" fill={`url(#${gradSpec})`} />
-            {!showLevelNumber && (
-              <>
-                <path
-                  d="M32 18L36 27L46 28.2L38.4 34.8L40.6 44.5L32 39.2L23.4 44.5L25.6 34.8L18 28.2L28 27L32 18Z"
-                  fill={`url(#${gradEmblem})`}
-                />
-                <circle cx="32" cy="32.5" r="4.2" fill="#09080e" stroke={rimTo} strokeWidth="1.6" />
-              </>
-            )}
-          </g>
-        )}
-
-        {/* Optional Crisp Centered Level Number Overlay (used on Profile Rank Roadmap & Driver Hero) */}
-        {showLevelNumber && level !== undefined && (
-          <text
-            x="32"
-            y="38.5"
-            textAnchor="middle"
-            fill={locked ? '#71717a' : '#ffffff'}
-            fontFamily="Oxanium, system-ui, sans-serif"
-            fontWeight="800"
-            fontSize={level >= 10 ? '18' : '21'}
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            {level}
-          </text>
-        )}
-
-        {/* Cleared Checkmark Accent Pip */}
+        {/* Cleared division checkmark pip */}
         {cleared && !locked && (
-          <g>
-            <circle cx="51" cy="50" r="9.5" fill="#10b981" stroke="#08070d" strokeWidth="2.5" />
+          <g transform="translate(45, 45)">
+            <circle cx="7" cy="7" r="7.6" fill="#050509" />
+            <circle cx="7" cy="7" r="6.2" fill="#10b981" />
             <path
-              d="M46.8 50.2L49.7 53.1L55.5 47.1"
-              stroke="#04120c"
-              strokeWidth="2.6"
+              d="M4.2 7.1 L6.2 9.2 L10.2 5"
+              stroke="#04150e"
+              strokeWidth="2.1"
               strokeLinecap="round"
               strokeLinejoin="round"
             />

@@ -9,7 +9,6 @@ import {
   Crosshair,
   Download,
   Flame,
-  Gauge,
   KeyRound,
   LogOut,
   Palette,
@@ -26,7 +25,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ACHIEVEMENTS, GAMES_CATALOG } from '../data/catalog';
-import { FpsBoostMode, GameMeta, HubSaveData, HubTheme } from '../types';
+import { GameMeta, HubSaveData, HubTheme } from '../types';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
 import { encodeSaveCode } from '../utils/saveCode';
 import { GAME_SCORE_RULES, SKILL_BOUNTIES, supportsActivePlayXp } from '../utils/progression';
@@ -34,6 +33,7 @@ import { getNextRankTier, getRankTier, HUB_RANK_TIERS } from '../utils/rankCeleb
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
 import { RankBadge } from './RankBadge';
+import { BountyTierCrest, ProfileAvatarFrame, TrophyMedallion } from './ProfileIcons';
 
 export interface CloudSyncState {
   signedIn: boolean;
@@ -227,8 +227,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const showTrophies = sectionTab === 'all' || sectionTab === 'trophies';
   const showLeaderboard = sectionTab === 'all' || sectionTab === 'leaderboard';
 
-  // Radial SVG ring geometry
-  const ringRadius = 45;
+  // Radial SVG ring geometry (124px tachometer dial)
+  const ringRadius = 49;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringDashOffset = ringCircumference * (1 - Math.max(0, Math.min(100, lvl.progressPercent)) / 100);
 
@@ -314,44 +314,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         />
 
         <div className="relative z-10 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          {/* Left Wing: Animated Dual-Ring Avatar Halo + Sculpted Driver Handle */}
+          {/* Left Wing: Sculpted Motorsport Avatar Medallion + Driver Handle */}
           <div className="lg:col-span-6 flex items-center gap-5 sm:gap-6">
-            <div className="relative shrink-0 w-[96px] h-[96px] flex items-center justify-center">
-              <svg
-                aria-hidden="true"
-                width="96"
-                height="96"
-                viewBox="0 0 96 96"
-                fill="none"
-                className="absolute inset-0 pointer-events-none"
-              >
-                <g className="hub-orbit-cw">
-                  <circle
-                    cx="48"
-                    cy="48"
-                    r="46"
-                    stroke={rankTier.accentTo}
-                    strokeOpacity="0.6"
-                    strokeWidth="1.5"
-                    strokeDasharray="14 8 4 8"
-                  />
-                </g>
-              </svg>
-              <div
-                className="relative rounded-2xl ring-2 overflow-hidden shadow-[0_14px_34px_-8px_rgba(255,60,20,0.6)]"
-                style={{ borderColor: rankTier.accentTo }}
-              >
-                <BrandEmblem size={76} className="rounded-2xl" />
-              </div>
-              <span
-                className="absolute -bottom-1.5 right-0 px-2 py-0.5 rounded-md font-mono-num text-[10px] font-black text-[#09080d] shadow-lg"
-                style={{
-                  background: `linear-gradient(135deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
-                }}
-              >
-                LVL {lvl.level}
-              </span>
-            </div>
+            <ProfileAvatarFrame rankTier={rankTier} level={lvl.level} />
 
             <div className="flex-1 min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.14em]">
@@ -434,56 +399,80 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
           {/* Right Wing: SVG Radial Level Progress Gauge + Shimmering Bar + Preview Level-Up CTA */}
           <div className="lg:col-span-6 flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
-            {/* Radial Progress Ring */}
-            <div className="relative w-[112px] h-[112px] shrink-0 flex items-center justify-center">
+            {/* Sculpted Tachometer Radial Level Gauge */}
+            <div className="relative w-[124px] h-[124px] shrink-0 flex items-center justify-center">
               <svg
-                width="112"
-                height="112"
-                viewBox="0 0 112 112"
-                className="-rotate-90"
+                width="124"
+                height="124"
+                viewBox="0 0 124 124"
+                className="-rotate-90 overflow-visible"
                 aria-hidden="true"
               >
                 <defs>
                   <linearGradient id="profileRadialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor={rankTier.accentFrom} />
-                    <stop offset="100%" stopColor={rankTier.accentTo} />
+                    <stop offset="65%" stopColor={rankTier.accentTo} />
+                    <stop offset="100%" stopColor="#ffffff" />
                   </linearGradient>
+                  <radialGradient id="profileDialBg" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stopColor="#1b1926" />
+                    <stop offset="100%" stopColor="#08080e" />
+                  </radialGradient>
                 </defs>
-                {/* Track */}
+                {/* Outer motorsport tachometer calibration tick ring */}
                 <circle
-                  cx="56"
-                  cy="56"
+                  cx="62"
+                  cy="62"
+                  r="58"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.14)"
+                  strokeWidth="2.5"
+                  strokeDasharray="2 7.1"
+                />
+                {/* Recessed inner metallic dial */}
+                <circle
+                  cx="62"
+                  cy="62"
+                  r="42"
+                  fill="url(#profileDialBg)"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="1"
+                />
+                {/* Deep recessed track groove */}
+                <circle
+                  cx="62"
+                  cy="62"
                   r={ringRadius}
                   fill="none"
-                  stroke="rgba(255,255,255,0.09)"
-                  strokeWidth="8"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="8.5"
                 />
-                {/* Active Arc */}
+                {/* Active Illuminated Level Arc */}
                 <circle
-                  cx="56"
-                  cy="56"
+                  cx="62"
+                  cy="62"
                   r={ringRadius}
                   fill="none"
                   stroke="url(#profileRadialGrad)"
-                  strokeWidth="8"
+                  strokeWidth="8.5"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
                   strokeDashoffset={ringDashOffset}
                   style={{
                     transition: 'stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1)',
-                    filter: `drop-shadow(0 0 10px ${rankTier.accentFrom}99)`,
+                    filter: `drop-shadow(0 0 11px ${rankTier.accentFrom}aa)`,
                   }}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-mono-num text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400">
-                  LVL
+                <span className="font-mono-num text-[9.5px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  LEVEL
                 </span>
-                <span className="font-display font-black text-3xl leading-none text-white tabular-nums">
+                <span className="font-display font-black text-[32px] leading-none text-white tabular-nums drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
                   {lvl.level}
                 </span>
                 <span
-                  className="font-mono-num text-[10px] font-bold mt-0.5"
+                  className="font-mono-num text-[10px] font-extrabold mt-0.5"
                   style={{ color: rankTier.accentTo }}
                 >
                   {lvl.progressPercent}%
@@ -695,7 +684,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   >
                     <div
                       className={`relative flex items-center justify-center rounded-2xl p-1 transition-transform duration-300 shrink-0 ${
-                        isCurrent ? 'scale-110' : isLocked ? 'opacity-65' : ''
+                        isCurrent ? 'scale-110' : isLocked ? 'opacity-90' : ''
                       }`}
                     >
                       <RankBadge
@@ -814,9 +803,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                             className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
                           />
                         ) : (
-                          <span className="w-10 h-10 rounded-xl bg-[#ff5a00]/15 border border-[#ff6a00]/35 flex items-center justify-center text-[#ff8a2b] shrink-0">
-                            <Zap className="w-4 h-4" />
-                          </span>
+                          <BountyTierCrest tier={bounty.tier} size={42} />
                         )}
 
                         <div className="min-w-0 flex-1">
@@ -930,15 +917,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <div className="p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                            unlocked
-                              ? 'hub-crimson-cta text-white'
-                              : 'bg-white/[0.05] border border-white/[0.08] text-zinc-500'
-                          }`}
-                        >
-                          <Trophy className="w-4 h-4" />
-                        </span>
+                        <TrophyMedallion achievementId={ach.id} unlocked={unlocked} size={46} />
                         <div className="min-w-0">
                           <div className="font-display font-bold text-sm text-white truncate">
                             {ach.title}
@@ -1096,13 +1075,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 interface SettingsViewProps {
   save: HubSaveData;
   cloudSync: CloudSyncState;
-  fpsBoostActive: boolean;
-  lagHandlerTriggered: boolean;
   onCloudSignIn: () => void;
   onCloudSignOut: () => void;
   onCloudSyncNow: () => void;
   onChangeTheme: (theme: HubTheme) => void;
-  onChangeFpsBoostMode: (mode: FpsBoostMode) => void;
   onToggleQuietLeveling: () => void;
   onToggleSound: () => void;
   onExportSave: () => void;
@@ -1115,13 +1091,10 @@ interface SettingsViewProps {
 export const SettingsView: React.FC<SettingsViewProps> = ({
   save,
   cloudSync,
-  fpsBoostActive,
-  lagHandlerTriggered,
   onCloudSignIn,
   onCloudSignOut,
   onCloudSyncNow,
   onChangeTheme,
-  onChangeFpsBoostMode,
   onToggleQuietLeveling,
   onToggleSound,
   onExportSave,
@@ -1278,92 +1251,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </section>
 
-      {/* Performance FPS Booster & Quiet Leveling */}
+      {/* Sound Effects & Quiet Leveling */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Gauge className="w-4 h-4 text-emerald-400" />
-                <h2 className="font-display text-lg text-white">FPS Booster &amp; Lag Handler</h2>
-              </div>
-              {fpsBoostActive && (
-                <span className="font-mono-num text-[11px] font-bold text-emerald-300">
-                  {lagHandlerTriggered && save.fpsBoostMode === 'auto' ? 'Auto-Engaged' : 'Boost Active'}
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Automatically trims heavy blur, ambient particles, and extra canvas DPI when frame drops happen so school Chromebooks stay smooth.
-            </p>
-          </div>
-          <div
-            role="group"
-            aria-label="FPS Booster mode"
-            className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/55 border border-white/[0.08]"
-          >
-            {(
-              [
-                { id: 'auto' as FpsBoostMode, label: 'Auto' },
-                { id: 'on' as FpsBoostMode, label: 'Always On' },
-                { id: 'off' as FpsBoostMode, label: 'Off' },
-              ] as const
-            ).map((opt) => {
-              const active = save.fpsBoostMode === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onChangeFpsBoostMode(opt.id)}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    active
-                      ? opt.id === 'off'
-                        ? 'bg-white/15 text-white border border-white/20'
-                        : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/55 shadow-[0_6px_18px_-8px_rgba(16,185,129,0.7)]'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
         <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <BellOff className="w-4 h-4 text-[#ff8a2b]" />
-              <h2 className="font-display text-lg text-white">Quiet Leveling</h2>
+              {save.soundEnabled ? (
+                <Volume2 className="w-4 h-4 text-[#ff8a2b]" />
+              ) : (
+                <VolumeX className="w-4 h-4 text-zinc-500" />
+              )}
+              <h2 className="font-display text-lg text-white">Sound Effects</h2>
             </div>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Hide top-bar level meters, XP popups, rank-up ribbons, and level chimes so the level system never bothers you. Your XP and levels still save quietly in your Profile.
-            </p>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              aria-pressed={save.quietLeveling}
-              onClick={onToggleQuietLeveling}
-              className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
-                save.quietLeveling
-                  ? 'border-[#ff6a00]/65 bg-[#ff5a00]/16 hover:bg-[#ff5a00]/26 text-white'
-                  : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300'
-              }`}
-            >
-              <BellOff className={`w-4 h-4 ${save.quietLeveling ? 'text-[#ff8a2b]' : 'text-zinc-500'}`} />
-              {save.quietLeveling ? 'Quiet Leveling: On' : 'Quiet Leveling: Off'}
-            </button>
-          </div>
-        </section>
-      </div>
-
-      {/* Audio & Local Save Backup */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
-          <div className="space-y-1.5">
-            <h2 className="font-display text-lg text-white">Sound Effects</h2>
             <p className="text-xs text-zinc-400 leading-relaxed">
               Mute or unmute all website UI sounds, built-in arcade audio, and embedded hub games in one click.
             </p>
@@ -1403,7 +1302,36 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
           <div className="space-y-1.5">
-            <h2 className="font-display text-lg text-white">Cloud Save &amp; Backup</h2>
+            <div className="flex items-center gap-2">
+              <BellOff className="w-4 h-4 text-[#ff8a2b]" />
+              <h2 className="font-display text-lg text-white">Quiet Leveling</h2>
+            </div>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Hide top-bar level meters, XP popups, rank-up ribbons, and level chimes so the level system never bothers you. Your XP and levels still save quietly in your Profile.
+            </p>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              aria-pressed={save.quietLeveling}
+              onClick={onToggleQuietLeveling}
+              className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
+                save.quietLeveling
+                  ? 'border-[#ff6a00]/65 bg-[#ff5a00]/16 hover:bg-[#ff5a00]/26 text-white'
+                  : 'border-white/12 bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300'
+              }`}
+            >
+              <BellOff className={`w-4 h-4 ${save.quietLeveling ? 'text-[#ff8a2b]' : 'text-zinc-500'}`} />
+              {save.quietLeveling ? 'Quiet Leveling: On' : 'Quiet Leveling: Off'}
+            </button>
+          </div>
+        </section>
+      </div>
+
+      {/* Cloud Save & Local Backup */}
+      <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
+        <div className="space-y-1.5">
+          <h2 className="font-display text-lg text-white">Cloud Save &amp; Backup</h2>
             <p className="text-xs text-zinc-400 leading-relaxed">
               Storing{' '}
               <span className="font-mono-num text-zinc-200 font-semibold">
@@ -1486,10 +1414,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
             )}
             {cloudSync.error && <p className="text-xs text-rose-400 font-medium">{cloudSync.error}</p>}
-            {importFeedback && <p className="text-xs text-emerald-400 font-medium">{importFeedback}</p>}
-          </div>
-        </section>
-      </div>
+          {importFeedback && <p className="text-xs text-emerald-400 font-medium">{importFeedback}</p>}
+        </div>
+      </section>
 
       {/* Portable Chromebook Save Code (No Account Required) */}
       <section className="rounded-3xl hub-card-glass p-6 space-y-4">

@@ -23,7 +23,6 @@ import {
 } from 'lucide-react';
 import { ACHIEVEMENTS, GAMES_CATALOG } from './data/catalog';
 import {
-  FpsBoostMode,
   GameCategory,
   GameId,
   GameLevelProgress,
@@ -71,7 +70,6 @@ import {
   LevelUpEvent,
 } from './utils/rankCelebration';
 import { soundFx } from './utils/sound';
-import { applyFpsBoostEnvironment, FpsLagTracker } from './utils/fpsMonitor';
 import { BrandEmblem, BrandWordmark } from './components/BrandEmblem';
 import { ConsoleSpotlight } from './components/ConsoleSpotlight';
 import { GamePosterCard } from './components/GamePosterCard';
@@ -111,7 +109,6 @@ export default function App() {
   const [cloudLastSyncedAt, setCloudLastSyncedAt] = useState<number | null>(null);
   const [cloudError, setCloudError] = useState<string | null>(null);
   const [fatalCloudError, setFatalCloudError] = useState<Error | null>(null);
-  const [lagHandlerTriggered, setLagHandlerTriggered] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const topNavRef = useRef<HTMLElement | null>(null);
@@ -253,49 +250,10 @@ export default function App() {
     applyTabCloak(save.cloakPresetId, stealthActive);
   }, [save, stealthActive]);
 
-  const fpsBoostActive =
-    save.fpsBoostMode === 'on' || (save.fpsBoostMode === 'auto' && lagHandlerTriggered);
-
-  // Apply GPU-relief FPS Boost CSS & background animation pause whenever a game is open
+  // Pause background hub ambient animations while a game is open
   useEffect(() => {
-    applyFpsBoostEnvironment(fpsBoostActive, Boolean(activeGame));
-  }, [fpsBoostActive, activeGame]);
-
-  // Automatic Lag Handler: monitors rolling frame pacing when mode is 'auto'
-  useEffect(() => {
-    if (save.fpsBoostMode !== 'auto') {
-      setLagHandlerTriggered(false);
-      return;
-    }
-
-    const tracker = new FpsLagTracker('auto');
-    let rafId = 0;
-    let lastTime = 0;
-
-    const tick = (now: number) => {
-      if (document.visibilityState === 'visible') {
-        if (lastTime > 0) {
-          const dt = now - lastTime;
-          const result = tracker.recordFrame(dt);
-          if (result.justTriggeredAuto) {
-            setLagHandlerTriggered(true);
-            showToast('Lag Handler engaged FPS Boost for smoother gameplay');
-          } else {
-            setLagHandlerTriggered((prev) =>
-              prev !== result.snapshot.autoTriggered ? result.snapshot.autoTriggered : prev
-            );
-          }
-        }
-        lastTime = now;
-      } else {
-        lastTime = 0;
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [save.fpsBoostMode, showToast]);
+    document.documentElement.dataset.gameOpen = activeGame ? 'true' : 'false';
+  }, [activeGame]);
 
   // Recover from IndexedDB backup if localStorage was wiped by school browser policy
   useEffect(() => {
@@ -545,41 +503,6 @@ export default function App() {
     }
     updateSave((prev) => ({ ...prev, soundEnabled: nextEnabled }));
   }, [updateSave]);
-
-  const handleChangeFpsBoostMode = useCallback(
-    (mode: FpsBoostMode) => {
-      soundFx.uiToggle(mode !== 'off');
-      if (mode !== 'auto') {
-        setLagHandlerTriggered(false);
-      }
-      updateSave((prev) => ({ ...prev, fpsBoostMode: mode }));
-      showToast(
-        mode === 'on'
-          ? 'FPS Booster locked On'
-          : mode === 'auto'
-          ? 'Auto Lag Handler active'
-          : 'FPS Booster turned Off'
-      );
-    },
-    [showToast, updateSave]
-  );
-
-  const handleToggleFpsBoostQuick = useCallback(() => {
-    const currentlyActive =
-      saveRef.current.fpsBoostMode === 'on' ||
-      (saveRef.current.fpsBoostMode === 'auto' && lagHandlerTriggered);
-    if (currentlyActive) {
-      const nextMode: FpsBoostMode = saveRef.current.fpsBoostMode === 'on' ? 'auto' : 'off';
-      setLagHandlerTriggered(false);
-      soundFx.uiToggle(false);
-      updateSave((prev) => ({ ...prev, fpsBoostMode: nextMode }));
-      showToast(nextMode === 'auto' ? 'FPS Booster set to Auto Lag Handler' : 'FPS Booster Off');
-    } else {
-      soundFx.uiToggle(true);
-      updateSave((prev) => ({ ...prev, fpsBoostMode: 'on' }));
-      showToast('FPS Booster On — smoother performance');
-    }
-  }, [lagHandlerTriggered, showToast, updateSave]);
 
   const handleToggleQuietLeveling = useCallback(() => {
     const nextQuiet = !saveRef.current.quietLeveling;
@@ -1084,13 +1007,10 @@ export default function App() {
         <SettingsView
           save={save}
           cloudSync={cloudSyncState}
-          fpsBoostActive={fpsBoostActive}
-          lagHandlerTriggered={lagHandlerTriggered}
           onCloudSignIn={handleCloudSignIn}
           onCloudSignOut={handleCloudSignOut}
           onCloudSyncNow={handleCloudSyncNow}
           onChangeTheme={handleThemeChange}
-          onChangeFpsBoostMode={handleChangeFpsBoostMode}
           onToggleQuietLeveling={handleToggleQuietLeveling}
           onToggleSound={toggleSound}
           onExportSave={handleExportSave}
@@ -1234,15 +1154,12 @@ export default function App() {
           isFavorite={save.favorites.includes(activeGame.id)}
           soundEnabled={save.soundEnabled}
           stealthActive={stealthActive}
-          fpsBoostActive={fpsBoostActive}
-          lagHandlerTriggered={lagHandlerTriggered}
           quietLeveling={save.quietLeveling}
           recentRankUp={recentRankUp}
           autostart={autoStartGame}
           onSwitchGame={(nextGame) => launchGame(nextGame, false)}
           onToggleFavorite={() => toggleFavorite(activeGame.id)}
           onToggleSound={toggleSound}
-          onToggleFpsBoost={handleToggleFpsBoostQuick}
           onActivateStealth={activateStealth}
           onEarnLiveXp={handleEarnLiveXp}
           onCheckLiveBounties={handleCheckLiveBounties}
@@ -1819,10 +1736,10 @@ export default function App() {
                 }}
                 title={`${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`}
                 aria-label={`Open Profile (${save.username}, Level ${levelInfo.level} ${rankTier.title})`}
-                className={`group flex items-center gap-2 h-9 pl-2 pr-3 rounded-xl transition-all cursor-pointer shrink-0 ${
+                className={`group flex items-center gap-2 h-9 pl-1.5 pr-3 rounded-xl transition-all cursor-pointer shrink-0 ${
                   recentRankUp
                     ? 'hub-rankup-flash bg-[#161015] border border-[#ffb84d]/80'
-                    : 'bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] hover:border-[#ff6a00]/55'
+                    : 'bg-gradient-to-b from-white/[0.07] to-white/[0.03] hover:from-white/[0.12] hover:to-white/[0.05] border border-white/[0.12] hover:border-[#fde047]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                 }`}
               >
                 <RankBadge
@@ -1830,19 +1747,21 @@ export default function App() {
                   level={recentRankUp ? recentRankUp.newLevel : levelInfo.level}
                   size="xs"
                   celebrating={Boolean(recentRankUp)}
+                  className="transition-transform duration-200 group-hover:scale-110"
                 />
                 <span
                   key={`top-lvl-${recentRankUp ? recentRankUp.newLevel : levelInfo.level}`}
-                  className="hub-level-bump font-mono-num text-[11px] font-bold text-white whitespace-nowrap"
+                  className="hub-level-bump font-mono-num text-[11px] font-extrabold tracking-[0.04em] text-white whitespace-nowrap"
                 >
                   LVL {recentRankUp ? recentRankUp.newLevel : levelInfo.level}
                 </span>
-                <span className="w-12 h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+                <span className="w-12 h-1.5 rounded-full bg-black/70 ring-1 ring-white/[0.1] overflow-hidden">
                   <span
-                    className="relative block h-full overflow-hidden transition-all duration-300"
+                    className="relative block h-full rounded-full overflow-hidden transition-all duration-300"
                     style={{
-                      width: `${levelInfo.progressPercent > 0 ? Math.max(8, levelInfo.progressPercent) : 0}%`,
+                      width: `${levelInfo.progressPercent > 0 ? Math.max(10, levelInfo.progressPercent) : 0}%`,
                       background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                      boxShadow: `0 0 8px ${rankTier.accentTo}99`,
                     }}
                   >
                     <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />

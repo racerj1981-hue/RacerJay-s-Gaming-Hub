@@ -2,8 +2,10 @@ export type GameId =
   | 'shiesty'
   | 'drive-mad'
   | 'geometry-dash'
+  | 'slope'
   | 'ovo'
   | 'portal-2'
+  | 'portal-2-source'
   | 'nitro-drift'
   | 'rocket-bounce'
   | 'joker-deck'
@@ -16,8 +18,6 @@ export type GameId =
 export type GameCategory = 'All' | 'Racing' | 'Arcade' | 'Action' | 'Strategy' | 'Puzzle';
 
 export type HubTheme = 'amber' | 'midnight';
-
-export type FpsBoostMode = 'auto' | 'on' | 'off';
 
 export type NavSection =
   | 'games'
@@ -116,6 +116,5 @@ export interface HubSaveData {
   bestReactionMs: number | null;
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
-  fpsBoostMode: FpsBoostMode;
   quietLeveling: boolean;
 }

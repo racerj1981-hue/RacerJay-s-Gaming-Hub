@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Slope — RacerJay's Gaming Hub</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: #040706;
+        color: #f4f4f5;
+        overflow: hidden;
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        user-select: none;
+        touch-action: none;
+      }
+      .webgl-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 42%, #071911 0%, #040706 72%);
+      }
+      #gameContainer {
+        width: 100% !important;
+        height: 100% !important;
+        background: #040706 !important;
+      }
+      #gameContainer canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+      }
+      #slopeLoader {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.14) 0%, #040706 70%);
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+      #slopeLoader.hidden {
+        opacity: 0;
+      }
+      .slope-badge {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .slope-orb {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 32% 28%, #a7f3d0 0%, #10b981 42%, #064e3b 100%);
+        box-shadow: 0 0 28px rgba(16, 185, 129, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.45);
+        animation: orbPulse 1.6s ease-in-out infinite;
+      }
+      @keyframes orbPulse {
+        0%, 100% {
+          transform: scale(1);
+          box-shadow: 0 0 24px rgba(16, 185, 129, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.45);
+        }
+        50% {
+          transform: scale(1.07);
+          box-shadow: 0 0 38px rgba(52, 211, 153, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.65);
+        }
+      }
+      .slope-title {
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #ecfdf5;
+        text-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
+      }
+      .slope-track {
+        width: min(320px, 78vw);
+        height: 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.32);
+        overflow: hidden;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+      }
+      #slopeBarFill {
+        width: 4%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #059669 0%, #34d399 65%, #a7f3d0 100%);
+        box-shadow: 0 0 16px rgba(52, 211, 153, 0.7);
+        transition: width 0.14s ease-out;
+      }
+      #slopeStatus {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6ee7b7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="webgl-content">
+      <div id="gameContainer"></div>
+      <div id="slopeLoader" aria-live="polite">
+        <div class="slope-badge">
+          <div class="slope-orb" aria-hidden="true"></div>
+          <div class="slope-title">SLOPE</div>
+        </div>
+        <div class="slope-track">
+          <div id="slopeBarFill"></div>
+        </div>
+        <div id="slopeStatus">Loading WebGL Track · 0%</div>
+      </div>
+    </div>
+
+    <script>
+      // RacerJay's Gaming Hub Master Mute Interceptor (WebAudio + HTML5 Audio)
+      (function () {
+        var isMuted = false;
+        try {
+          var qs = new URLSearchParams(window.location.search);
+          isMuted = qs.get('muted') === '1';
+        } catch (e) {}
+
+        var masterGains = [];
+        var ctxGainMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+        var origConnect =
+          window.AudioNode && window.AudioNode.prototype && window.AudioNode.prototype.connect;
+
+        function getMasterGain(ctx) {
+          if (!ctx) return null;
+          if (ctxGainMap && ctxGainMap.has(ctx)) return ctxGainMap.get(ctx);
+          if (ctx.__rjMasterGain) return ctx.__rjMasterGain;
+          try {
+            var g = ctx.createGain();
+            g.gain.value = isMuted ? 0 : 1;
+            origConnect.call(g, ctx.destination);
+            ctx.__rjMasterGain = g;
+            if (ctxGainMap) ctxGainMap.set(ctx, g);
+            masterGains.push(g);
+            return g;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        if (origConnect) {
+          window.AudioNode.prototype.connect = function (dest) {
+            try {
+              if (
+                dest &&
+                dest.context &&
+                dest === dest.context.destination &&
+                this !== dest.context.__rjMasterGain
+              ) {
+                var mg = getMasterGain(dest.context);
+                if (mg) {
+                  var args = Array.prototype.slice.call(arguments);
+                  args[0] = mg;
+                  return origConnect.apply(this, args);
+                }
+              }
+            } catch (e) {}
+            return origConnect.apply(this, arguments);
+          };
+        }
+
+        function setHubMuted(muted) {
+          isMuted = !!muted;
+          for (var i = 0; i < masterGains.length; i++) {
+            try {
+              var g = masterGains[i];
+              if (g && g.gain) g.gain.value = isMuted ? 0 : 1;
+            } catch (e) {}
+          }
+          try {
+            document.querySelectorAll('audio, video').forEach(function (el) {
+              el.muted = isMuted;
+            });
+          } catch (e) {}
+        }
+
+        if (window.HTMLMediaElement && window.HTMLMediaElement.prototype) {
+          var origPlay = window.HTMLMediaElement.prototype.play;
+          window.HTMLMediaElement.prototype.play = function () {
+            try {
+              this.muted = isMuted;
+            } catch (e) {}
+            return origPlay.apply(this, arguments);
+          };
+        }
+
+        window.addEventListener('message', function (ev) {
+          var d = ev && ev.data;
+          if (!d || typeof d !== 'object') return;
+          if (d.type === 'hub:set-muted') {
+            setHubMuted(d.muted);
+          }
+        });
+        window.addEventListener('load', function () {
+          if (isMuted) setHubMuted(true);
+        });
+        window.__rjSetMuted = setHubMuted;
+      })();
+
+      // School-network safety stubs so stripped analytics/IDnet calls never throw or block
+      window.gtag = window.gtag || function () {};
+      window.dataLayer = window.dataLayer || [];
+      window.clicky = window.clicky || { log: function () {} };
+
+      var embeddedInHub = false;
+      try {
+        embeddedInHub = window.parent && window.parent !== window;
+      } catch (e) {}
+
+      if (embeddedInHub) {
+        var innerLoader = document.getElementById('slopeLoader');
+        if (innerLoader) innerLoader.style.display = 'none';
+      }
+
+      function postSlopeLoad(type, extra) {
+        if (!embeddedInHub) return;
+        try {
+          var payload = Object.assign({ type: type, gameId: 'slope' }, extra || {});
+          window.parent.postMessage(payload, '*');
+        } catch (e) {}
+      }
+
+      var slopeReadyPosted = false;
+      function hideSlopeLoader() {
+        var fill = document.getElementById('slopeBarFill');
+        var status = document.getElementById('slopeStatus');
+        var loader = document.getElementById('slopeLoader');
+        if (fill) fill.style.width = '100%';
+        if (status) status.textContent = 'Launching Neon Track...';
+        if (!slopeReadyPosted) {
+          slopeReadyPosted = true;
+          postSlopeLoad('hub:load-progress', { progress: 100, status: 'Launching Neon Track…' });
+          setTimeout(function () {
+            postSlopeLoad('hub:game-ready');
+          }, 180);
+        }
+        if (loader && !loader.classList.contains('hidden')) {
+          setTimeout(function () {
+            loader.classList.add('hidden');
+            setTimeout(function () {
+              loader.style.display = 'none';
+            }, 340);
+          }, 160);
+        }
+      }
+
+      function HubSlopeProgress(gameInstance, progress) {
+        if (progress === 'complete' || progress >= 1) {
+          hideSlopeLoader();
+          return;
+        }
+        if (!gameInstance || !gameInstance.Module) return;
+        var pct = Math.max(0, Math.min(99, Math.round(progress * 100)));
+        var stageLabel =
+          pct < 35
+            ? 'Streaming Unity WebGL Assets…'
+            : pct < 80
+            ? 'Building Neon Downhill Track…'
+            : 'Compiling WebGL Shaders…';
+        postSlopeLoad('hub:load-progress', { progress: pct, status: stageLabel });
+        var fill = document.getElementById('slopeBarFill');
+        var status = document.getElementById('slopeStatus');
+        if (fill) fill.style.width = Math.max(4, pct) + '%';
+        if (status) {
+          status.textContent = 'Loading WebGL Track · ' + pct + '%';
+        }
+      }
+    </script>
+
+    <script src="TemplateData/unityloader41.js"></script>
+    <script>
+      (function bootSlopeSchoolSafe() {
+        var SLOPE_BUILD_VER = 'slope-webp-v1';
+        var SLOPE_CACHE = 'hub-slope-chunks-' + SLOPE_BUILD_VER;
+        var SLICE_SIZE = 2 * 1024 * 1024;
+
+        function hasWebGLSupport() {
+          try {
+            var c = document.createElement('canvas');
+            var gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+            if (!gl) return false;
+            var lose = gl.getExtension && gl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function triggerFallback(reason) {
+          postSlopeLoad('hub:slope-fallback', { reason: String(reason || 'WebGL unavailable') });
+          var st = document.getElementById('slopeStatus');
+          if (st) st.textContent = String(reason || 'Switching to Instant School Mode…');
+        }
+
+        if (!hasWebGLSupport()) {
+          triggerFallback('WebGL disabled on this device');
+          return;
+        }
+
+        postSlopeLoad('hub:load-progress', { progress: 8, status: 'Connecting to school-safe Slope module…' });
+
+        function openCacheSafe() {
+          try {
+            if (!window.caches || typeof window.caches.open !== 'function') return Promise.resolve(null);
+            return Promise.race([
+              window.caches.open(SLOPE_CACHE).catch(function () { return null; }),
+              new Promise(function (res) { setTimeout(function () { res(null); }, 1500); })
+            ]);
+          } catch (e) {
+            return Promise.resolve(null);
+          }
+        }
+
+        function fetchSlice(fileIndex, start, end, cache) {
+          var expectedLen = end - start + 1;
+          var url = 'b/' + fileIndex + '/' + start + '/' + end + '.webp';
+          var cacheKey = 'https://slope.local/' + SLOPE_BUILD_VER + '/' + fileIndex + '/' + start + '-' + end;
+          var fromCache = cache
+            ? cache.match(cacheKey).then(function (hit) {
+                if (!hit) return null;
+                return hit.arrayBuffer().then(function (ab) {
+                  return ab.byteLength === expectedLen ? new Uint8Array(ab) : null;
+                });
+              }).catch(function () { return null; })
+            : Promise.resolve(null);
+
+          return fromCache.then(function (cachedBytes) {
+            if (cachedBytes) return cachedBytes;
+            var attempt = 0;
+            function tryOnce() {
+              attempt++;
+              return fetch(url, { credentials: 'same-origin' })
+                .then(function (res) {
+                  if (!res.ok) throw new Error('HTTP ' + res.status);
+                  var ct = (res.headers.get('content-type') || '').toLowerCase();
+                  if (ct.indexOf('text/html') !== -1) throw new Error('Blocked HTML response');
+                  return res.arrayBuffer();
+                })
+                .then(function (ab) {
+                  if (ab.byteLength !== expectedLen) throw new Error('Short slice');
+                  var bytes = new Uint8Array(ab);
+                  if (cache) {
+                    cache.put(cacheKey, new Response(bytes, { status: 200, headers: { 'Content-Type': 'application/octet-stream' } })).catch(function () {});
+                  }
+                  return bytes;
+                })
+                .catch(function (err) {
+                  if (attempt < 3) {
+                    return new Promise(function (r) { setTimeout(r, 350 * attempt); }).then(tryOnce);
+                  }
+                  throw err;
+                });
+            }
+            return tryOnce();
+          });
+        }
+
+        function launchUnityWithManifest(manifestUrl, blobUrlsToRevoke) {
+          try {
+            window.gameInstance = UnityLoader.instantiate('gameContainer', manifestUrl, {
+              onProgress: function (inst, progress) {
+                if (progress === 'complete' || progress >= 1) {
+                  hideSlopeLoader();
+                  return;
+                }
+                var mapped = 62 + Math.round(progress * 36);
+                HubSlopeProgress(inst, Math.min(0.99, mapped / 100));
+              },
+              Module: {
+                onRuntimeInitialized: function () {
+                  hideSlopeLoader();
+                  setTimeout(function () {
+                    for (var i = 0; i < blobUrlsToRevoke.length; i++) {
+                      try { URL.revokeObjectURL(blobUrlsToRevoke[i]); } catch (e) {}
+                    }
+                  }, 5000);
+                  try { window.focus(); } catch (e) {}
+                },
+              },
+            });
+          } catch (err) {
+            triggerFallback(err && err.message ? err.message : 'Unity WebGL failed to boot');
+          }
+        }
+
+        // Probe same-origin 2 MB .webp slicer so ZERO .unityweb or >2 MB files cross school filters
+        fetch('ping.json?t=' + Date.now(), { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('No slicer');
+            var ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (ct.indexOf('application/json') === -1) throw new Error('Non-JSON');
+            return res.json();
+          })
+          .then(function (ping) {
+            if (!ping || !ping.ok || ping.mode !== 'sliced-webp' || !Array.isArray(ping.files)) {
+              throw new Error('Fallback static');
+            }
+            var wantedKinds = { data: true, wasmCode: true, wasmFramework: true };
+            var targetFiles = ping.files.filter(function (f) { return wantedKinds[f.kind]; });
+            var totalBytes = 0;
+            var jobs = [];
+            targetFiles.forEach(function (f) {
+              totalBytes += f.size;
+              for (var s = 0; s < f.size; s += SLICE_SIZE) {
+                var e = Math.min(f.size - 1, s + SLICE_SIZE - 1);
+                jobs.push({ fileIndex: f.index, kind: f.kind, start: s, end: e, len: e - s + 1 });
+              }
+            });
+
+            var downloaded = 0;
+            var chunksByKind = { data: [], wasmCode: [], wasmFramework: [] };
+            return openCacheSafe().then(function (cache) {
+              var nextJob = 0;
+              function worker() {
+                if (nextJob >= jobs.length) return Promise.resolve();
+                var idx = nextJob++;
+                var job = jobs[idx];
+                return fetchSlice(job.fileIndex, job.start, job.end, cache).then(function (bytes) {
+                  chunksByKind[job.kind].push({ start: job.start, bytes: bytes });
+                  downloaded += bytes.byteLength;
+                  var pct = Math.min(60, 10 + Math.round((downloaded / Math.max(1, totalBytes)) * 50));
+                  postSlopeLoad('hub:load-progress', {
+                    progress: pct,
+                    status: 'Streaming school-safe chunks (' + (downloaded / 1048576).toFixed(1) + ' / ' + (totalBytes / 1048576).toFixed(1) + ' MB)…'
+                  });
+                  return worker();
+                });
+              }
+              return Promise.all([worker(), worker(), worker()]).then(function () {
+                function assembleBlobUrl(list) {
+                  list.sort(function (a, b) { return a.start - b.start; });
+                  var parts = list.map(function (item) { return item.bytes; });
+                  return URL.createObjectURL(new Blob(parts, { type: 'application/octet-stream' }));
+                }
+                var dataUrl = assembleBlobUrl(chunksByKind.data);
+                var wasmCodeUrl = assembleBlobUrl(chunksByKind.wasmCode);
+                var wasmFrameworkUrl = assembleBlobUrl(chunksByKind.wasmFramework);
+                var manifestObj = {
+                  companyName: 'IDnet',
+                  productName: 'Slope',
+                  dataUrl: dataUrl,
+                  wasmCodeUrl: wasmCodeUrl,
+                  wasmFrameworkUrl: wasmFrameworkUrl,
+                  TOTAL_MEMORY: 268435456,
+                  graphicsAPI: ['WebGL 2.0', 'WebGL 1.0'],
+                  webglContextAttributes: { preserveDrawingBuffer: false },
+                  splashScreenStyle: 'Dark',
+                  backgroundColor: '#040706'
+                };
+                var manifestUrl = URL.createObjectURL(
+                  new Blob([JSON.stringify(manifestObj)], { type: 'application/json' })
+                );
+                postSlopeLoad('hub:load-progress', { progress: 64, status: 'Initializing Unity WebGL Engine…' });
+                launchUnityWithManifest(manifestUrl, [manifestUrl, dataUrl, wasmCodeUrl, wasmFrameworkUrl]);
+              });
+            });
+          })
+          .catch(function () {
+            // Static-host fallback: load local Build/slope.json directly
+            postSlopeLoad('hub:load-progress', { progress: 14, status: 'Initializing Unity WebGL Engine…' });
+            launchUnityWithManifest('Build/slope.json', []);
+          });
+      })();
+
+      // Hub active-input heartbeat + keyboard forwarding for instant Chromebook steering
+      (function initSlopeHubBridge() {
+        var lastPing = 0;
+
+        function pingActiveInput() {
+          var now = Date.now();
+          if (now - lastPing < 1200) return;
+          lastPing = now;
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(
+                { type: 'hub:active-input', gameId: 'slope', timestamp: now },
+                '*'
+              );
+            }
+          } catch (e) {}
+        }
+
+        window.addEventListener('message', function (ev) {
+          var d = ev && ev.data;
+          if (!d || typeof d !== 'object') return;
+          if (d.type === 'slope:key') {
+            pingActiveInput();
+            try {
+              var evType = d.down ? 'keydown' : 'keyup';
+              var evt = new KeyboardEvent(evType, {
+                key: d.key || '',
+                code: d.code || '',
+                keyCode: d.keyCode || 0,
+                which: d.keyCode || 0,
+                bubbles: true,
+                cancelable: true,
+              });
+              var canvas = document.querySelector('#gameContainer canvas');
+              if (canvas) canvas.dispatchEvent(evt);
+              document.dispatchEvent(evt);
+              window.dispatchEvent(evt);
+            } catch (e) {}
+          }
+        });
+
+        window.addEventListener('keydown', pingActiveInput, { passive: true, capture: true });
+        window.addEventListener(
+          'pointerdown',
+          function () {
+            pingActiveInput();
+            try {
+              window.focus();
+              var canvas = document.querySelector('#gameContainer canvas');
+              if (canvas && typeof canvas.focus === 'function') canvas.focus();
+            } catch (e) {}
+          },
+          { passive: true, capture: true }
+        );
+      })();
+    </script>
+  </body>
+</html>
