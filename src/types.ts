@@ -137,6 +137,8 @@ export interface DailyActivityEntry {
   highScore: number;
   /** Number of scored game sessions recorded on this day */
   sessions: number;
+  /** Game that achieved the peak high score on this day (optional) */
+  topGameId?: GameId;
 }
 
 export interface HubSaveData {
@@ -151,6 +153,8 @@ export interface HubSaveData {
   recentPlays: RecentPlayEntry[];
   highScores: Partial<Record<GameId, number>>;
   gameLevels: Partial<Record<GameId, GameLevelProgress>>;
+  gamePlaySeconds: Partial<Record<GameId, number>>;
+  totalPlaySeconds: number;
   totalGamesPlayed: number;
   unlockedAchievements: string[];
   completedBounties: string[];
@@ -160,6 +164,7 @@ export interface HubSaveData {
   ovoSaveSnapshot?: Record<string, string> | null;
   dailyStreak: DailyLoginStreak;
   dailyActivity: DailyActivityEntry[];
+  lastSavedAt: number | null;
   quietLeveling: boolean;
   preferences: HubPreferences;
 }

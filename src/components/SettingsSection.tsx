@@ -1,21 +1,22 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BellOff,
   Check,
-  Cloud,
   Copy,
   Download,
+  FolderSync,
   Gamepad2,
+  HardDrive,
   KeyRound,
   LayoutGrid,
-  LogOut,
   Monitor,
   Palette,
-  RefreshCw,
   RotateCcw,
   Shield,
+  ShieldCheck,
   Sliders,
   Sparkles,
+  Unlink,
   Upload,
   Volume2,
   VolumeX,
@@ -30,20 +31,23 @@ import {
   HubSaveData,
   HubTheme,
 } from '../types';
+import { formatDurationExact } from '../utils/activityStats';
+import { formatLastSavedLabel } from '../utils/localAutoSave';
 import { HUB_ACCENT_PRESETS } from '../utils/preferences';
 import { encodeSaveCode } from '../utils/saveCode';
 import { soundFx } from '../utils/sound';
 import { computeLevelFromXp } from '../utils/storage';
-import type { CloudSyncState } from './ProfileAndSettings';
 
-type SettingsTab = 'all' | 'appearance' | 'gameplay' | 'audio' | 'data';
+export type SettingsTab = 'all' | 'appearance' | 'gameplay' | 'audio' | 'data';
 
 interface SettingsSectionProps {
   save: HubSaveData;
-  cloudSync: CloudSyncState;
-  onCloudSignIn: () => void;
-  onCloudSignOut: () => void;
-  onCloudSyncNow: () => void;
+  initialTab?: SettingsTab;
+  storagePersisted: boolean;
+  linkedFileName: string | null;
+  fileBackupSupported: boolean;
+  onLinkComputerFile: () => void;
+  onUnlinkComputerFile: () => void;
   onChangeTheme: (theme: HubTheme) => void;
   onUpdatePreferences: (patch: Partial<HubPreferences>) => void;
   onResetPreferences: () => void;
@@ -118,10 +122,12 @@ const ToggleRow: React.FC<ToggleRowProps> = ({
 
 export const SettingsSection: React.FC<SettingsSectionProps> = ({
   save,
-  cloudSync,
-  onCloudSignIn,
-  onCloudSignOut,
-  onCloudSyncNow,
+  initialTab = 'all',
+  storagePersisted,
+  linkedFileName,
+  fileBackupSupported,
+  onLinkComputerFile,
+  onUnlinkComputerFile,
   onChangeTheme,
   onUpdatePreferences,
   onResetPreferences,
@@ -135,11 +141,15 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   onResetAll,
   importFeedback,
 }) => {
-  const [activeTab, setActiveTab] = useState<SettingsTab>('all');
+  const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const [confirmReset, setConfirmReset] = useState(false);
   const [saveCodeInput, setSaveCodeInput] = useState('');
   const [codeCopied, setCodeCopied] = useState(false);
   const [codeFeedback, setCodeFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   const prefs = save.preferences;
   const lvl = computeLevelFromXp(save.xp);
@@ -147,6 +157,8 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   const savedLevelCount = Object.values(save.gameLevels).filter(
     (p) => p && (p.highestLevel > 1 || (p.completedLevels?.length ?? 0) > 0)
   ).length;
+  const lastSavedText = formatLastSavedLabel(save.lastSavedAt);
+  const totalPlayFormatted = formatDurationExact(save.totalPlaySeconds);
   const generatedCode = useMemo(() => encodeSaveCode(save), [save]);
 
   const tabs: Array<{ id: SettingsTab; label: string }> = [
@@ -778,71 +790,102 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
             </div>
           </section>
 
-          {/* Cloud Save & Local Backup */}
-          <section className="rounded-3xl hub-card-glass p-6 flex flex-col justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2 className="font-display text-lg text-white">Cloud Save &amp; Backup</h2>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Storing{' '}
-                <span className="font-mono-num text-zinc-200 font-semibold">
-                  Level {lvl.level} ({save.xp.toLocaleString()} XP)
+          {/* Automatic Computer Save & Backups */}
+          <section className="rounded-3xl hub-card-glass p-6 space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <HardDrive className="w-5 h-5 text-emerald-300" />
+                </div>
+                <div className="space-y-0.5">
+                  <h2 className="font-display text-lg text-white leading-tight">
+                    Automatic Computer Save
+                  </h2>
+                  <p className="text-xs text-zinc-400 leading-relaxed max-w-xl">
+                    Every level, high score, playtime stat, favorite, and preference saves automatically to this computer’s browser storage and IndexedDB backup. No sign-in or account required.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>{lastSavedText}</span>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="text-zinc-400">
+                  {storagePersisted ? 'Persistent storage granted' : 'Dual local backup active'}
                 </span>
-                {', '}
-                <span className="font-mono-num text-zinc-200 font-semibold">
-                  {savedLevelCount} saved {savedLevelCount === 1 ? 'game level' : 'game levels'}
-                </span>
-                {', and '}
-                <span className="font-mono-num text-zinc-200 font-semibold">
-                  {scoredTitles} best {scoredTitles === 1 ? 'score' : 'scores'}
-                </span>
-                {' '}in browser + IndexedDB backup.
-              </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-white/[0.08] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+              <div className="py-3 sm:pr-4">
+                <div className="text-[11px] font-medium text-zinc-400">Rank &amp; XP</div>
+                <div className="font-mono-num tabular-nums text-sm font-bold text-white mt-0.5">
+                  LVL {lvl.level}{' '}
+                  <span className="text-zinc-400 font-normal">({save.xp.toLocaleString()} XP)</span>
+                </div>
+              </div>
+              <div className="py-3 sm:px-4">
+                <div className="text-[11px] font-medium text-zinc-400">Saved Game Levels</div>
+                <div className="font-mono-num tabular-nums text-sm font-bold text-white mt-0.5">
+                  {savedLevelCount} {savedLevelCount === 1 ? 'game' : 'games'}
+                </div>
+              </div>
+              <div className="py-3 sm:px-4">
+                <div className="text-[11px] font-medium text-zinc-400">Personal Bests</div>
+                <div className="font-mono-num tabular-nums text-sm font-bold text-white mt-0.5">
+                  {scoredTitles} {scoredTitles === 1 ? 'high score' : 'high scores'}
+                </div>
+              </div>
+              <div className="py-3 sm:pl-4">
+                <div className="text-[11px] font-medium text-zinc-400">Tracked Playtime</div>
+                <div className="font-mono-num tabular-nums text-sm font-bold text-white mt-0.5">
+                  {totalPlayFormatted}
+                </div>
+              </div>
             </div>
 
             <div className="space-y-2.5">
-              <div className="flex flex-wrap gap-2">
-                {cloudSync.signedIn ? (
-                  <>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {fileBackupSupported && (
+                  linkedFileName ? (
+                    <>
+                      <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/12 border border-emerald-400/35 text-emerald-200 text-xs font-semibold">
+                        <FolderSync className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate max-w-[220px]">Auto-mirroring to {linkedFileName}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={onUnlinkComputerFile}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
+                      >
+                        <Unlink className="w-3.5 h-3.5" />
+                        Unlink File
+                      </button>
+                    </>
+                  ) : (
                     <button
                       type="button"
-                      disabled={cloudSync.syncing}
-                      onClick={onCloudSyncNow}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/18 border border-emerald-400/50 hover:bg-emerald-500/28 text-emerald-200 text-xs font-bold cursor-pointer disabled:opacity-60"
+                      onClick={onLinkComputerFile}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer"
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${cloudSync.syncing ? 'animate-spin' : ''}`} />
-                      {cloudSync.syncing ? 'Syncing Cloud...' : 'Sync Cloud Now'}
+                      <FolderSync className="w-3.5 h-3.5" />
+                      Link Auto-Save File on Computer
                     </button>
-                    <button
-                      type="button"
-                      onClick={onCloudSignOut}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      Sign Out
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={cloudSync.syncing}
-                    onClick={onCloudSignIn}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer disabled:opacity-60"
-                  >
-                    <Cloud className="w-3.5 h-3.5" />
-                    {cloudSync.syncing ? 'Connecting...' : 'Sign in with Google'}
-                  </button>
+                  )
                 )}
+
                 <button
                   type="button"
                   onClick={onExportSave}
                   className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
-                  Export (.json)
+                  Export Backup (.json)
                 </button>
                 <label className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl hub-glass-btn text-xs font-semibold cursor-pointer">
                   <Upload className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
-                  Import
+                  Import Backup (.json)
                   <input
                     type="file"
                     accept="application/json"
@@ -855,15 +898,6 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                   />
                 </label>
               </div>
-              {cloudSync.signedIn && (
-                <p className="text-[11px] text-emerald-300 font-medium">
-                  Connected as {cloudSync.displayName || cloudSync.email}
-                  {cloudSync.lastSyncedAt
-                    ? ` · Last synced ${new Date(cloudSync.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                    : ''}
-                </p>
-              )}
-              {cloudSync.error && <p className="text-xs text-rose-400 font-medium">{cloudSync.error}</p>}
               {importFeedback && <p className="text-xs text-emerald-400 font-medium">{importFeedback}</p>}
             </div>
           </section>

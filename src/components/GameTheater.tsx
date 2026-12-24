@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ChevronDown,
+  Clock,
   EyeOff,
   Maximize2,
   Minimize2,
@@ -30,6 +31,7 @@ import { ApexBreakerGame } from '../games/ApexBreakerGame';
 import { TurboSnakeGame } from '../games/TurboSnakeGame';
 import { Game2048Nitro } from '../games/Game2048Nitro';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
+import { formatSessionClock } from '../utils/activityStats';
 import {
   ACTIVE_PLAY_INTERVAL_SECONDS,
   GAME_SCORE_RULES,
@@ -70,7 +72,7 @@ interface GameTheaterProps {
   onSave2048: (state: Saved2048State | null) => void;
   onSaveOvoSnapshot: (snapshot: Record<string, string>) => void;
   onSessionComplete: (gameId: GameMeta['id'], finalScore: number, xpEarned: number) => void;
-  onRecordPlayTime?: (deltaSeconds: number) => void;
+  onRecordPlayTime?: (deltaSeconds: number, gameId: GameId) => void;
   onClose: () => void;
 }
 
@@ -112,6 +114,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   const [runKey, setRunKey] = useState(0);
   const [forceAutostart, setForceAutostart] = useState(autostart);
   const [isNewBest, setIsNewBest] = useState(false);
+  const [sessionSeconds, setSessionSeconds] = useState(0);
 
   // Skill-based live XP & score milestone state + Universal Active Play XP for embedded games
   const [sessionXpEarned, setSessionXpEarned] = useState(0);
@@ -150,6 +153,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     setRunKey(0);
     setForceAutostart(autostart);
     setIsNewBest(false);
+    setSessionSeconds(0);
     setSessionXpEarned(0);
     sessionXpRef.current = 0;
     claimedMilestoneStepsRef.current = 0;
@@ -225,13 +229,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     };
   }, [usesActivePlayXp, stealthActive, switcherOpen, game.title, triggerLiveXp]);
 
-  // Universal active gameplay time tracker for the Profile 7-day Recharts stats chart
+  // Universal active gameplay time tracker (flushes every 5s + on tab hide/close/unmount)
   useEffect(() => {
+    const activeGameId = game.id;
     const flushPending = () => {
       const pending = pendingPlaySecondsRef.current;
       if (pending > 0) {
         pendingPlaySecondsRef.current = 0;
-        recordPlayTimeRef.current?.(pending);
+        recordPlayTimeRef.current?.(pending, activeGameId);
       }
     };
 
@@ -239,7 +244,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       if (stealthActive || switcherOpen) return;
       if (document.visibilityState !== 'visible') return;
       pendingPlaySecondsRef.current += 1;
-      if (pendingPlaySecondsRef.current >= 20) {
+      setSessionSeconds((prev) => prev + 1);
+      if (pendingPlaySecondsRef.current >= 5) {
         flushPending();
       }
     }, 1000);
@@ -248,10 +254,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       if (document.visibilityState === 'hidden') flushPending();
     };
     document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', flushPending);
+    window.addEventListener('beforeunload', flushPending);
 
     return () => {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', flushPending);
+      window.removeEventListener('beforeunload', flushPending);
       flushPending();
     };
   }, [game.id, stealthActive, switcherOpen]);
@@ -886,8 +896,17 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </div>
           )}
 
+          <div
+            className="hidden sm:flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]"
+            title={`Active session playtime for ${game.title} (auto-saved)`}
+            aria-label={`Session time ${formatSessionClock(sessionSeconds)}`}
+          >
+            <Clock className="w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" />
+            <span>{formatSessionClock(sessionSeconds)}</span>
+          </div>
+
           {isScoredGame && (
-            <div className="hidden md:flex items-center gap-2.5 text-xs font-mono-num text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]">
+            <div className="hidden md:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]">
               <span>
                 Score <strong className="text-[var(--hub-accent-bright)]">{liveScore.toLocaleString()}</strong>
               </span>

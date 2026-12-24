@@ -25,6 +25,7 @@ import {
   validateDailyActivity,
 } from './activityStats';
 import { saveHubToIndexedDb } from './saveCode';
+import { broadcastSaveUpdate } from './localAutoSave';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
 
@@ -41,6 +42,8 @@ export function createDefaultSave(): HubSaveData {
     recentPlays: [],
     highScores: {},
     gameLevels: {},
+    gamePlaySeconds: {},
+    totalPlaySeconds: 0,
     totalGamesPlayed: 0,
     unlockedAchievements: [],
     completedBounties: [],
@@ -50,6 +53,7 @@ export function createDefaultSave(): HubSaveData {
     ovoSaveSnapshot: null,
     dailyStreak: createDefaultDailyStreak(),
     dailyActivity: [],
+    lastSavedAt: null,
     quietLeveling: false,
     preferences: createDefaultPreferences(),
   };
@@ -170,18 +174,112 @@ export function awardLiveXp(
 }
 
 /**
- * Records active gameplay seconds into today's 7-day activity stats bucket.
+ * Records active gameplay seconds into today's activity bucket, lifetime total,
+ * and per-game playtime map.
  */
 export function recordPlayTime(
   save: HubSaveData,
   deltaSeconds: number,
+  gameId?: GameId,
   todayKey: string = getLocalActivityDateKey()
 ): HubSaveData {
   const safeDelta = Number.isFinite(deltaSeconds) ? Math.max(0, Math.round(deltaSeconds)) : 0;
   if (safeDelta <= 0) return save;
+  const nextGamePlaySeconds = { ...(save.gamePlaySeconds ?? {}) };
+  if (gameId) {
+    const prevGameSecs = nextGamePlaySeconds[gameId] ?? 0;
+    nextGamePlaySeconds[gameId] = Math.min(100_000_000, prevGameSecs + safeDelta);
+  }
+  const baseTotal = Math.max(
+    save.totalPlaySeconds ?? 0,
+    Object.values(save.gamePlaySeconds ?? {}).reduce((sum, s) => sum + (s ?? 0), 0)
+  );
   return {
     ...save,
+    gamePlaySeconds: nextGamePlaySeconds,
+    totalPlaySeconds: Math.min(100_000_000, baseTotal + safeDelta),
     dailyActivity: recordDailyPlayTime(save.dailyActivity, safeDelta, todayKey),
+  };
+}
+
+/**
+ * Immediately saves any new personal best high score mid-run and records today's
+ * daily peak score with game attribution so progress is never lost on refresh.
+ */
+export function recordLiveHighScore(
+  save: HubSaveData,
+  gameId: GameId,
+  liveScore: number,
+  todayKey: string = getLocalActivityDateKey()
+): HubSaveData {
+  const roundedScore = Number.isFinite(liveScore) ? Math.max(0, Math.round(liveScore)) : 0;
+  if (roundedScore <= 0) return save;
+
+  const prevBest = save.highScores[gameId] ?? 0;
+  const beatPersonalBest = roundedScore > prevBest;
+  const nextDaily = recordDailyHighScore(save.dailyActivity, roundedScore, false, todayKey, gameId);
+  const dailyChanged =
+    nextDaily.length !== save.dailyActivity.length ||
+    nextDaily.some(
+      (entry, i) =>
+        entry.date !== save.dailyActivity[i]?.date ||
+        entry.highScore !== save.dailyActivity[i]?.highScore ||
+        entry.topGameId !== save.dailyActivity[i]?.topGameId
+    );
+
+  if (!beatPersonalBest && !dailyChanged) {
+    return save;
+  }
+
+  const nextRecent = beatPersonalBest
+    ? save.recentPlays.map((entry) =>
+        entry.gameId === gameId
+          ? { ...entry, bestScore: Math.max(entry.bestScore, roundedScore) }
+          : entry
+      )
+    : save.recentPlays;
+
+  return {
+    ...save,
+    highScores: beatPersonalBest
+      ? {
+          ...save.highScores,
+          [gameId]: roundedScore,
+        }
+      : save.highScores,
+    recentPlays: nextRecent,
+    dailyActivity: nextDaily,
+  };
+}
+
+/**
+ * Marks a game as recently played so even unscored / embedded WebGL games
+ * appear immediately in Continue Playing and remember play counts.
+ */
+export function touchRecentPlay(
+  save: HubSaveData,
+  gameId: GameId,
+  now = Date.now(),
+  incrementPlayCount = false
+): HubSaveData {
+  const existing = save.recentPlays.find((r) => r.gameId === gameId);
+  const filtered = save.recentPlays.filter((r) => r.gameId !== gameId);
+  const bestScore = Math.max(save.highScores[gameId] ?? 0, existing?.bestScore ?? 0);
+  const nextCount = existing
+    ? existing.playCount + (incrementPlayCount ? 1 : 0)
+    : 1;
+
+  return {
+    ...save,
+    recentPlays: [
+      {
+        gameId,
+        lastPlayedAt: now,
+        playCount: nextCount,
+        bestScore,
+      },
+      ...filtered,
+    ].slice(0, 8),
   };
 }
 
@@ -406,6 +504,28 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
 
   const useSecondaryUsername = primary.username === 'RacerJay' && secondary.username !== 'RacerJay';
 
+  const gamePlaySeconds: Partial<Record<GameId, number>> = { ...(primary.gamePlaySeconds ?? {}) };
+  for (const [gameId, sec] of Object.entries(secondary.gamePlaySeconds ?? {}) as [GameId, number][]) {
+    if (typeof sec === 'number' && Number.isFinite(sec) && sec > 0) {
+      gamePlaySeconds[gameId] = Math.max(gamePlaySeconds[gameId] ?? 0, Math.round(sec));
+    }
+  }
+
+  const mergedDailyActivity = mergeDailyActivity(primary.dailyActivity, secondary.dailyActivity);
+  const sumPerGameSeconds = Object.values(gamePlaySeconds).reduce((sum, s) => sum + (s ?? 0), 0);
+  const sumDailySeconds = mergedDailyActivity.reduce((sum, d) => sum + d.playSeconds, 0);
+  const totalPlaySeconds = Math.max(
+    primary.totalPlaySeconds ?? 0,
+    secondary.totalPlaySeconds ?? 0,
+    sumPerGameSeconds,
+    sumDailySeconds
+  );
+
+  const lastSavedAt =
+    primary.lastSavedAt !== null && secondary.lastSavedAt !== null
+      ? Math.max(primary.lastSavedAt, secondary.lastSavedAt)
+      : primary.lastSavedAt ?? secondary.lastSavedAt ?? null;
+
   return {
     ...primary,
     username: useSecondaryUsername ? secondary.username : primary.username,
@@ -415,6 +535,8 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     recentPlays,
     highScores,
     gameLevels,
+    gamePlaySeconds,
+    totalPlaySeconds,
     unlockedAchievements,
     completedBounties,
     bestReactionMs,
@@ -422,7 +544,8 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     saved2048,
     ovoSaveSnapshot,
     dailyStreak: mergeDailyStreaks(primary.dailyStreak, secondary.dailyStreak),
-    dailyActivity: mergeDailyActivity(primary.dailyActivity, secondary.dailyActivity),
+    dailyActivity: mergedDailyActivity,
+    lastSavedAt,
   };
 }
 
@@ -512,7 +635,7 @@ export function recordGameSession(
   const todayKey = getLocalActivityDateKey(new Date(now));
   const nextDailyActivity =
     safeScore > 0 || countedAsScoredRun
-      ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsScoredRun, todayKey)
+      ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsScoredRun, todayKey, gameId)
       : save.dailyActivity;
 
   const candidate: HubSaveData = {
@@ -714,10 +837,34 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
       ? Math.round(obj.bestReactionMs)
       : null;
 
+  const gamePlaySeconds: Partial<Record<GameId, number>> = {};
+  if (obj.gamePlaySeconds && typeof obj.gamePlaySeconds === 'object') {
+    for (const [k, v] of Object.entries(obj.gamePlaySeconds as Record<string, unknown>)) {
+      if (VALID_GAME_IDS.has(k) && typeof v === 'number' && Number.isFinite(v) && v > 0) {
+        gamePlaySeconds[k as GameId] = Math.min(100_000_000, Math.round(v));
+      }
+    }
+  }
+
   const saved2048 = validateSaved2048(obj.saved2048);
   const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
   const dailyStreak = validateDailyStreak(obj.dailyStreak);
   const dailyActivity = validateDailyActivity(obj.dailyActivity);
+
+  const sumPerGameSeconds = Object.values(gamePlaySeconds).reduce((sum, s) => sum + (s ?? 0), 0);
+  const sumDailySeconds = dailyActivity.reduce((sum, entry) => sum + entry.playSeconds, 0);
+  const totalPlaySeconds = Math.max(
+    typeof obj.totalPlaySeconds === 'number' && Number.isFinite(obj.totalPlaySeconds) && obj.totalPlaySeconds >= 0
+      ? Math.min(100_000_000, Math.round(obj.totalPlaySeconds))
+      : 0,
+    sumPerGameSeconds,
+    sumDailySeconds
+  );
+  const lastSavedAt =
+    typeof obj.lastSavedAt === 'number' && Number.isFinite(obj.lastSavedAt) && obj.lastSavedAt > 0
+      ? Math.floor(obj.lastSavedAt)
+      : null;
+
   const quietLeveling = typeof obj.quietLeveling === 'boolean' ? obj.quietLeveling : false;
   const preferences = validatePreferences(obj.preferences);
 
@@ -733,6 +880,8 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     recentPlays,
     highScores,
     gameLevels,
+    gamePlaySeconds,
+    totalPlaySeconds,
     totalGamesPlayed,
     unlockedAchievements,
     completedBounties,
@@ -742,6 +891,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     ovoSaveSnapshot,
     dailyStreak,
     dailyActivity,
+    lastSavedAt,
     quietLeveling,
     preferences,
   };
@@ -758,14 +908,21 @@ export function loadHubSave(): HubSaveData {
   }
 }
 
-export function persistHubSave(save: HubSaveData): void {
+export function persistHubSave(save: HubSaveData, options?: { broadcast?: boolean }): void {
+  const stamped: HubSaveData = {
+    ...save,
+    lastSavedAt: save.lastSavedAt ?? Date.now(),
+  };
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
   } catch {
     // Ignore storage quota errors in restricted school browsing modes
   }
   if (typeof window !== 'undefined') {
-    void saveHubToIndexedDb(save);
+    void saveHubToIndexedDb(stamped);
+    if (options?.broadcast !== false) {
+      broadcastSaveUpdate(stamped);
+    }
   }
 }
 

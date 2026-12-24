@@ -3,7 +3,6 @@ import {
   ArrowUpDown,
   Calculator,
   ChevronDown,
-  Cloud,
   Command,
   EyeOff,
   Gamepad2,
@@ -35,6 +34,7 @@ import {
   ToolId,
 } from './types';
 import {
+  STORAGE_KEY,
   applyTabCloak,
   awardLiveXp,
   claimDailyLoginBonus,
@@ -50,23 +50,22 @@ import {
   persistHubSave,
   recordGameLevelProgress,
   recordGameSession,
+  recordLiveHighScore,
   recordPlayTime,
+  touchRecentPlay,
   validateSaveData,
 } from './utils/storage';
-import { recordDailyHighScore } from './utils/activityStats';
 import { decodeSaveCode, loadHubFromIndexedDb } from './utils/saveCode';
 import {
-  auth,
-  onAuthStateChanged,
-  signInWithGoogleCloud,
-  signOutCloud,
-  type User as FirebaseUser,
-} from './firebase';
-import {
-  computeCloudSaveFingerprint,
-  loadCloudHubSave,
-  writeCloudHubSave,
-} from './utils/cloudSave';
+  ComputerBackupFileHandle,
+  computeLocalSaveFingerprint,
+  formatLastSavedLabel,
+  isComputerFileBackupSupported,
+  pickComputerBackupFile,
+  requestPersistentComputerStorage,
+  subscribeToCrossTabSaves,
+  writeComputerBackupFile,
+} from './utils/localAutoSave';
 import { computeReactionSkillXp, evaluateNewBounties } from './utils/progression';
 import {
   detectRankUpEvent,
@@ -87,8 +86,8 @@ import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
 import { CommandPalette } from './components/CommandPalette';
 import { RankBadge } from './components/RankBadge';
-import { CloudSyncState, ProfileView } from './components/ProfileAndSettings';
-import { SettingsSection } from './components/SettingsSection';
+import { ProfileView } from './components/ProfileAndSettings';
+import { SettingsSection, SettingsTab } from './components/SettingsSection';
 import { GameSortMode, sortGames } from './utils/hubCatalog';
 import {
   createDefaultPreferences,
@@ -115,11 +114,10 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [recentRankUp, setRecentRankUp] = useState<LevelUpEvent | null>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
-  const [cloudUser, setCloudUser] = useState<FirebaseUser | null>(null);
-  const [cloudSyncing, setCloudSyncing] = useState(false);
-  const [cloudLastSyncedAt, setCloudLastSyncedAt] = useState<number | null>(null);
-  const [cloudError, setCloudError] = useState<string | null>(null);
-  const [fatalCloudError, setFatalCloudError] = useState<Error | null>(null);
+  const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTab>('all');
+  const [storagePersisted, setStoragePersisted] = useState(false);
+  const [backupFileHandle, setBackupFileHandle] = useState<ComputerBackupFileHandle | null>(null);
+  const fileBackupSupported = useMemo(() => isComputerFileBackupSupported(), []);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const topNavRef = useRef<HTMLElement | null>(null);
@@ -135,21 +133,22 @@ export default function App() {
   const lastRandomGameIdRef = useRef<GameId | null>(null);
   const saveRef = useRef(save);
   saveRef.current = save;
-  const cloudCreatedAtRef = useRef<unknown | null>(null);
-  const lastSyncedFingerprintRef = useRef<string | null>(null);
-  const cloudHydratedRef = useRef(false);
-
-  if (fatalCloudError) {
-    throw fatalCloudError;
-  }
+  const lastFileWrittenFpRef = useRef<string | null>(null);
+  const lastPersistedFpRef = useRef<string>(computeLocalSaveFingerprint(save));
 
   const updateSave = useCallback((updater: HubSaveData | ((prev: HubSaveData) => HubSaveData)) => {
     setSave((prev) => {
       const next = typeof updater === 'function' ? updater(prev) : updater;
       if (next !== prev) {
-        persistHubSave(next);
+        const stamped: HubSaveData = {
+          ...next,
+          lastSavedAt: Date.now(),
+        };
+        persistHubSave(stamped);
+        lastPersistedFpRef.current = computeLocalSaveFingerprint(stamped);
+        return stamped;
       }
-      return next;
+      return prev;
     });
   }, []);
 
@@ -273,7 +272,11 @@ export default function App() {
 
   // Persist save changes & sync audio + theme + visual preferences + tab cloak
   useEffect(() => {
-    persistHubSave(save);
+    const fp = computeLocalSaveFingerprint(save);
+    if (fp !== lastPersistedFpRef.current) {
+      persistHubSave(save, { broadcast: false });
+      lastPersistedFpRef.current = fp;
+    }
     soundFx.enabled = save.soundEnabled;
     soundFx.uiVolume = save.preferences.uiVolume;
     soundFx.hoverSoundsEnabled = save.preferences.hoverSounds;
@@ -290,14 +293,19 @@ export default function App() {
     document.documentElement.dataset.gameOpen = activeGame ? 'true' : 'false';
   }, [activeGame]);
 
-  // Recover from IndexedDB backup if localStorage was wiped by school browser policy
+  // Request persistent computer storage & recover from IndexedDB backup if localStorage was cleared
   useEffect(() => {
     let cancelled = false;
+    void requestPersistentComputerStorage().then((status) => {
+      if (!cancelled) {
+        setStoragePersisted(status.persisted);
+      }
+    });
     void loadHubFromIndexedDb().then((idbSave) => {
       if (cancelled || !idbSave) return;
       const current = saveRef.current;
       const merged = mergeHubSaves(current, idbSave);
-      if (computeCloudSaveFingerprint(merged) !== computeCloudSaveFingerprint(current)) {
+      if (computeLocalSaveFingerprint(merged) !== computeLocalSaveFingerprint(current)) {
         lastCelebratedLevelRef.current = Math.max(
           lastCelebratedLevelRef.current,
           computeLevelFromXp(merged.xp).level
@@ -310,10 +318,39 @@ export default function App() {
     };
   }, [updateSave]);
 
-  // Flush latest save immediately on Chromebook lid-close, tab switch, or reload
+  // Automatic cross-tab synchronization on the same computer (no sign-in needed)
+  useEffect(() => {
+    return subscribeToCrossTabSaves(STORAGE_KEY, (rawIncoming) => {
+      const valid = validateSaveData(rawIncoming);
+      if (!valid) return;
+      const current = saveRef.current;
+      const merged = mergeHubSaves(valid, current);
+      if (computeLocalSaveFingerprint(merged) === computeLocalSaveFingerprint(current)) {
+        return;
+      }
+      lastCelebratedLevelRef.current = Math.max(
+        lastCelebratedLevelRef.current,
+        computeLevelFromXp(merged.xp).level
+      );
+      const stamped: HubSaveData = {
+        ...merged,
+        lastSavedAt: Math.max(merged.lastSavedAt ?? 0, Date.now()),
+      };
+      persistHubSave(stamped, { broadcast: false });
+      lastPersistedFpRef.current = computeLocalSaveFingerprint(stamped);
+      setSave(stamped);
+    });
+  }, []);
+
+  // Flush any unpersisted changes immediately on computer lid-close, tab switch, or reload
   useEffect(() => {
     const flushNow = () => {
-      persistHubSave(saveRef.current);
+      const current = saveRef.current;
+      const fp = computeLocalSaveFingerprint(current);
+      if (fp !== lastPersistedFpRef.current) {
+        persistHubSave(current, { broadcast: false });
+        lastPersistedFpRef.current = fp;
+      }
     };
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') flushNow();
@@ -328,94 +365,25 @@ export default function App() {
     };
   }, []);
 
-  // Firebase Auth listener + initial Cloud Save hydration & merge
+  // Auto-mirror save updates to a linked .json file on the user's computer when enabled
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setCloudUser(user);
-      setCloudError(null);
-      cloudHydratedRef.current = false;
-      cloudCreatedAtRef.current = null;
-      lastSyncedFingerprintRef.current = null;
+    if (!backupFileHandle) return;
+    const fp = computeLocalSaveFingerprint(save);
+    if (fp === lastFileWrittenFpRef.current) return;
 
-      if (!user) {
-        setCloudSyncing(false);
-        return;
-      }
-
-      setCloudSyncing(true);
-      try {
-        const remote = await loadCloudHubSave(user.uid);
-        cloudCreatedAtRef.current = remote.createdAt;
-        const localNow = saveRef.current;
-        const merged = remote.save ? mergeHubSaves(localNow, remote.save) : localNow;
-        lastCelebratedLevelRef.current = Math.max(
-          lastCelebratedLevelRef.current,
-          computeLevelFromXp(merged.xp).level
-        );
-        updateSave(merged);
-
-        const remoteFp = remote.save ? computeCloudSaveFingerprint(remote.save) : null;
-        const mergedFp = computeCloudSaveFingerprint(merged);
-        if (!remote.exists || remoteFp !== mergedFp) {
-          cloudCreatedAtRef.current = await writeCloudHubSave(
-            user.uid,
-            merged,
-            cloudCreatedAtRef.current
-          );
-        }
-        lastSyncedFingerprintRef.current = mergedFp;
-        setCloudLastSyncedAt(Date.now());
-        cloudHydratedRef.current = true;
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (msg.includes('operationType') && msg.toLowerCase().includes('permission')) {
-          setFatalCloudError(err instanceof Error ? err : new Error(msg));
-        } else {
-          setCloudError('Cloud sync paused — local browser saves still work.');
-        }
-      } finally {
-        setCloudSyncing(false);
-      }
-    });
-    return () => unsubscribe();
-  }, [updateSave]);
-
-  // Debounced Firestore Cloud Save sync (never writes unchanged saves or high-frequency ticks)
-  useEffect(() => {
-    if (!cloudUser || !cloudHydratedRef.current) return;
-    const fp = computeCloudSaveFingerprint(save);
-    if (fp === lastSyncedFingerprintRef.current) return;
-
-    const timer = window.setTimeout(async () => {
-      if (!cloudUser || !cloudHydratedRef.current) return;
+    const timer = window.setTimeout(() => {
       const latest = saveRef.current;
-      const latestFp = computeCloudSaveFingerprint(latest);
-      if (latestFp === lastSyncedFingerprintRef.current) return;
-
-      setCloudSyncing(true);
-      try {
-        cloudCreatedAtRef.current = await writeCloudHubSave(
-          cloudUser.uid,
-          latest,
-          cloudCreatedAtRef.current
-        );
-        lastSyncedFingerprintRef.current = latestFp;
-        setCloudLastSyncedAt(Date.now());
-        setCloudError(null);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (msg.includes('operationType') && msg.toLowerCase().includes('permission')) {
-          setFatalCloudError(err instanceof Error ? err : new Error(msg));
-        } else {
-          setCloudError('Offline — progress saved locally until connection returns.');
+      const latestFp = computeLocalSaveFingerprint(latest);
+      if (latestFp === lastFileWrittenFpRef.current) return;
+      void writeComputerBackupFile(backupFileHandle, latest).then((ok) => {
+        if (ok) {
+          lastFileWrittenFpRef.current = latestFp;
         }
-      } finally {
-        setCloudSyncing(false);
-      }
-    }, 1800);
+      });
+    }, 900);
 
     return () => window.clearTimeout(timer);
-  }, [save, cloudUser]);
+  }, [save, backupFileHandle]);
 
   // Support ?autostart=1 to jump directly into Nitro Drift GT playing state
   useEffect(() => {
@@ -553,12 +521,16 @@ export default function App() {
     );
   }, [showToast, updateSave]);
 
-  const launchGame = useCallback((game: GameMeta, autostart = false) => {
-    soundFx.uiLaunch();
-    setAutoStartGame(autostart);
-    setActiveGame(game);
-    setMobileMenuOpen(false);
-  }, []);
+  const launchGame = useCallback(
+    (game: GameMeta, autostart = false) => {
+      soundFx.uiLaunch();
+      updateSave((prev) => touchRecentPlay(prev, game.id));
+      setAutoStartGame(autostart);
+      setActiveGame(game);
+      setMobileMenuOpen(false);
+    },
+    [updateSave]
+  );
 
   const launchRandomGame = useCallback(() => {
     const pool =
@@ -570,17 +542,20 @@ export default function App() {
     launchGame(pick, false);
   }, [launchGame]);
 
-  const toggleFavorite = useCallback((gameId: GameId) => {
-    const willAdd = !saveRef.current.favorites.includes(gameId);
-    soundFx.uiFavorite(willAdd);
-    setSave((prev) => {
-      const exists = prev.favorites.includes(gameId);
-      const nextFavs = exists
-        ? prev.favorites.filter((id) => id !== gameId)
-        : [...prev.favorites, gameId];
-      return { ...prev, favorites: nextFavs };
-    });
-  }, []);
+  const toggleFavorite = useCallback(
+    (gameId: GameId) => {
+      const willAdd = !saveRef.current.favorites.includes(gameId);
+      soundFx.uiFavorite(willAdd);
+      updateSave((prev) => {
+        const exists = prev.favorites.includes(gameId);
+        const nextFavs = exists
+          ? prev.favorites.filter((id) => id !== gameId)
+          : [...prev.favorites, gameId];
+        return { ...prev, favorites: nextFavs };
+      });
+    },
+    [updateSave]
+  );
 
   const handleEarnLiveXp = useCallback(
     (amount: number, reason: string) => {
@@ -596,9 +571,9 @@ export default function App() {
   );
 
   const handleRecordPlayTime = useCallback(
-    (deltaSeconds: number) => {
+    (deltaSeconds: number, gameId: GameId) => {
       if (deltaSeconds <= 0) return;
-      updateSave((prev) => recordPlayTime(prev, deltaSeconds));
+      updateSave((prev) => recordPlayTime(prev, deltaSeconds, gameId));
     },
     [updateSave]
   );
@@ -608,30 +583,21 @@ export default function App() {
       if (liveScore <= 0) return;
       updateSave((prev) => {
         const roundedScore = Math.round(liveScore);
-        const completed = evaluateNewBounties(prev, { gameId, score: roundedScore });
-        const todayDaily = recordDailyHighScore(prev.dailyActivity, roundedScore, false);
-        const dailyChanged =
-          todayDaily.length !== prev.dailyActivity.length ||
-          todayDaily.some(
-            (entry, i) =>
-              entry.date !== prev.dailyActivity[i]?.date ||
-              entry.highScore !== prev.dailyActivity[i]?.highScore
-          );
+        const withLiveScore = recordLiveHighScore(prev, gameId, roundedScore);
+        const completed = evaluateNewBounties(withLiveScore, { gameId, score: roundedScore });
 
         if (completed.length === 0) {
-          return dailyChanged ? { ...prev, dailyActivity: todayDaily } : prev;
+          return withLiveScore;
         }
 
         const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
-        const nextXp = prev.xp + bountyXp;
-        const prevBest = prev.highScores[gameId] ?? 0;
-        const nextBest = Math.max(prevBest, Math.round(liveScore));
-        const rankUp = detectRankUpEvent(prev.xp, nextXp, completed[0].title);
+        const nextXp = withLiveScore.xp + bountyXp;
+        const rankUp = detectRankUpEvent(withLiveScore.xp, nextXp, completed[0].title);
 
-        if (!prev.quietLeveling) {
+        if (!withLiveScore.quietLeveling) {
           if (rankUp) {
             triggerRankUpIfReached(
-              prev.xp,
+              withLiveScore.xp,
               nextXp,
               completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`
             );
@@ -646,14 +612,9 @@ export default function App() {
         }
 
         return {
-          ...prev,
+          ...withLiveScore,
           xp: nextXp,
-          highScores: {
-            ...prev.highScores,
-            [gameId]: nextBest,
-          },
-          dailyActivity: todayDaily,
-          completedBounties: [...prev.completedBounties, ...completed.map((b) => b.id)],
+          completedBounties: [...withLiveScore.completedBounties, ...completed.map((b) => b.id)],
         };
       });
     },
@@ -729,70 +690,41 @@ export default function App() {
     [updateSave]
   );
 
-  const handleCloudSignIn = useCallback(async () => {
-    soundFx.uiClick();
-    setCloudError(null);
-    setCloudSyncing(true);
-    try {
-      await signInWithGoogleCloud();
-      showToast('Cloud Save connected');
-    } catch (err) {
-      const code = (err as { code?: string })?.code ?? '';
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-        setCloudError(null);
-      } else if (code === 'auth/popup-blocked') {
-        setCloudError('Allow the Google sign-in popup, or use a Portable Save Code below.');
-      } else {
-        setCloudError('Could not connect Google Cloud Save on this network. Local & Save Code still work.');
-      }
-      setCloudSyncing(false);
-    }
-  }, [showToast]);
+  const openDataSettings = useCallback(() => {
+    soundFx.uiNav();
+    setSettingsInitialTab('data');
+    setActiveNav('settings');
+    setMobileMenuOpen(false);
+  }, []);
 
-  const handleCloudSignOut = useCallback(async () => {
-    soundFx.uiClose();
-    try {
-      await signOutCloud();
-      setCloudLastSyncedAt(null);
-      setCloudError(null);
-      showToast('Signed out of Cloud Save (local save kept)');
-    } catch {
-      setCloudError('Could not sign out right now.');
+  useEffect(() => {
+    if (activeNav !== 'settings' && settingsInitialTab !== 'all') {
+      setSettingsInitialTab('all');
     }
-  }, [showToast]);
+  }, [activeNav, settingsInitialTab]);
 
-  const handleCloudSyncNow = useCallback(async () => {
-    if (!cloudUser) return;
+  const handleLinkComputerFile = useCallback(async () => {
     soundFx.uiClick();
-    setCloudSyncing(true);
-    setCloudError(null);
-    try {
-      const remote = await loadCloudHubSave(cloudUser.uid);
-      if (remote.createdAt) {
-        cloudCreatedAtRef.current = remote.createdAt;
-      }
-      const merged = remote.save ? mergeHubSaves(saveRef.current, remote.save) : saveRef.current;
-      updateSave(merged);
-      cloudCreatedAtRef.current = await writeCloudHubSave(
-        cloudUser.uid,
-        merged,
-        cloudCreatedAtRef.current
-      );
-      lastSyncedFingerprintRef.current = computeCloudSaveFingerprint(merged);
-      setCloudLastSyncedAt(Date.now());
+    const handle = await pickComputerBackupFile(saveRef.current.username);
+    if (!handle) return;
+    const latest = saveRef.current;
+    const wrote = await writeComputerBackupFile(handle, latest);
+    if (wrote) {
+      lastFileWrittenFpRef.current = computeLocalSaveFingerprint(latest);
+      setBackupFileHandle(handle);
       soundFx.uiCopy();
-      showToast('Cloud levels synced');
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes('operationType') && msg.toLowerCase().includes('permission')) {
-        setFatalCloudError(err instanceof Error ? err : new Error(msg));
-      } else {
-        setCloudError('Sync failed — progress is still safely saved on this device.');
-      }
-    } finally {
-      setCloudSyncing(false);
+      showToast(`Auto-save linked to ${handle.name}`);
+    } else {
+      showToast('Could not write to selected file');
     }
-  }, [cloudUser, showToast, updateSave]);
+  }, [showToast]);
+
+  const handleUnlinkComputerFile = useCallback(() => {
+    soundFx.uiClose();
+    setBackupFileHandle(null);
+    lastFileWrittenFpRef.current = null;
+    showToast('Unlinked computer backup file (browser auto-save still active)');
+  }, [showToast]);
 
   const handleApplySaveCode = useCallback(
     (code: string): { ok: boolean; message: string } => {
@@ -813,18 +745,6 @@ export default function App() {
       };
     },
     [showToast, updateSave]
-  );
-
-  const cloudSyncState: CloudSyncState = useMemo(
-    () => ({
-      signedIn: Boolean(cloudUser),
-      displayName: cloudUser?.displayName ?? null,
-      email: cloudUser?.email ?? null,
-      syncing: cloudSyncing,
-      lastSyncedAt: cloudLastSyncedAt,
-      error: cloudError,
-    }),
-    [cloudUser, cloudSyncing, cloudLastSyncedAt, cloudError]
   );
 
   const handleThemeChange = (theme: HubTheme) => {
@@ -922,7 +842,7 @@ export default function App() {
   };
 
   const handleRecordReaction = (ms: number) => {
-    setSave((prev) => {
+    updateSave((prev) => {
       const best = prev.bestReactionMs === null ? ms : Math.min(prev.bestReactionMs, ms);
       const { xpGained, isNewBest } = computeReactionSkillXp(ms, prev.bestReactionMs);
       const candidate: HubSaveData = {
@@ -1079,7 +999,7 @@ export default function App() {
           initialTool={selectedTool}
           notesText={save.notesText}
           bestReactionMs={save.bestReactionMs}
-          onNotesChange={(text) => setSave((prev) => ({ ...prev, notesText: text }))}
+          onNotesChange={(text) => updateSave((prev) => ({ ...prev, notesText: text }))}
           onRecordReaction={handleRecordReaction}
           onOpenStealth={() => setActiveNav('stealth')}
           onActivateStealth={activateStealth}
@@ -1090,10 +1010,8 @@ export default function App() {
       {activeNav === 'profile' && (
         <ProfileView
           save={save}
-          cloudSync={cloudSyncState}
-          onCloudSignIn={handleCloudSignIn}
-          onCloudSignOut={handleCloudSignOut}
-          onCloudSyncNow={handleCloudSyncNow}
+          storagePersisted={storagePersisted}
+          linkedFileName={backupFileHandle?.name ?? null}
           onUpdateUsername={(name) => {
             updateSave((prev) => ({ ...prev, username: name }));
             showToast(`Handle updated to ${name}`);
@@ -1101,6 +1019,7 @@ export default function App() {
           onClaimDailyBonus={handleClaimDailyBonus}
           onPlayGame={launchGame}
           onOpenReflexTool={() => openTool('reaction')}
+          onOpenDataSettings={openDataSettings}
           onPreviewRankCelebration={handlePreviewRankCelebration}
         />
       )}
@@ -1108,10 +1027,12 @@ export default function App() {
       {activeNav === 'settings' && (
         <SettingsSection
           save={save}
-          cloudSync={cloudSyncState}
-          onCloudSignIn={handleCloudSignIn}
-          onCloudSignOut={handleCloudSignOut}
-          onCloudSyncNow={handleCloudSyncNow}
+          initialTab={settingsInitialTab}
+          storagePersisted={storagePersisted}
+          linkedFileName={backupFileHandle?.name ?? null}
+          fileBackupSupported={fileBackupSupported}
+          onLinkComputerFile={handleLinkComputerFile}
+          onUnlinkComputerFile={handleUnlinkComputerFile}
           onChangeTheme={handleThemeChange}
           onUpdatePreferences={handleUpdatePreferences}
           onResetPreferences={handleResetPreferences}
@@ -1220,22 +1141,11 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (cloudUser) {
-                    void handleCloudSyncNow();
-                  } else {
-                    void handleCloudSignIn();
-                  }
-                }}
-                className={`w-full py-2.5 rounded-xl border font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
-                  cloudUser
-                    ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300'
-                    : 'bg-white/[0.06] hover:bg-white/[0.1] border-white/10 text-zinc-200'
-                }`}
+                onClick={openDataSettings}
+                className="w-full py-2.5 rounded-xl border bg-emerald-500/12 border-emerald-400/35 text-emerald-200 hover:bg-emerald-500/20 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Cloud className="w-4 h-4" />
-                {cloudUser ? 'Sync Cloud Save' : 'Cloud Save (Google)'}
+                <HardDrive className="w-4 h-4" />
+                Auto-Save &amp; Backup
               </button>
               <button
                 type="button"
@@ -1604,33 +1514,22 @@ export default function App() {
             </button>
 
             <div className="rounded-xl hub-card-glass p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#ff8524]">
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-emerald-300">
                 <span className="inline-flex items-center gap-1.5">
-                  {cloudUser ? (
-                    <Cloud className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : (
-                    <HardDrive className="w-3.5 h-3.5" />
-                  )}
-                  <span>{cloudUser ? 'Cloud Save' : 'Saved Levels'}</span>
+                  <HardDrive className="w-3.5 h-3.5" />
+                  <span>Auto-Saved</span>
                 </span>
-                {cloudUser ? (
-                  <button
-                    type="button"
-                    onClick={handleCloudSyncNow}
-                    className="text-[10px] font-mono-num text-emerald-300 hover:text-white cursor-pointer"
-                  >
-                    {cloudSyncing ? 'Sync...' : 'Sync'}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleCloudSignIn}
-                    className="text-[10px] font-mono-num text-[#ff8524] hover:text-white cursor-pointer"
-                  >
-                    Sign In
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={openDataSettings}
+                  className="text-[10px] font-mono-num text-zinc-400 hover:text-white cursor-pointer"
+                >
+                  Backup
+                </button>
               </div>
+              <p className="text-[11px] text-zinc-400 leading-snug">
+                Saved automatically on this computer · no sign-in needed.
+              </p>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -1930,20 +1829,12 @@ export default function App() {
 
             <button
               type="button"
-              onClick={cloudUser ? handleCloudSyncNow : handleCloudSignIn}
-              title={
-                cloudUser
-                  ? `Cloud Save connected (${cloudUser.displayName || cloudUser.email}) — Click to sync`
-                  : 'Sign in with Google to cloud-save levels across school computers'
-              }
-              aria-label={cloudUser ? 'Sync Cloud Save now' : 'Sign in with Google for Cloud Save'}
-              className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
-                cloudUser
-                  ? 'border-emerald-400/45 bg-emerald-500/12 text-emerald-300 hover:bg-emerald-500/20'
-                  : 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white'
-              }`}
+              onClick={openDataSettings}
+              title={`${formatLastSavedLabel(save.lastSavedAt)} on this computer · No sign-in required — Click for Backup & Save Code`}
+              aria-label="Automatic Computer Save & Backups"
+              className="hidden sm:flex w-9 h-9 rounded-xl border border-emerald-400/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/60 items-center justify-center transition-all cursor-pointer shrink-0"
             >
-              <Cloud className={`w-4 h-4 ${cloudSyncing ? 'animate-pulse' : ''}`} />
+              <HardDrive className="w-4 h-4" />
             </button>
 
             <button

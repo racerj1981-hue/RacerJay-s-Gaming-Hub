@@ -4,13 +4,14 @@ import {
   BellOff,
   CalendarCheck,
   Check,
+  Clock,
   Cloud,
-  CloudOff,
   Copy,
   Crosshair,
   Download,
   Flame,
   Gift,
+  HardDrive,
   KeyRound,
   LogOut,
   Palette,
@@ -18,6 +19,7 @@ import {
   Play,
   RefreshCw,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
   Trophy,
   Upload,
@@ -31,6 +33,13 @@ import { GameMeta, HubSaveData, HubTheme } from '../types';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
 import { getDailyStreakStatus } from '../utils/dailyStreak';
 import { encodeSaveCode } from '../utils/saveCode';
+import {
+  buildGamePerformanceRows,
+  formatDurationExact,
+  formatMinutesReadable,
+  GameRecordSortMode,
+} from '../utils/activityStats';
+import { formatLastSavedLabel } from '../utils/localAutoSave';
 import { GAME_SCORE_RULES, SKILL_BOUNTIES, supportsActivePlayXp } from '../utils/progression';
 import { getNextRankTier, getRankTier, HUB_RANK_TIERS } from '../utils/rankCelebration';
 import { soundFx } from '../utils/sound';
@@ -50,14 +59,13 @@ export interface CloudSyncState {
 
 interface ProfileViewProps {
   save: HubSaveData;
-  cloudSync: CloudSyncState;
-  onCloudSignIn: () => void;
-  onCloudSignOut: () => void;
-  onCloudSyncNow: () => void;
+  storagePersisted?: boolean;
+  linkedFileName?: string | null;
   onUpdateUsername: (name: string) => void;
   onClaimDailyBonus?: () => void;
   onPlayGame?: (game: GameMeta) => void;
   onOpenReflexTool?: () => void;
+  onOpenDataSettings?: () => void;
   onPreviewRankCelebration?: () => void;
 }
 
@@ -133,20 +141,21 @@ function getTrophyProgress(
 
 export const ProfileView: React.FC<ProfileViewProps> = ({
   save,
-  cloudSync,
-  onCloudSignIn,
-  onCloudSignOut,
-  onCloudSyncNow,
+  storagePersisted = false,
+  linkedFileName = null,
   onUpdateUsername,
   onClaimDailyBonus,
   onPlayGame,
   onOpenReflexTool,
+  onOpenDataSettings,
   onPreviewRankCelebration,
 }) => {
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(save.username);
   const [savedNotice, setSavedNotice] = useState(false);
   const [sectionTab, setSectionTab] = useState<ProfileSectionTab>('all');
+  const [recordSort, setRecordSort] = useState<GameRecordSortMode>('score');
+  const [showUnplayed, setShowUnplayed] = useState(false);
   const noticeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -178,15 +187,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       ? Math.round((activeTierIndex / (HUB_RANK_TIERS.length - 1)) * 100)
       : 100;
 
-  const playCountByGame = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const entry of save.recentPlays) {
-      map.set(entry.gameId, entry.playCount);
-    }
-    return map;
-  }, [save.recentPlays]);
-
   const favoriteTitle = useMemo(() => {
+    const byPlaytime = Object.entries(save.gamePlaySeconds ?? {}).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0));
+    if (byPlaytime.length > 0 && (byPlaytime[0][1] ?? 0) > 0) {
+      const found = GAMES_CATALOG.find((g) => g.id === byPlaytime[0][0]);
+      if (found) return found.title;
+    }
     if (save.recentPlays.length > 0) {
       const top = [...save.recentPlays].sort((a, b) => b.playCount - a.playCount)[0];
       const found = GAMES_CATALOG.find((g) => g.id === top.gameId);
@@ -197,17 +203,40 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       if (found) return found.title;
     }
     return null;
-  }, [save.recentPlays, save.favorites]);
+  }, [save.gamePlaySeconds, save.recentPlays, save.favorites]);
 
-  const rankedGames = useMemo(() => {
-    return [...GAMES_CATALOG].sort((a, b) => {
-      const scoreDiff = (save.highScores[b.id] ?? 0) - (save.highScores[a.id] ?? 0);
-      if (scoreDiff !== 0) return scoreDiff;
-      const playDiff = (playCountByGame.get(b.id) ?? 0) - (playCountByGame.get(a.id) ?? 0);
-      if (playDiff !== 0) return playDiff;
-      return 0;
-    });
-  }, [save.highScores, playCountByGame]);
+  const performanceRows = useMemo(
+    () => buildGamePerformanceRows(GAMES_CATALOG, save, recordSort),
+    [save, recordSort]
+  );
+
+  const activeRows = useMemo(
+    () => performanceRows.filter((row) => row.hasActivity),
+    [performanceRows]
+  );
+
+  const displayedRows = useMemo(() => {
+    if (showUnplayed || activeRows.length === 0) return performanceRows;
+    return activeRows;
+  }, [showUnplayed, activeRows, performanceRows]);
+
+  const podiumRows = useMemo(
+    () => activeRows.slice(0, 3),
+    [activeRows]
+  );
+
+  const savedLevelCount = useMemo(
+    () =>
+      Object.values(save.gameLevels).filter(
+        (p) => p && (p.highestLevel > 1 || (p.completedLevels?.length ?? 0) > 0)
+      ).length,
+    [save.gameLevels]
+  );
+
+  const scoredGameCount = useMemo(
+    () => Object.values(save.highScores).filter((v) => typeof v === 'number' && v > 0).length,
+    [save.highScores]
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -230,10 +259,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
   const profileTabs: Array<{ id: ProfileSectionTab; label: string }> = [
     { id: 'all', label: 'Overview' },
-    { id: 'stats', label: '7-Day Stats' },
-    { id: 'bounties', label: `Skill Bounties (${save.completedBounties.length}/${SKILL_BOUNTIES.length})` },
+    { id: 'stats', label: 'Gameplay Stats' },
+    { id: 'leaderboard', label: 'High Scores' },
+    { id: 'bounties', label: `Bounties (${save.completedBounties.length}/${SKILL_BOUNTIES.length})` },
     { id: 'trophies', label: `Trophies (${save.unlockedAchievements.length}/${ACHIEVEMENTS.length})` },
-    { id: 'leaderboard', label: 'Best Scores' },
   ];
 
   const showStats = sectionTab === 'all' || sectionTab === 'stats';
@@ -558,34 +587,36 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
               Total XP
             </div>
-            <div className="font-mono-num text-xl font-bold text-white mt-0.5">
+            <div className="font-mono-num text-xl font-bold text-white mt-0.5 tabular-nums">
               {save.xp.toLocaleString()}
             </div>
           </div>
           <div className="px-6 py-4">
             <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-              Sessions Played
+              Gameplay Time
             </div>
-            <div className="font-mono-num text-xl font-bold text-white mt-0.5">
-              {save.totalGamesPlayed.toLocaleString()}
-            </div>
-          </div>
-          <div className="px-6 py-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-              Skill Bounties
-            </div>
-            <div className="font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5">
-              {save.completedBounties.length}
-              <span className="text-sm text-zinc-500 font-semibold"> / {SKILL_BOUNTIES.length}</span>
+            <div className="font-mono-num text-xl font-bold text-white mt-0.5 tabular-nums">
+              {save.totalPlaySeconds > 0 ? formatDurationExact(save.totalPlaySeconds) : '0m'}
             </div>
           </div>
           <div className="px-6 py-4">
             <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-              Trophies
+              Best High Score
             </div>
-            <div className="font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5">
-              {save.unlockedAchievements.length}
-              <span className="text-sm text-zinc-500 font-semibold"> / {ACHIEVEMENTS.length}</span>
+            <div className="font-mono-num text-xl font-bold text-amber-300 mt-0.5 tabular-nums">
+              {bestOverallScore > 0 ? bestOverallScore.toLocaleString() : '—'}
+            </div>
+          </div>
+          <div className="px-6 py-4">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+              Trophies &amp; Bounties
+            </div>
+            <div className="font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5 tabular-nums">
+              {save.unlockedAchievements.length + save.completedBounties.length}
+              <span className="text-sm text-zinc-500 font-semibold">
+                {' '}
+                / {ACHIEVEMENTS.length + SKILL_BOUNTIES.length}
+              </span>
             </div>
           </div>
         </div>
@@ -735,81 +766,75 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
-      {/* 7-Day Gameplay Time & High Scores Visualization (Recharts) */}
+      {/* Gameplay Time & High Scores Visualization (Recharts) */}
       {showStats && (
         <ProfileStatsChart
           dailyActivity={save.dailyActivity}
+          highScores={save.highScores}
+          gamePlaySeconds={save.gamePlaySeconds}
+          recentPlays={save.recentPlays}
+          gameLevels={save.gameLevels}
+          totalPlaySeconds={save.totalPlaySeconds}
           bestOverallScore={bestOverallScore}
+          onPlayGame={onPlayGame}
         />
       )}
 
-      {/* Cloud Save Sync Strip (Google Sign-In for Cross-Chromebook Level Sync) */}
+      {/* Zero-Sign-In Automatic Computer Save Status Strip */}
       {sectionTab === 'all' && (
-      <section className="rounded-3xl hub-card-glass p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5 min-w-0">
-          <span
-            className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
-              cloudSync.signedIn
-                ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300'
-                : 'bg-[#ff5a00]/12 border-[#ff6a00]/35 text-[#ff8a2b]'
-            }`}
-          >
-            {cloudSync.signedIn ? <Cloud className="w-5 h-5" /> : <CloudOff className="w-5 h-5" />}
-          </span>
-          <div className="min-w-0">
-            <div className="font-display text-base font-bold text-white flex flex-wrap items-center gap-2">
-              <span>{cloudSync.signedIn ? 'Cloud Save Connected' : 'Cloud Save Across Chromebooks'}</span>
-              {cloudSync.signedIn && cloudSync.lastSyncedAt && (
-                <span className="font-mono-num text-[11px] font-semibold text-emerald-300">
-                  Saved {new Date(cloudSync.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </span>
+        <section
+          aria-label="Automatic Computer Save Status"
+          className="rounded-3xl hub-card-glass p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <span className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border bg-emerald-500/12 border-emerald-400/35 text-emerald-300">
+              {storagePersisted ? (
+                <ShieldCheck className="w-5 h-5" />
+              ) : (
+                <HardDrive className="w-5 h-5" />
               )}
+            </span>
+            <div className="min-w-0">
+              <div className="font-display text-base font-bold text-white flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                <span>Automatic Save on This Computer</span>
+                <span className="font-mono-num text-[11px] font-semibold text-emerald-300">
+                  {formatLastSavedLabel(save.lastSavedAt)}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-400 mt-0.5">
+                <span>No sign-in required — levels, XP, scores, playtime, and settings save automatically</span>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="font-mono-num text-zinc-300">
+                  {savedLevelCount} {savedLevelCount === 1 ? 'level' : 'levels'}
+                </span>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="font-mono-num text-zinc-300">
+                  {scoredGameCount} {scoredGameCount === 1 ? 'high score' : 'high scores'}
+                </span>
+                {linkedFileName && (
+                  <>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="font-mono-num text-emerald-300">File: {linkedFileName}</span>
+                  </>
+                )}
+              </div>
             </div>
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-2xl mt-0.5">
-              {cloudSync.signedIn
-                ? `Syncing XP, unlocked levels, and scores to ${cloudSync.displayName || cloudSync.email || 'your Google account'}.`
-                : 'Levels already auto-save on this device. Sign in with Google to carry your levels & XP to any school computer.'}
-            </p>
-            {cloudSync.error && (
-              <p className="text-xs text-rose-400 mt-1">{cloudSync.error}</p>
-            )}
           </div>
-        </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          {cloudSync.signedIn ? (
-            <>
-              <button
-                type="button"
-                disabled={cloudSync.syncing}
-                onClick={onCloudSyncNow}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hub-glass-btn hover:border-emerald-400/60 text-xs font-bold text-zinc-100 cursor-pointer disabled:opacity-60"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 text-emerald-300 ${cloudSync.syncing ? 'animate-spin' : ''}`} />
-                {cloudSync.syncing ? 'Syncing...' : 'Sync Now'}
-              </button>
-              <button
-                type="button"
-                onClick={onCloudSignOut}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-400 hover:text-white cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign Out
-              </button>
-            </>
-          ) : (
+          {onOpenDataSettings && (
             <button
               type="button"
-              disabled={cloudSync.syncing}
-              onClick={onCloudSignIn}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer disabled:opacity-60"
+              onClick={() => {
+                soundFx.uiNav();
+                onOpenDataSettings();
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold text-zinc-100 cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Cloud className="w-3.5 h-3.5" />
-              {cloudSync.syncing ? 'Connecting...' : 'Sign in with Google'}
+              <Download className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+              Backup &amp; Transfer
             </button>
           )}
-        </div>
-      </section>
+        </section>
       )}
 
       {/* 6-Tier Hub Rank Division Roadmap (Shown in Overview) */}
@@ -1132,32 +1157,190 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
-      {/* Personal Best & Activity Leaderboard */}
+      {/* High Scores & Game Records — Podium + Sortable Performance Table */}
       {showLeaderboard && (
-        <section className="rounded-3xl hub-card-glass overflow-hidden">
-          <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <Trophy className="w-4 h-4 text-[var(--hub-accent-bright)]" />
-              <h2 className="font-display text-lg text-white">Personal Best Leaderboard</h2>
+        <section
+          data-testid="high-scores-leaderboard"
+          aria-label="High Scores and Game Records"
+          className="rounded-3xl hub-card-glass overflow-hidden"
+        >
+          <div className="px-5 sm:px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2.5">
+                <Trophy className="w-4 h-4 text-amber-300" />
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-white">
+                  High Scores &amp; Game Records
+                </h2>
+              </div>
+              <div className="text-xs text-zinc-400 font-mono-num tabular-nums">
+                {scoredGameCount} scored {scoredGameCount === 1 ? 'title' : 'titles'} ·{' '}
+                {activeRows.length} of {GAMES_CATALOG.length} played
+              </div>
             </div>
-            <span className="text-xs font-mono-num text-zinc-400">
-              {GAMES_CATALOG.length} Titles
-            </span>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                role="tablist"
+                aria-label="Sort game records"
+                className="inline-flex items-center rounded-xl bg-black/55 p-1 border border-white/[0.08]"
+              >
+                {(
+                  [
+                    { id: 'score', label: 'Top Scores' },
+                    { id: 'playtime', label: 'Most Playtime' },
+                    { id: 'runs', label: 'Most Runs' },
+                  ] as const
+                ).map((opt) => {
+                  const active = recordSort === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        if (!active) {
+                          soundFx.uiNav();
+                          setRecordSort(opt.id);
+                        }
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                        active
+                          ? 'hub-segment-active text-white'
+                          : 'text-zinc-400 hover:text-zinc-100'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeRows.length > 0 && activeRows.length < GAMES_CATALOG.length && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.uiClick();
+                    setShowUnplayed((prev) => !prev);
+                  }}
+                  className="px-3 py-2 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap"
+                >
+                  {showUnplayed ? `Played Only (${activeRows.length})` : `Show All (${GAMES_CATALOG.length})`}
+                </button>
+              )}
+            </div>
           </div>
 
+          {/* Top 3 Podium Strip (Hairline-Divided, Shown When Player Has Recorded Activity) */}
+          {podiumRows.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.07] border-b border-white/[0.07] bg-black/25">
+              {podiumRows.map((row, idx) => {
+                const savedLevelBadge = formatGameLevelBadge(row.game.id, row.levelProgress);
+                const rankLabel = idx === 0 ? '#1' : idx === 1 ? '#2' : '#3';
+                const rankAccent =
+                  idx === 0
+                    ? 'text-amber-300'
+                    : idx === 1
+                    ? 'text-slate-200'
+                    : 'text-[#fb923c]';
+                const topEdge =
+                  idx === 0
+                    ? 'from-amber-400/75 via-amber-300/20 to-transparent'
+                    : idx === 1
+                    ? 'from-slate-300/55 via-slate-300/15 to-transparent'
+                    : 'from-orange-400/55 via-orange-400/15 to-transparent';
+
+                return (
+                  <div key={`podium-${row.game.id}`} className="relative p-5 flex flex-col justify-between gap-4">
+                    <div
+                      aria-hidden="true"
+                      className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r ${topEdge}`}
+                    />
+                    <div className="flex items-start gap-3.5">
+                      {row.game.coverImage ? (
+                        <img
+                          src={row.game.coverImage}
+                          alt={row.game.title}
+                          referrerPolicy="no-referrer"
+                          className="w-12 h-12 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+                        />
+                      ) : (
+                        <BrandEmblem size={48} className="rounded-xl shrink-0" />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={`font-mono-num text-xs font-extrabold ${rankAccent}`}>
+                            {rankLabel} {recordSort === 'playtime' ? 'Most Played' : recordSort === 'runs' ? 'Most Runs' : 'High Score'}
+                          </span>
+                          {savedLevelBadge && (
+                            <span className="font-mono-num text-[10.5px] font-bold text-emerald-300 shrink-0">
+                              {savedLevelBadge}
+                            </span>
+                          )}
+                        </div>
+                        <div className="font-display text-base font-extrabold text-white truncate mt-0.5">
+                          {row.game.title}
+                        </div>
+                        <div className="text-xs text-zinc-400">{row.game.category}</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-end justify-between gap-3 pt-1">
+                      <div className="flex items-baseline gap-4">
+                        <div>
+                          <div className="text-[10.5px] text-zinc-500">Best Score</div>
+                          <div className="font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight">
+                            {row.bestScore > 0 ? row.bestScore.toLocaleString() : '—'}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-[10.5px] text-zinc-500">Playtime</div>
+                          <div className="font-mono-num text-sm font-bold text-zinc-200 tabular-nums leading-tight">
+                            {row.playSeconds > 0 ? formatDurationExact(row.playSeconds) : '—'}
+                          </div>
+                        </div>
+                      </div>
+
+                      {onPlayGame && (
+                        <button
+                          type="button"
+                          onClick={() => onPlayGame(row.game)}
+                          aria-label={`Play ${row.game.title}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold cursor-pointer shrink-0"
+                        >
+                          <Play className="w-3 h-3 fill-current text-[var(--hub-accent-bright)]" />
+                          Play
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* High-Density Sortable Records List */}
           <div className="divide-y divide-white/[0.06]">
-            {rankedGames.map((game, index) => {
-              const best = save.highScores[game.id] ?? 0;
-              const plays = playCountByGame.get(game.id) ?? 0;
-              const savedLevelBadge = formatGameLevelBadge(game.id, save.gameLevels[game.id]);
+            {displayedRows.map((row, index) => {
+              const { game, bestScore: best, playSeconds, runs } = row;
+              const savedLevelBadge = formatGameLevelBadge(game.id, row.levelProgress);
               const rule = GAME_SCORE_RULES[game.id];
               const usesActiveXp = supportsActivePlayXp(game.id);
+              const barPercent =
+                recordSort === 'playtime'
+                  ? row.timeBarPercent
+                  : recordSort === 'runs'
+                  ? runs > 0
+                    ? Math.max(8, Math.round((runs / Math.max(1, displayedRows[0]?.runs ?? 1)) * 100))
+                    : 0
+                  : row.scoreBarPercent;
+
               const medalColor =
-                best > 0 && index === 0
+                row.hasActivity && index === 0
                   ? 'text-amber-300'
-                  : best > 0 && index === 1
+                  : row.hasActivity && index === 1
                   ? 'text-slate-200'
-                  : best > 0 && index === 2
+                  : row.hasActivity && index === 2
                   ? 'text-[#fb923c]'
                   : 'text-zinc-500';
 
@@ -1166,8 +1349,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   key={game.id}
                   className="px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
                 >
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <span className={`font-mono-num text-xs font-extrabold w-6 shrink-0 ${medalColor}`}>
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+                    <span className={`font-mono-num text-xs font-extrabold w-6 shrink-0 tabular-nums ${medalColor}`}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     {game.coverImage ? (
@@ -1175,23 +1358,23 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                         src={game.coverImage}
                         alt={game.title}
                         referrerPolicy="no-referrer"
-                        className="w-11 h-11 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+                        className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
                       />
                     ) : (
-                      <BrandEmblem size={44} className="rounded-xl shrink-0" />
+                      <BrandEmblem size={40} className="rounded-xl shrink-0" />
                     )}
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="font-display text-sm font-bold text-white truncate">
                           {game.title}
                         </span>
                         {savedLevelBadge && (
-                          <span className="font-mono-num text-[10.5px] font-bold text-emerald-300 shrink-0">
+                          <span className="font-mono-num text-[11px] font-bold text-emerald-300 shrink-0">
                             · {savedLevelBadge}
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-400">
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-400 mt-0.5">
                         <span>{game.category}</span>
                         <span aria-hidden="true" className="text-zinc-600">·</span>
                         <span className="font-mono-num text-[11px] text-zinc-500">
@@ -1203,25 +1386,61 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 sm:gap-5 shrink-0">
-                    {plays > 0 && (
-                      <div className="hidden sm:block text-right">
-                        <div className="text-[11px] text-zinc-500">Runs</div>
-                        <div className="font-mono-num text-xs font-semibold text-zinc-300">
-                          {plays}
-                        </div>
+                  {/* Relative Performance Bar (Desktop) */}
+                  <div className="hidden lg:block w-28 shrink-0" aria-hidden="true">
+                    <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                      {barPercent > 0 && (
+                        <div
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{
+                            width: `${barPercent}%`,
+                            background:
+                              recordSort === 'playtime'
+                                ? 'linear-gradient(90deg, #ff4500, #ff9d3b)'
+                                : 'linear-gradient(90deg, #ff7a18, #facc15)',
+                          }}
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+                    <div className="hidden sm:block text-right min-w-[66px]">
+                      <div className="text-[10.5px] text-zinc-500 flex items-center justify-end gap-1">
+                        <Clock className="w-3 h-3 text-zinc-500" />
+                        <span>Time</span>
                       </div>
-                    )}
-                    <div className="text-right min-w-[68px]">
-                      <div className="text-[11px] text-zinc-500">Best Score</div>
                       <div
-                        className={`font-mono-num text-sm font-bold ${
-                          best > 0 ? 'text-[var(--hub-accent-bright)]' : 'text-zinc-500'
+                        className={`font-mono-num text-xs font-semibold tabular-nums ${
+                          playSeconds > 0 ? 'text-zinc-200' : 'text-zinc-600'
+                        }`}
+                      >
+                        {playSeconds > 0 ? formatMinutesReadable(playSeconds) : '—'}
+                      </div>
+                    </div>
+
+                    <div className="hidden md:block text-right min-w-[40px]">
+                      <div className="text-[10.5px] text-zinc-500">Runs</div>
+                      <div
+                        className={`font-mono-num text-xs font-semibold tabular-nums ${
+                          runs > 0 ? 'text-zinc-300' : 'text-zinc-600'
+                        }`}
+                      >
+                        {runs > 0 ? runs : '—'}
+                      </div>
+                    </div>
+
+                    <div className="text-right min-w-[76px]">
+                      <div className="text-[10.5px] text-zinc-500">Best Score</div>
+                      <div
+                        className={`font-mono-num text-sm font-bold tabular-nums ${
+                          best > 0 ? 'text-amber-300' : 'text-zinc-600'
                         }`}
                       >
                         {best > 0 ? best.toLocaleString() : '—'}
                       </div>
                     </div>
+
                     {onPlayGame && (
                       <button
                         type="button"

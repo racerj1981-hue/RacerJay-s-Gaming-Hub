@@ -115,7 +115,12 @@ export function buildFirestoreHubSavePayload(
     saved2048,
     ovoSaveSnapshot,
     dailyStreak: validateDailyStreak(save.dailyStreak),
-    dailyActivity: validateDailyActivity(save.dailyActivity),
+    dailyActivity: validateDailyActivity(save.dailyActivity).map((entry) => ({
+      date: entry.date,
+      playSeconds: entry.playSeconds,
+      highScore: entry.highScore,
+      sessions: entry.sessions,
+    })),
     createdAt: options.createdAt,
     updatedAt: options.updatedAt,
   };

@@ -18,7 +18,9 @@ interface CompactSavePayload {
   b: string[];
   r: number | null;
   d?: [number, number, string | null, number];
-  da?: Array<[string, number, number, number]>;
+  da?: Array<[string, number, number, number, string?]>;
+  gp?: Partial<Record<GameId, number>>;
+  tp?: number;
 }
 
 function toBase64Url(str: string): string {
@@ -81,7 +83,15 @@ export function encodeSaveCode(save: HubSaveData): string {
       save.dailyStreak.lastClaimDate,
       save.dailyStreak.totalDaysClaimed,
     ],
-    da: (save.dailyActivity ?? []).slice(-14).map((e) => [e.date, e.playSeconds, e.highScore, e.sessions]),
+    da: (save.dailyActivity ?? []).slice(-14).map((e) =>
+      e.topGameId
+        ? [e.date, e.playSeconds, e.highScore, e.sessions, e.topGameId]
+        : [e.date, e.playSeconds, e.highScore, e.sessions]
+    ),
+    ...(save.gamePlaySeconds && Object.keys(save.gamePlaySeconds).length > 0
+      ? { gp: save.gamePlaySeconds }
+      : {}),
+    ...(save.totalPlaySeconds > 0 ? { tp: save.totalPlaySeconds } : {}),
   };
 
   return `${SAVE_CODE_PREFIX}${toBase64Url(JSON.stringify(payload))}`;
@@ -134,14 +144,17 @@ export function decodeSaveCode(rawCode: string): HubSaveData | null {
         : undefined,
       dailyActivity: Array.isArray(parsed.da)
         ? parsed.da
-            .filter((row): row is [string, number, number, number] => Array.isArray(row) && row.length >= 4)
+            .filter((row): row is [string, number, number, number, string?] => Array.isArray(row) && row.length >= 4)
             .map((row) => ({
               date: String(row[0]),
               playSeconds: Number(row[1]) || 0,
               highScore: Number(row[2]) || 0,
               sessions: Number(row[3]) || 0,
+              ...(typeof row[4] === 'string' && row[4] ? { topGameId: row[4] as GameId } : {}),
             }))
         : undefined,
+      gamePlaySeconds: parsed.gp,
+      totalPlaySeconds: parsed.tp,
     });
   } catch {
     return null;
