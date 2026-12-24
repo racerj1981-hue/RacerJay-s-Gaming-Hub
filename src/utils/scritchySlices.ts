@@ -26,6 +26,31 @@ export const SCRITCHY_FILE_LIST: readonly ScritchyFileEntry[] = [
 export const SCRITCHY_MAX_SLICE_BYTES = 4 * 1024 * 1024; // 4 MB server hard cap
 export const SCRITCHY_DEFAULT_SLICE_BYTES = 2 * 1024 * 1024; // 2 MB client slice size
 
+export type ScritchySourceMode = 'proxy' | 'direct';
+
+export const SCRITCHY_PROXY_PING_URL = './m/sc1/Build/ping.json';
+export const SCRITCHY_PROXY_IFRAME_BASE = './m/sc1/index.html?v=2026-12-24b';
+export const SCRITCHY_STATIC_IFRAME_BASE = './games/scritchy-scratchy/index.html?v=2026-12-24b';
+export const SCRITCHY_UPSTREAM_MEDIA_BASE =
+  'https://media.githubusercontent.com/media/racerj1981-hue/scritchy-scratchy-webgl/main/web/Build/';
+
+export function buildScritchyIframeUrl(options: {
+  source: ScritchySourceMode;
+  muted?: boolean;
+  noCache?: boolean;
+  reloadNonce?: number;
+}): string {
+  const base =
+    options.source === 'direct' ? SCRITCHY_STATIC_IFRAME_BASE : SCRITCHY_PROXY_IFRAME_BASE;
+  const params: string[] = [`mode=${options.source}`];
+  if (options.muted) params.push('muted=1');
+  if (options.noCache) params.push('nocache=1');
+  if (options.reloadNonce && options.reloadNonce > 0) {
+    params.push(`r=${Math.floor(options.reloadNonce)}`);
+  }
+  return `${base}&${params.join('&')}`;
+}
+
 export interface ValidatedScritchySlice {
   ok: true;
   file: ScritchyFileEntry;

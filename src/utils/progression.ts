@@ -24,7 +24,7 @@ export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   ovo: { step: 100, xpPerStep: 20, maxStepsPerRun: 12, minQualifyingScore: 100 },
   'portal-2': { step: 150, xpPerStep: 20, maxStepsPerRun: 10, minQualifyingScore: 100 },
   'portal-2-source': { step: 250, xpPerStep: 25, maxStepsPerRun: 8, minQualifyingScore: 150 },
-  'scritchy-scratchy': { step: 250, xpPerStep: 15, maxStepsPerRun: 12, minQualifyingScore: 100 },
+  'scritchy-scratchy': { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
   'nitro-drift': { step: 150, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 100 },
   'rocket-bounce': { step: 125, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 75 },
   'joker-deck': { step: 300, xpPerStep: 15, maxStepsPerRun: 10, minQualifyingScore: 150 },

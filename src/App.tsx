@@ -105,7 +105,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<GameCategory>('All');
   const [sortMode, setSortMode] = useState<GameSortMode>(() => save.preferences.defaultSortMode);
-  const [spotlightGameId, setSpotlightGameId] = useState<GameId>('shiesty');
+  const [spotlightGameId, setSpotlightGameId] = useState<GameId>(GAMES_CATALOG[0].id);
   const [activeGame, setActiveGame] = useState<GameMeta | null>(null);
   const [autoStartGame, setAutoStartGame] = useState(false);
   const [stealthActive, setStealthActive] = useState(false);

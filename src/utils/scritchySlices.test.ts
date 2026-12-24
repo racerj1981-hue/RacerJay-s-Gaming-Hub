@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildScritchyIframeUrl,
   buildScritchySliceManifest,
   resolveScritchyFileByIndex,
   SCRITCHY_DEFAULT_SLICE_BYTES,
@@ -46,3 +47,23 @@ test('validateScritchySliceRange accepts valid ranges and rejects oversized or o
   assert.equal(missing.ok, false);
   if (!missing.ok) assert.equal(missing.status, 404);
 });
+
+test('buildScritchyIframeUrl constructs proxy and static direct URLs with query flags', () => {
+  const proxyUrl = buildScritchyIframeUrl({ source: 'proxy' });
+  assert.ok(proxyUrl.startsWith('./m/sc1/index.html?'));
+  assert.ok(proxyUrl.includes('mode=proxy'));
+  assert.ok(!proxyUrl.includes('muted=1'));
+
+  const directUrl = buildScritchyIframeUrl({
+    source: 'direct',
+    muted: true,
+    noCache: true,
+    reloadNonce: 3,
+  });
+  assert.ok(directUrl.startsWith('./games/scritchy-scratchy/index.html?'));
+  assert.ok(directUrl.includes('mode=direct'));
+  assert.ok(directUrl.includes('muted=1'));
+  assert.ok(directUrl.includes('nocache=1'));
+  assert.ok(directUrl.includes('r=3'));
+});
+

@@ -13106,6 +13106,20 @@ var Zap = createLucideIcon("zap", [["path", {
 var import_client = require_client();
 var GAMES_CATALOG = [
 	{
+		id: "scritchy-scratchy",
+		title: "Scritchy Scratchy",
+		tagline: "Scratch tickets, unlock upgrades & chase jackpots — full WebGL v1.2.98d",
+		description: "Play the real Scritchy Scratchy v1.2.98d Unity WebGL build right in your browser—scratch silver foil tickets, stack multipliers, buy shop upgrades, and chase massive jackpots with automatic browser save.",
+		category: "Strategy",
+		controls: "Mouse Scratch & Menus · Gamepad Supported · Esc Pause",
+		heroImage: "./src/assets/images/scritchy_scratchy_cover_1798114550556.jpg",
+		coverImage: "./src/assets/images/scritchy_scratchy_cover_1798114550556.jpg",
+		accentColor: "#facc15",
+		featured: true,
+		xpPerRun: 50,
+		estimatedSession: "5-20 min"
+	},
+	{
 		id: "shiesty",
 		title: "Shiesty",
 		tagline: "Open-world 3D crime sandbox in your browser by Stripes",
@@ -13216,20 +13230,6 @@ var GAMES_CATALOG = [
 		featured: true,
 		xpPerRun: 55,
 		estimatedSession: "5-18 min"
-	},
-	{
-		id: "scritchy-scratchy",
-		title: "Scritchy Scratchy",
-		tagline: "Scratch tickets, unlock upgrades & chase jackpots — full WebGL edition",
-		description: "Play the full Scritchy Scratchy v1.2.98d WebGL build right in your browser—scratch away silver foil, stack multipliers, buy shop upgrades, and chase huge jackpots.",
-		category: "Strategy",
-		controls: "Mouse Scratch & Menus · Gamepad Supported · Esc Pause",
-		heroImage: "./src/assets/images/scritchy_scratchy_cover_1798114550556.jpg",
-		coverImage: "./src/assets/images/scritchy_scratchy_cover_1798114550556.jpg",
-		accentColor: "#facc15",
-		featured: true,
-		xpPerRun: 45,
-		estimatedSession: "4-12 min"
 	},
 	{
 		id: "nitro-drift",
@@ -13474,10 +13474,10 @@ var GAME_SCORE_RULES = {
 		minQualifyingScore: 150
 	},
 	"scritchy-scratchy": {
-		step: 250,
-		xpPerStep: 15,
-		maxStepsPerRun: 12,
-		minQualifyingScore: 100
+		step: null,
+		xpPerStep: 0,
+		maxStepsPerRun: 0,
+		minQualifyingScore: 0
 	},
 	"nitro-drift": {
 		step: 150,
@@ -58840,17 +58840,71 @@ var Portal2SourceGame = ({ bestScore, onScoreChange, onRunEnd, isPausedExternall
 		]
 	});
 };
+// src/utils/scritchySlices.ts
+var SCRITCHY_PROXY_PING_URL = "./m/sc1/Build/ping.json";
+var SCRITCHY_PROXY_IFRAME_BASE = "./m/sc1/index.html?v=2026-12-24b";
+var SCRITCHY_STATIC_IFRAME_BASE = "./games/scritchy-scratchy/index.html?v=2026-12-24b";
+function buildScritchyIframeUrl(options) {
+	const base = options.source === "direct" ? SCRITCHY_STATIC_IFRAME_BASE : SCRITCHY_PROXY_IFRAME_BASE;
+	const params = [`mode=${options.source}`];
+	if (options.muted) params.push("muted=1");
+	if (options.noCache) params.push("nocache=1");
+	if (options.reloadNonce && options.reloadNonce > 0) params.push(`r=${Math.floor(options.reloadNonce)}`);
+	return `${base}&${params.join("&")}`;
+}
 // src/games/ScritchyScratchyGame.tsx
-var SCRITCHY_IFRAME_BASE = "./m/sc1/index.html?v=2026-12-24a";
 var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen = false, cornerDockAutoHide = "normal" }) => {
 	const dockTimings = getCornerDockTimings(cornerDockAutoHide);
 	const iframeRef = import_react.useRef(null);
 	const initialMutedRef = import_react.useRef(!soundEnabled);
 	const soundEnabledRef = import_react.useRef(soundEnabled);
 	soundEnabledRef.current = soundEnabled;
+	const isPausedRef = import_react.useRef(isPausedExternally);
+	isPausedRef.current = isPausedExternally;
+	const [source, setSource] = import_react.useState("checking");
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
 	const [noCacheNext, setNoCacheNext] = import_react.useState(false);
 	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
+	const [unityReady, setUnityReady] = import_react.useState(false);
+	import_react.useEffect(() => {
+		let cancelled = false;
+		const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+		const timer = window.setTimeout(() => {
+			controller?.abort();
+		}, 2200);
+		fetch(SCRITCHY_PROXY_PING_URL, {
+			method: "GET",
+			credentials: "same-origin",
+			cache: "no-store",
+			signal: controller?.signal
+		}).then((res) => {
+			window.clearTimeout(timer);
+			if (!res.ok) throw new Error("Proxy unavailable");
+			if (!(res.headers.get("content-type") || "").toLowerCase().includes("application/json")) throw new Error("Non-JSON ping");
+			return res.json();
+		}).then((data) => {
+			if (cancelled) return;
+			setSource(data?.ok ? "proxy" : "direct");
+		}).catch(() => {
+			window.clearTimeout(timer);
+			if (!cancelled) setSource("direct");
+		});
+		return () => {
+			cancelled = true;
+			window.clearTimeout(timer);
+			controller?.abort();
+		};
+	}, []);
+	import_react.useEffect(() => {
+		const onMessage = (ev) => {
+			const data = ev.data;
+			if (!data || typeof data !== "object") return;
+			if (data.type === "scritchy:ready") setUnityReady(true);
+			else if (data.type === "scritchy:mode" && (data.mode === "proxy" || data.mode === "direct")) setSource(data.mode);
+		};
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
+	}, []);
 	import_react.useEffect(() => {
 		if (isPausedExternally && document.pointerLockElement) document.exitPointerLock?.();
 	}, [isPausedExternally]);
@@ -58862,27 +58916,38 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 			}, "*");
 		} catch {}
 	}, [soundEnabled, isPausedExternally]);
-	const queryParts = [];
-	if (initialMutedRef.current) queryParts.push("muted=1");
-	if (noCacheNext) queryParts.push("nocache=1");
-	if (reloadNonce > 0) queryParts.push(`r=${reloadNonce}`);
-	const iframeSrc = queryParts.length > 0 ? `${SCRITCHY_IFRAME_BASE}&${queryParts.join("&")}` : SCRITCHY_IFRAME_BASE;
+	const iframeSrc = buildScritchyIframeUrl({
+		source: source === "direct" ? "direct" : "proxy",
+		muted: initialMutedRef.current,
+		noCache: noCacheNext,
+		reloadNonce
+	});
+	const switchSource = (next) => {
+		setSource(next);
+		setNoCacheNext(false);
+		setIframeLoaded(false);
+		setUnityReady(false);
+		setReloadNonce((n) => n + 1);
+	};
 	const handleReload = () => {
 		setNoCacheNext(false);
 		setIframeLoaded(false);
+		setUnityReady(false);
 		setReloadNonce((n) => n + 1);
 	};
 	const handleClearCacheReload = () => {
 		setNoCacheNext(true);
 		setIframeLoaded(false);
+		setUnityReady(false);
 		setReloadNonce((n) => n + 1);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		"data-testid": "scritchy-webgl-stage",
-		"data-state": iframeLoaded ? "playing" : "loading",
-		className: "w-full h-full bg-[#0b0b0f] relative overflow-hidden select-none",
+		"data-source": source,
+		"data-state": unityReady ? "playing" : iframeLoaded ? "booting" : "loading",
+		className: "w-full h-full bg-[#0b0d09] relative overflow-hidden select-none",
 		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
+			source !== "checking" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 				ref: iframeRef,
 				src: iframeSrc,
 				title: "Scritchy Scratchy — Full Game",
@@ -58893,17 +58958,17 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 					try {
 						iframeRef.current?.contentWindow?.postMessage({
 							type: "hub:set-muted",
-							muted: !soundEnabledRef.current || isPausedExternally
+							muted: !soundEnabledRef.current || isPausedRef.current
 						}, "*");
 					} catch {}
 				},
-				className: "w-full h-full border-0 block bg-[#0b0b0f]"
-			}, `scritchy-${reloadNonce}-${noCacheNext ? "nc" : "c"}`),
+				className: "w-full h-full border-0 block bg-[#0b0d09]"
+			}, `scritchy-${source}-${reloadNonce}-${noCacheNext ? "nc" : "c"}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
-				visible: !iframeLoaded,
+				visible: source === "checking" || !iframeLoaded,
 				title: "Scritchy Scratchy",
 				progress: null,
-				statusText: "Starting Scritchy Scratchy…"
+				statusText: source === "checking" ? "Connecting to game server…" : "Starting Scritchy Scratchy…"
 			}),
 			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
 				ariaLabel: "Scritchy Scratchy controls",
@@ -58911,6 +58976,22 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 				leaveDelayMs: dockTimings.leaveDelayMs,
 				startHidden: dockTimings.startHidden,
 				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => switchSource("proxy"),
+						"aria-pressed": source === "proxy",
+						title: "Same-origin 2 MB chunked Hub Proxy (school-network safe)",
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => switchSource("direct"),
+						"aria-pressed": source === "direct",
+						title: "Direct static build loader (works offline/GitHub Pages)",
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "direct" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Direct"]
+					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: handleReload,
@@ -101384,7 +101465,7 @@ function App() {
 	const [searchQuery, setSearchQuery] = import_react.useState("");
 	const [category, setCategory] = import_react.useState("All");
 	const [sortMode, setSortMode] = import_react.useState(() => save.preferences.defaultSortMode);
-	const [spotlightGameId, setSpotlightGameId] = import_react.useState("shiesty");
+	const [spotlightGameId, setSpotlightGameId] = import_react.useState(GAMES_CATALOG[0].id);
 	const [activeGame, setActiveGame] = import_react.useState(null);
 	const [autoStartGame, setAutoStartGame] = import_react.useState(false);
 	const [stealthActive, setStealthActive] = import_react.useState(false);
