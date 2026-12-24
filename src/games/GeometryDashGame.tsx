@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Save, Server } from 'lucide-react';
 import { GameLevelProgress } from '../types';
+import { computeGeometryDashCombinedProgress } from '../utils/loadingProgress';
 import { GameLoadingScreen } from '../components/GameLoadingScreen';
 
 interface GeometryDashGameProps {
@@ -427,12 +428,13 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   const handleFullscreenClick = onToggleNativeFullscreen ?? onToggleFullscreen;
   const showingNativeExit = onToggleNativeFullscreen ? isNativeFullscreen : isFullscreen;
 
-  const combinedGdProgress =
-    source === 'checking'
-      ? null
-      : gdLoad.phase === 'booting'
-      ? Math.max(88, Math.min(99, gdLoad.bootPct))
-      : Math.round(gdLoad.wasmPct * 0.3 + gdLoad.dataPct * 0.7);
+  const combinedGdProgress = computeGeometryDashCombinedProgress({
+    checking: source === 'checking',
+    phase: gdLoad.phase,
+    wasmPct: gdLoad.wasmPct,
+    dataPct: gdLoad.dataPct,
+    bootPct: gdLoad.bootPct,
+  });
 
   const showGdLoader =
     source === 'checking' || (!isPlaying && gdLoad.phase !== 'error' && !gdLoad.unsupportedBrowser);

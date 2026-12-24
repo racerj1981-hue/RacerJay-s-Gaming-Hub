@@ -17016,40 +17016,100 @@ var GamePosterCard = ({ game, isFavorite, bestScore, levelBadge, isSelected = fa
 		})
 	});
 };
+// src/utils/loadingProgress.ts
+/**
+* Clamps a progress percentage to [0, 100] and prevents jarring backwards jumps
+* while a loading session is active (e.g. during chunk retries or phase handoffs).
+*/
+function clampMonotonicProgress(previous, incoming) {
+	if (incoming === null || !Number.isFinite(incoming)) return previous;
+	const normalized = Math.max(0, Math.min(100, Math.round(incoming)));
+	if (previous === null || !Number.isFinite(previous)) return normalized;
+	return Math.max(previous, normalized);
+}
+/**
+* Formats the right-hand indicator on GameLoadingScreen so indeterminate states
+* never duplicate "Loading…" next to a "Loading…" status message.
+*/
+function formatLoadingPercentLabel(progress) {
+	if (progress === null || !Number.isFinite(progress)) return null;
+	return `${Math.max(0, Math.min(100, Math.round(progress)))}%`;
+}
+/**
+* Computes a smooth, strictly forward-moving 0–99% progress bar value across
+* Geometry Dash's download phase (0–88%) and engine boot phase (88–99%).
+*/
+function computeGeometryDashCombinedProgress(options) {
+	if (options.checking || options.phase === "checking") return null;
+	if (options.phase === "playing") return 100;
+	if (options.phase === "booting") {
+		const scaledBoot = 88 + Math.round(Math.max(0, Math.min(100, options.bootPct)) * .11);
+		return Math.max(88, Math.min(99, scaledBoot));
+	}
+	const rawDownload = Math.max(0, Math.min(100, options.wasmPct)) * .3 + Math.max(0, Math.min(100, options.dataPct)) * .7;
+	return Math.max(0, Math.min(88, Math.round(rawDownload * .88)));
+}
 // src/components/GameLoadingScreen.tsx
-var GameLoadingScreen = ({ visible, title, progress, statusText }) => {
+var GameLoadingScreen = ({ visible, title, progress, statusText, detailText, accentColor }) => {
 	const [shouldRender, setShouldRender] = import_react.useState(visible);
+	const [displayProgress, setDisplayProgress] = import_react.useState(() => clampMonotonicProgress(null, progress));
+	const wasVisibleRef = import_react.useRef(visible);
 	import_react.useEffect(() => {
 		if (visible) {
 			setShouldRender(true);
+			if (!wasVisibleRef.current) setDisplayProgress(clampMonotonicProgress(null, progress));
+			wasVisibleRef.current = true;
 			return;
 		}
-		const timer = window.setTimeout(() => setShouldRender(false), 260);
+		wasVisibleRef.current = false;
+		const timer = window.setTimeout(() => setShouldRender(false), 320);
 		return () => window.clearTimeout(timer);
 	}, [visible]);
+	import_react.useEffect(() => {
+		if (!visible) return;
+		setDisplayProgress((prev) => clampMonotonicProgress(prev, progress));
+	}, [progress, visible]);
+	import_react.useEffect(() => {
+		setDisplayProgress(clampMonotonicProgress(null, progress));
+	}, [title]);
 	if (!shouldRender) return null;
-	const clampedPct = progress === null ? null : Math.max(0, Math.min(100, Math.round(progress)));
+	const pctLabel = formatLoadingPercentLabel(displayProgress);
+	const barWidth = displayProgress === null ? null : Math.max(2, Math.min(100, displayProgress));
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		role: "status",
 		"aria-live": "polite",
+		"aria-busy": visible,
 		"data-game-loading-screen": "true",
-		className: `absolute inset-0 z-25 flex flex-col items-center justify-center bg-[#0b0b0f] select-none transition-opacity duration-250 ease-out ${visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`,
+		"data-visible": visible ? "true" : "false",
+		className: `absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0b0b0f] select-none transition-opacity duration-300 ease-out ${visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`,
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "w-full max-w-[360px] px-6 flex flex-col items-center",
+			className: "w-full max-w-[380px] px-6 flex flex-col items-center",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"aria-hidden": "true",
-					className: "w-8 h-8 rounded-full border-2 border-white/15 border-t-white animate-spin mb-4"
+					className: "w-8 h-8 rounded-full border-2 border-white/15 border-t-white animate-spin mb-4",
+					style: accentColor ? { borderTopColor: accentColor } : void 0
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 					className: "text-lg font-bold tracking-tight text-white mb-4 text-center",
 					children: title
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					role: "progressbar",
+					"aria-label": `Loading ${title}`,
+					"aria-valuemin": 0,
+					"aria-valuemax": 100,
+					"aria-valuenow": displayProgress ?? void 0,
 					className: "relative h-2 w-full rounded-full bg-white/10 overflow-hidden",
-					children: clampedPct === null ? /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "hub-loader-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-white/85" }) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					children: barWidth === null ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "hub-loader-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-white/85",
+						style: accentColor ? { backgroundColor: accentColor } : void 0
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "h-full rounded-full bg-white transition-[width] duration-200 ease-out",
-						style: { width: `${Math.max(3, clampedPct)}%` }
+						style: {
+							width: `${barWidth}%`,
+							backgroundColor: accentColor || "#ffffff"
+						}
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -17057,10 +17117,14 @@ var GameLoadingScreen = ({ visible, title, progress, statusText }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "truncate",
 						children: statusText || "Loading…"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-mono-num text-zinc-300 shrink-0",
-						children: clampedPct === null ? "Loading…" : `${clampedPct}%`
+					}), pctLabel !== null && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-mono-num text-zinc-200 font-semibold tabular-nums shrink-0",
+						children: pctLabel
 					})]
+				}),
+				detailText && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "w-full mt-2 text-[11px] text-zinc-500 text-center truncate",
+					children: detailText
 				})
 			]
 		})
@@ -17125,7 +17189,7 @@ var AutoHideCornerDock = ({ ariaLabel, children, initialDelayMs = 3e3, leaveDela
 		onBlur: handleBlur,
 		"data-corner-dock-zone": "bottom-left",
 		"data-corner-dock-visible": visible ? "true" : "false",
-		className: "absolute bottom-0 left-0 z-20 p-3 pt-5 pr-5",
+		className: "absolute bottom-0 left-0 z-40 p-3 pt-5 pr-5",
 		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			role: "group",
 			"aria-label": ariaLabel,
@@ -17216,7 +17280,7 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
 				visible: source === "checking" || !iframeLoaded,
 				title: "Shiesty",
-				progress: source === "checking" ? null : 68,
+				progress: null,
 				statusText: source === "checking" ? "Connecting to server…" : "Loading Shiesty…"
 			}),
 			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
@@ -19696,7 +19760,13 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 	};
 	const handleFullscreenClick = onToggleNativeFullscreen ?? onToggleFullscreen;
 	const showingNativeExit = onToggleNativeFullscreen ? isNativeFullscreen : isFullscreen;
-	const combinedGdProgress = source === "checking" ? null : gdLoad.phase === "booting" ? Math.max(88, Math.min(99, gdLoad.bootPct)) : Math.round(gdLoad.wasmPct * .3 + gdLoad.dataPct * .7);
+	const combinedGdProgress = computeGeometryDashCombinedProgress({
+		checking: source === "checking",
+		phase: gdLoad.phase,
+		wasmPct: gdLoad.wasmPct,
+		dataPct: gdLoad.dataPct,
+		bootPct: gdLoad.bootPct
+	});
 	const showGdLoader = source === "checking" || !isPlaying && gdLoad.phase !== "error" && !gdLoad.unsupportedBrowser;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "w-full h-full bg-[#000000] relative overflow-hidden select-none",
@@ -58861,11 +58931,15 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 	soundEnabledRef.current = soundEnabled;
 	const isPausedRef = import_react.useRef(isPausedExternally);
 	isPausedRef.current = isPausedExternally;
-	const [source, setSource] = import_react.useState("checking");
+	const [iframeSource, setIframeSource] = import_react.useState("checking");
+	const [activeMode, setActiveMode] = import_react.useState("proxy");
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
 	const [noCacheNext, setNoCacheNext] = import_react.useState(false);
-	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
 	const [unityReady, setUnityReady] = import_react.useState(false);
+	const [loadProgress, setLoadProgress] = import_react.useState(null);
+	const [loadStatus, setLoadStatus] = import_react.useState("Connecting to game server…");
+	const [loadDetail, setLoadDetail] = import_react.useState("First load caches locally in your browser for instant relaunches.");
+	const [loadError, setLoadError] = import_react.useState(null);
 	import_react.useEffect(() => {
 		let cancelled = false;
 		const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -58884,10 +58958,17 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 			return res.json();
 		}).then((data) => {
 			if (cancelled) return;
-			setSource(data?.ok ? "proxy" : "direct");
+			const resolved = data?.ok ? "proxy" : "direct";
+			setIframeSource(resolved);
+			setActiveMode(resolved);
+			setLoadStatus("Preparing game packages…");
 		}).catch(() => {
 			window.clearTimeout(timer);
-			if (!cancelled) setSource("direct");
+			if (!cancelled) {
+				setIframeSource("direct");
+				setActiveMode("direct");
+				setLoadStatus("Preparing game packages…");
+			}
 		});
 		return () => {
 			cancelled = true;
@@ -58897,10 +58978,20 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 	}, []);
 	import_react.useEffect(() => {
 		const onMessage = (ev) => {
+			if (iframeRef.current && ev.source !== iframeRef.current.contentWindow) return;
 			const data = ev.data;
 			if (!data || typeof data !== "object") return;
-			if (data.type === "scritchy:ready") setUnityReady(true);
-			else if (data.type === "scritchy:mode" && (data.mode === "proxy" || data.mode === "direct")) setSource(data.mode);
+			if (data.type === "scritchy:progress") {
+				if (typeof data.pct === "number" && Number.isFinite(data.pct)) setLoadProgress((prev) => clampMonotonicProgress(prev, data.pct));
+				if (typeof data.status === "string" && data.status) setLoadStatus(data.status);
+				if (typeof data.detail === "string") setLoadDetail(data.detail);
+			} else if (data.type === "scritchy:ready") {
+				setLoadProgress(100);
+				setLoadStatus("Ready");
+				setLoadError(null);
+				setUnityReady(true);
+			} else if (data.type === "scritchy:error") setLoadError(data.message || "Could not start Scritchy Scratchy.");
+			else if (data.type === "scritchy:mode" && (data.mode === "proxy" || data.mode === "direct")) setActiveMode(data.mode);
 		};
 		window.addEventListener("message", onMessage);
 		return () => window.removeEventListener("message", onMessage);
@@ -58916,45 +59007,51 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 			}, "*");
 		} catch {}
 	}, [soundEnabled, isPausedExternally]);
-	const iframeSrc = buildScritchyIframeUrl({
-		source: source === "direct" ? "direct" : "proxy",
+	const baseIframeUrl = buildScritchyIframeUrl({
+		source: iframeSource === "direct" ? "direct" : "proxy",
 		muted: initialMutedRef.current,
 		noCache: noCacheNext,
 		reloadNonce
 	});
-	const switchSource = (next) => {
-		setSource(next);
-		setNoCacheNext(false);
-		setIframeLoaded(false);
+	const iframeSrc = `${baseIframeUrl}&embedded=1`;
+	const resetLoaderState = (status) => {
 		setUnityReady(false);
+		setLoadError(null);
+		setLoadProgress(null);
+		setLoadStatus(status);
+		setLoadDetail("First load caches locally in your browser for instant relaunches.");
+	};
+	const switchSource = (next) => {
+		setIframeSource(next);
+		setActiveMode(next);
+		setNoCacheNext(false);
+		resetLoaderState(next === "proxy" ? "Switching to Hub Proxy…" : "Switching to Direct loader…");
 		setReloadNonce((n) => n + 1);
 	};
 	const handleReload = () => {
 		setNoCacheNext(false);
-		setIframeLoaded(false);
-		setUnityReady(false);
+		resetLoaderState("Reloading Scritchy Scratchy…");
 		setReloadNonce((n) => n + 1);
 	};
 	const handleClearCacheReload = () => {
 		setNoCacheNext(true);
-		setIframeLoaded(false);
-		setUnityReady(false);
+		resetLoaderState("Clearing cache & re-downloading…");
 		setReloadNonce((n) => n + 1);
 	};
+	const showLoadingScreen = !unityReady && !loadError;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		"data-testid": "scritchy-webgl-stage",
-		"data-source": source,
-		"data-state": unityReady ? "playing" : iframeLoaded ? "booting" : "loading",
-		className: "w-full h-full bg-[#0b0d09] relative overflow-hidden select-none",
+		"data-source": activeMode,
+		"data-state": loadError ? "error" : unityReady ? "playing" : "loading",
+		className: "w-full h-full bg-[#0b0b0f] relative overflow-hidden select-none",
 		children: [
-			source !== "checking" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
+			iframeSource !== "checking" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 				ref: iframeRef,
 				src: iframeSrc,
 				title: "Scritchy Scratchy — Full Game",
 				allow: "autoplay; fullscreen; gamepad; pointer-lock",
 				allowFullScreen: true,
 				onLoad: () => {
-					setIframeLoaded(true);
 					try {
 						iframeRef.current?.contentWindow?.postMessage({
 							type: "hub:set-muted",
@@ -58962,13 +59059,63 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 						}, "*");
 					} catch {}
 				},
-				className: "w-full h-full border-0 block bg-[#0b0d09]"
-			}, `scritchy-${source}-${reloadNonce}-${noCacheNext ? "nc" : "c"}`),
+				className: "w-full h-full border-0 block bg-[#0b0b0f]"
+			}, `scritchy-${iframeSource}-${reloadNonce}-${noCacheNext ? "nc" : "c"}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
-				visible: source === "checking" || !iframeLoaded,
+				visible: showLoadingScreen,
 				title: "Scritchy Scratchy",
-				progress: null,
-				statusText: source === "checking" ? "Connecting to game server…" : "Starting Scritchy Scratchy…"
+				progress: iframeSource === "checking" ? null : loadProgress,
+				statusText: loadStatus,
+				detailText: loadDetail,
+				accentColor: "#facc15"
+			}),
+			loadError && !unityReady && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "absolute inset-0 z-30 flex items-center justify-center bg-[#09090e]/95 backdrop-blur-md p-6",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "w-full max-w-md rounded-2xl border border-white/12 bg-[#111118] p-6 shadow-2xl space-y-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-5 h-5 text-rose-400" })
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-bold uppercase tracking-[0.14em] text-rose-400",
+								children: "Load Interrupted"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+								className: "font-display text-lg font-extrabold text-white mt-0.5",
+								children: "Could not start Scritchy Scratchy"
+							})] })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-zinc-300 leading-relaxed",
+							children: loadError
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2 pt-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: handleReload,
+									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ff5714] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), "Retry"]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => switchSource(activeMode === "proxy" ? "direct" : "proxy"),
+									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-100 text-xs font-semibold transition cursor-pointer",
+									children: activeMode === "proxy" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3.5 h-3.5" }), "Try Direct Mode"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3.5 h-3.5" }), "Try Hub Proxy"] })
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: handleClearCacheReload,
+									className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold transition cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Reset Cache"]
+								})
+							]
+						})
+					]
+				})
 			}),
 			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
 				ariaLabel: "Scritchy Scratchy controls",
@@ -58979,17 +59126,17 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: () => switchSource("proxy"),
-						"aria-pressed": source === "proxy",
+						"aria-pressed": activeMode === "proxy",
 						title: "Same-origin 2 MB chunked Hub Proxy (school-network safe)",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: () => switchSource("direct"),
-						"aria-pressed": source === "direct",
+						"aria-pressed": activeMode === "direct",
 						title: "Direct static build loader (works offline/GitHub Pages)",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "direct" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "direct" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Direct"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -59007,7 +59154,7 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3 h-3" }), "Reset Cache"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-						href: iframeSrc,
+						href: baseIframeUrl,
 						target: "_blank",
 						rel: "noopener noreferrer",
 						title: "Open Scritchy Scratchy in a full browser tab",

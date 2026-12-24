@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Globe, RefreshCw, Server, Trash2 } from 'lucide-react';
+import { AlertTriangle, ExternalLink, Globe, RefreshCw, Server, Trash2 } from 'lucide-react';
 import { CornerDockAutoHideMode, GameLevelProgress } from '../types';
 import { getCornerDockTimings } from '../utils/preferences';
 import {
@@ -7,6 +7,7 @@ import {
   SCRITCHY_PROXY_PING_URL,
   ScritchySourceMode,
 } from '../utils/scritchySlices';
+import { clampMonotonicProgress } from '../utils/loadingProgress';
 import { GameLoadingScreen } from '../components/GameLoadingScreen';
 import { AutoHideCornerDock } from '../components/AutoHideCornerDock';
 
@@ -38,11 +39,19 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
   const isPausedRef = useRef(isPausedExternally);
   isPausedRef.current = isPausedExternally;
 
-  const [source, setSource] = useState<ResolvedSource>('checking');
+  // iframeSource only changes on initial server probe or explicit user switch (never on auto-fallback messages)
+  const [iframeSource, setIframeSource] = useState<ResolvedSource>('checking');
+  const [activeMode, setActiveMode] = useState<ScritchySourceMode>('proxy');
   const [reloadNonce, setReloadNonce] = useState(0);
   const [noCacheNext, setNoCacheNext] = useState(false);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
+
   const [unityReady, setUnityReady] = useState(false);
+  const [loadProgress, setLoadProgress] = useState<number | null>(null);
+  const [loadStatus, setLoadStatus] = useState('Connecting to game server…');
+  const [loadDetail, setLoadDetail] = useState(
+    'First load caches locally in your browser for instant relaunches.'
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // Probe same-origin Hub Proxy first (school-network safe 2 MB .webp chunks);
   // automatically fall back to static/GitHub Pages direct loader when backend isn't running.
@@ -68,12 +77,17 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
       })
       .then((data: { ok?: boolean }) => {
         if (cancelled) return;
-        setSource(data?.ok ? 'proxy' : 'direct');
+        const resolved: ScritchySourceMode = data?.ok ? 'proxy' : 'direct';
+        setIframeSource(resolved);
+        setActiveMode(resolved);
+        setLoadStatus('Preparing game packages…');
       })
       .catch(() => {
         window.clearTimeout(timer);
         if (!cancelled) {
-          setSource('direct');
+          setIframeSource('direct');
+          setActiveMode('direct');
+          setLoadStatus('Preparing game packages…');
         }
       });
 
@@ -84,15 +98,43 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
     };
   }, []);
 
-  // Listen for iframe lifecycle events (ready / mode switch)
+  // Listen for unified progress, ready, mode, and error events from the Scritchy Scratchy iframe
   useEffect(() => {
     const onMessage = (ev: MessageEvent) => {
-      const data = ev.data as { type?: string; mode?: ScritchySourceMode } | null;
+      if (iframeRef.current && ev.source !== iframeRef.current.contentWindow) return;
+      const data = ev.data as {
+        type?: string;
+        mode?: ScritchySourceMode;
+        pct?: number;
+        status?: string;
+        detail?: string;
+        message?: string;
+      } | null;
       if (!data || typeof data !== 'object') return;
-      if (data.type === 'scritchy:ready') {
+
+      if (data.type === 'scritchy:progress') {
+        if (typeof data.pct === 'number' && Number.isFinite(data.pct)) {
+          setLoadProgress((prev) => clampMonotonicProgress(prev, data.pct!));
+        }
+        if (typeof data.status === 'string' && data.status) {
+          setLoadStatus(data.status);
+        }
+        if (typeof data.detail === 'string') {
+          setLoadDetail(data.detail);
+        }
+      } else if (data.type === 'scritchy:ready') {
+        setLoadProgress(100);
+        setLoadStatus('Ready');
+        setLoadError(null);
         setUnityReady(true);
-      } else if (data.type === 'scritchy:mode' && (data.mode === 'proxy' || data.mode === 'direct')) {
-        setSource(data.mode);
+      } else if (data.type === 'scritchy:error') {
+        setLoadError(data.message || 'Could not start Scritchy Scratchy.');
+      } else if (
+        data.type === 'scritchy:mode' &&
+        (data.mode === 'proxy' || data.mode === 'direct')
+      ) {
+        // Update dock indicator only — do NOT change iframeSource or remount the iframe mid-load
+        setActiveMode(data.mode);
       }
     };
     window.addEventListener('message', onMessage);
@@ -118,53 +160,63 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
     }
   }, [soundEnabled, isPausedExternally]);
 
-  const activeMode: ScritchySourceMode = source === 'direct' ? 'direct' : 'proxy';
-  const iframeSrc = buildScritchyIframeUrl({
-    source: activeMode,
+  const effectiveSource: ScritchySourceMode = iframeSource === 'direct' ? 'direct' : 'proxy';
+  const baseIframeUrl = buildScritchyIframeUrl({
+    source: effectiveSource,
     muted: initialMutedRef.current,
     noCache: noCacheNext,
     reloadNonce,
   });
+  const iframeSrc = `${baseIframeUrl}&embedded=1`;
+
+  const resetLoaderState = (status: string) => {
+    setUnityReady(false);
+    setLoadError(null);
+    setLoadProgress(null);
+    setLoadStatus(status);
+    setLoadDetail('First load caches locally in your browser for instant relaunches.');
+  };
 
   const switchSource = (next: ScritchySourceMode) => {
-    setSource(next);
+    setIframeSource(next);
+    setActiveMode(next);
     setNoCacheNext(false);
-    setIframeLoaded(false);
-    setUnityReady(false);
+    resetLoaderState(
+      next === 'proxy' ? 'Switching to Hub Proxy…' : 'Switching to Direct loader…'
+    );
     setReloadNonce((n) => n + 1);
   };
 
   const handleReload = () => {
     setNoCacheNext(false);
-    setIframeLoaded(false);
-    setUnityReady(false);
+    resetLoaderState('Reloading Scritchy Scratchy…');
     setReloadNonce((n) => n + 1);
   };
 
   const handleClearCacheReload = () => {
     setNoCacheNext(true);
-    setIframeLoaded(false);
-    setUnityReady(false);
+    resetLoaderState('Clearing cache & re-downloading…');
     setReloadNonce((n) => n + 1);
   };
+
+  const showLoadingScreen = !unityReady && !loadError;
 
   return (
     <div
       data-testid="scritchy-webgl-stage"
-      data-source={source}
-      data-state={unityReady ? 'playing' : iframeLoaded ? 'booting' : 'loading'}
-      className="w-full h-full bg-[#0b0d09] relative overflow-hidden select-none"
+      data-source={activeMode}
+      data-state={loadError ? 'error' : unityReady ? 'playing' : 'loading'}
+      className="w-full h-full bg-[#0b0b0f] relative overflow-hidden select-none"
     >
-      {source !== 'checking' && (
+      {iframeSource !== 'checking' && (
         <iframe
-          key={`scritchy-${source}-${reloadNonce}-${noCacheNext ? 'nc' : 'c'}`}
+          key={`scritchy-${iframeSource}-${reloadNonce}-${noCacheNext ? 'nc' : 'c'}`}
           ref={iframeRef}
           src={iframeSrc}
           title="Scritchy Scratchy — Full Game"
           allow="autoplay; fullscreen; gamepad; pointer-lock"
           allowFullScreen
           onLoad={() => {
-            setIframeLoaded(true);
             try {
               iframeRef.current?.contentWindow?.postMessage(
                 { type: 'hub:set-muted', muted: !soundEnabledRef.current || isPausedRef.current },
@@ -174,18 +226,78 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
               // Ignore cross-frame messaging errors
             }
           }}
-          className="w-full h-full border-0 block bg-[#0b0d09]"
+          className="w-full h-full border-0 block bg-[#0b0b0f]"
         />
       )}
 
+      {/* Single unified loading screen (iframe internal overlay stays hidden when embedded) */}
       <GameLoadingScreen
-        visible={source === 'checking' || !iframeLoaded}
+        visible={showLoadingScreen}
         title="Scritchy Scratchy"
-        progress={null}
-        statusText={
-          source === 'checking' ? 'Connecting to game server…' : 'Starting Scritchy Scratchy…'
-        }
+        progress={iframeSource === 'checking' ? null : loadProgress}
+        statusText={loadStatus}
+        detailText={loadDetail}
+        accentColor="#facc15"
       />
+
+      {/* Clean Hub-native recovery overlay if loading fails */}
+      {loadError && !unityReady && (
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#09090e]/95 backdrop-blur-md p-6">
+          <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#111118] p-6 shadow-2xl space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-rose-400" />
+              </div>
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-rose-400">
+                  Load Interrupted
+                </div>
+                <h3 className="font-display text-lg font-extrabold text-white mt-0.5">
+                  Could not start Scritchy Scratchy
+                </h3>
+              </div>
+            </div>
+
+            <p className="text-xs text-zinc-300 leading-relaxed">{loadError}</p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleReload}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ff5714] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                Retry
+              </button>
+              <button
+                type="button"
+                onClick={() => switchSource(activeMode === 'proxy' ? 'direct' : 'proxy')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-100 text-xs font-semibold transition cursor-pointer"
+              >
+                {activeMode === 'proxy' ? (
+                  <>
+                    <Globe className="w-3.5 h-3.5" />
+                    Try Direct Mode
+                  </>
+                ) : (
+                  <>
+                    <Server className="w-3.5 h-3.5" />
+                    Try Hub Proxy
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleClearCacheReload}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold transition cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Reset Cache
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Auto-hiding bottom-left utility dock (reappears on hover, hidden in fullscreen) */}
       {!isFullscreen && (
@@ -198,10 +310,10 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
           <button
             type="button"
             onClick={() => switchSource('proxy')}
-            aria-pressed={source === 'proxy'}
+            aria-pressed={activeMode === 'proxy'}
             title="Same-origin 2 MB chunked Hub Proxy (school-network safe)"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-              source === 'proxy'
+              activeMode === 'proxy'
                 ? 'bg-[#ff5714] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/10'
             }`}
@@ -212,10 +324,10 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
           <button
             type="button"
             onClick={() => switchSource('direct')}
-            aria-pressed={source === 'direct'}
+            aria-pressed={activeMode === 'direct'}
             title="Direct static build loader (works offline/GitHub Pages)"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-              source === 'direct'
+              activeMode === 'direct'
                 ? 'bg-[#ff5714] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/10'
             }`}
@@ -242,7 +354,7 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
             Reset Cache
           </button>
           <a
-            href={iframeSrc}
+            href={baseIframeUrl}
             target="_blank"
             rel="noopener noreferrer"
             title="Open Scritchy Scratchy in a full browser tab"

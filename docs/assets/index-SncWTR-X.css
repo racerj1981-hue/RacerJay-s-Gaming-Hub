@@ -1357,6 +1357,10 @@
     max-width: 360px;
   }
 
+  .max-w-\[380px\] {
+    max-width: 380px;
+  }
+
   .max-w-\[430px\] {
     max-width: 430px;
   }
@@ -2739,6 +2743,10 @@
     background-color: #09090c;
   }
 
+  .bg-\[\#09090e\]\/95 {
+    background-color: oklab(14.2392% .00280783 -.0105284 / .95);
+  }
+
   .bg-\[\#09090f\]\/95 {
     background-color: oklab(14.2983% .00329811 -.0126356 / .95);
   }
@@ -2801,6 +2809,10 @@
 
   .bg-\[\#111018\] {
     background-color: #111018;
+  }
+
+  .bg-\[\#111118\] {
+    background-color: #111118;
   }
 
   .bg-\[\#141720\] {
@@ -6577,6 +6589,16 @@
       }
     }
 
+    .hover\:bg-white\/15:hover {
+      background-color: #ffffff26;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/15:hover {
+        background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+      }
+    }
+
     .hover\:bg-white\/55:hover {
       background-color: #ffffff8c;
     }
@@ -8429,6 +8451,13 @@ img {
 
 .hub-loader-indeterminate {
   animation: 1.5s cubic-bezier(.4, 0, .2, 1) infinite hubLoaderIndeterminate;
+}
+
+[data-reduced-motion="true"] .hub-loader-indeterminate {
+  width: 50% !important;
+  animation: none !important;
+  left: 25% !important;
+  transform: none !important;
 }
 
 button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {

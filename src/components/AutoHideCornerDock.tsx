@@ -90,7 +90,7 @@ export const AutoHideCornerDock: React.FC<AutoHideCornerDockProps> = ({
       onBlur={handleBlur}
       data-corner-dock-zone="bottom-left"
       data-corner-dock-visible={visible ? 'true' : 'false'}
-      className="absolute bottom-0 left-0 z-20 p-3 pt-5 pr-5"
+      className="absolute bottom-0 left-0 z-40 p-3 pt-5 pr-5"
     >
       <div
         role="group"

@@ -133,7 +133,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
       <GameLoadingScreen
         visible={source === 'checking' || !iframeLoaded}
         title="Shiesty"
-        progress={source === 'checking' ? null : 68}
+        progress={null}
         statusText={
           source === 'checking'
             ? 'Connecting to server…'

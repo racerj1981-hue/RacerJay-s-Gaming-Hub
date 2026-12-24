@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { clampMonotonicProgress, formatLoadingPercentLabel } from '../utils/loadingProgress';
 
 export interface GameLoadingScreenProps {
   visible: boolean;
@@ -6,6 +7,10 @@ export interface GameLoadingScreenProps {
   /** 0-100 determinate percentage, or null for smooth indeterminate sweep */
   progress: number | null;
   statusText: string;
+  /** Optional subtle secondary note (e.g. downloaded MB or local cache hint) */
+  detailText?: string;
+  /** Optional accent color for the progress bar */
+  accentColor?: string;
 }
 
 export const GameLoadingScreen: React.FC<GameLoadingScreenProps> = ({
@@ -13,36 +18,65 @@ export const GameLoadingScreen: React.FC<GameLoadingScreenProps> = ({
   title,
   progress,
   statusText,
+  detailText,
+  accentColor,
 }) => {
   const [shouldRender, setShouldRender] = useState(visible);
+  const [displayProgress, setDisplayProgress] = useState<number | null>(() =>
+    clampMonotonicProgress(null, progress)
+  );
+  const wasVisibleRef = useRef(visible);
 
+  // Manage smooth mount/unmount fade without flicker when visible toggles
   useEffect(() => {
     if (visible) {
       setShouldRender(true);
+      if (!wasVisibleRef.current) {
+        // Fresh loading session: reset monotonic high-water mark cleanly
+        setDisplayProgress(clampMonotonicProgress(null, progress));
+      }
+      wasVisibleRef.current = true;
       return;
     }
-    const timer = window.setTimeout(() => setShouldRender(false), 260);
+
+    wasVisibleRef.current = false;
+    const timer = window.setTimeout(() => setShouldRender(false), 320);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
+  // Keep progress strictly monotonic while visible so retries/phase changes never jump backwards
+  useEffect(() => {
+    if (!visible) return;
+    setDisplayProgress((prev) => clampMonotonicProgress(prev, progress));
+  }, [progress, visible]);
+
+  // Reset monotonic watermark when switching to a different game title
+  useEffect(() => {
+    setDisplayProgress(clampMonotonicProgress(null, progress));
+  }, [title]);
+
   if (!shouldRender) return null;
 
-  const clampedPct = progress === null ? null : Math.max(0, Math.min(100, Math.round(progress)));
+  const pctLabel = formatLoadingPercentLabel(displayProgress);
+  const barWidth = displayProgress === null ? null : Math.max(2, Math.min(100, displayProgress));
 
   return (
     <div
       role="status"
       aria-live="polite"
+      aria-busy={visible}
       data-game-loading-screen="true"
-      className={`absolute inset-0 z-25 flex flex-col items-center justify-center bg-[#0b0b0f] select-none transition-opacity duration-250 ease-out ${
+      data-visible={visible ? 'true' : 'false'}
+      className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0b0b0f] select-none transition-opacity duration-300 ease-out ${
         visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
-      <div className="w-full max-w-[360px] px-6 flex flex-col items-center">
-        {/* Standard classic loading spinner */}
+      <div className="w-full max-w-[380px] px-6 flex flex-col items-center">
+        {/* Crisp loading spinner */}
         <div
           aria-hidden="true"
           className="w-8 h-8 rounded-full border-2 border-white/15 border-t-white animate-spin mb-4"
+          style={accentColor ? { borderTopColor: accentColor } : undefined}
         />
 
         {/* Game Title */}
@@ -50,25 +84,46 @@ export const GameLoadingScreen: React.FC<GameLoadingScreenProps> = ({
           {title}
         </h2>
 
-        {/* Standard Horizontal Progress Bar */}
-        <div className="relative h-2 w-full rounded-full bg-white/10 overflow-hidden">
-          {clampedPct === null ? (
-            <div className="hub-loader-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-white/85" />
+        {/* Smooth Horizontal Progress Bar */}
+        <div
+          role="progressbar"
+          aria-label={`Loading ${title}`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={displayProgress ?? undefined}
+          className="relative h-2 w-full rounded-full bg-white/10 overflow-hidden"
+        >
+          {barWidth === null ? (
+            <div
+              className="hub-loader-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-white/85"
+              style={accentColor ? { backgroundColor: accentColor } : undefined}
+            />
           ) : (
             <div
               className="h-full rounded-full bg-white transition-[width] duration-200 ease-out"
-              style={{ width: `${Math.max(3, clampedPct)}%` }}
+              style={{
+                width: `${barWidth}%`,
+                backgroundColor: accentColor || '#ffffff',
+              }}
             />
           )}
         </div>
 
-        {/* Clean Status & Percentage Row */}
+        {/* Clean Status & Percentage Row (never duplicates "Loading…" on both sides) */}
         <div className="w-full mt-2.5 flex items-center justify-between gap-3 text-xs text-zinc-400">
           <span className="truncate">{statusText || 'Loading…'}</span>
-          <span className="font-mono-num text-zinc-300 shrink-0">
-            {clampedPct === null ? 'Loading…' : `${clampedPct}%`}
-          </span>
+          {pctLabel !== null && (
+            <span className="font-mono-num text-zinc-200 font-semibold tabular-nums shrink-0">
+              {pctLabel}
+            </span>
+          )}
         </div>
+
+        {detailText && (
+          <p className="w-full mt-2 text-[11px] text-zinc-500 text-center truncate">
+            {detailText}
+          </p>
+        )}
       </div>
     </div>
   );

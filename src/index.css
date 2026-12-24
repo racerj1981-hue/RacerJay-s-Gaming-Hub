@@ -1012,6 +1012,13 @@ img {
   animation: hubLoaderIndeterminate 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+[data-reduced-motion="true"] .hub-loader-indeterminate {
+  animation: none !important;
+  transform: none !important;
+  left: 25% !important;
+  width: 50% !important;
+}
+
 /* Crisp Keyboard Focus Ring Across Interactive Controls */
 button:focus-visible,
 a:focus-visible,
