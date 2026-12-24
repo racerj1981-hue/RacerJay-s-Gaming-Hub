@@ -7,6 +7,7 @@ export type GameId =
   | 'ovo'
   | 'portal-2'
   | 'portal-2-source'
+  | 'scritchy-scratchy'
   | 'nitro-drift'
   | 'rocket-bounce'
   | 'joker-deck'
@@ -127,6 +128,17 @@ export interface DailyLoginStreak {
   totalDaysClaimed: number;
 }
 
+export interface DailyActivityEntry {
+  /** Local calendar date key in YYYY-MM-DD format */
+  date: string;
+  /** Total active gameplay seconds recorded on this day */
+  playSeconds: number;
+  /** Highest score achieved across any game on this day */
+  highScore: number;
+  /** Number of scored game sessions recorded on this day */
+  sessions: number;
+}
+
 export interface HubSaveData {
   version: number;
   username: string;
@@ -147,6 +159,7 @@ export interface HubSaveData {
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
   dailyStreak: DailyLoginStreak;
+  dailyActivity: DailyActivityEntry[];
   quietLeveling: boolean;
   preferences: HubPreferences;
 }

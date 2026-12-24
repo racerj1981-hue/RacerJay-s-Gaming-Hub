@@ -17,6 +17,13 @@ import {
   mergeDailyStreaks,
   validateDailyStreak,
 } from './dailyStreak';
+import {
+  getLocalActivityDateKey,
+  mergeDailyActivity,
+  recordDailyHighScore,
+  recordDailyPlayTime,
+  validateDailyActivity,
+} from './activityStats';
 import { saveHubToIndexedDb } from './saveCode';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
@@ -42,6 +49,7 @@ export function createDefaultSave(): HubSaveData {
     saved2048: null,
     ovoSaveSnapshot: null,
     dailyStreak: createDefaultDailyStreak(),
+    dailyActivity: [],
     quietLeveling: false,
     preferences: createDefaultPreferences(),
   };
@@ -158,6 +166,22 @@ export function awardLiveXp(
     leveledUp: nextInfo.level > prevInfo.level,
     prevLevel: prevInfo.level,
     newLevel: nextInfo.level,
+  };
+}
+
+/**
+ * Records active gameplay seconds into today's 7-day activity stats bucket.
+ */
+export function recordPlayTime(
+  save: HubSaveData,
+  deltaSeconds: number,
+  todayKey: string = getLocalActivityDateKey()
+): HubSaveData {
+  const safeDelta = Number.isFinite(deltaSeconds) ? Math.max(0, Math.round(deltaSeconds)) : 0;
+  if (safeDelta <= 0) return save;
+  return {
+    ...save,
+    dailyActivity: recordDailyPlayTime(save.dailyActivity, safeDelta, todayKey),
   };
 }
 
@@ -293,6 +317,9 @@ export function formatGameLevelBadge(
     }
     return null;
   }
+  if (gameId === 'scritchy-scratchy') {
+    return progress.highestLevel > 1 ? `Loan ${progress.highestLevel}` : null;
+  }
   const label = progress.label || 'Level';
   return progress.highestLevel > 1 ? `${label} ${progress.highestLevel}` : null;
 }
@@ -395,6 +422,7 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     saved2048,
     ovoSaveSnapshot,
     dailyStreak: mergeDailyStreaks(primary.dailyStreak, secondary.dailyStreak),
+    dailyActivity: mergeDailyActivity(primary.dailyActivity, secondary.dailyActivity),
   };
 }
 
@@ -481,6 +509,12 @@ export function recordGameSession(
     ...filteredRecent,
   ].slice(0, 8);
 
+  const todayKey = getLocalActivityDateKey(new Date(now));
+  const nextDailyActivity =
+    safeScore > 0 || countedAsScoredRun
+      ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsScoredRun, todayKey)
+      : save.dailyActivity;
+
   const candidate: HubSaveData = {
     ...save,
     xp: save.xp + safeXp,
@@ -490,6 +524,7 @@ export function recordGameSession(
       [gameId]: newBest,
     },
     recentPlays: nextRecent,
+    dailyActivity: nextDailyActivity,
   };
 
   const newlyUnlocked = evaluateNewAchievements(candidate);
@@ -682,6 +717,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
   const saved2048 = validateSaved2048(obj.saved2048);
   const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
   const dailyStreak = validateDailyStreak(obj.dailyStreak);
+  const dailyActivity = validateDailyActivity(obj.dailyActivity);
   const quietLeveling = typeof obj.quietLeveling === 'boolean' ? obj.quietLeveling : false;
   const preferences = validatePreferences(obj.preferences);
 
@@ -705,6 +741,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     saved2048,
     ovoSaveSnapshot,
     dailyStreak,
+    dailyActivity,
     quietLeveling,
     preferences,
   };

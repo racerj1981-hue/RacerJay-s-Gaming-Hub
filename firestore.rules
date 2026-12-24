@@ -82,6 +82,29 @@ service cloud.firestore {
               && data.dailyStreak.lastClaimDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))));
     }
 
+    function isValidOptionalDailyActivity(data) {
+      return !('dailyActivity' in data)
+        || data.dailyActivity == null
+        || (data.dailyActivity is list
+          && data.dailyActivity.size() <= 14
+          && (data.dailyActivity.size() == 0
+            || (data.dailyActivity[0] is map
+              && data.dailyActivity[0].keys().hasAll(['date', 'playSeconds', 'highScore', 'sessions'])
+              && data.dailyActivity[0].keys().hasOnly(['date', 'playSeconds', 'highScore', 'sessions'])
+              && data.dailyActivity[0].date is string
+              && data.dailyActivity[0].date.size() == 10
+              && data.dailyActivity[0].date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+              && data.dailyActivity[0].playSeconds is number
+              && data.dailyActivity[0].playSeconds >= 0
+              && data.dailyActivity[0].playSeconds <= 86400
+              && data.dailyActivity[0].highScore is number
+              && data.dailyActivity[0].highScore >= 0
+              && data.dailyActivity[0].highScore <= 100000000
+              && data.dailyActivity[0].sessions is number
+              && data.dailyActivity[0].sessions >= 0
+              && data.dailyActivity[0].sessions <= 10000)));
+    }
+
     // Pillar 2: Standalone Validation Blueprint (Anti-Update-Gap)
     function isValidHubSave(data, userId) {
       return data.keys().hasAll([
@@ -121,6 +144,7 @@ service cloud.firestore {
           'saved2048',
           'ovoSaveSnapshot',
           'dailyStreak',
+          'dailyActivity',
           'createdAt',
           'updatedAt'
         ])
@@ -160,6 +184,7 @@ service cloud.firestore {
         && isValidOptionalSaved2048(data)
         && isValidOptionalOvoSnapshot(data)
         && isValidOptionalDailyStreak(data)
+        && isValidOptionalDailyActivity(data)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -186,6 +211,7 @@ service cloud.firestore {
           'saved2048',
           'ovoSaveSnapshot',
           'dailyStreak',
+          'dailyActivity',
           'updatedAt'
         ]);
     }

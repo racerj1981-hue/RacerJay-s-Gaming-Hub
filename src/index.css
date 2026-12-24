@@ -166,65 +166,67 @@ img {
 .hub-arena-bg {
   background-color: #050508;
   background-image:
-    radial-gradient(ellipse 85% 48% at 50% -12%, var(--hub-arena-glow, rgba(255, 84, 22, 0.11)), var(--hub-arena-glow-2, rgba(250, 204, 21, 0.03)) 45%, transparent 72%),
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(ellipse 88% 46% at 50% -14%, var(--hub-arena-glow, rgba(255, 84, 22, 0.13)), var(--hub-arena-glow-2, rgba(250, 204, 21, 0.038)) 48%, transparent 74%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.018), transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
 }
 
 /* Floating Frosted Obsidian Top Bar */
 .hub-console-topbar {
-  background: linear-gradient(180deg, rgba(9, 9, 14, 0.95) 0%, rgba(8, 8, 13, 0.86) 100%);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(11, 11, 17, 0.94) 0%, rgba(7, 7, 12, 0.88) 100%);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 14px 36px -18px rgba(0, 0, 0, 0.96);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035),
+    0 16px 40px -18px rgba(0, 0, 0, 0.96);
 }
 
 /* Subtle Anodized Header Strip inside Structured Panels */
 .hub-carbon-strip {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.008) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.008) 100%);
 }
 
 /* Precision Anodized Obsidian Main Surface (Modals, Palettes, Popovers) */
 .hub-cabinet {
-  background: linear-gradient(180deg, rgba(18, 18, 26, 0.97) 0%, rgba(9, 9, 14, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(180deg, rgba(20, 20, 29, 0.97) 0%, rgba(9, 9, 14, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 32px 84px -20px rgba(0, 0, 0, 0.96);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 34px 88px -20px rgba(0, 0, 0, 0.97);
 }
 
 /* Sleek Floating Left Console Dock */
 .hub-dock {
-  background: linear-gradient(180deg, #0e0e14 0%, #08080c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: linear-gradient(180deg, rgba(16, 16, 24, 0.96) 0%, rgba(8, 8, 13, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.065),
-    0 20px 48px -18px rgba(0, 0, 0, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 52px -18px rgba(0, 0, 0, 0.94);
 }
 
 /* Architectural Obsidian Glass Card (Single-Elevation Depth) */
 .hub-card-glass {
-  background: linear-gradient(180deg, rgba(19, 19, 28, 0.88) 0%, rgba(10, 10, 16, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(22, 22, 32, 0.88) 0%, rgba(10, 10, 16, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.085),
-    0 20px 44px -22px rgba(0, 0, 0, 0.94);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 48px -22px rgba(0, 0, 0, 0.95);
 }
 
 /* Seamless Cinematic Spotlight Stage */
 .hub-spotlight-frame {
-  background: linear-gradient(125deg, rgba(13, 13, 21, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.115);
+  background: linear-gradient(125deg, rgba(15, 15, 24, 0.98) 0%, rgba(7, 7, 12, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.13),
-    0 36px 84px -24px rgba(0, 0, 0, 0.97),
-    0 14px 40px -22px rgba(var(--hub-accent-glow), 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 38px 90px -24px rgba(0, 0, 0, 0.98),
+    0 14px 44px -22px rgba(var(--hub-accent-glow), 0.25);
 }
 
 /* Precision Milled Hardware Active Segment (Genre Tabs & Layout Switch) */

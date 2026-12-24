@@ -37,6 +37,7 @@ import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
 import { RankBadge } from './RankBadge';
 import { BountyTierCrest, ProfileAvatarFrame, TrophyMedallion } from './ProfileIcons';
+import { ProfileStatsChart } from './ProfileStatsChart';
 
 export interface CloudSyncState {
   signedIn: boolean;
@@ -60,7 +61,7 @@ interface ProfileViewProps {
   onPreviewRankCelebration?: () => void;
 }
 
-type ProfileSectionTab = 'all' | 'bounties' | 'trophies' | 'leaderboard';
+type ProfileSectionTab = 'all' | 'stats' | 'bounties' | 'trophies' | 'leaderboard';
 
 const SHORT_DIVISION_LABELS: Record<string, string> = {
   'Rookie Driver': 'Rookie',
@@ -222,13 +223,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     noticeTimerRef.current = window.setTimeout(() => setSavedNotice(false), 1800);
   };
 
+  const bestOverallScore = useMemo(() => {
+    const vals = Object.values(save.highScores).filter((v): v is number => typeof v === 'number' && v > 0);
+    return vals.length > 0 ? Math.max(...vals) : 0;
+  }, [save.highScores]);
+
   const profileTabs: Array<{ id: ProfileSectionTab; label: string }> = [
     { id: 'all', label: 'Overview' },
+    { id: 'stats', label: '7-Day Stats' },
     { id: 'bounties', label: `Skill Bounties (${save.completedBounties.length}/${SKILL_BOUNTIES.length})` },
     { id: 'trophies', label: `Trophies (${save.unlockedAchievements.length}/${ACHIEVEMENTS.length})` },
     { id: 'leaderboard', label: 'Best Scores' },
   ];
 
+  const showStats = sectionTab === 'all' || sectionTab === 'stats';
   const showBounties = sectionTab === 'all' || sectionTab === 'bounties';
   const showTrophies = sectionTab === 'all' || sectionTab === 'trophies';
   const showLeaderboard = sectionTab === 'all' || sectionTab === 'leaderboard';
@@ -727,7 +735,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
+      {/* 7-Day Gameplay Time & High Scores Visualization (Recharts) */}
+      {showStats && (
+        <ProfileStatsChart
+          dailyActivity={save.dailyActivity}
+          bestOverallScore={bestOverallScore}
+        />
+      )}
+
       {/* Cloud Save Sync Strip (Google Sign-In for Cross-Chromebook Level Sync) */}
+      {sectionTab === 'all' && (
       <section className="rounded-3xl hub-card-glass p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           <span
@@ -793,6 +810,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           )}
         </div>
       </section>
+      )}
 
       {/* 6-Tier Hub Rank Division Roadmap (Shown in Overview) */}
       {sectionTab === 'all' && (

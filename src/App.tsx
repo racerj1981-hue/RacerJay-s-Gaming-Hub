@@ -50,8 +50,10 @@ import {
   persistHubSave,
   recordGameLevelProgress,
   recordGameSession,
+  recordPlayTime,
   validateSaveData,
 } from './utils/storage';
+import { recordDailyHighScore } from './utils/activityStats';
 import { decodeSaveCode, loadHubFromIndexedDb } from './utils/saveCode';
 import {
   auth,
@@ -593,12 +595,32 @@ export default function App() {
     [triggerRankUpIfReached, updateSave]
   );
 
+  const handleRecordPlayTime = useCallback(
+    (deltaSeconds: number) => {
+      if (deltaSeconds <= 0) return;
+      updateSave((prev) => recordPlayTime(prev, deltaSeconds));
+    },
+    [updateSave]
+  );
+
   const handleCheckLiveBounties = useCallback(
     (gameId: GameId, liveScore: number) => {
       if (liveScore <= 0) return;
       updateSave((prev) => {
-        const completed = evaluateNewBounties(prev, { gameId, score: liveScore });
-        if (completed.length === 0) return prev;
+        const roundedScore = Math.round(liveScore);
+        const completed = evaluateNewBounties(prev, { gameId, score: roundedScore });
+        const todayDaily = recordDailyHighScore(prev.dailyActivity, roundedScore, false);
+        const dailyChanged =
+          todayDaily.length !== prev.dailyActivity.length ||
+          todayDaily.some(
+            (entry, i) =>
+              entry.date !== prev.dailyActivity[i]?.date ||
+              entry.highScore !== prev.dailyActivity[i]?.highScore
+          );
+
+        if (completed.length === 0) {
+          return dailyChanged ? { ...prev, dailyActivity: todayDaily } : prev;
+        }
 
         const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
         const nextXp = prev.xp + bountyXp;
@@ -630,6 +652,7 @@ export default function App() {
             ...prev.highScores,
             [gameId]: nextBest,
           },
+          dailyActivity: todayDaily,
           completedBounties: [...prev.completedBounties, ...completed.map((b) => b.id)],
         };
       });
@@ -1251,6 +1274,7 @@ export default function App() {
           onEarnLiveXp={handleEarnLiveXp}
           onCheckLiveBounties={handleCheckLiveBounties}
           onSessionComplete={handleSessionComplete}
+          onRecordPlayTime={handleRecordPlayTime}
           onLevelProgress={handleLevelProgress}
           onSave2048={handleSave2048}
           onSaveOvoSnapshot={handleSaveOvoSnapshot}

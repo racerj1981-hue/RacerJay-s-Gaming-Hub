@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en" data-game-version="1.2.98d">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Scritchy Scratchy — Full Game</title>
+  <link rel="icon" href="TemplateData/favicon.ico" />
+  <script>
+    (function () {
+      var isMuted = false;
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        isMuted = qs.get('muted') === '1';
+      } catch (e) {}
+
+      var masterGains = [];
+      var ctxGainMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+      var origConnect = window.AudioNode && window.AudioNode.prototype && window.AudioNode.prototype.connect;
+
+      function getMasterGain(ctx) {
+        if (!ctx) return null;
+        if (ctxGainMap && ctxGainMap.has(ctx)) return ctxGainMap.get(ctx);
+        if (ctx.__rjMasterGain) return ctx.__rjMasterGain;
+        try {
+          var g = ctx.createGain();
+          g.gain.value = isMuted ? 0 : 1;
+          origConnect.call(g, ctx.destination);
+          ctx.__rjMasterGain = g;
+          if (ctxGainMap) ctxGainMap.set(ctx, g);
+          masterGains.push(g);
+          return g;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      if (origConnect) {
+        window.AudioNode.prototype.connect = function (dest) {
+          try {
+            if (dest && dest.context && dest === dest.context.destination && this !== dest.context.__rjMasterGain) {
+              var mg = getMasterGain(dest.context);
+              if (mg) {
+                var args = Array.prototype.slice.call(arguments);
+                args[0] = mg;
+                return origConnect.apply(this, args);
+              }
+            }
+          } catch (e) {}
+          return origConnect.apply(this, arguments);
+        };
+      }
+
+      function applyMediaMute() {
+        try {
+          document.querySelectorAll('audio, video').forEach(function (el) {
+            el.muted = isMuted;
+          });
+        } catch (e) {}
+      }
+
+      function setHubMuted(muted) {
+        isMuted = !!muted;
+        for (var i = 0; i < masterGains.length; i++) {
+          try {
+            var g = masterGains[i];
+            if (g && g.gain) g.gain.value = isMuted ? 0 : 1;
+          } catch (e) {}
+        }
+        applyMediaMute();
+      }
+
+      if (window.HTMLMediaElement && window.HTMLMediaElement.prototype) {
+        var origPlay = window.HTMLMediaElement.prototype.play;
+        window.HTMLMediaElement.prototype.play = function () {
+          try { this.muted = isMuted; } catch (e) {}
+          return origPlay.apply(this, arguments);
+        };
+      }
+
+      window.addEventListener('message', function (ev) {
+        var d = ev && ev.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'hub:set-muted') {
+          setHubMuted(d.muted);
+        }
+      });
+      window.__rjSetMuted = setHubMuted;
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0b0b0f;
+      color: #ffffff;
+      overflow: hidden;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #unity-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      background: #050508;
+      outline: none;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #0b0b0f;
+      transition: opacity 260ms ease-out;
+    }
+    #overlay.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #overlay.hidden {
+      display: none;
+    }
+    .loader-box {
+      width: min(360px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #ffffff;
+      animation: scSpin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+    .spinner.hidden { display: none; }
+    @keyframes scSpin {
+      to { transform: rotate(360deg); }
+    }
+    h1 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-align: center;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 3%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 180ms ease-out;
+    }
+    .meta {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    .meta-pct {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e4e4e7;
+      flex-shrink: 0;
+    }
+    .error-msg {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #fda4af;
+      text-align: center;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+    .retry-btn {
+      margin-top: 16px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #ff5714;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .retry-btn.visible { display: inline-flex; }
+    .retry-btn:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="0" aria-label="Scritchy Scratchy"></canvas>
+
+  <div id="overlay" role="status" aria-live="polite">
+    <div class="loader-box">
+      <div id="spinner" class="spinner" aria-hidden="true"></div>
+      <h1>Scritchy Scratchy</h1>
+      <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="barFill" class="bar-fill"></div>
+      </div>
+      <div class="meta">
+        <span id="statusText">Preparing packages…</span>
+        <span id="pctText" class="meta-pct">0%</span>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+      <button id="retryBtn" class="retry-btn" type="button">Retry</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var VERSION = '1.2.98d';
+      var CACHE_DB_NAME = 'rj_scritchy_scratchy_cache_v1';
+      var CACHE_STORE = 'files';
+      var CACHE_TAG = 'v1.2.98d-r1';
+      var SLICE_BYTES = 2 * 1024 * 1024;
+      var CONCURRENCY = 4;
+
+      var FILES = [
+        { index: 0, key: 'data:' + CACHE_TAG, kind: 'data', size: 64916752, mime: 'application/octet-stream' },
+        { index: 1, key: 'wasm:' + CACHE_TAG, kind: 'wasm', size: 144296333, mime: 'application/wasm' },
+      ];
+      var TOTAL_BYTES = FILES[0].size + FILES[1].size;
+
+      var canvas = document.getElementById('unity-canvas');
+      var overlay = document.getElementById('overlay');
+      var spinner = document.getElementById('spinner');
+      var barFill = document.getElementById('barFill');
+      var statusText = document.getElementById('statusText');
+      var pctText = document.getElementById('pctText');
+      var errorMsg = document.getElementById('errorMsg');
+      var retryBtn = document.getElementById('retryBtn');
+
+      var qs = new URLSearchParams(window.location.search);
+      var noCache = qs.get('nocache') === '1';
+
+      function postParent(type, extra) {
+        try {
+          window.parent.postMessage(Object.assign({ type: type }, extra || {}), '*');
+        } catch (e) {}
+      }
+
+      function setProgress(pct, label) {
+        var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        barFill.style.width = Math.max(3, clamped) + '%';
+        pctText.textContent = clamped + '%';
+        if (label) statusText.textContent = label;
+        postParent('scritchy:progress', { pct: clamped, status: statusText.textContent });
+      }
+
+      function showError(msg) {
+        spinner.classList.add('hidden');
+        statusText.textContent = 'Load failed';
+        errorMsg.textContent = String(msg || 'Failed to load Scritchy Scratchy.');
+        errorMsg.classList.add('visible');
+        retryBtn.classList.add('visible');
+        postParent('scritchy:error', { message: errorMsg.textContent });
+      }
+
+      retryBtn.addEventListener('click', function () {
+        window.location.reload();
+      });
+
+      function openCacheDb() {
+        return new Promise(function (resolve) {
+          if (!window.indexedDB) return resolve(null);
+          try {
+            var req = window.indexedDB.open(CACHE_DB_NAME, 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains(CACHE_STORE)) {
+                db.createObjectStore(CACHE_STORE);
+              }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbGet(db, key) {
+        return new Promise(function (resolve) {
+          if (!db) return resolve(null);
+          try {
+            var tx = db.transaction(CACHE_STORE, 'readonly');
+            var req = tx.objectStore(CACHE_STORE).get(key);
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbPut(db, key, value) {
+        return new Promise(function (resolve) {
+          if (!db) return resolve(false);
+          try {
+            var tx = db.transaction(CACHE_STORE, 'readwrite');
+            tx.objectStore(CACHE_STORE).put(value, key);
+            tx.oncomplete = function () { resolve(true); };
+            tx.onerror = function () { resolve(false); };
+            tx.onabort = function () { resolve(false); };
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      function idbClear(db) {
+        return new Promise(function (resolve) {
+          if (!db) return resolve();
+          try {
+            var tx = db.transaction(CACHE_STORE, 'readwrite');
+            tx.objectStore(CACHE_STORE).clear();
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      function sleep(ms) {
+        return new Promise(function (r) { window.setTimeout(r, ms); });
+      }
+
+      async function fetchSliceWithRetry(fileIndex, start, end, expectedLen) {
+        var url = 'Build/c/' + fileIndex + '/' + start + '/' + end + '.webp';
+        var lastErr = null;
+        for (var attempt = 0; attempt < 4; attempt++) {
+          try {
+            var res = await fetch(url, { credentials: 'same-origin' });
+            if (!res.ok) throw new Error('HTTP ' + res.status + ' for slice ' + fileIndex + ':' + start);
+            var buf = await res.arrayBuffer();
+            if (buf.byteLength !== expectedLen) {
+              throw new Error('Short slice (' + buf.byteLength + '/' + expectedLen + ')');
+            }
+            return buf;
+          } catch (err) {
+            lastErr = err;
+            if (attempt < 3) await sleep(350 * (attempt + 1));
+          }
+        }
+        throw lastErr || new Error('Failed to fetch game chunk');
+      }
+
+      async function downloadFileSliced(file, onBytes) {
+        var tasks = [];
+        for (var start = 0; start < file.size; start += SLICE_BYTES) {
+          var end = Math.min(file.size - 1, start + SLICE_BYTES - 1);
+          tasks.push({ idx: tasks.length, start: start, end: end, len: end - start + 1 });
+        }
+        var parts = new Array(tasks.length);
+        var nextTask = 0;
+
+        async function worker() {
+          while (true) {
+            var myIdx = nextTask++;
+            if (myIdx >= tasks.length) break;
+            var t = tasks[myIdx];
+            var chunk = await fetchSliceWithRetry(file.index, t.start, t.end, t.len);
+            parts[t.idx] = chunk;
+            onBytes(t.len);
+          }
+        }
+
+        var workers = [];
+        for (var w = 0; w < CONCURRENCY; w++) {
+          workers.push(worker());
+        }
+        await Promise.all(workers);
+        return new Blob(parts, { type: file.mime });
+      }
+
+      function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = function () { reject(new Error('Could not load Unity loader script.')); };
+          document.body.appendChild(s);
+        });
+      }
+
+      function focusGame() {
+        try { canvas.focus({ preventScroll: true }); } catch (e) { try { canvas.focus(); } catch (e2) {} }
+      }
+
+      async function boot() {
+        var db = await openCacheDb();
+        if (noCache && db) {
+          await idbClear(db);
+        }
+
+        var downloadedBytes = 0;
+        var blobs = {};
+
+        for (var i = 0; i < FILES.length; i++) {
+          var f = FILES[i];
+          var cached = !noCache ? await idbGet(db, f.key) : null;
+          if (cached && cached.size === f.size) {
+            blobs[f.kind] = new Blob([cached], { type: f.mime });
+            downloadedBytes += f.size;
+            setProgress((downloadedBytes / TOTAL_BYTES) * 86, 'Loaded cached ' + (f.kind === 'data' ? 'game assets' : 'engine') + '…');
+          } else {
+            var label = f.kind === 'data' ? 'Downloading game assets…' : 'Downloading game engine…';
+            setProgress((downloadedBytes / TOTAL_BYTES) * 86, label);
+            var blob = await downloadFileSliced(f, function (delta) {
+              downloadedBytes += delta;
+              var mb = Math.round(downloadedBytes / (1024 * 1024));
+              var totalMb = Math.round(TOTAL_BYTES / (1024 * 1024));
+              setProgress((downloadedBytes / TOTAL_BYTES) * 86, label + ' (' + mb + ' / ' + totalMb + ' MB)');
+            });
+            blobs[f.kind] = blob;
+            // Cache asynchronously without blocking game boot
+            idbPut(db, f.key, blob);
+          }
+        }
+
+        setProgress(88, 'Starting Unity runtime…');
+        await loadScript('Build/loader.js?v=30');
+
+        if (typeof window.createUnityInstance !== 'function') {
+          throw new Error('Unity loader script did not initialize.');
+        }
+
+        var dataUrl = URL.createObjectURL(blobs.data);
+        var codeUrl = URL.createObjectURL(blobs.wasm);
+
+        var config = {
+          arguments: [],
+          dataUrl: dataUrl,
+          frameworkUrl: 'Build/framework.js?v=30',
+          codeUrl: codeUrl,
+          streamingAssetsUrl: 'StreamingAssets',
+          companyName: 'Lunch Money Games',
+          productName: 'Scritchy Scratchy',
+          productVersion: VERSION,
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        };
+
+        var instance = await window.createUnityInstance(canvas, config, function (p) {
+          setProgress(88 + p * 12, p < 0.9 ? 'Initializing Scritchy Scratchy…' : 'Ready');
+        });
+
+        window.ScritchyScratchy = { instance: instance, version: VERSION };
+        setProgress(100, 'Ready');
+        overlay.classList.add('done');
+        window.setTimeout(function () {
+          overlay.classList.add('hidden');
+          try { URL.revokeObjectURL(dataUrl); } catch (e) {}
+          try { URL.revokeObjectURL(codeUrl); } catch (e) {}
+        }, 300);
+        postParent('scritchy:ready', { version: VERSION });
+        focusGame();
+      }
+
+      boot().catch(function (err) {
+        console.error('Scritchy Scratchy boot error:', err);
+        showError(err && err.message ? err.message : String(err));
+      });
+    })();
+  </script>
+</body>
+</html>

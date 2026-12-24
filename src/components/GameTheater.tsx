@@ -20,6 +20,7 @@ import { SlopeGame } from '../games/SlopeGame';
 import { OvoGame } from '../games/OvoGame';
 import { Portal2Game } from '../games/Portal2Game';
 import { Portal2SourceGame } from '../games/Portal2SourceGame';
+import { ScritchyScratchyGame } from '../games/ScritchyScratchyGame';
 import { NitroDriftGame } from '../games/NitroDriftGame';
 import { RocketBounceGame } from '../games/RocketBounceGame';
 import { JokerDeckGame } from '../games/JokerDeckGame';
@@ -69,6 +70,7 @@ interface GameTheaterProps {
   onSave2048: (state: Saved2048State | null) => void;
   onSaveOvoSnapshot: (snapshot: Record<string, string>) => void;
   onSessionComplete: (gameId: GameMeta['id'], finalScore: number, xpEarned: number) => void;
+  onRecordPlayTime?: (deltaSeconds: number) => void;
   onClose: () => void;
 }
 
@@ -98,6 +100,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   onSave2048,
   onSaveOvoSnapshot,
   onSessionComplete,
+  onRecordPlayTime,
   onClose,
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -132,6 +135,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   checkBountiesRef.current = onCheckLiveBounties;
   const quietLevelingRef = useRef(quietLeveling);
   quietLevelingRef.current = quietLeveling;
+  const recordPlayTimeRef = useRef(onRecordPlayTime);
+  recordPlayTimeRef.current = onRecordPlayTime;
+  const pendingPlaySecondsRef = useRef(0);
 
   const levelInfo = computeLevelFromXp(playerXp);
   const rankTier = getRankTier(levelInfo.level);
@@ -218,6 +224,37 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       window.removeEventListener('message', onMessage);
     };
   }, [usesActivePlayXp, stealthActive, switcherOpen, game.title, triggerLiveXp]);
+
+  // Universal active gameplay time tracker for the Profile 7-day Recharts stats chart
+  useEffect(() => {
+    const flushPending = () => {
+      const pending = pendingPlaySecondsRef.current;
+      if (pending > 0) {
+        pendingPlaySecondsRef.current = 0;
+        recordPlayTimeRef.current?.(pending);
+      }
+    };
+
+    const timer = window.setInterval(() => {
+      if (stealthActive || switcherOpen) return;
+      if (document.visibilityState !== 'visible') return;
+      pendingPlaySecondsRef.current += 1;
+      if (pendingPlaySecondsRef.current >= 20) {
+        flushPending();
+      }
+    }, 1000);
+
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') flushPending();
+    };
+    document.addEventListener('visibilitychange', onVis);
+
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVis);
+      flushPending();
+    };
+  }, [game.id, stealthActive, switcherOpen]);
 
   useEffect(() => {
     if (!xpBurst) return;
@@ -590,6 +627,21 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             soundEnabled={soundEnabled}
             isFullscreen={isFullscreen}
             levelProgress={gameLevels['portal-2-source']}
+            onLevelProgress={handleCurrentGameLevelProgress}
+          />
+        );
+      case 'scritchy-scratchy':
+        return (
+          <ScritchyScratchyGame
+            key={`${game.id}-${runKey}`}
+            bestScore={Math.max(bestScore, liveScore)}
+            onScoreChange={handleScoreChange}
+            onRunEnd={handleRunEnd}
+            isPausedExternally={stealthActive || switcherOpen}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
+            cornerDockAutoHide={cornerDockAutoHide}
+            levelProgress={gameLevels['scritchy-scratchy']}
             onLevelProgress={handleCurrentGameLevelProgress}
           />
         );

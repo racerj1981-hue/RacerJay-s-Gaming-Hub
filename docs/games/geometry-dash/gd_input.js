@@ -24,6 +24,7 @@
   }
   function position(e) {
     var r = el.getBoundingClientRect();
+    if (!r || r.width <= 0 || r.height <= 0) return cursor();
     var width = el.width || 1920, height = el.height || 1080;
     var x = Math.max(0, Math.min(width - 1, Math.round((e.clientX - r.left) * width / r.width)));
     var y = Math.max(0, Math.min(height - 1, Math.round((e.clientY - r.top) * height / r.height)));
@@ -84,11 +85,11 @@
   var downMsg = [0x201, 0x207, 0x204], upMsg = [0x202, 0x208, 0x205];
   function setButton(b, down, lp, time) {
     var count = buttonCounts[b];
-    buttonCounts[b] += down ? 1 : -1;
+    buttonCounts[b] = Math.max(0, count + (down ? 1 : -1));
     var vk = [1, 4, 2][b];
-    Module.gdKeyState[vk] = buttonCounts[b] ? 1 : 0;
+    Module.gdKeyState[vk] = buttonCounts[b] > 0 ? 1 : 0;
     if (down && count === 0) push(downMsg[b], b === 2 ? 2 : b === 1 ? 16 : 1, lp, time);
-    if (!down && buttonCounts[b] === 0) { push(upMsg[b], 0, lp, time); push(0x200, 0, lp, time); }
+    if (!down && count > 0 && buttonCounts[b] === 0) { push(upMsg[b], 0, lp, time); push(0x200, 0, lp, time); }
   }
   function syncMouse(mask, lp, time) {
     [1, 4, 2].forEach(function (bit, b) {
@@ -205,6 +206,9 @@
     }
     syncMouse(0, cursor());
     pointers.forEach(function (_, id) { releasePointer(id); });
+    pointers.clear(); pointerButtons.clear();
+    buttonCounts[0] = 0; buttonCounts[1] = 0; buttonCounts[2] = 0;
+    mouseButtons = 0;
     keys.forEach(function (lp, vk) { push(0x101, vk, lp | -1073741824); });
     keys.clear(); Module.gdKeyState.fill(0); focusAcked = false;
     lastFrame = 0; frameSamples.length = 0;

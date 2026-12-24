@@ -88,6 +88,10 @@
           "type": "object",
           "description": "Daily login streak bonus state containing currentStreak, bestStreak, lastClaimDate (YYYY-MM-DD or null), and totalDaysClaimed."
         },
+        "dailyActivity": {
+          "type": "array",
+          "description": "Rolling 14-day bounded array of daily gameplay time, peak high score, and scored session count entries for the 7-day Profile stats chart."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",

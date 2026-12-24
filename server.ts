@@ -25,6 +25,12 @@ import {
   resolveSlopeFileByIndex,
   validateSlopeSliceRange,
 } from './src/utils/slopeSlices.ts';
+import {
+  SCRITCHY_FILE_LIST,
+  SCRITCHY_MAX_SLICE_BYTES,
+  resolveScritchyFileByIndex,
+  validateScritchySliceRange,
+} from './src/utils/scritchySlices.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +51,11 @@ const STATIC_MIME_TYPES: Record<string, string> = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.hash': 'text/plain; charset=utf-8',
+  '.bin': 'application/octet-stream',
+  '.bundle': 'application/octet-stream',
   '.unityweb': 'application/octet-stream',
 };
 
@@ -100,6 +111,9 @@ const SHIESTY_UPSTREAMS = [
 
 const GD_WE1_PAYLOAD_UPSTREAM =
   'https://raw.githubusercontent.com/racerj1981-hue/WE1/main/payload/';
+
+const SCRITCHY_MEDIA_UPSTREAM =
+  'https://media.githubusercontent.com/media/racerj1981-hue/scritchy-scratchy-webgl/main/web/Build/';
 
 const OVO_ASSET_UPSTREAMS = [
   'https://arjun99ab.github.io/ovo/1.4.4/',
@@ -395,6 +409,81 @@ async function getGdSliceBuffer(
   }
 }
 
+async function fetchScritchyUpstreamSlice(
+  encodedName: string,
+  start: number,
+  end: number,
+  sliceLen: number
+): Promise<Buffer> {
+  let lastError: Error = new Error('Scritchy Scratchy upstream slice fetch failed');
+  const url = `${SCRITCHY_MEDIA_UPSTREAM}${encodedName}`;
+
+  for (let i = 0; i < 3; i += 1) {
+    try {
+      const upstream = await fetch(url, {
+        headers: {
+          Range: `bytes=${start}-${end}`,
+          'User-Agent': 'RacerJaysGamingHub/1.0',
+        },
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      });
+
+      if (upstream.status !== 206 && upstream.status !== 200) {
+        throw new Error(`Upstream returned HTTP ${upstream.status}`);
+      }
+
+      const rawBuf = Buffer.from(await upstream.arrayBuffer());
+      const buf =
+        upstream.status === 206 ? rawBuf : rawBuf.subarray(start, Math.min(rawBuf.length, end + 1));
+
+      if (buf.byteLength !== sliceLen) {
+        throw new Error(`Upstream short read (${buf.byteLength}/${sliceLen} bytes)`);
+      }
+
+      return buf;
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+      if (i < 2) {
+        await sleep(250 * (i + 1));
+      }
+    }
+  }
+
+  throw lastError;
+}
+
+async function getScritchySliceBuffer(
+  encodedName: string,
+  start: number,
+  end: number,
+  sliceLen: number
+): Promise<Buffer> {
+  const cacheName = `sc_${encodedName}_${start}_${end}`;
+  const cached = sliceLruCache.get(cacheName);
+  if (cached && cached.byteLength === sliceLen) {
+    sliceLruCache.delete(cacheName);
+    sliceLruCache.set(cacheName, cached);
+    return cached;
+  }
+
+  const existing = inFlightSlices.get(cacheName);
+  if (existing) {
+    return existing;
+  }
+
+  const task = fetchScritchyUpstreamSlice(encodedName, start, end, sliceLen).then((buf) => {
+    setCachedSlice(cacheName, buf);
+    return buf;
+  });
+
+  inFlightSlices.set(cacheName, task);
+  try {
+    return await task;
+  } finally {
+    inFlightSlices.delete(cacheName);
+  }
+}
+
 async function handleSliceRequest(
   res: Response,
   validation: ReturnType<typeof validateSliceRange>,
@@ -441,10 +530,12 @@ async function startServer() {
       '/games/geometry-dash/gd_local_bridge.js',
       '/games/geometry-dash/gd_assets.js',
       '/games/geometry-dash/gd_assets.json',
+      '/games/scritchy-scratchy/index.html',
       '/m/s1/index.html',
       '/m/o1/index.html',
       '/m/p1/index.html',
       '/m/g1/index.html',
+      '/m/sc1/index.html',
     ],
     (_req: Request, res: Response, next) => {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
@@ -826,6 +917,111 @@ async function startServer() {
       return;
     }
     const rootDir = resolveGameStaticDir('drive-mad-original');
+    if (sendConfinedStaticFile(res, rootDir, rel, { noStore: rel === 'index.html' })) return;
+    res.status(404).type('text/plain').send('Module asset not found');
+  });
+
+  // Scritchy Scratchy v1.2.98d Unity 6 WebGL 2 MB GitHub LFS slice proxy + neutral /m/sc1/ routes
+  app.get(
+    ['/games/scritchy-scratchy/Build/ping.json', '/m/sc1/Build/ping.json'],
+    (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({
+        ok: true,
+        version: '1.2.98d',
+        maxSliceBytes: SCRITCHY_MAX_SLICE_BYTES,
+        files: SCRITCHY_FILE_LIST.map((f) => ({ index: f.index, kind: f.kind, size: f.size })),
+      });
+    }
+  );
+
+  app.get(
+    ['/games/scritchy-scratchy/Build/loader.js', '/m/sc1/Build/loader.js'],
+    (_req: Request, res: Response) => {
+      const rootDir = resolveGameStaticDir('scritchy-scratchy');
+      if (
+        sendConfinedStaticFile(res, rootDir, 'Build/Scritchy Scratchy.loader.js', {
+          contentTypeOverride: 'application/javascript; charset=utf-8',
+        })
+      ) {
+        return;
+      }
+      res.status(404).type('text/plain').send('Scritchy loader not found');
+    }
+  );
+
+  app.get(
+    ['/games/scritchy-scratchy/Build/framework.js', '/m/sc1/Build/framework.js'],
+    (_req: Request, res: Response) => {
+      const rootDir = resolveGameStaticDir('scritchy-scratchy');
+      if (
+        sendConfinedStaticFile(res, rootDir, 'Build/Scritchy Scratchy.framework.js', {
+          contentTypeOverride: 'application/javascript; charset=utf-8',
+        })
+      ) {
+        return;
+      }
+      res.status(404).type('text/plain').send('Scritchy framework not found');
+    }
+  );
+
+  app.get(
+    [
+      '/games/scritchy-scratchy/Build/c/:fileIndex/:start/:end.webp',
+      '/m/sc1/Build/c/:fileIndex/:start/:end.webp',
+    ],
+    async (req: Request, res: Response) => {
+      const file = resolveScritchyFileByIndex(req.params.fileIndex);
+      const validation = validateScritchySliceRange(file, req.params.start, req.params.end);
+      if (!validation.ok) {
+        res.status(validation.status).json({ error: validation.error });
+        return;
+      }
+
+      const { file: validFile, start, end, sliceLen } = validation;
+      try {
+        const buf = await getScritchySliceBuffer(validFile.encodedName, start, end, sliceLen);
+        if (res.writableEnded || res.destroyed) return;
+        res.status(200);
+        res.setHeader('Content-Type', 'image/webp');
+        res.setHeader('Content-Length', String(buf.byteLength));
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.send(buf);
+      } catch (err) {
+        if (res.writableEnded || res.destroyed) return;
+        const message = err instanceof Error ? err.message : 'Upstream slice fetch failed';
+        if (!res.headersSent) {
+          res.status(502).json({ error: message });
+        } else {
+          res.end();
+        }
+      }
+    }
+  );
+
+  app.use('/m/sc1', (req: Request, res: Response, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    let decodedPath = req.path;
+    try {
+      decodedPath = decodeURIComponent(req.path);
+    } catch {
+      // Fall back to raw path
+    }
+    const rel = decodedPath.replace(/^\/+/, '') || 'index.html';
+    if (
+      rel === 'Build/ping.json' ||
+      rel === 'Build/loader.js' ||
+      rel === 'Build/framework.js' ||
+      rel.startsWith('Build/c/')
+    ) {
+      next();
+      return;
+    }
+    const rootDir = resolveGameStaticDir('scritchy-scratchy');
     if (sendConfinedStaticFile(res, rootDir, rel, { noStore: rel === 'index.html' })) return;
     res.status(404).type('text/plain').send('Module asset not found');
   });

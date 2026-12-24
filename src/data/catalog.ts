@@ -122,6 +122,21 @@ export const GAMES_CATALOG: GameMeta[] = [
     estimatedSession: '5-18 min',
   },
   {
+    id: 'scritchy-scratchy',
+    title: 'Scritchy Scratchy',
+    tagline: 'Scratch tickets, unlock upgrades & chase jackpots — full WebGL edition',
+    description:
+      'Play the full Scritchy Scratchy v1.2.98d WebGL build right in your browser—scratch away silver foil, stack multipliers, buy shop upgrades, and chase huge jackpots.',
+    category: 'Strategy',
+    controls: 'Mouse Scratch & Menus · Gamepad Supported · Esc Pause',
+    heroImage: './src/assets/images/scritchy_scratchy_cover_1798114550556.jpg',
+    coverImage: './src/assets/images/scritchy_scratchy_cover_1798114550556.jpg',
+    accentColor: '#facc15',
+    featured: true,
+    xpPerRun: 45,
+    estimatedSession: '4-12 min',
+  },
+  {
     id: 'nitro-drift',
     title: 'Nitro Drift GT',
     tagline: 'Stunt highway racer with boost ramps & drift combos',

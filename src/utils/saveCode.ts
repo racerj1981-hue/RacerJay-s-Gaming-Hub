@@ -18,6 +18,7 @@ interface CompactSavePayload {
   b: string[];
   r: number | null;
   d?: [number, number, string | null, number];
+  da?: Array<[string, number, number, number]>;
 }
 
 function toBase64Url(str: string): string {
@@ -80,6 +81,7 @@ export function encodeSaveCode(save: HubSaveData): string {
       save.dailyStreak.lastClaimDate,
       save.dailyStreak.totalDaysClaimed,
     ],
+    da: (save.dailyActivity ?? []).slice(-14).map((e) => [e.date, e.playSeconds, e.highScore, e.sessions]),
   };
 
   return `${SAVE_CODE_PREFIX}${toBase64Url(JSON.stringify(payload))}`;
@@ -129,6 +131,16 @@ export function decodeSaveCode(rawCode: string): HubSaveData | null {
             lastClaimDate: typeof parsed.d[2] === 'string' ? parsed.d[2] : null,
             totalDaysClaimed: Number(parsed.d[3]) || 0,
           }
+        : undefined,
+      dailyActivity: Array.isArray(parsed.da)
+        ? parsed.da
+            .filter((row): row is [string, number, number, number] => Array.isArray(row) && row.length >= 4)
+            .map((row) => ({
+              date: String(row[0]),
+              playSeconds: Number(row[1]) || 0,
+              highScore: Number(row[2]) || 0,
+              sessions: Number(row[3]) || 0,
+            }))
         : undefined,
     });
   } catch {

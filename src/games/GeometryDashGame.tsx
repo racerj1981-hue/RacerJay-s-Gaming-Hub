@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Save, Server } from 'lucide-react';
+import { AlertTriangle, ExternalLink, Globe, Maximize2, Minimize2, RefreshCw, Save, Server } from 'lucide-react';
 import { GameLevelProgress } from '../types';
 import { GameLoadingScreen } from '../components/GameLoadingScreen';
 
@@ -32,6 +32,7 @@ interface GdLoadTelemetry {
   wasmText: string;
   dataText: string;
   trace: string;
+  errorText: string;
   unsupportedBrowser: boolean;
 }
 
@@ -102,6 +103,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
     wasmText: '0%',
     dataText: '0%',
     trace: 'Connecting to school-safe Geometry Dash server…',
+    errorText: '',
     unsupportedBrowser: false,
   });
 
@@ -122,8 +124,8 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   }, []);
 
   useEffect(() => {
-    syncIframeMute(!soundEnabled);
-  }, [soundEnabled, syncIframeMute]);
+    syncIframeMute(!soundEnabled || isPausedExternally);
+  }, [soundEnabled, isPausedExternally, syncIframeMute]);
 
   useEffect(() => {
     syncIframeFullscreen(isFullscreen);
@@ -271,6 +273,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         wasmText: typeof data.wasmText === 'string' ? data.wasmText : '0%',
         dataText: typeof data.dataText === 'string' ? data.dataText : '0%',
         trace: typeof data.trace === 'string' && data.trace ? data.trace : 'Streaming Geometry Dash files…',
+        errorText: typeof data.error === 'string' ? data.error : '',
         unsupportedBrowser,
       });
       setIsPlaying((prev) => {
@@ -288,6 +291,11 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   useEffect(() => {
     if (isPausedExternally) {
       requestSaveNow(false);
+      try {
+        iframeRef.current?.contentWindow?.postMessage({ type: 'gd:release-all' }, '*');
+      } catch {
+        // Ignore cross-frame errors
+      }
       if (document.pointerLockElement) {
         document.exitPointerLock?.();
       }
@@ -359,7 +367,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
   const explicitParam = explicitSource ? '&explicit=1' : '';
   const effectsParam = quality === 'performance' ? 'reduced' : 'full';
   const mutedParam = initialMutedRef.current ? '&muted=1' : '';
-  const iframeSrc = `${routeBase}/index.html?source=${effectiveSource}${explicitParam}&jobs=${jobs}&quality=${quality}&effects=${effectsParam}${mutedParam}&v=we1-17`;
+  const iframeSrc = `${routeBase}/index.html?source=${effectiveSource}${explicitParam}&jobs=${jobs}&quality=${quality}&effects=${effectsParam}${mutedParam}&v=we1-18`;
 
   const resetLoadState = (nextTrace: string) => {
     setIsPlaying(false);
@@ -371,6 +379,7 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
       wasmText: '0%',
       dataText: '0%',
       trace: nextTrace,
+      errorText: '',
       unsupportedBrowser: false,
     });
   };
@@ -457,6 +466,62 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
             : gdLoad.trace
         }
       />
+
+      {/* Clean Hub-Native Recovery Card if Browser Lacks WebAssembly JSPI/WebGL2 or Stream Errors */}
+      {!showGdLoader && !isPlaying && (gdLoad.phase === 'error' || gdLoad.unsupportedBrowser) && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#06060b]/95 backdrop-blur-md p-6">
+          <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#0e0d15] p-6 shadow-2xl space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-rose-400" />
+              </div>
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-rose-400">
+                  {gdLoad.unsupportedBrowser ? 'Browser Feature Required' : 'Geometry Dash Stream Error'}
+                </div>
+                <h3 className="font-display text-lg font-extrabold text-white mt-0.5">
+                  {gdLoad.unsupportedBrowser ? 'Update Chrome or Edge to Play' : 'Could not start Geometry Dash'}
+                </h3>
+              </div>
+            </div>
+
+            <p className="text-xs text-zinc-300 leading-relaxed">
+              {gdLoad.errorText ||
+                (gdLoad.unsupportedBrowser
+                  ? 'Geometry Dash Native WASM requires WebGL2 and WebAssembly JSPI (Chrome or Edge 137+).'
+                  : 'The game download was interrupted. Completed chunks stay cached — try retrying or switching servers.')}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  resetLoadState('Retrying Geometry Dash…');
+                  setReloadNonce((n) => n + 1);
+                }}
+                className="px-4 py-2 rounded-xl hub-crimson-cta text-xs font-bold cursor-pointer"
+              >
+                Retry Now
+              </button>
+              <button
+                type="button"
+                onClick={() => switchSource(activeMode === 'proxy' ? 'direct' : 'proxy')}
+                className="px-3.5 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/12 text-xs font-semibold text-white transition-colors cursor-pointer"
+              >
+                Switch to {activeMode === 'proxy' ? 'Direct CDN' : 'Hub Proxy'}
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleClearAssetCache()}
+                disabled={clearingCache}
+                className="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-semibold text-zinc-300 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {clearingCache ? 'Clearing…' : 'Clear Cache'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Compact top-right controls (completely hidden in fullscreen so nothing floats over the game) */}
       {!isFullscreen && (

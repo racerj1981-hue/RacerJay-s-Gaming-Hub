@@ -55,6 +55,11 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'LMB / E', action: 'Blue / Orange Portal' },
     { key: 'TAB', action: 'Source .vmf Maps' },
   ],
+  'scritchy-scratchy': [
+    { key: 'MOUSE', action: 'Scratch & Shop' },
+    { key: 'GAMEPAD', action: 'Supported' },
+    { key: 'ESC', action: 'Pause' },
+  ],
   'nitro-drift': [
     { key: 'A / D', action: 'Steer' },
     { key: 'SPACE', action: 'Nitro' },
