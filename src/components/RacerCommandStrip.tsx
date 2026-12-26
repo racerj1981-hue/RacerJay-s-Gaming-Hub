@@ -1,7 +1,9 @@
 import React from 'react';
-import { ChevronRight, Flame, Play, Sparkles, Timer } from 'lucide-react';
-import { GAMES_CATALOG, ACHIEVEMENTS } from '../data/catalog';
+import { ChevronRight, Flame, Gift, Play, Sparkles, Target, Timer } from 'lucide-react';
+import { GAMES_CATALOG } from '../data/catalog';
 import { GameMeta, HubSaveData } from '../types';
+import { evaluateDailyQuests } from '../utils/dailyQuests';
+import { getDailyStreakStatus } from '../utils/dailyStreak';
 import { getNextActiveBounty } from '../utils/hubCatalog';
 import { getRankTier } from '../utils/rankCelebration';
 import { computeLevelFromXp } from '../utils/storage';
@@ -15,6 +17,8 @@ interface RacerCommandStripProps {
   onPlayGame: (game: GameMeta) => void;
   onOpenProfile: () => void;
   onOpenReflexTool: () => void;
+  onOpenDailyQuests?: () => void;
+  onClaimDailyBonus?: () => void;
 }
 
 export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
@@ -23,10 +27,14 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
   onPlayGame,
   onOpenProfile,
   onOpenReflexTool,
+  onOpenDailyQuests,
+  onClaimDailyBonus,
 }) => {
   const levelInfo = computeLevelFromXp(save.xp);
   const rankTier = getRankTier(levelInfo.level);
   const nextBounty = getNextActiveBounty(save);
+  const dailyQuestsEval = evaluateDailyQuests(save.dailyQuests);
+  const streakStatus = getDailyStreakStatus(save.dailyStreak);
   const bountyGame = nextBounty?.bounty.gameId
     ? GAMES_CATALOG.find((g) => g.id === nextBounty.bounty.gameId)
     : null;
@@ -83,13 +91,12 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
               />
             </div>
           </div>
-          <div className="flex items-center gap-2 text-[11px] font-mono-num text-zinc-400 whitespace-nowrap overflow-hidden">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-mono-num text-zinc-300 whitespace-nowrap overflow-hidden">
             <span>
               {levelInfo.currentLevelXp}/{levelInfo.nextLevelXp} XP
             </span>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span>
-              {save.unlockedAchievements.length}/{ACHIEVEMENTS.length} trophies
+            <span className="text-zinc-500">
+              {Math.max(0, levelInfo.nextLevelXp - levelInfo.currentLevelXp).toLocaleString()} XP to LVL {levelInfo.level + 1}
             </span>
           </div>
         </div>
@@ -134,6 +141,12 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
                     ? save.bestReactionMs !== null
                       ? `Best ${save.bestReactionMs}ms`
                       : `Target <${nextBounty.targetValue}ms`
+                    : nextBounty.isPlaytimeBounty
+                    ? `${
+                        nextBounty.currentValue >= 60
+                          ? `${Math.floor(nextBounty.currentValue / 60)}m`
+                          : `${nextBounty.currentValue}s`
+                      } / ${Math.round(nextBounty.targetValue / 60)}m`
                     : `${nextBounty.currentValue}/${nextBounty.targetValue}`}
                 </span>
               </div>
@@ -173,12 +186,12 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
         )}
       </div>
 
-      {/* Segment 3: Daily Pick & F1 Reflex Quick Launch */}
-      <div className="flex items-center justify-between gap-3 px-5 py-4">
+      {/* Segment 3: Daily Pick, Daily Quests & F1 Reflex Quick Launch */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-5 py-4">
         <button
           type="button"
           onClick={() => onPlayGame(dailyPickGame)}
-          className="group flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
+          className="group flex items-center gap-3 min-w-[160px] flex-1 text-left cursor-pointer"
         >
           {dailyPickGame.coverImage && (
             <img
@@ -189,9 +202,9 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
             />
           )}
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--hub-accent-bright)]">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--hub-accent-bright)] whitespace-nowrap">
               <Flame className="w-3 h-3 shrink-0 text-[var(--hub-accent)]" />
-              <span className="truncate">Today’s Pick · +15 Bonus XP</span>
+              <span>Daily Pick · +15 XP</span>
             </div>
             <div className="font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate">
               {dailyPickGame.title}
@@ -199,24 +212,71 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
           </div>
         </button>
 
-        <button
-          type="button"
-          onClick={onOpenReflexTool}
-          title="Test your F1 start reaction speed for bonus XP"
-          className="px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
-        >
-          {save.bestReactionMs !== null ? (
-            <>
-              <Timer className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
-              <span className="font-mono-num text-white">{save.bestReactionMs}ms</span>
-            </>
-          ) : (
-            <>
-              <Sparkles className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
-              <span>Reflex</span>
-            </>
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          {onClaimDailyBonus && streakStatus.canClaimToday && (
+            <button
+              type="button"
+              onClick={onClaimDailyBonus}
+              title={`Claim Day ${streakStatus.nextClaimStreak} Daily Streak (+${streakStatus.todayRewardXp} XP)`}
+              aria-label={`Claim Day ${streakStatus.nextClaimStreak} daily login bonus for +${streakStatus.todayRewardXp} XP`}
+              className="px-3 py-2 rounded-xl bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-100 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all"
+            >
+              <Gift className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <span className="font-mono-num">
+                Day {streakStatus.nextClaimStreak} +{streakStatus.todayRewardXp}
+              </span>
+            </button>
           )}
-        </button>
+
+          {onOpenDailyQuests && (
+            <button
+              type="button"
+              onClick={onOpenDailyQuests}
+              title="Open today's 3 Daily Quests & Sweep Chest"
+              className={`px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all ${
+                dailyQuestsEval.totalClaimableActions > 0
+                  ? 'bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-200'
+                  : 'hub-glass-btn hover:border-[var(--hub-accent-border)] text-zinc-200'
+              }`}
+            >
+              <Target
+                className={`w-3.5 h-3.5 ${
+                  dailyQuestsEval.totalClaimableActions > 0
+                    ? 'text-amber-300'
+                    : 'text-[var(--hub-accent-bright)]'
+                }`}
+              />
+              {dailyQuestsEval.totalClaimableActions > 0 ? (
+                <span className="font-mono-num">
+                  Claim {dailyQuestsEval.totalClaimableActions}
+                </span>
+              ) : (
+                <span className="font-mono-num">
+                  Quests {dailyQuestsEval.claimedCount}/3
+                </span>
+              )}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onOpenReflexTool}
+            title="Test your F1 start reaction speed for bonus XP"
+            className="px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+          >
+            {save.bestReactionMs !== null ? (
+              <>
+                <Timer className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                <span className="font-mono-num text-white">{save.bestReactionMs}ms</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                <span>Reflex</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </section>
   );

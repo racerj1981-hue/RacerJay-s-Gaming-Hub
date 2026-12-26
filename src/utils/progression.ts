@@ -12,8 +12,8 @@ export interface ScoreMilestoneConfig {
 }
 
 export const NEW_BEST_XP_BONUS = 25;
-export const ACTIVE_PLAY_INTERVAL_SECONDS = 25;
-export const ACTIVE_PLAY_MAX_TICKS_PER_RUN = 16;
+export const ACTIVE_PLAY_INTERVAL_SECONDS = 15;
+export const ACTIVE_PLAY_MAX_TICKS_PER_RUN = 240;
 
 export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   shiesty: { step: null, xpPerStep: 0, maxStepsPerRun: 0, minQualifyingScore: 0 },
@@ -36,13 +36,11 @@ export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
 };
 
 /**
- * Returns true for embedded / external / user-provided games that should charge
- * universal Active Play XP while actively focused & played (so leveling works
- * even when a game doesn't expose a native score counter).
+ * Returns true for EVERY game in the hub so playing any title reliably grants
+ * live Active Play XP (in addition to score milestones, new bests, and bounties).
  */
-export function supportsActivePlayXp(gameId: GameId): boolean {
-  const rule = GAME_SCORE_RULES[gameId];
-  return !rule || rule.step === null || gameId === 'ovo';
+export function supportsActivePlayXp(_gameId: GameId): boolean {
+  return true;
 }
 
 /**
@@ -255,20 +253,20 @@ export const SKILL_BOUNTIES: SkillBounty[] = [
     tier: 'Silver',
   },
   {
-    id: 'bounty-scritchy-500',
+    id: 'bounty-scritchy-2m',
     title: 'Golden Scratcher',
-    description: 'Score $500+ total cashout in Scritchy Scratchy.',
+    description: 'Play 2+ active minutes in Scritchy Scratchy.',
     gameId: 'scritchy-scratchy',
-    targetScore: 500,
+    targetPlaySeconds: 120,
     xpReward: 55,
     tier: 'Silver',
   },
   {
-    id: 'bounty-scritchy-2500',
+    id: 'bounty-scritchy-10m',
     title: 'Super Jackpot Mogul',
-    description: 'Reach $2,500+ in a Scritchy Scratchy run.',
+    description: 'Play 10+ active minutes in Scritchy Scratchy.',
     gameId: 'scritchy-scratchy',
-    targetScore: 2500,
+    targetPlaySeconds: 600,
     xpReward: 110,
     tier: 'Gold',
   },
@@ -367,7 +365,7 @@ export function computeSkillRunXp(
 }
 
 /**
- * Evaluates skill bounties newly completed from either high scores, a live score, or F1 reflex time.
+ * Evaluates skill bounties newly completed from high scores, live scores, active playtime, or F1 reflex time.
  */
 export function evaluateNewBounties(
   save: HubSaveData,
@@ -383,6 +381,11 @@ export function evaluateNewBounties(
       const savedBest = save.highScores[bounty.gameId] ?? 0;
       const liveScore = liveOverride && liveOverride.gameId === bounty.gameId ? liveOverride.score : 0;
       if (Math.max(savedBest, liveScore) >= bounty.targetScore) {
+        newlyCompleted.push(bounty);
+      }
+    } else if (bounty.gameId && bounty.targetPlaySeconds !== undefined) {
+      const savedSeconds = save.gamePlaySeconds?.[bounty.gameId] ?? 0;
+      if (savedSeconds >= bounty.targetPlaySeconds) {
         newlyCompleted.push(bounty);
       }
     } else if (bounty.targetMs !== undefined) {

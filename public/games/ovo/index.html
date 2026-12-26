@@ -199,9 +199,18 @@
             );
           }
         } catch (e) {}
-        if (typeof cr_createRuntime === 'function') {
-          cr_createRuntime('c2canvas');
+        if (typeof cr_createRuntime !== 'function') {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(
+                { type: 'hub:load-error', gameId: 'ovo', message: 'OvO engine script did not load. Switch server or reload.' },
+                '*'
+              );
+            }
+          } catch (e) {}
+          return;
         }
+        cr_createRuntime('c2canvas');
         try {
           window.focus();
         } catch (e) {}

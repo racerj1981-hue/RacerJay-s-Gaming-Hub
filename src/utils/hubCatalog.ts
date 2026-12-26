@@ -9,6 +9,7 @@ export interface ActiveBountySummary {
   targetValue: number;
   progressPercent: number;
   isReactionBounty: boolean;
+  isPlaytimeBounty: boolean;
 }
 
 const BOUNTY_TIER_ORDER: Record<SkillBounty['tier'], number> = {
@@ -81,6 +82,21 @@ export function getNextActiveBounty(save: HubSaveData): ActiveBountySummary | nu
       targetValue: next.targetMs,
       progressPercent,
       isReactionBounty: true,
+      isPlaytimeBounty: false,
+    };
+  }
+
+  if (next.targetPlaySeconds !== undefined) {
+    const currentSeconds = next.gameId ? save.gamePlaySeconds?.[next.gameId] ?? 0 : 0;
+    const targetSeconds = Math.max(1, next.targetPlaySeconds);
+    const progressPercent = Math.max(0, Math.min(99, Math.round((currentSeconds / targetSeconds) * 100)));
+    return {
+      bounty: next,
+      currentValue: currentSeconds,
+      targetValue: targetSeconds,
+      progressPercent,
+      isReactionBounty: false,
+      isPlaytimeBounty: true,
     };
   }
 
@@ -94,5 +110,177 @@ export function getNextActiveBounty(save: HubSaveData): ActiveBountySummary | nu
     targetValue: targetScore,
     progressPercent,
     isReactionBounty: false,
+    isPlaytimeBounty: false,
   };
 }
+
+export interface RecentGameSummary {
+  game: GameMeta;
+  entry: HubSaveData['recentPlays'][number];
+}
+
+/**
+ * Deduplicates recent play records by gameId, filters out unknown IDs,
+ * and returns up to `maxItems` entries ordered strictly by most recent play first.
+ */
+export function getRecentlyPlayedGames(
+  catalog: GameMeta[],
+  recentPlays: HubSaveData['recentPlays'],
+  maxItems = 4
+): RecentGameSummary[] {
+  if (!Array.isArray(recentPlays) || recentPlays.length === 0 || maxItems <= 0) {
+    return [];
+  }
+
+  const catalogById = new Map<string, GameMeta>();
+  for (const game of catalog) {
+    catalogById.set(game.id, game);
+  }
+
+  const deduped = new Map<string, HubSaveData['recentPlays'][number]>();
+  for (const entry of recentPlays) {
+    if (!entry || !catalogById.has(entry.gameId)) continue;
+    const existing = deduped.get(entry.gameId);
+    if (!existing) {
+      deduped.set(entry.gameId, entry);
+      continue;
+    }
+    deduped.set(entry.gameId, {
+      gameId: entry.gameId,
+      lastPlayedAt: Math.max(existing.lastPlayedAt || 0, entry.lastPlayedAt || 0),
+      playCount: Math.max(existing.playCount || 0, entry.playCount || 0),
+      bestScore: Math.max(existing.bestScore || 0, entry.bestScore || 0),
+    });
+  }
+
+  return Array.from(deduped.values())
+    .sort((a, b) => (b.lastPlayedAt || 0) - (a.lastPlayedAt || 0))
+    .slice(0, maxItems)
+    .map((entry) => ({
+      game: catalogById.get(entry.gameId)!,
+      entry,
+    }));
+}
+
+/**
+ * Matches a Command Palette quick action against a normalized search query
+ * across its display label, hint text, and alias keywords.
+ */
+export function matchesCommandQuery(
+  label: string,
+  hint: string,
+  keywords: string[],
+  rawQuery: string
+): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  if (label.toLowerCase().includes(q)) return true;
+  if (hint.toLowerCase().includes(q)) return true;
+  return keywords.some((kw) => kw.toLowerCase().includes(q));
+}
+
+export interface TheaterSwitcherEntry {
+  game: GameMeta;
+  isCurrent: boolean;
+  isRecent: boolean;
+}
+
+/**
+ * Filters and orders games for the in-Theater Quick Switcher:
+ * - Empty query: current game first, then recently played games (newest first), then catalog order.
+ * - Non-empty query: matches title, category, tagline, or id, ranking prefix title matches first.
+ */
+export function filterAndOrderTheaterGames(
+  allGames: GameMeta[],
+  recentPlays: HubSaveData['recentPlays'],
+  rawQuery: string,
+  currentGameId: GameMeta['id']
+): TheaterSwitcherEntry[] {
+  const q = rawQuery.trim().toLowerCase();
+  const recentOrder = new Map<string, number>();
+
+  for (const entry of recentPlays) {
+    if (!entry) continue;
+    const prev = recentOrder.get(entry.gameId) ?? 0;
+    if ((entry.lastPlayedAt || 0) > prev) {
+      recentOrder.set(entry.gameId, entry.lastPlayedAt || 0);
+    }
+  }
+
+  const matches = q
+    ? allGames.filter(
+        (g) =>
+          g.title.toLowerCase().includes(q) ||
+          g.category.toLowerCase().includes(q) ||
+          g.tagline.toLowerCase().includes(q) ||
+          g.id.toLowerCase().includes(q)
+      )
+    : [...allGames];
+
+  const catalogIndex = new Map<string, number>();
+  allGames.forEach((g, idx) => catalogIndex.set(g.id, idx));
+
+  matches.sort((a, b) => {
+    if (!q) {
+      if (a.id === currentGameId) return -1;
+      if (b.id === currentGameId) return 1;
+      const aRecent = recentOrder.get(a.id) ?? 0;
+      const bRecent = recentOrder.get(b.id) ?? 0;
+      if (aRecent !== bRecent) return bRecent - aRecent;
+      return (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
+    }
+
+    const aPrefix = a.title.toLowerCase().startsWith(q) ? 1 : 0;
+    const bPrefix = b.title.toLowerCase().startsWith(q) ? 1 : 0;
+    if (aPrefix !== bPrefix) return bPrefix - aPrefix;
+
+    const aRecent = recentOrder.get(a.id) ?? 0;
+    const bRecent = recentOrder.get(b.id) ?? 0;
+    if (aRecent !== bRecent) return bRecent - aRecent;
+
+    return (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
+  });
+
+  return matches.map((game) => ({
+    game,
+    isCurrent: game.id === currentGameId,
+    isRecent: game.id !== currentGameId && (recentOrder.get(game.id) ?? 0) > 0,
+  }));
+}
+
+export type LibraryPlayStatusFilter = 'all' | 'played' | 'unplayed';
+
+/**
+ * Determines whether a game has recorded player activity (high score, playtime, recent run, or level progress).
+ */
+export function hasPlayedGame(
+  gameId: GameMeta['id'],
+  save: Pick<HubSaveData, 'highScores' | 'gamePlaySeconds' | 'recentPlays' | 'gameLevels'>
+): boolean {
+  if ((save.highScores[gameId] ?? 0) > 0) return true;
+  if ((save.gamePlaySeconds?.[gameId] ?? 0) > 0) return true;
+  if (save.recentPlays.some((r) => r.gameId === gameId && (r.playCount > 0 || r.lastPlayedAt > 0))) {
+    return true;
+  }
+  const lvl = save.gameLevels?.[gameId];
+  if (lvl && (lvl.highestLevel > 1 || (lvl.completedLevels?.length ?? 0) > 0)) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Filters a list of games by play status ('all' | 'played' | 'unplayed') without mutating input.
+ */
+export function filterGamesByPlayStatus(
+  games: GameMeta[],
+  status: LibraryPlayStatusFilter,
+  save: Pick<HubSaveData, 'highScores' | 'gamePlaySeconds' | 'recentPlays' | 'gameLevels'>
+): GameMeta[] {
+  if (status === 'all') return [...games];
+  const wantPlayed = status === 'played';
+  return games.filter((g) => hasPlayedGame(g.id, save) === wantPlayed);
+}
+
+
+

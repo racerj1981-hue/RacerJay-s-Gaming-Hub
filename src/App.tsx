@@ -4,6 +4,7 @@ import {
   Calculator,
   ChevronDown,
   Command,
+  Dices,
   EyeOff,
   Gamepad2,
   HardDrive,
@@ -13,6 +14,7 @@ import {
   Shield,
   Sparkles,
   Star,
+  Target,
   Trophy,
   User,
   Volume2,
@@ -38,13 +40,14 @@ import {
   applyTabCloak,
   awardLiveXp,
   claimDailyLoginBonus,
+  claimHubDailyQuest,
+  claimHubDailySweep,
   computeLevelFromXp,
   createDefaultSave,
   evaluateNewAchievements,
   filterGames,
   formatGameLevelBadge,
   getAchievementXpReward,
-  getXpRequiredForLevel,
   loadHubSave,
   mergeHubSaves,
   persistHubSave,
@@ -69,17 +72,19 @@ import {
 import { computeReactionSkillXp, evaluateNewBounties } from './utils/progression';
 import {
   detectRankUpEvent,
-  getNextRankTier,
   getRankTier,
   LevelUpEvent,
 } from './utils/rankCelebration';
 import { soundFx } from './utils/sound';
 import { BrandEmblem, BrandWordmark } from './components/BrandEmblem';
 import { ConsoleSpotlight } from './components/ConsoleSpotlight';
+import { ContinuePlayingStrip } from './components/ContinuePlayingStrip';
+import { DailyQuestsPanel } from './components/DailyQuestsPanel';
 import { GamePosterCard } from './components/GamePosterCard';
 import { GameTheater } from './components/GameTheater';
 import { GenreTabs } from './components/GenreTabs';
 import { MysterySpinCard } from './components/MysterySpinCard';
+import { MysteryWheelModal } from './components/MysteryWheelModal';
 import { RacerCommandStrip } from './components/RacerCommandStrip';
 import { StudyCalculator } from './components/StudyCalculator';
 import { ToolsSuite } from './components/ToolsSuite';
@@ -88,7 +93,12 @@ import { CommandPalette } from './components/CommandPalette';
 import { RankBadge } from './components/RankBadge';
 import { ProfileView } from './components/ProfileAndSettings';
 import { SettingsSection, SettingsTab } from './components/SettingsSection';
-import { GameSortMode, sortGames } from './utils/hubCatalog';
+import {
+  filterGamesByPlayStatus,
+  GameSortMode,
+  LibraryPlayStatusFilter,
+  sortGames,
+} from './utils/hubCatalog';
 import {
   createDefaultPreferences,
   getLibraryGridClasses,
@@ -104,12 +114,15 @@ export default function App() {
   const [selectedTool, setSelectedTool] = useState<ToolId>('calculator');
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<GameCategory>('All');
+  const [playStatusFilter, setPlayStatusFilter] = useState<LibraryPlayStatusFilter>('all');
   const [sortMode, setSortMode] = useState<GameSortMode>(() => save.preferences.defaultSortMode);
   const [spotlightGameId, setSpotlightGameId] = useState<GameId>(GAMES_CATALOG[0].id);
   const [activeGame, setActiveGame] = useState<GameMeta | null>(null);
   const [autoStartGame, setAutoStartGame] = useState(false);
   const [stealthActive, setStealthActive] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [questsModalOpen, setQuestsModalOpen] = useState(false);
+  const [wheelModalOpen, setWheelModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [recentRankUp, setRecentRankUp] = useState<LevelUpEvent | null>(null);
@@ -120,6 +133,7 @@ export default function App() {
   const fileBackupSupported = useMemo(() => isComputerFileBackupSupported(), []);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
+  const librarySearchInputRef = useRef<HTMLInputElement | null>(null);
   const topNavRef = useRef<HTMLElement | null>(null);
   const topNavBtnRefs = useRef<Partial<Record<NavSection, HTMLButtonElement | null>>>({});
   const [navGlider, setNavGlider] = useState<{ left: number; width: number; ready: boolean }>({
@@ -204,35 +218,6 @@ export default function App() {
     });
   }, []);
 
-  const handlePreviewRankCelebration = useCallback(() => {
-    const info = computeLevelFromXp(save.xp);
-    const isFreshStarter = info.level <= 1;
-    const previewNewLevel = isFreshStarter ? 2 : info.level;
-    const previewPrevLevel = Math.max(1, previewNewLevel - 1);
-    const prevTier = getRankTier(previewPrevLevel);
-    const tier = getRankTier(previewNewLevel);
-    const previewLevel2Xp = getXpRequiredForLevel(1) + 25;
-    const previewXpInfo = isFreshStarter ? computeLevelFromXp(previewLevel2Xp) : info;
-    const previewEvent: LevelUpEvent = {
-      prevLevel: previewPrevLevel,
-      newLevel: previewNewLevel,
-      levelsGained: Math.max(1, previewNewLevel - previewPrevLevel),
-      prevRankTitle: prevTier.title,
-      newRankTitle: tier.title,
-      promotedRankTier: isFreshStarter || tier.title !== prevTier.title,
-      rankTier: tier,
-      nextTier: getNextRankTier(previewNewLevel),
-      totalXp: isFreshStarter ? Math.max(previewLevel2Xp, save.xp) : save.xp,
-      currentLevelXp: previewXpInfo.currentLevelXp,
-      nextLevelXp: previewXpInfo.nextLevelXp,
-      progressPercent: previewXpInfo.progressPercent,
-      source: isFreshStarter ? 'Rank Promotion Preview' : 'Racer Profile Rank Showcase',
-      timestamp: Date.now(),
-    };
-    soundFx.levelUp(previewEvent.promotedRankTier);
-    setRecentRankUp(previewEvent);
-  }, [save.xp]);
-
   const handleClaimDailyBonus = useCallback(() => {
     const current = saveRef.current;
     const prevXp = current.xp;
@@ -248,6 +233,37 @@ export default function App() {
       soundFx.xpTick();
     }
     showToast(`Day ${res.newStreakCount} Streak Bonus: +${res.xpGained} XP!`);
+  }, [showToast, triggerRankUpIfReached, updateSave]);
+
+  const handleClaimDailyQuest = useCallback(
+    (questId: string) => {
+      const current = saveRef.current;
+      const prevXp = current.xp;
+      const res = claimHubDailyQuest(current, questId);
+      if (!res.claimed) return;
+      updateSave(res.updated);
+      if (res.leveledUp) {
+        triggerRankUpIfReached(prevXp, res.updated.xp, `Daily Quest: ${res.questTitle}`);
+      } else {
+        soundFx.achievement();
+      }
+      showToast(`Quest Claimed: ${res.questTitle} (+${res.xpGained} XP)`);
+    },
+    [showToast, triggerRankUpIfReached, updateSave]
+  );
+
+  const handleClaimDailySweep = useCallback(() => {
+    const current = saveRef.current;
+    const prevXp = current.xp;
+    const res = claimHubDailySweep(current);
+    if (!res.claimed) return;
+    updateSave(res.updated);
+    if (res.leveledUp) {
+      triggerRankUpIfReached(prevXp, res.updated.xp, 'Daily Sweep Chest');
+    } else {
+      soundFx.levelUp(true);
+    }
+    showToast(`Daily Sweep Chest Opened! (+${res.xpGained} XP)`);
   }, [showToast, triggerRankUpIfReached, updateSave]);
 
   useEffect(() => {
@@ -389,15 +405,29 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') {
-      setActiveGame(GAMES_CATALOG[0]);
+      const starter = GAMES_CATALOG[0];
+      updateSave((prev) => touchRecentPlay(prev, starter.id));
+      setActiveGame(starter);
       setAutoStartGame(true);
     }
-  }, []);
+  }, [updateSave]);
 
   // Global hotkeys: Ctrl/Cmd+K Command Palette, Escape modals, & Panic Key Stealth toggle
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (questsModalOpen) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setQuestsModalOpen(false);
+          return;
+        }
+        if (wheelModalOpen) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setWheelModalOpen(false);
+          return;
+        }
         if (paletteOpen) {
           e.preventDefault();
           soundFx.uiClose();
@@ -429,9 +459,34 @@ export default function App() {
         target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
       if (isTyping && e.key !== 'F2') return;
 
+      if (
+        e.key === '/' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !stealthActiveRef.current &&
+        !activeGame &&
+        !paletteOpen &&
+        !questsModalOpen &&
+        !wheelModalOpen &&
+        !mobileMenuOpen
+      ) {
+        e.preventDefault();
+        if (librarySearchInputRef.current) {
+          librarySearchInputRef.current.focus();
+          librarySearchInputRef.current.select();
+        } else {
+          soundFx.uiOpen();
+          setPaletteOpen(true);
+        }
+        return;
+      }
+
       if (e.key === save.panicKey) {
         e.preventDefault();
         setPaletteOpen(false);
+        setQuestsModalOpen(false);
+        setWheelModalOpen(false);
         setMobileMenuOpen(false);
         setStealthActive((prev) => {
           const next = !prev;
@@ -443,7 +498,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [save.panicKey, paletteOpen, mobileMenuOpen]);
+  }, [save.panicKey, activeGame, questsModalOpen, wheelModalOpen, paletteOpen, mobileMenuOpen]);
 
   const levelInfo = useMemo(() => computeLevelFromXp(save.xp), [save.xp]);
   const rankTier = useMemo(() => getRankTier(levelInfo.level), [levelInfo.level]);
@@ -452,21 +507,31 @@ export default function App() {
     []
   );
 
-  const filteredGames = useMemo(
-    () =>
-      sortGames(
-        filterGames(
-          GAMES_CATALOG,
-          searchQuery,
-          category,
-          activeNav === 'favorites',
-          save.favorites
-        ),
-        sortMode,
-        save
-      ),
-    [searchQuery, category, activeNav, save.favorites, sortMode, save.recentPlays, save.highScores]
-  );
+  const filteredGames = useMemo(() => {
+    const baseFiltered = filterGames(
+      GAMES_CATALOG,
+      searchQuery,
+      category,
+      activeNav === 'favorites',
+      save.favorites
+    );
+    const statusFiltered =
+      activeNav === 'games'
+        ? filterGamesByPlayStatus(baseFiltered, playStatusFilter, save)
+        : baseFiltered;
+    return sortGames(statusFiltered, sortMode, save);
+  }, [
+    searchQuery,
+    category,
+    playStatusFilter,
+    activeNav,
+    save.favorites,
+    sortMode,
+    save.recentPlays,
+    save.highScores,
+    save.gamePlaySeconds,
+    save.gameLevels,
+  ]);
 
   const openPalette = useCallback(() => {
     soundFx.uiOpen();
@@ -483,9 +548,23 @@ export default function App() {
     setMobileMenuOpen(false);
   }, []);
 
+  const openDailyQuests = useCallback(() => {
+    soundFx.uiOpen();
+    setQuestsModalOpen(true);
+    setMobileMenuOpen(false);
+  }, []);
+
+  const openMysteryWheel = useCallback(() => {
+    soundFx.uiOpen();
+    setWheelModalOpen(true);
+    setMobileMenuOpen(false);
+  }, []);
+
   const activateStealth = useCallback(() => {
     soundFx.uiStealth();
     setPaletteOpen(false);
+    setQuestsModalOpen(false);
+    setWheelModalOpen(false);
     setMobileMenuOpen(false);
     setStealthActive(true);
   }, []);
@@ -571,11 +650,64 @@ export default function App() {
   );
 
   const handleRecordPlayTime = useCallback(
-    (deltaSeconds: number, gameId: GameId) => {
+    (deltaSeconds: number, gameId: GameId, options?: { sync?: boolean }) => {
       if (deltaSeconds <= 0) return;
-      updateSave((prev) => recordPlayTime(prev, deltaSeconds, gameId));
+
+      const applyPlayTimeUpdate = (prev: HubSaveData): HubSaveData => {
+        const withPlayTime = recordPlayTime(prev, deltaSeconds, gameId);
+        const completed = evaluateNewBounties(withPlayTime);
+        if (completed.length === 0) {
+          return withPlayTime;
+        }
+
+        const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
+        const nextXp = withPlayTime.xp + bountyXp;
+        const rankUp = detectRankUpEvent(withPlayTime.xp, nextXp, completed[0].title);
+
+        if (!withPlayTime.quietLeveling && !options?.sync) {
+          if (rankUp) {
+            triggerRankUpIfReached(
+              withPlayTime.xp,
+              nextXp,
+              completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`
+            );
+          } else {
+            soundFx.achievement();
+          }
+          if (completed.length === 1) {
+            showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
+          } else {
+            showToast(`${completed.length} Skill Bounties Complete (+${bountyXp} XP)`);
+          }
+        }
+
+        return {
+          ...withPlayTime,
+          xp: nextXp,
+          completedBounties: [...withPlayTime.completedBounties, ...completed.map((b) => b.id)],
+        };
+      };
+
+      // Synchronous disk flush for pagehide / beforeunload / visibilitychange so pending seconds
+      // are written to localStorage immediately even if React's async render queue never runs.
+      if (options?.sync) {
+        const next = applyPlayTimeUpdate(saveRef.current);
+        if (next !== saveRef.current) {
+          const stamped: HubSaveData = {
+            ...next,
+            lastSavedAt: Date.now(),
+          };
+          saveRef.current = stamped;
+          persistHubSave(stamped);
+          lastPersistedFpRef.current = computeLocalSaveFingerprint(stamped);
+          setSave(stamped);
+        }
+        return;
+      }
+
+      updateSave(applyPlayTimeUpdate);
     },
-    [updateSave]
+    [showToast, triggerRankUpIfReached, updateSave]
   );
 
   const handleCheckLiveBounties = useCallback(
@@ -622,13 +754,38 @@ export default function App() {
   );
 
   const handleSessionComplete = useCallback(
-    (gameId: GameId, finalScore: number, xpEarned: number) => {
+    (gameId: GameId, finalScore: number, xpEarned: number, countSession?: boolean, sync?: boolean) => {
+      if (sync) {
+        const prev = saveRef.current;
+        const { updated } = recordGameSession(
+          prev,
+          gameId,
+          finalScore,
+          xpEarned,
+          Date.now(),
+          countSession ? { countSession: true } : undefined
+        );
+        if (updated !== prev) {
+          const stamped: HubSaveData = {
+            ...updated,
+            lastSavedAt: Date.now(),
+          };
+          saveRef.current = stamped;
+          persistHubSave(stamped);
+          lastPersistedFpRef.current = computeLocalSaveFingerprint(stamped);
+          setSave(stamped);
+        }
+        return;
+      }
+
       updateSave((prev) => {
         const { updated, newlyUnlocked, newlyCompletedBounties } = recordGameSession(
           prev,
           gameId,
           finalScore,
-          xpEarned
+          xpEarned,
+          Date.now(),
+          countSession ? { countSession: true } : undefined
         );
         const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Arcade Run';
         const rankUp = detectRankUpEvent(prev.xp, updated.xp, gameTitle);
@@ -865,7 +1022,7 @@ export default function App() {
 
         if (newBounties.length > 0 || newlyUnlocked.length > 0) {
           if (!rankUp) soundFx.achievement();
-          showToast(`F1 Reflex ${ms}ms · +${totalXp} XP unlocked!`);
+          showToast(`F1 Reflex ${ms}ms · +${totalXp} XP!`);
         } else if (xpGained > 0) {
           if (!rankUp) soundFx.xpTick();
           showToast(
@@ -973,6 +1130,7 @@ export default function App() {
                     entranceIndex={idx}
                     isFavorite={save.favorites.includes(game.id)}
                     bestScore={save.highScores[game.id]}
+                    playSeconds={save.gamePlaySeconds[game.id]}
                     levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
                     onPlay={launchGame}
                     onToggleFavorite={toggleFavorite}
@@ -1017,10 +1175,11 @@ export default function App() {
             showToast(`Handle updated to ${name}`);
           }}
           onClaimDailyBonus={handleClaimDailyBonus}
+          onClaimDailyQuest={handleClaimDailyQuest}
+          onClaimDailySweep={handleClaimDailySweep}
           onPlayGame={launchGame}
           onOpenReflexTool={() => openTool('reaction')}
           onOpenDataSettings={openDataSettings}
-          onPreviewRankCelebration={handlePreviewRankCelebration}
         />
       )}
 
@@ -1084,12 +1243,12 @@ export default function App() {
           onClick={closeMobileMenu}
         >
           <div
-            className="w-64 bg-[#09090c] border-r border-white/10 p-4 flex flex-col gap-4"
+            className="w-72 bg-[#09090c] border-r border-white/10 p-4 flex flex-col gap-3.5 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <BrandEmblem size={40} className="rounded-xl" />
+                <BrandEmblem size={38} className="rounded-xl" />
                 <BrandWordmark compact />
               </div>
               <button
@@ -1101,7 +1260,46 @@ export default function App() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="space-y-1.5">
+
+            {!save.quietLeveling && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.uiNav();
+                  setActiveNav('profile');
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full rounded-2xl hub-card-glass border-white/[0.1] p-3 text-left space-y-2 hover:border-[var(--hub-accent-border)] transition-colors cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <RankBadge tier={rankTier} level={levelInfo.level} size="xs" />
+                    <div className="min-w-0">
+                      <div className="font-display text-sm font-bold text-white truncate">
+                        {save.username}
+                      </div>
+                      <div className="text-[10.5px] text-zinc-400 truncate">
+                        {rankTier.title}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono-num text-xs font-extrabold text-[var(--hub-accent-bright)] shrink-0">
+                    LVL {levelInfo.level}
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full bg-black/80 overflow-hidden ring-1 ring-white/10">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${levelInfo.progressPercent > 0 ? Math.max(8, levelInfo.progressPercent) : 0}%`,
+                      background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                    }}
+                  />
+                </div>
+              </button>
+            )}
+
+            <nav className="space-y-1">
               {[
                 ...navItems,
                 { id: 'profile' as NavSection, label: 'Profile', icon: User },
@@ -1130,7 +1328,27 @@ export default function App() {
                 );
               })}
             </nav>
-            <div className="mt-auto space-y-2">
+
+            <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/[0.07]">
+              <button
+                type="button"
+                onClick={openDailyQuests}
+                className="py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Target className="w-3.5 h-3.5 text-amber-300" />
+                Quests
+              </button>
+              <button
+                type="button"
+                onClick={openMysteryWheel}
+                className="py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Dices className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                Spin Wheel
+              </button>
+            </div>
+
+            <div className="mt-auto space-y-2 pt-2">
               <button
                 type="button"
                 onClick={toggleSound}
@@ -1166,6 +1384,10 @@ export default function App() {
           allGames={GAMES_CATALOG}
           highScores={save.highScores}
           gameLevels={save.gameLevels}
+          gamePlaySeconds={save.gamePlaySeconds}
+          recentPlays={save.recentPlays}
+          dailyQuests={save.dailyQuests}
+          panicKey={save.panicKey}
           saved2048={save.saved2048}
           ovoSaveSnapshot={save.ovoSaveSnapshot}
           playerXp={save.xp}
@@ -1183,6 +1405,8 @@ export default function App() {
           onActivateStealth={activateStealth}
           onEarnLiveXp={handleEarnLiveXp}
           onCheckLiveBounties={handleCheckLiveBounties}
+          onClaimDailyQuest={handleClaimDailyQuest}
+          onClaimDailySweep={handleClaimDailySweep}
           onSessionComplete={handleSessionComplete}
           onRecordPlayTime={handleRecordPlayTime}
           onLevelProgress={handleLevelProgress}
@@ -1195,13 +1419,40 @@ export default function App() {
         />
       )}
 
+      <DailyQuestsPanel
+        dailyQuests={save.dailyQuests}
+        variant="modal"
+        open={questsModalOpen}
+        onClose={() => setQuestsModalOpen(false)}
+        onClaimQuest={handleClaimDailyQuest}
+        onClaimSweep={handleClaimDailySweep}
+      />
+
+      <MysteryWheelModal
+        open={wheelModalOpen}
+        catalog={GAMES_CATALOG}
+        favorites={save.favorites}
+        highScores={save.highScores}
+        gamePlaySeconds={save.gamePlaySeconds}
+        reducedMotion={save.preferences.reducedMotion}
+        onClose={() => setWheelModalOpen(false)}
+        onLaunchGame={(game) => launchGame(game, false)}
+      />
+
       <CommandPalette
         open={paletteOpen}
         highScores={save.highScores}
+        gamePlaySeconds={save.gamePlaySeconds}
         onClose={() => setPaletteOpen(false)}
         onLaunchGame={(game) => launchGame(game)}
         onLaunchRandom={launchRandomGame}
         onOpenCalculator={() => openTool('calculator')}
+        onOpenProfile={() => {
+          soundFx.uiNav();
+          setActiveNav('profile');
+        }}
+        onOpenDailyQuests={openDailyQuests}
+        onOpenMysteryWheel={openMysteryWheel}
         onOpenSettings={() => {
           soundFx.uiNav();
           setActiveNav('settings');
@@ -1334,6 +1585,7 @@ export default function App() {
             <div className="relative flex-1 min-w-[160px] max-w-md">
               <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                ref={librarySearchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => {
@@ -1342,7 +1594,7 @@ export default function App() {
                     setActiveNav('games');
                   }
                 }}
-                placeholder="Search games..."
+                placeholder="Search games... (/)"
                 aria-label="Search games"
                 className="w-full h-9 rounded-lg bg-[#07070a] border border-white/[0.08] focus:border-white/25 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-10 pr-10 text-sm text-white placeholder:text-zinc-500 transition-all"
               />
@@ -1383,42 +1635,55 @@ export default function App() {
           <main className="flex-1 px-5 py-6 space-y-6 max-w-[1260px] w-full">
             <div key={activeNav} className="hub-view-enter">
               {activeNav === 'games' ? (
-                <section className="space-y-5 pb-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-baseline gap-2.5">
-                      <h1 className="font-display text-2xl sm:text-3xl text-white">
-                        {searchQuery
-                          ? `Results (${filteredGames.length})`
-                          : category !== 'All'
-                          ? `${category} Games`
-                          : 'All Games'}
-                      </h1>
-                      <span className="text-xs font-mono-num font-semibold text-zinc-400">
-                        {filteredGames.length} playable
-                      </span>
-                    </div>
-                    {renderGenreTabs()}
-                  </div>
-                  <div className={getLibraryGridClasses(save.preferences.gridDensity, 'deck')}>
-                    {filteredGames.map((game, idx) => (
-                      <div
-                        key={`deck-${category}-${game.id}`}
-                        className="hub-grid-slot"
-                        style={{ animationDelay: `${Math.min(idx, 11) * 32}ms` }}
-                      >
-                        <GamePosterCard
-                          game={game}
-                          entranceIndex={idx}
-                          isFavorite={save.favorites.includes(game.id)}
-                          bestScore={save.highScores[game.id]}
-                          levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
-                          onPlay={launchGame}
-                          onToggleFavorite={toggleFavorite}
-                        />
+                <div className="space-y-6 pb-4">
+                  {!searchQuery && category === 'All' && save.recentPlays.length > 0 && (
+                    <ContinuePlayingStrip
+                      catalog={GAMES_CATALOG}
+                      recentPlays={save.recentPlays}
+                      highScores={save.highScores}
+                      gameLevels={save.gameLevels}
+                      gamePlaySeconds={save.gamePlaySeconds}
+                      onPlay={launchGame}
+                    />
+                  )}
+                  <section className="space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-baseline gap-2.5">
+                        <h1 className="font-display text-2xl sm:text-3xl text-white">
+                          {searchQuery
+                            ? `Results (${filteredGames.length})`
+                            : category !== 'All'
+                            ? `${category} Games`
+                            : 'All Games'}
+                        </h1>
+                        <span className="text-xs font-mono-num font-semibold text-zinc-400">
+                          {filteredGames.length} playable
+                        </span>
                       </div>
-                    ))}
-                  </div>
-                </section>
+                      {renderGenreTabs()}
+                    </div>
+                    <div className={getLibraryGridClasses(save.preferences.gridDensity, 'deck')}>
+                      {filteredGames.map((game, idx) => (
+                        <div
+                          key={`deck-${category}-${game.id}`}
+                          className="hub-grid-slot"
+                          style={{ animationDelay: `${Math.min(idx, 11) * 32}ms` }}
+                        >
+                          <GamePosterCard
+                            game={game}
+                            entranceIndex={idx}
+                            isFavorite={save.favorites.includes(game.id)}
+                            bestScore={save.highScores[game.id]}
+                            playSeconds={save.gamePlaySeconds[game.id]}
+                            levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
+                            onPlay={launchGame}
+                            onToggleFavorite={toggleFavorite}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
               ) : (
                 renderSecondaryViews()
               )}
@@ -1681,6 +1946,7 @@ export default function App() {
                 soundFx.uiClick();
                 setActiveNav('games');
                 setCategory('All');
+                setPlayStatusFilter('all');
                 setSearchQuery('');
               }}
               aria-label="RacerJay's Gaming Hub Home"
@@ -1694,7 +1960,7 @@ export default function App() {
           <nav
             ref={topNavRef}
             aria-label="Main navigation"
-            className="relative hidden md:flex items-center justify-center gap-6 h-full justify-self-center"
+            className="relative hidden md:flex items-center justify-center gap-5 h-full justify-self-center"
           >
             {navGlider.ready && (
               <span
@@ -1733,14 +1999,14 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Compact Utility Cluster (Level, Search Trigger on Mobile, Stealth, Settings) */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0 justify-self-end">
+          {/* Zone 3: Compact Utility Cluster (Search, Level, Sound, Auto-Save, Stealth) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-self-end">
             <button
               type="button"
               onClick={openPalette}
               aria-label="Search games"
               title="Quick Launcher (Ctrl+K)"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+              className="flex w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white items-center justify-center transition-all cursor-pointer shrink-0"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -1818,7 +2084,7 @@ export default function App() {
               aria-pressed={!save.soundEnabled}
               title={save.soundEnabled ? 'Mute all hub & game audio' : 'Unmute hub & game audio'}
               aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+              className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
                 save.soundEnabled
                   ? 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[var(--hub-accent-bright)] hover:text-white'
                   : 'border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20'
@@ -1846,23 +2112,6 @@ export default function App() {
             >
               <EyeOff className="w-4 h-4" />
             </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                if (activeNav !== 'settings') soundFx.uiNav();
-                setActiveNav('settings');
-              }}
-              aria-label="Settings"
-              title="Settings"
-              className={`flex md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
-                activeNav === 'settings'
-                  ? 'border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/15 text-[var(--hub-accent-bright)]'
-                  : 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white'
-              }`}
-            >
-              <Settings className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </header>
@@ -1878,11 +2127,12 @@ export default function App() {
                   game={spotlightGame}
                   featuredGames={GAMES_CATALOG.slice(0, 5)}
                   bestScore={save.highScores[spotlightGame.id]}
+                  playSeconds={save.gamePlaySeconds[spotlightGame.id]}
                   isFavorite={save.favorites.includes(spotlightGame.id)}
                   autoCycleEnabled={save.preferences.autoCycleSpotlight && !save.preferences.reducedMotion}
                   onPlay={launchGame}
                   onToggleFavorite={toggleFavorite}
-                  onLaunchRandom={launchRandomGame}
+                  onLaunchRandom={openMysteryWheel}
                   onSelectSpotlight={setSpotlightGameId}
                 />
               )}
@@ -1895,68 +2145,21 @@ export default function App() {
                   onPlayGame={launchGame}
                   onOpenProfile={() => setActiveNav('profile')}
                   onOpenReflexTool={() => openTool('reaction')}
+                  onOpenDailyQuests={openDailyQuests}
+                  onClaimDailyBonus={handleClaimDailyBonus}
                 />
               )}
 
               {/* Quick Resume Strip (Only Shown Once Player Has Recent Plays) */}
               {!searchQuery && category === 'All' && save.recentPlays.length > 0 && (
-                <section aria-label="Continue playing" className="space-y-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white">
-                      Continue Playing
-                    </h2>
-                    <span className="text-xs font-mono-num text-zinc-500">
-                      Jump right back in
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    {save.recentPlays.slice(0, 4).map((entry) => {
-                      const recentGame = GAMES_CATALOG.find((g) => g.id === entry.gameId);
-                      if (!recentGame) return null;
-                      const savedBadge = formatGameLevelBadge(recentGame.id, save.gameLevels[recentGame.id]);
-                      return (
-                        <button
-                          key={entry.gameId}
-                          type="button"
-                          onMouseEnter={() => soundFx.uiHover()}
-                          onClick={() => launchGame(recentGame)}
-                          className="group flex items-center gap-3 p-2.5 rounded-2xl hub-card-glass hover:!border-[#fde047] hover:shadow-[0_14px_30px_-14px_rgba(250,204,21,0.42)] text-left transition-all cursor-pointer"
-                        >
-                          {recentGame.coverImage ? (
-                            <img
-                              src={recentGame.coverImage}
-                              alt={recentGame.title}
-                              referrerPolicy="no-referrer"
-                              className="w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-[#fde047] shrink-0 group-hover:scale-[1.04] transition-all"
-                            />
-                          ) : (
-                            <BrandEmblem size={56} className="rounded-xl shrink-0" />
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <div className="font-display text-base font-extrabold tracking-[-0.015em] text-white group-hover:text-[#fde047] transition-colors truncate leading-tight">
-                              {recentGame.title}
-                            </div>
-                            <div className="flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate">
-                              {savedBadge ? (
-                                <span className="text-emerald-300 font-bold">{savedBadge}</span>
-                              ) : (
-                                <span>{entry.playCount} {entry.playCount === 1 ? 'run' : 'runs'}</span>
-                              )}
-                              {entry.bestScore > 0 && (
-                                <>
-                                  <span aria-hidden="true" className="text-zinc-600">·</span>
-                                  <span className="text-[#ff8a2b] font-bold">
-                                    Best {entry.bestScore.toLocaleString()}
-                                  </span>
-                                </>
-                              )}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
+                <ContinuePlayingStrip
+                  catalog={GAMES_CATALOG}
+                  recentPlays={save.recentPlays}
+                  highScores={save.highScores}
+                  gameLevels={save.gameLevels}
+                  gamePlaySeconds={save.gamePlaySeconds}
+                  onPlay={launchGame}
+                />
               )}
 
               {/* Library Filter Bar + Balanced 4-Column Collector Grid */}
@@ -1972,7 +2175,41 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <div
+                      role="group"
+                      aria-label="Filter by play status"
+                      className="inline-flex items-center h-9 p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0"
+                    >
+                      {(
+                        [
+                          { id: 'all', label: 'All' },
+                          { id: 'played', label: 'Played' },
+                          { id: 'unplayed', label: 'Unplayed' },
+                        ] as const
+                      ).map((opt) => {
+                        const active = playStatusFilter === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => {
+                              if (!active) soundFx.uiNav();
+                              setPlayStatusFilter(opt.id);
+                            }}
+                            className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                              active
+                                ? 'hub-segment-active text-white'
+                                : 'text-zinc-400 hover:text-white'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
                     <div className="relative shrink-0">
                       <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
@@ -1992,13 +2229,14 @@ export default function App() {
                       <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
 
-                    <div className="relative flex-1 sm:w-56 md:w-64">
+                    <div className="relative flex-1 min-w-[160px] sm:w-52 md:w-60">
                       <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
+                        ref={librarySearchInputRef}
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Filter library..."
+                        placeholder="Filter library... (/)"
                         aria-label="Search games"
                         className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
                       />
@@ -2027,19 +2265,48 @@ export default function App() {
                         )}
                       </div>
                     </div>
+
+                    {(category !== 'All' || playStatusFilter !== 'all' || searchQuery.trim() !== '') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundFx.uiClick();
+                          setCategory('All');
+                          setPlayStatusFilter('all');
+                          setSearchQuery('');
+                        }}
+                        className="h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        <span>Reset</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 
                 {filteredGames.length === 0 ? (
                   <div className="rounded-3xl hub-card-glass p-12 text-center space-y-3">
-                    <p className="font-display text-2xl uppercase text-white">No games match "{searchQuery}"</p>
-                    <p className="text-sm text-zinc-400">Try searching for Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, Nitro, or 2048.</p>
+                    <p className="font-display text-2xl uppercase text-white">
+                      {searchQuery.trim()
+                        ? `No games match "${searchQuery.trim()}"`
+                        : playStatusFilter === 'played'
+                        ? 'No played games here yet'
+                        : playStatusFilter === 'unplayed'
+                        ? 'You have played every game in this category'
+                        : 'No games found'}
+                    </p>
+                    <p className="text-sm text-zinc-400">
+                      {searchQuery.trim()
+                        ? 'Try searching for Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, Nitro, or 2048.'
+                        : 'Reset your filters to browse the full catalog.'}
+                    </p>
                     <button
                       type="button"
                       onClick={() => {
                         soundFx.uiClick();
                         setSearchQuery('');
                         setCategory('All');
+                        setPlayStatusFilter('all');
                       }}
                       className="px-5 py-2 rounded-xl hub-crimson-cta text-xs font-semibold cursor-pointer"
                     >
@@ -2050,7 +2317,7 @@ export default function App() {
                   <div className={getLibraryGridClasses(save.preferences.gridDensity, 'console')}>
                     {filteredGames.map((game, idx) => (
                       <div
-                        key={`${category}-${sortMode}-${game.id}`}
+                        key={`${category}-${playStatusFilter}-${sortMode}-${game.id}`}
                         className="hub-grid-slot"
                         style={{ animationDelay: `${Math.min(idx, 11) * 36}ms` }}
                       >
@@ -2059,6 +2326,7 @@ export default function App() {
                           entranceIndex={idx}
                           isFavorite={save.favorites.includes(game.id)}
                           bestScore={save.highScores[game.id]}
+                          playSeconds={save.gamePlaySeconds[game.id]}
                           levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
                           isSelected={false}
                           onPlay={launchGame}
@@ -2068,6 +2336,7 @@ export default function App() {
                     ))}
                     {!searchQuery &&
                       category === 'All' &&
+                      playStatusFilter === 'all' &&
                       filteredGames.length % getLibraryGridColumnCount(save.preferences.gridDensity) !== 0 && (
                       <div
                         className="hub-grid-slot"
@@ -2075,7 +2344,7 @@ export default function App() {
                       >
                         <MysterySpinCard
                           totalGames={GAMES_CATALOG.length}
-                          onSpin={launchRandomGame}
+                          onSpin={openMysteryWheel}
                         />
                       </div>
                     )}

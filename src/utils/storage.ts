@@ -24,10 +24,20 @@ import {
   recordDailyPlayTime,
   validateDailyActivity,
 } from './activityStats';
+import {
+  claimDailyQuestReward,
+  claimDailySweepChest,
+  createDefaultDailyQuests,
+  mergeDailyQuests,
+  recordQuestGameActivity,
+  recordQuestPlayTime,
+  validateDailyQuests,
+} from './dailyQuests';
 import { saveHubToIndexedDb } from './saveCode';
 import { broadcastSaveUpdate } from './localAutoSave';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
+export const MAX_RECENT_PLAYS = 24;
 
 export function createDefaultSave(): HubSaveData {
   return {
@@ -53,6 +63,7 @@ export function createDefaultSave(): HubSaveData {
     ovoSaveSnapshot: null,
     dailyStreak: createDefaultDailyStreak(),
     dailyActivity: [],
+    dailyQuests: createDefaultDailyQuests(),
     lastSavedAt: null,
     quietLeveling: false,
     preferences: createDefaultPreferences(),
@@ -146,7 +157,99 @@ export function claimDailyLoginBonus(
 }
 
 /**
- * Awards live XP earned during active gameplay and detects level-ups.
+ * Claims a completed Daily Quest reward, granting bonus XP and detecting rank-ups.
+ */
+export function claimHubDailyQuest(
+  save: HubSaveData,
+  questId: string,
+  todayKey: string = getLocalDateKey()
+): {
+  updated: HubSaveData;
+  claimed: boolean;
+  xpGained: number;
+  questTitle: string;
+  leveledUp: boolean;
+  prevLevel: number;
+  newLevel: number;
+} {
+  const prevInfo = computeLevelFromXp(save.xp);
+  const res = claimDailyQuestReward(save.dailyQuests, questId, todayKey);
+  if (!res.claimed) {
+    return {
+      updated: save,
+      claimed: false,
+      xpGained: 0,
+      questTitle: res.questTitle,
+      leveledUp: false,
+      prevLevel: prevInfo.level,
+      newLevel: prevInfo.level,
+    };
+  }
+
+  const nextXp = save.xp + res.xpReward;
+  const nextInfo = computeLevelFromXp(nextXp);
+
+  return {
+    updated: {
+      ...save,
+      xp: nextXp,
+      dailyQuests: res.updated,
+    },
+    claimed: true,
+    xpGained: res.xpReward,
+    questTitle: res.questTitle,
+    leveledUp: nextInfo.level > prevInfo.level,
+    prevLevel: prevInfo.level,
+    newLevel: nextInfo.level,
+  };
+}
+
+/**
+ * Claims the All-3 Daily Sweep Chest once all three daily quests are claimed.
+ */
+export function claimHubDailySweep(
+  save: HubSaveData,
+  todayKey: string = getLocalDateKey()
+): {
+  updated: HubSaveData;
+  claimed: boolean;
+  xpGained: number;
+  leveledUp: boolean;
+  prevLevel: number;
+  newLevel: number;
+} {
+  const prevInfo = computeLevelFromXp(save.xp);
+  const res = claimDailySweepChest(save.dailyQuests, todayKey);
+  if (!res.claimed) {
+    return {
+      updated: save,
+      claimed: false,
+      xpGained: 0,
+      leveledUp: false,
+      prevLevel: prevInfo.level,
+      newLevel: prevInfo.level,
+    };
+  }
+
+  const nextXp = save.xp + res.xpReward;
+  const nextInfo = computeLevelFromXp(nextXp);
+
+  return {
+    updated: {
+      ...save,
+      xp: nextXp,
+      dailyQuests: res.updated,
+    },
+    claimed: true,
+    xpGained: res.xpReward,
+    leveledUp: nextInfo.level > prevInfo.level,
+    prevLevel: prevInfo.level,
+    newLevel: nextInfo.level,
+  };
+}
+
+/**
+ * Awards live XP earned during active gameplay and detects level-ups reliably.
  */
 export function awardLiveXp(
   save: HubSaveData,
@@ -199,6 +302,7 @@ export function recordPlayTime(
     gamePlaySeconds: nextGamePlaySeconds,
     totalPlaySeconds: Math.min(100_000_000, baseTotal + safeDelta),
     dailyActivity: recordDailyPlayTime(save.dailyActivity, safeDelta, todayKey),
+    dailyQuests: recordQuestPlayTime(save.dailyQuests, safeDelta, gameId, todayKey),
   };
 }
 
@@ -227,16 +331,36 @@ export function recordLiveHighScore(
         entry.topGameId !== save.dailyActivity[i]?.topGameId
     );
 
-  if (!beatPersonalBest && !dailyChanged) {
+  const nextDailyQuests = recordQuestGameActivity(
+    save.dailyQuests,
+    gameId,
+    roundedScore,
+    false,
+    todayKey
+  );
+  const questsChanged = nextDailyQuests !== save.dailyQuests;
+
+  if (!beatPersonalBest && !dailyChanged && !questsChanged) {
     return save;
   }
 
+  const hasRecentEntry = save.recentPlays.some((entry) => entry.gameId === gameId);
   const nextRecent = beatPersonalBest
-    ? save.recentPlays.map((entry) =>
-        entry.gameId === gameId
-          ? { ...entry, bestScore: Math.max(entry.bestScore, roundedScore) }
-          : entry
-      )
+    ? hasRecentEntry
+      ? save.recentPlays.map((entry) =>
+          entry.gameId === gameId
+            ? { ...entry, bestScore: Math.max(entry.bestScore, roundedScore) }
+            : entry
+        )
+      : [
+          {
+            gameId,
+            lastPlayedAt: Date.now(),
+            playCount: 0,
+            bestScore: roundedScore,
+          },
+          ...save.recentPlays,
+        ].slice(0, MAX_RECENT_PLAYS)
     : save.recentPlays;
 
   return {
@@ -249,12 +373,13 @@ export function recordLiveHighScore(
       : save.highScores,
     recentPlays: nextRecent,
     dailyActivity: nextDaily,
+    dailyQuests: nextDailyQuests,
   };
 }
 
 /**
  * Marks a game as recently played so even unscored / embedded WebGL games
- * appear immediately in Continue Playing and remember play counts.
+ * appear immediately in Continue Playing without prematurely inflating run counts.
  */
 export function touchRecentPlay(
   save: HubSaveData,
@@ -267,7 +392,11 @@ export function touchRecentPlay(
   const bestScore = Math.max(save.highScores[gameId] ?? 0, existing?.bestScore ?? 0);
   const nextCount = existing
     ? existing.playCount + (incrementPlayCount ? 1 : 0)
-    : 1;
+    : incrementPlayCount
+    ? 1
+    : 0;
+
+  const todayKey = getLocalDateKey(new Date(now));
 
   return {
     ...save,
@@ -279,7 +408,8 @@ export function touchRecentPlay(
         bestScore,
       },
       ...filtered,
-    ].slice(0, 8),
+    ].slice(0, MAX_RECENT_PLAYS),
+    dailyQuests: recordQuestGameActivity(save.dailyQuests, gameId, 0, false, todayKey),
   };
 }
 
@@ -427,9 +557,14 @@ export function formatGameLevelBadge(
  * by preserving the highest XP, best scores, highest unlocked levels, and union of badges.
  */
 export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): HubSaveData {
-  const highScores: Partial<Record<GameId, number>> = { ...primary.highScores };
+  const highScores: Partial<Record<GameId, number>> = {};
+  for (const [gameId, score] of Object.entries(primary.highScores) as [GameId, number][]) {
+    if (typeof score === 'number' && Number.isFinite(score) && score > 0) {
+      highScores[gameId] = Math.round(score);
+    }
+  }
   for (const [gameId, score] of Object.entries(secondary.highScores) as [GameId, number][]) {
-    if (typeof score === 'number' && Number.isFinite(score)) {
+    if (typeof score === 'number' && Number.isFinite(score) && score > 0) {
       highScores[gameId] = Math.max(highScores[gameId] ?? 0, Math.round(score));
     }
   }
@@ -459,20 +594,28 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
   const recentMap = new Map<GameId, HubSaveData['recentPlays'][number]>();
   for (const entry of [...primary.recentPlays, ...secondary.recentPlays]) {
     const existing = recentMap.get(entry.gameId);
+    const reconciledBest = Math.max(
+      existing?.bestScore ?? 0,
+      entry.bestScore,
+      highScores[entry.gameId] ?? 0
+    );
+    if (reconciledBest > 0) {
+      highScores[entry.gameId] = reconciledBest;
+    }
     if (!existing) {
-      recentMap.set(entry.gameId, { ...entry });
+      recentMap.set(entry.gameId, { ...entry, bestScore: reconciledBest });
     } else {
       recentMap.set(entry.gameId, {
         gameId: entry.gameId,
         lastPlayedAt: Math.max(existing.lastPlayedAt, entry.lastPlayedAt),
         playCount: Math.max(existing.playCount, entry.playCount),
-        bestScore: Math.max(existing.bestScore, entry.bestScore),
+        bestScore: reconciledBest,
       });
     }
   }
   const recentPlays = Array.from(recentMap.values())
     .sort((a, b) => b.lastPlayedAt - a.lastPlayedAt)
-    .slice(0, 8);
+    .slice(0, MAX_RECENT_PLAYS);
 
   const favorites = Array.from(new Set([...primary.favorites, ...secondary.favorites])).slice(0, 12);
   const unlockedAchievements = Array.from(
@@ -545,6 +688,10 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     ovoSaveSnapshot,
     dailyStreak: mergeDailyStreaks(primary.dailyStreak, secondary.dailyStreak),
     dailyActivity: mergedDailyActivity,
+    dailyQuests: mergeDailyQuests(
+      primary.dailyQuests ?? createDefaultDailyQuests(),
+      secondary.dailyQuests ?? createDefaultDailyQuests()
+    ),
     lastSavedAt,
   };
 }
@@ -611,43 +758,57 @@ export function recordGameSession(
   gameId: GameId,
   score: number,
   xpEarned: number,
-  now = Date.now()
+  now = Date.now(),
+  options?: { countSession?: boolean }
 ): { updated: HubSaveData; newlyUnlocked: string[]; newlyCompletedBounties: string[] } {
-  const safeScore = Math.max(0, Math.round(score));
-  const safeXp = Math.max(0, Math.round(xpEarned));
+  const safeScore = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
+  const safeXp = Number.isFinite(xpEarned) ? Math.max(0, Math.round(xpEarned)) : 0;
   const prevBest = save.highScores[gameId] ?? 0;
-  const newBest = Math.max(prevBest, safeScore);
-  const countedAsScoredRun = safeScore > 0 || safeXp > 0;
-
   const existingRecent = save.recentPlays.find((r) => r.gameId === gameId);
+  const newBest = Math.max(prevBest, existingRecent?.bestScore ?? 0, safeScore);
+  const countedAsRun = safeScore > 0 || safeXp > 0 || Boolean(options?.countSession);
+
   const filteredRecent = save.recentPlays.filter((r) => r.gameId !== gameId);
 
   const nextRecent = [
     {
       gameId,
       lastPlayedAt: now,
-      playCount: (existingRecent?.playCount ?? 0) + (countedAsScoredRun ? 1 : 0) || 1,
+      playCount: (existingRecent?.playCount ?? 0) + (countedAsRun ? 1 : 0),
       bestScore: newBest,
     },
     ...filteredRecent,
-  ].slice(0, 8);
+  ].slice(0, MAX_RECENT_PLAYS);
 
   const todayKey = getLocalActivityDateKey(new Date(now));
   const nextDailyActivity =
-    safeScore > 0 || countedAsScoredRun
-      ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsScoredRun, todayKey, gameId)
+    safeScore > 0 || countedAsRun
+      ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsRun, todayKey, gameId)
       : save.dailyActivity;
+
+  const nextDailyQuests = recordQuestGameActivity(
+    save.dailyQuests,
+    gameId,
+    safeScore,
+    countedAsRun,
+    todayKey
+  );
+
+  const nextHighScores: Partial<Record<GameId, number>> = { ...save.highScores };
+  if (newBest > 0) {
+    nextHighScores[gameId] = newBest;
+  } else {
+    delete nextHighScores[gameId];
+  }
 
   const candidate: HubSaveData = {
     ...save,
     xp: save.xp + safeXp,
-    totalGamesPlayed: save.totalGamesPlayed + (countedAsScoredRun ? 1 : 0),
-    highScores: {
-      ...save.highScores,
-      [gameId]: newBest,
-    },
+    totalGamesPlayed: save.totalGamesPlayed + (countedAsRun ? 1 : 0),
+    highScores: nextHighScores,
     recentPlays: nextRecent,
     dailyActivity: nextDailyActivity,
+    dailyQuests: nextDailyQuests,
   };
 
   const newlyUnlocked = evaluateNewAchievements(candidate);
@@ -657,10 +818,12 @@ export function recordGameSession(
   const bountyBonusXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
   const newlyCompletedBounties = newBounties.map((b) => b.id);
 
+  const finalXp = candidate.xp + achievementBonusXp + bountyBonusXp;
+
   return {
     updated: {
       ...candidate,
-      xp: candidate.xp + achievementBonusXp + bountyBonusXp,
+      xp: finalXp,
       unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
       completedBounties: [...candidate.completedBounties, ...newlyCompletedBounties],
     },
@@ -742,7 +905,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
   const highScores: Partial<Record<GameId, number>> = {};
   if (obj.highScores && typeof obj.highScores === 'object') {
     for (const [k, v] of Object.entries(obj.highScores as Record<string, unknown>)) {
-      if (VALID_GAME_IDS.has(k) && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+      if (VALID_GAME_IDS.has(k) && typeof v === 'number' && Number.isFinite(v) && v > 0) {
         highScores[k as GameId] = Math.round(v);
       }
     }
@@ -809,13 +972,29 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
             typeof (entry as Record<string, unknown>).gameId === 'string' &&
             VALID_GAME_IDS.has((entry as Record<string, unknown>).gameId as string)
         )
-        .map((entry) => ({
-          gameId: entry.gameId,
-          lastPlayedAt: typeof entry.lastPlayedAt === 'number' ? entry.lastPlayedAt : Date.now(),
-          playCount: typeof entry.playCount === 'number' ? Math.max(1, Math.round(entry.playCount)) : 1,
-          bestScore: typeof entry.bestScore === 'number' ? Math.max(0, Math.round(entry.bestScore)) : 0,
-        }))
-        .slice(0, 8)
+        .map((entry) => {
+          const entryBest =
+            typeof entry.bestScore === 'number' && Number.isFinite(entry.bestScore)
+              ? Math.max(0, Math.round(entry.bestScore))
+              : 0;
+          const reconciledBest = Math.max(highScores[entry.gameId] ?? 0, entryBest);
+          if (reconciledBest > 0) {
+            highScores[entry.gameId] = reconciledBest;
+          }
+          return {
+            gameId: entry.gameId,
+            lastPlayedAt:
+              typeof entry.lastPlayedAt === 'number' && Number.isFinite(entry.lastPlayedAt)
+                ? entry.lastPlayedAt
+                : Date.now(),
+            playCount:
+              typeof entry.playCount === 'number' && Number.isFinite(entry.playCount)
+                ? Math.max(0, Math.round(entry.playCount))
+                : 0,
+            bestScore: reconciledBest,
+          };
+        })
+        .slice(0, MAX_RECENT_PLAYS)
     : [];
 
   const totalGamesPlayed =
@@ -850,6 +1029,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
   const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
   const dailyStreak = validateDailyStreak(obj.dailyStreak);
   const dailyActivity = validateDailyActivity(obj.dailyActivity);
+  const dailyQuests = validateDailyQuests(obj.dailyQuests);
 
   const sumPerGameSeconds = Object.values(gamePlaySeconds).reduce((sum, s) => sum + (s ?? 0), 0);
   const sumDailySeconds = dailyActivity.reduce((sum, entry) => sum + entry.playSeconds, 0);
@@ -891,6 +1071,7 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     ovoSaveSnapshot,
     dailyStreak,
     dailyActivity,
+    dailyQuests,
     lastSavedAt,
     quietLeveling,
     preferences,

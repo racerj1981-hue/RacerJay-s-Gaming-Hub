@@ -32,8 +32,11 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
   soundEnabledRef.current = soundEnabled;
 
   const [source, setSource] = useState<SlopeSource>('checking');
-  const [loadProgress, setLoadProgress] = useState<number>(6);
-  const [loadStatus, setLoadStatus] = useState<string>('Loading Slope…');
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [loadProgress, setLoadProgress] = useState<number | null>(null);
+  const [loadStatus, setLoadStatus] = useState<string>('Connecting to Slope server…');
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState<boolean>(false);
 
   // Prefer neutral school-safe /m/p1/ endpoint (2 MB .webp slices, zero .unityweb URLs)
@@ -58,10 +61,16 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
       .then((data: { ok?: boolean }) => {
         if (cancelled) return;
         setSource(data?.ok ? 'neutral' : 'static');
+        setLoadProgress(6);
+        setLoadStatus('Loading Slope…');
       })
       .catch(() => {
         window.clearTimeout(timer);
-        if (!cancelled) setSource('static');
+        if (!cancelled) {
+          setSource('static');
+          setLoadProgress(6);
+          setLoadStatus('Loading Slope…');
+        }
       });
 
     return () => {
@@ -71,7 +80,7 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
     };
   }, []);
 
-  // Listen for live Unity WebGL progress & ready notifications
+  // Listen for live Unity WebGL progress, ready, and error notifications
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (iframeRef.current && e.source !== iframeRef.current.contentWindow) return;
@@ -80,12 +89,15 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
         gameId?: string;
         progress?: number;
         status?: string;
+        message?: string;
       } | null;
       if (!data || typeof data !== 'object' || data.gameId !== 'slope') return;
 
       if (data.type === 'hub:load-progress') {
-        if (typeof data.progress === 'number') {
-          setLoadProgress((prev) => Math.max(prev, Math.min(100, Math.round(data.progress!))));
+        if (typeof data.progress === 'number' && Number.isFinite(data.progress)) {
+          setLoadProgress((prev) =>
+            Math.max(prev ?? 0, Math.min(100, Math.round(data.progress!)))
+          );
         }
         if (typeof data.status === 'string' && data.status) {
           setLoadStatus(data.status);
@@ -93,7 +105,10 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
       } else if (data.type === 'hub:game-ready') {
         setLoadProgress(100);
         setLoadStatus('Ready');
+        setLoadError(null);
         setIsReady(true);
+      } else if (data.type === 'hub:load-error') {
+        setLoadError(data.message || 'Could not start Slope WebGL.');
       }
     };
 
@@ -120,7 +135,10 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (!SLOPE_FORWARD_CODES.has(e.code)) return;
       const target = e.target;
-      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
+      if (
+        target instanceof Element &&
+        target.closest('input, textarea, select, [contenteditable="true"]')
+      ) {
         return;
       }
       const iframe = iframeRef.current;
@@ -154,8 +172,28 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
     };
   }, [isPausedExternally]);
 
+  const handleReload = () => {
+    setIsReady(false);
+    setIframeLoaded(false);
+    setLoadError(null);
+    setLoadProgress(6);
+    setLoadStatus('Reloading Slope…');
+    setReloadNonce((n) => n + 1);
+  };
+
+  const handleSwitchSource = () => {
+    const next: SlopeSource = source === 'neutral' ? 'static' : 'neutral';
+    setSource(next);
+    setIsReady(false);
+    setIframeLoaded(false);
+    setLoadError(null);
+    setLoadProgress(6);
+    setLoadStatus(next === 'neutral' ? 'Switching to Hub Proxy…' : 'Switching to Direct Assets…');
+    setReloadNonce((n) => n + 1);
+  };
+
   const baseDir = source === 'neutral' ? './m/p1' : './games/slope';
-  const iframeSrc = `${baseDir}/index.html?v=slope-4${initialMutedRef.current ? '&muted=1' : ''}`;
+  const iframeSrc = `${baseDir}/index.html?v=slope-5${initialMutedRef.current ? '&muted=1' : ''}`;
 
   return (
     <div
@@ -165,13 +203,14 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
     >
       {source !== 'checking' && (
         <iframe
-          key={source}
+          key={`${source}-${reloadNonce}`}
           ref={iframeRef}
           src={iframeSrc}
           title="Slope"
           allow="autoplay; fullscreen; gamepad"
           onLoad={() => {
-            setLoadProgress((prev) => Math.max(prev, 16));
+            setIframeLoaded(true);
+            setLoadProgress((prev) => Math.max(prev ?? 0, 16));
             try {
               iframeRef.current?.contentWindow?.postMessage(
                 { type: 'hub:set-muted', muted: !soundEnabledRef.current },
@@ -187,10 +226,17 @@ export const SlopeGame: React.FC<SlopeGameProps> = ({
       )}
 
       <GameLoadingScreen
-        visible={!isReady}
+        visible={!isReady || Boolean(loadError)}
+        sessionKey={`slope-${source}-${reloadNonce}`}
         title="Slope"
-        progress={loadProgress}
+        progress={source === 'checking' ? null : loadProgress}
         statusText={loadStatus}
+        error={loadError}
+        onRetry={handleReload}
+        onSwitchSource={handleSwitchSource}
+        switchSourceLabel={source === 'neutral' ? 'Try Direct Mode' : 'Try Hub Proxy'}
+        allowDismissWhenStalled={iframeLoaded}
+        onDismissSlowLoad={() => setIsReady(true)}
       />
     </div>
   );

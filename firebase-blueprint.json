@@ -121,6 +121,175 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, zero-PII per-game global leaderboard record for one player in one hub game.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player who owns this score record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameId": {
+          "type": "string",
+          "description": "Canonical hub game identifier matching the parent leaderboard collection.",
+          "minLength": 1,
+          "maxLength": 32,
+          "enum": [
+            "scritchy-scratchy",
+            "shiesty",
+            "drive-mad-original",
+            "drive-mad",
+            "geometry-dash",
+            "slope",
+            "ovo",
+            "portal-2",
+            "portal-2-source",
+            "nitro-drift",
+            "rocket-bounce",
+            "joker-deck",
+            "pulse-orbit",
+            "meteor-defense",
+            "apex-breaker",
+            "turbo-snake",
+            "nitro-2048"
+          ]
+        },
+        "username": {
+          "type": "string",
+          "description": "Public player display handle (zero PII).",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "score": {
+          "type": "number",
+          "description": "Player's verified personal best score for this game (0..100000000)."
+        },
+        "playSeconds": {
+          "type": "number",
+          "description": "Total active gameplay seconds logged for this game (0..36000000)."
+        },
+        "playerLevel": {
+          "type": "number",
+          "description": "Player's current hub level (1..999)."
+        },
+        "rankTierId": {
+          "type": "string",
+          "description": "Player's current hub rank tier slug.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "levelBadge": {
+          "type": "string",
+          "description": "Optional game-specific progression label such as Tile 2048 or Stage 10.",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the player first joined this game's leaderboard."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this score entry was last improved or synced."
+        }
+      },
+      "required": [
+        "userId",
+        "gameId",
+        "username",
+        "score",
+        "playSeconds",
+        "playerLevel",
+        "rankTierId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardProfile": {
+      "title": "LeaderboardProfile",
+      "description": "Public, zero-PII overall Hall of Fame champion profile ranked by total Hub XP across all games.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Public player display handle (zero PII).",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total accumulated Hub XP (1..100000000)."
+        },
+        "playerLevel": {
+          "type": "number",
+          "description": "Computed hub level (1..999)."
+        },
+        "rankTierId": {
+          "type": "string",
+          "description": "Computed hub rank tier slug.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "totalPlaySeconds": {
+          "type": "number",
+          "description": "Total lifetime active gameplay seconds across all hub games (0..36000000)."
+        },
+        "totalGamesPlayed": {
+          "type": "number",
+          "description": "Total completed runs across all hub games (0..1000000)."
+        },
+        "scoredGamesCount": {
+          "type": "number",
+          "description": "Count of distinct games where the player has posted a high score (0..17)."
+        },
+        "bestScore": {
+          "type": "number",
+          "description": "Player's single highest score across any hub game (0..100000000)."
+        },
+        "bestScoreGameId": {
+          "type": "string",
+          "description": "Optional game ID where the player earned their peak score.",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this overall profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this overall profile was last synced."
+        }
+      },
+      "required": [
+        "userId",
+        "username",
+        "xp",
+        "playerLevel",
+        "rankTierId",
+        "totalPlaySeconds",
+        "totalGamesPlayed",
+        "scoredGamesCount",
+        "bestScore",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -128,7 +297,19 @@
       "schema": {
         "$ref": "#/entities/HubSave"
       },
-      "description": "Owner-only cloud save document storing RacerJay's Gaming Hub XP, levels, scores, and per-game saved stages."
+      "description": "Owner-only private cloud save document storing RacerJay's Gaming Hub XP, levels, scores, and per-game saved stages."
+    },
+    "/leaderboards/{gameId}/entries/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public zero-PII per-game global leaderboard entries (one doc per player per game, keyed by userId)."
+    },
+    "/leaderboardProfiles/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardProfile"
+      },
+      "description": "Public zero-PII Overall Hall of Fame profiles ranked by total Hub XP across all 17 games."
     }
   }
 }

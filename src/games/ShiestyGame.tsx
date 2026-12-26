@@ -19,7 +19,7 @@ type ShiestySource = 'checking' | 'proxy' | 'official';
 
 const OFFICIAL_URL = 'https://shiestyvr.com/play/';
 const PROXY_PING_URL = './m/s1/Build/ping.json';
-const PROXY_URL = './m/s1/index.html?v=2026-12-23a';
+const PROXY_URL = './m/s1/index.html?v=2026-12-25a&embedded=1';
 
 export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   isPausedExternally = false,
@@ -36,6 +36,13 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   const [source, setSource] = useState<ShiestySource>('checking');
   const [reloadNonce, setReloadNonce] = useState(0);
   const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  const [loadProgress, setLoadProgress] = useState<number | null>(null);
+  const [loadStatus, setLoadStatus] = useState('Connecting to server…');
+  const [loadDetail, setLoadDetail] = useState(
+    'First load caches locally in your browser for faster relaunches.'
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // School-computer first: probe our same-origin chunked Hub Proxy FIRST (2 MB .webp slices,
   // zero third-party domains blocked by Linewize/GoGuardian/Securly). Only fall back to
@@ -62,12 +69,17 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
       })
       .then((data: { ok?: boolean }) => {
         if (cancelled) return;
-        setSource(data?.ok ? 'proxy' : 'official');
+        const chosen: ShiestySource = data?.ok ? 'proxy' : 'official';
+        setSource(chosen);
+        setLoadStatus(
+          chosen === 'proxy' ? 'Connecting to Shiesty proxy…' : 'Loading Official Shiesty…'
+        );
       })
       .catch(() => {
         window.clearTimeout(timer);
         if (!cancelled) {
           setSource('official');
+          setLoadStatus('Loading Official Shiesty…');
         }
       });
 
@@ -76,6 +88,48 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
       window.clearTimeout(timer);
       controller?.abort();
     };
+  }, []);
+
+  // Listen for live progress, ready, and error messages from the same-origin Shiesty loader
+  useEffect(() => {
+    const onMessage = (ev: MessageEvent) => {
+      if (iframeRef.current && ev.source !== iframeRef.current.contentWindow) return;
+      const data = ev.data as {
+        type?: string;
+        status?: string;
+        progress?: number;
+        detail?: string;
+        message?: string;
+      } | null;
+      if (!data || typeof data !== 'object') return;
+
+      if (data.type === 'shiesty:progress') {
+        if (typeof data.progress === 'number' && Number.isFinite(data.progress)) {
+          const nextPct = Math.max(0, Math.min(100, Math.round(data.progress)));
+          setLoadProgress((prev) => (prev === nextPct ? prev : nextPct));
+        }
+        if (typeof data.status === 'string' && data.status) {
+          const nextStatus = data.status;
+          setLoadStatus((prev) => (prev === nextStatus ? prev : nextStatus));
+        }
+        if (typeof data.detail === 'string') {
+          const nextDetail = data.detail;
+          setLoadDetail((prev) => (prev === nextDetail ? prev : nextDetail));
+        }
+      } else if (data.type === 'shiesty:status') {
+        if (data.status === 'ready' || data.status === 'playing') {
+          setLoadProgress(100);
+          setLoadStatus('Ready');
+          setLoadDetail('');
+          setLoadError(null);
+          setIsReady(true);
+        } else if (data.status === 'error') {
+          setLoadError(data.message || 'Could not start Shiesty.');
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, []);
 
   // Release pointer lock when Stealth disguise activates
@@ -103,8 +157,30 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
   const switchSource = (next: 'proxy' | 'official') => {
     setSource(next);
     setIframeLoaded(false);
+    setIsReady(false);
+    setLoadError(null);
+    setLoadProgress(null);
+    setLoadStatus(next === 'proxy' ? 'Switching to Hub Proxy…' : 'Switching to Official CDN…');
+    setLoadDetail('First load caches locally in your browser for faster relaunches.');
     setReloadNonce((n) => n + 1);
   };
+
+  const handleReload = () => {
+    setIframeLoaded(false);
+    setIsReady(false);
+    setLoadError(null);
+    setLoadProgress(null);
+    setLoadStatus('Reloading Shiesty…');
+    setLoadDetail('First load caches locally in your browser for faster relaunches.');
+    setReloadNonce((n) => n + 1);
+  };
+
+  // Official third-party server cannot postMessage progress, so reveal once iframe loads.
+  // Same-origin Hub Proxy streams live progress and hides the screen cleanly on shiesty:status ready.
+  const showLoadingScreen =
+    source === 'checking' ||
+    Boolean(loadError) ||
+    (source === 'official' ? !iframeLoaded : !isReady);
 
   return (
     <div className="w-full h-full bg-[#060609] relative overflow-hidden select-none">
@@ -131,18 +207,20 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
       )}
 
       <GameLoadingScreen
-        visible={source === 'checking' || !iframeLoaded}
+        visible={showLoadingScreen}
+        sessionKey={`shiesty-${source === 'checking' ? 'proxy' : source}-${reloadNonce}`}
         title="Shiesty"
-        progress={null}
-        statusText={
-          source === 'checking'
-            ? 'Connecting to server…'
-            : 'Loading Shiesty…'
-        }
+        progress={source === 'proxy' ? loadProgress : null}
+        statusText={loadStatus}
+        detailText={source === 'proxy' && loadDetail ? loadDetail : undefined}
+        error={loadError}
+        onRetry={handleReload}
+        onSwitchSource={() => switchSource(source === 'proxy' ? 'official' : 'proxy')}
+        switchSourceLabel={source === 'proxy' ? 'Try Official CDN' : 'Try Hub Proxy'}
       />
 
-      {/* Auto-hiding bottom-left server switcher (reappears on hover, hidden in fullscreen) */}
-      {!isFullscreen && (
+      {/* Auto-hiding bottom-left server switcher (reappears on hover, hidden during loading and fullscreen) */}
+      {!isFullscreen && !showLoadingScreen && (
         <AutoHideCornerDock
           ariaLabel="Shiesty server source"
           initialDelayMs={dockTimings.initialDelayMs}

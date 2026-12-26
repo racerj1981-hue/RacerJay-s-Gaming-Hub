@@ -6,19 +6,21 @@ export interface ScritchyFileEntry {
   kind: 'data' | 'wasm';
 }
 
+export const SCRITCHY_BUILD_REV = '36';
+
 export const SCRITCHY_FILE_LIST: readonly ScritchyFileEntry[] = [
   {
     index: 0,
     name: 'Scritchy Scratchy.data',
     encodedName: 'Scritchy%20Scratchy.data',
-    size: 64916752,
+    size: 64930365,
     kind: 'data',
   },
   {
     index: 1,
     name: 'Scritchy Scratchy.wasm',
     encodedName: 'Scritchy%20Scratchy.wasm',
-    size: 144296333,
+    size: 144322784,
     kind: 'wasm',
   },
 ];
@@ -29,8 +31,8 @@ export const SCRITCHY_DEFAULT_SLICE_BYTES = 2 * 1024 * 1024; // 2 MB client slic
 export type ScritchySourceMode = 'proxy' | 'direct';
 
 export const SCRITCHY_PROXY_PING_URL = './m/sc1/Build/ping.json';
-export const SCRITCHY_PROXY_IFRAME_BASE = './m/sc1/index.html?v=2026-12-24b';
-export const SCRITCHY_STATIC_IFRAME_BASE = './games/scritchy-scratchy/index.html?v=2026-12-24b';
+export const SCRITCHY_PROXY_IFRAME_BASE = `./m/sc1/index.html?v=2026-12-25-r${SCRITCHY_BUILD_REV}`;
+export const SCRITCHY_STATIC_IFRAME_BASE = `./games/scritchy-scratchy/index.html?v=2026-12-25-r${SCRITCHY_BUILD_REV}`;
 export const SCRITCHY_UPSTREAM_MEDIA_BASE =
   'https://media.githubusercontent.com/media/racerj1981-hue/scritchy-scratchy-webgl/main/web/Build/';
 

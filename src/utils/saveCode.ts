@@ -21,6 +21,7 @@ interface CompactSavePayload {
   da?: Array<[string, number, number, number, string?]>;
   gp?: Partial<Record<GameId, number>>;
   tp?: number;
+  dq?: [string, number, GameId[], number, number, string[], 0 | 1];
 }
 
 function toBase64Url(str: string): string {
@@ -66,12 +67,19 @@ export function encodeSaveCode(save: HubSaveData): string {
     ];
   }
 
+  const cleanHighScores: Partial<Record<GameId, number>> = {};
+  for (const [gameId, score] of Object.entries(save.highScores || {})) {
+    if (typeof score === 'number' && Number.isFinite(score) && score > 0) {
+      cleanHighScores[gameId as GameId] = Math.round(score);
+    }
+  }
+
   const payload: CompactSavePayload = {
     u: save.username.slice(0, 24),
     x: Math.max(0, Math.floor(save.xp)),
     t: save.theme,
     f: save.favorites.slice(0, 12),
-    h: save.highScores,
+    h: cleanHighScores,
     l: compactLevels,
     p: save.totalGamesPlayed,
     a: save.unlockedAchievements.slice(0, 30),
@@ -92,6 +100,19 @@ export function encodeSaveCode(save: HubSaveData): string {
       ? { gp: save.gamePlaySeconds }
       : {}),
     ...(save.totalPlaySeconds > 0 ? { tp: save.totalPlaySeconds } : {}),
+    ...(save.dailyQuests
+      ? {
+          dq: [
+            save.dailyQuests.date,
+            save.dailyQuests.playSecondsToday,
+            save.dailyQuests.gamesPlayedToday.slice(0, 18),
+            save.dailyQuests.sessionsToday,
+            save.dailyQuests.peakScoreToday,
+            save.dailyQuests.claimedQuestIds.slice(0, 6),
+            save.dailyQuests.sweepClaimed ? 1 : 0,
+          ],
+        }
+      : {}),
   };
 
   return `${SAVE_CODE_PREFIX}${toBase64Url(JSON.stringify(payload))}`;
@@ -155,6 +176,18 @@ export function decodeSaveCode(rawCode: string): HubSaveData | null {
         : undefined,
       gamePlaySeconds: parsed.gp,
       totalPlaySeconds: parsed.tp,
+      dailyQuests:
+        Array.isArray(parsed.dq) && parsed.dq.length >= 7
+          ? {
+              date: String(parsed.dq[0]),
+              playSecondsToday: Number(parsed.dq[1]) || 0,
+              gamesPlayedToday: Array.isArray(parsed.dq[2]) ? parsed.dq[2] : [],
+              sessionsToday: Number(parsed.dq[3]) || 0,
+              peakScoreToday: Number(parsed.dq[4]) || 0,
+              claimedQuestIds: Array.isArray(parsed.dq[5]) ? parsed.dq[5] : [],
+              sweepClaimed: Boolean(parsed.dq[6]),
+            }
+          : undefined,
     });
   } catch {
     return null;

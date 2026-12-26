@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { Star, Trophy } from 'lucide-react';
+import { Clock, Star, Trophy } from 'lucide-react';
 import { GameMeta } from '../types';
+import { formatPlaytimeClear } from '../utils/activityStats';
 import { soundFx } from '../utils/sound';
 import { CustomGamePosterArt } from './BrandEmblem';
 
@@ -8,6 +9,7 @@ interface GamePosterCardProps {
   game: GameMeta;
   isFavorite: boolean;
   bestScore?: number;
+  playSeconds?: number;
   levelBadge?: string | null;
   isSelected?: boolean;
   entranceIndex?: number;
@@ -21,6 +23,7 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
   game,
   isFavorite,
   bestScore,
+  playSeconds,
   levelBadge,
   isSelected = false,
   onPlay,
@@ -85,7 +88,7 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           aria-label={`Play ${game.title}`}
           className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde047]"
         >
-          {/* Edge-to-Edge 1:1 Full-Bleed Artwork — Fits 100% of Box with Zero Cropping on Square Icons */}
+          {/* Edge-to-Edge 1:1 Full-Bleed Artwork */}
           <div className="absolute inset-0 bg-[#08070c]">
             {game.coverImage && !imgFailed ? (
               <img
@@ -113,13 +116,13 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
             className="poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
           />
 
-          {/* Crisp Inner Specular Bevel (Turns Yellow on Hover) */}
+          {/* Crisp Inner Specular Bevel */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
           />
 
-          {/* Measured Bottom Contrast Scrim — Compact on Square Icons so Full Icon Artwork Shines */}
+          {/* Measured Bottom Contrast Scrim */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
@@ -136,6 +139,15 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
             </h3>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
               <span className="shrink-0">{game.category}</span>
+              {bestScore !== undefined && bestScore > 0 && (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] shrink-0">
+                    <Trophy className="w-3 h-3 shrink-0" />
+                    {bestScore.toLocaleString()}
+                  </span>
+                </>
+              )}
               {levelBadge ? (
                 <>
                   <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
@@ -143,22 +155,24 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
                     {levelBadge}
                   </span>
                 </>
-              ) : bestScore !== undefined && bestScore > 0 ? (
-                <>
-                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] truncate">
-                    <Trophy className="w-3 h-3 shrink-0" />
-                    {bestScore.toLocaleString()}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="font-mono-num text-zinc-400 truncate">
-                    {game.estimatedSession}
-                  </span>
-                </>
-              )}
+              ) : !(bestScore !== undefined && bestScore > 0) ? (
+                playSeconds !== undefined && playSeconds > 0 ? (
+                  <>
+                    <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                    <span className="inline-flex items-center gap-1 font-mono-num font-semibold text-zinc-200 truncate">
+                      <Clock className="w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" />
+                      {formatPlaytimeClear(playSeconds)}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                    <span className="font-mono-num text-zinc-400 truncate">
+                      {game.estimatedSession}
+                    </span>
+                  </>
+                )
+              ) : null}
             </div>
           </div>
 
@@ -208,3 +222,4 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
     </div>
   );
 };
+

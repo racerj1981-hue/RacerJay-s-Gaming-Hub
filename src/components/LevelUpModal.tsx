@@ -39,10 +39,16 @@ interface ShockwaveRing {
 const SHORT_TIER_LABELS: Record<string, string> = {
   'Rookie Driver': 'Rookie',
   'Street Runner': 'Street',
+  'Drift Specialist': 'Drift',
   'Track Specialist': 'Track',
   'Apex Contender': 'Apex',
+  'Turbo Ace': 'Turbo',
   'Pro Circuit Driver': 'Pro',
+  'Velocity Master': 'Velocity',
   'Grand Prix Legend': 'Legend',
+  'Hypernova Champion': 'Hypernova',
+  'Obsidian Overlord': 'Overlord',
+  'Immortal Apex': 'Immortal',
 };
 
 export const LevelUpModal: React.FC<LevelUpModalProps> = ({
@@ -58,6 +64,8 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   const shockwavesRef = useRef<ShockwaveRing[]>([]);
   const startLoopRef = useRef<(() => void) | null>(null);
   const continueBtnRef = useRef<HTMLButtonElement | null>(null);
+  const roadmapScrollRef = useRef<HTMLDivElement | null>(null);
+  const activeNodeRef = useRef<HTMLDivElement | null>(null);
   const [burstCount, setBurstCount] = useState(1);
   const [displayLevel, setDisplayLevel] = useState(event.prevLevel);
   const [levelBumped, setLevelBumped] = useState(false);
@@ -313,6 +321,15 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
       ? Math.round((activeTierIndex / (HUB_RANK_TIERS.length - 1)) * 100)
       : 100;
 
+  // Auto-center the active rank node inside the horizontally scrollable 12-tier roadmap
+  useEffect(() => {
+    const container = roadmapScrollRef.current;
+    const node = activeNodeRef.current;
+    if (!container || !node) return;
+    const targetLeft = Math.max(0, node.offsetLeft - (container.clientWidth - node.offsetWidth) / 2);
+    container.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [activeTierIndex]);
+
   return (
     <div
       className="fixed inset-0 z-[70] flex items-center justify-center p-3.5 sm:p-6 bg-black/82 backdrop-blur-md overflow-y-auto"
@@ -335,7 +352,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
       {/* Cinematic Esports / Motorsport Rank Promotion Cabinet */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="hub-levelup-enter relative z-20 w-full max-w-[568px] my-auto rounded-[28px] hub-cabinet overflow-hidden text-center border border-white/[0.13]"
+        className="hub-levelup-enter relative z-20 w-full max-w-[568px] max-h-[90vh] overflow-y-auto my-auto rounded-[28px] hub-cabinet text-center border border-white/[0.13]"
         style={{
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 38px 96px -18px rgba(0,0,0,0.98), 0 0 80px -28px ${event.rankTier.accentFrom}88`,
         }}
@@ -578,75 +595,87 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
               : `${username} climbed to Level ${event.newLevel} with ${event.totalXp.toLocaleString()} total Hub XP.`}
           </p>
 
-          {/* 6-Tier Horizontal Rank Division Roadmap */}
+          {/* 12-Tier Horizontally Scrollable Rank Division Roadmap */}
           <div className="w-full mt-5 pt-4 border-t border-white/[0.08]">
             <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-400 mb-3">
-              <span className="uppercase tracking-[0.14em] text-zinc-500">Hub Rank Roadmap</span>
-              <span className="font-mono-num text-zinc-300">
+              <span className="uppercase tracking-[0.14em] text-zinc-500">
+                Hub Rank Roadmap · Tier {activeTierIndex + 1}/{HUB_RANK_TIERS.length}
+              </span>
+              <span className="font-mono-num text-zinc-300 tabular-nums">
                 {event.totalXp.toLocaleString()} total XP
               </span>
             </div>
 
-            <div className="relative px-2">
-              {/* Connecting Base & Active Fill Line */}
-              <div
-                aria-hidden="true"
-                className="absolute top-[11px] left-5 right-5 h-[2px] bg-white/[0.1] rounded-full overflow-hidden"
-              >
+            <div
+              ref={roadmapScrollRef}
+              className="w-full overflow-x-auto pb-2"
+            >
+              <div className="relative min-w-[740px] px-3">
+                {/* Connecting Base & Active Fill Line */}
                 <div
-                  className="h-full rounded-full transition-all duration-500"
-                  style={{
-                    width: `${trackFillPercent}%`,
-                    background: `linear-gradient(90deg, ${event.rankTier.accentFrom}, ${event.rankTier.accentTo})`,
-                  }}
-                />
-              </div>
+                  aria-hidden="true"
+                  className="absolute top-[11px] left-7 right-7 h-[2px] bg-white/[0.1] rounded-full overflow-hidden"
+                >
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{
+                      width: `${trackFillPercent}%`,
+                      background: `linear-gradient(90deg, ${event.rankTier.accentFrom}, ${event.rankTier.accentTo})`,
+                    }}
+                  />
+                </div>
 
-              <div className="relative grid grid-cols-6 gap-1">
-                {HUB_RANK_TIERS.map((tier, idx) => {
-                  const isCleared = idx < activeTierIndex;
-                  const isCurrent = idx === activeTierIndex;
-                  const shortName = SHORT_TIER_LABELS[tier.title] ?? tier.title;
+                <div className="relative grid grid-cols-12 gap-1">
+                  {HUB_RANK_TIERS.map((tier, idx) => {
+                    const isCleared = idx < activeTierIndex;
+                    const isCurrent = idx === activeTierIndex;
+                    const shortName = SHORT_TIER_LABELS[tier.title] ?? tier.title;
 
-                  return (
-                    <div key={tier.title} className="flex flex-col items-center gap-1.5">
+                    return (
                       <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono-num font-bold transition-all ${
-                          isCurrent
-                            ? 'text-[#08070d] scale-110 ring-4 ring-white/10'
-                            : isCleared
-                            ? 'text-white'
-                            : 'bg-[#12111a] border border-white/15 text-zinc-500'
-                        }`}
-                        style={
-                          isCurrent
-                            ? {
-                                background: `linear-gradient(135deg, ${tier.accentFrom}, ${tier.accentTo})`,
-                                boxShadow: `0 0 18px ${tier.accentTo}99`,
-                              }
-                            : isCleared
-                            ? {
-                                background: `linear-gradient(135deg, ${tier.accentFrom}, ${tier.accentTo})`,
-                              }
-                            : undefined
-                        }
+                        key={tier.title}
+                        ref={isCurrent ? activeNodeRef : undefined}
+                        className="flex flex-col items-center gap-1.5"
                       >
-                        {isCleared ? <Check className="w-3 h-3 stroke-[3]" /> : tier.minLevel}
+                        <div
+                          className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono-num font-bold transition-all ${
+                            isCurrent
+                              ? 'text-[#08070d] scale-110 ring-4 ring-white/10'
+                              : isCleared
+                              ? 'text-white'
+                              : 'bg-[#12111a] border border-white/15 text-zinc-500'
+                          }`}
+                          style={
+                            isCurrent
+                              ? {
+                                  background: `linear-gradient(135deg, ${tier.accentFrom}, ${tier.accentTo})`,
+                                  boxShadow: `0 0 18px ${tier.accentTo}99`,
+                                }
+                              : isCleared
+                              ? {
+                                  background: `linear-gradient(135deg, ${tier.accentFrom}, ${tier.accentTo})`,
+                                }
+                              : undefined
+                          }
+                        >
+                          {isCleared ? <Check className="w-3 h-3 stroke-[3]" /> : tier.minLevel}
+                        </div>
+                        <span
+                          title={tier.title}
+                          className={`text-[10px] font-display font-bold leading-tight truncate max-w-full ${
+                            isCurrent
+                              ? 'text-white'
+                              : isCleared
+                              ? 'text-zinc-300'
+                              : 'text-zinc-500'
+                          }`}
+                        >
+                          {shortName}
+                        </span>
                       </div>
-                      <span
-                        className={`text-[10px] font-display font-bold leading-tight truncate max-w-full ${
-                          isCurrent
-                            ? 'text-white'
-                            : isCleared
-                            ? 'text-zinc-300'
-                            : 'text-zinc-500'
-                        }`}
-                      >
-                        {shortName}
-                      </span>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>

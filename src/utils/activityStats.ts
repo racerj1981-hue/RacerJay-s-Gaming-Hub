@@ -13,6 +13,7 @@ const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 export interface DailyChartPoint {
   date: string;
   label: string;
+  weekday: string;
   shortDate: string;
   fullDate: string;
   isToday: boolean;
@@ -272,13 +273,16 @@ export function buildActivityChartData(
     const monthName = SHORT_MONTHS[m - 1];
     const entry = lookup.get(dateKey);
     const playSeconds = entry?.playSeconds ?? 0;
-    const minutes = Number((playSeconds / 60).toFixed(1));
+    // Preserve sub-minute precision so 1-5s sessions never round down to 0.0 and vanish from the chart
+    const minutes =
+      playSeconds > 0 ? Math.max(0.02, Number((playSeconds / 60).toFixed(2))) : 0;
     const isToday = offset === 0;
     const shortDate = `${monthName} ${d}`;
 
     points.push({
       date: dateKey,
       label: isToday ? 'Today' : windowDays === 14 ? `${m}/${d}` : weekday,
+      weekday,
       shortDate,
       fullDate: `${weekday}, ${shortDate}`,
       isToday,
@@ -363,7 +367,7 @@ export function summarize7DayActivity(chartData: DailyChartPoint[]): Activity7Da
 }
 
 export function formatMinutesReadable(totalSeconds: number): string {
-  const safe = Math.max(0, Math.round(totalSeconds));
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.round(totalSeconds)) : 0;
   if (safe === 0) return '0m';
   if (safe < 60) return `${safe}s`;
   const mins = Math.floor(safe / 60);
@@ -374,7 +378,7 @@ export function formatMinutesReadable(totalSeconds: number): string {
 }
 
 export function formatDurationExact(totalSeconds: number): string {
-  const safe = Math.max(0, Math.round(totalSeconds));
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.round(totalSeconds)) : 0;
   if (safe === 0) return '0s';
   if (safe < 60) return `${safe}s`;
   const mins = Math.floor(safe / 60);
@@ -387,14 +391,47 @@ export function formatDurationExact(totalSeconds: number): string {
   return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
 }
 
+/**
+ * Extra-readable duration format with clear spelled-out units (e.g., "45 sec", "4 min 20 sec", "1 hr 12 min").
+ */
+export function formatPlaytimeClear(totalSeconds: number): string {
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.round(totalSeconds)) : 0;
+  if (safe === 0) return '0 min';
+  if (safe < 60) return `${safe} sec`;
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  if (mins < 60) {
+    return secs > 0 ? `${mins} min ${secs} sec` : `${mins} min`;
+  }
+  const hrs = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return remMins > 0 ? `${hrs} hr ${remMins} min` : `${hrs} hr`;
+}
+
 export function formatSessionClock(totalSeconds: number): string {
-  const safe = Math.max(0, Math.floor(totalSeconds));
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
   const hrs = Math.floor(safe / 3600);
   const mins = Math.floor((safe % 3600) / 60);
   const secs = safe % 60;
   const mm = String(mins).padStart(2, '0');
   const ss = String(secs).padStart(2, '0');
   return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+/**
+ * Compact chart-axis formatter for high scores (e.g., 0, 500, 1k, 2.5k, 1.2M).
+ */
+export function formatCompactScore(score: number): string {
+  const safe = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
+  if (safe >= 1_000_000) {
+    const m = (safe / 1_000_000).toFixed(1).replace(/\.0$/, '');
+    return `${m}M`;
+  }
+  if (safe >= 1_000) {
+    const k = (safe / 1_000).toFixed(1).replace(/\.0$/, '');
+    return `${k}k`;
+  }
+  return `${safe}`;
 }
 
 export function buildGamePerformanceRows(

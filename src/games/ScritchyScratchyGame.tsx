@@ -214,8 +214,7 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
           ref={iframeRef}
           src={iframeSrc}
           title="Scritchy Scratchy — Full Game"
-          allow="autoplay; fullscreen; gamepad; pointer-lock"
-          allowFullScreen
+          allow="autoplay; fullscreen; gamepad"
           onLoad={() => {
             try {
               iframeRef.current?.contentWindow?.postMessage(
@@ -233,11 +232,14 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
       {/* Single unified loading screen (iframe internal overlay stays hidden when embedded) */}
       <GameLoadingScreen
         visible={showLoadingScreen}
+        sessionKey={`scritchy-${iframeSource}-${reloadNonce}-${noCacheNext ? 'nc' : 'c'}`}
         title="Scritchy Scratchy"
         progress={iframeSource === 'checking' ? null : loadProgress}
         statusText={loadStatus}
         detailText={loadDetail}
-        accentColor="#facc15"
+        onRetry={handleReload}
+        onSwitchSource={() => switchSource(activeMode === 'proxy' ? 'direct' : 'proxy')}
+        switchSourceLabel={activeMode === 'proxy' ? 'Try Direct Mode' : 'Try Hub Proxy'}
       />
 
       {/* Clean Hub-native recovery overlay if loading fails */}
@@ -299,8 +301,8 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
         </div>
       )}
 
-      {/* Auto-hiding bottom-left utility dock (reappears on hover, hidden in fullscreen) */}
-      {!isFullscreen && (
+      {/* Auto-hiding bottom-left utility dock (reappears on hover, hidden during loading and fullscreen) */}
+      {!isFullscreen && !showLoadingScreen && (
         <AutoHideCornerDock
           ariaLabel="Scritchy Scratchy controls"
           initialDelayMs={dockTimings.initialDelayMs}

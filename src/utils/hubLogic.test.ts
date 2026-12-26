@@ -18,12 +18,21 @@ import {
   evaluateActivePlayXpTick,
   evaluateLiveScoreMilestone,
   evaluateNewBounties,
+  SKILL_BOUNTIES,
   supportsActivePlayXp,
 } from './progression';
 import { validateOvoAssetPath } from './ovoProxy';
 import { evaluatePokerHand, JOKER_POOL, PlayingCard } from './pokerLogic';
 import { canMoveAny, moveGrid, slideLineLeft } from './game2048Logic';
-import { getNextActiveBounty, sortGames } from './hubCatalog';
+import {
+  filterAndOrderTheaterGames,
+  filterGamesByPlayStatus,
+  getNextActiveBounty,
+  getRecentlyPlayedGames,
+  hasPlayedGame,
+  matchesCommandQuery,
+  sortGames,
+} from './hubCatalog';
 import {
   DRIVE_MAD_STAGES,
   computeStageProgress,
@@ -318,11 +327,12 @@ test('validateOvoAssetPath allows valid OvO assets and blocks traversal or disal
   assert.equal(validateOvoAssetPath('').ok, false);
 });
 
-test('Universal Active Play XP supports embedded games and escalates without double-claiming', () => {
+test('Universal Active Play XP supports ALL games and escalates without double-claiming', () => {
   assert.equal(supportsActivePlayXp('shiesty'), true);
   assert.equal(supportsActivePlayXp('geometry-dash'), true);
   assert.equal(supportsActivePlayXp('ovo'), true);
-  assert.equal(supportsActivePlayXp('nitro-drift'), false);
+  assert.equal(supportsActivePlayXp('nitro-drift'), true);
+  assert.equal(supportsActivePlayXp('scritchy-scratchy'), true);
 
   // 0 seconds -> 0 XP
   const t0 = evaluateActivePlayXpTick(0, 0);
@@ -361,5 +371,122 @@ test('Universal Active Play XP supports embedded games and escalates without dou
   assert.equal(gdSession.updated.totalGamesPlayed, 1);
   assert.equal(gdSession.updated.recentPlays[0].gameId, 'geometry-dash');
 });
+
+test('Active-playtime bounties for Scritchy Scratchy evaluate progress and complete cleanly', () => {
+  const base = createDefaultSave();
+  base.gamePlaySeconds = { 'scritchy-scratchy': 60 };
+
+  // Below 120s target -> not completed yet
+  assert.equal(evaluateNewBounties(base).length, 0);
+
+  // Reach 120s -> completes Silver bounty-scritchy-2m
+  const twoMin = { ...base, gamePlaySeconds: { 'scritchy-scratchy': 120 } };
+  const silverHits = evaluateNewBounties(twoMin);
+  assert.equal(silverHits.length, 1);
+  assert.equal(silverHits[0].id, 'bounty-scritchy-2m');
+
+  // Reach 600s -> completes Gold bounty-scritchy-10m without double-claiming 2m
+  const tenMin = {
+    ...base,
+    gamePlaySeconds: { 'scritchy-scratchy': 600 },
+    completedBounties: ['bounty-scritchy-2m'],
+  };
+  const goldHits = evaluateNewBounties(tenMin);
+  assert.equal(goldHits.length, 1);
+  assert.equal(goldHits[0].id, 'bounty-scritchy-10m');
+
+  // getNextActiveBounty surfaces playtime progress accurately when only playtime bounties remain
+  const allOtherIds = SKILL_BOUNTIES.filter((b) => b.targetPlaySeconds === undefined).map((b) => b.id);
+  const playtimeOnly = {
+    ...createDefaultSave(),
+    completedBounties: allOtherIds,
+    gamePlaySeconds: { 'scritchy-scratchy': 60 },
+  };
+  const next = getNextActiveBounty(playtimeOnly);
+  assert.ok(next);
+  assert.equal(next.bounty.id, 'bounty-scritchy-2m');
+  assert.equal(next.isPlaytimeBounty, true);
+  assert.equal(next.currentValue, 60);
+  assert.equal(next.targetValue, 120);
+  assert.equal(next.progressPercent, 50);
+});
+
+test('getRecentlyPlayedGames deduplicates, filters unknown IDs, and sorts strictly by lastPlayedAt descending', () => {
+  const recents = [
+    { gameId: 'drive-mad' as const, lastPlayedAt: 1000, playCount: 2, bestScore: 120 },
+    { gameId: 'non-existent-id' as never, lastPlayedAt: 99999, playCount: 9, bestScore: 999 },
+    { gameId: 'scritchy-scratchy' as const, lastPlayedAt: 5000, playCount: 1, bestScore: 0 },
+    { gameId: 'drive-mad' as const, lastPlayedAt: 6500, playCount: 4, bestScore: 240 },
+    { gameId: 'shiesty' as const, lastPlayedAt: 3000, playCount: 3, bestScore: 0 },
+    { gameId: 'ovo' as const, lastPlayedAt: 4200, playCount: 2, bestScore: 0 },
+    { gameId: 'nitro-2048' as const, lastPlayedAt: 2000, playCount: 1, bestScore: 512 },
+  ];
+
+  const top4 = getRecentlyPlayedGames(GAMES_CATALOG, recents, 4);
+  assert.equal(top4.length, 4);
+  assert.deepEqual(
+    top4.map((item) => item.game.id),
+    ['drive-mad', 'scritchy-scratchy', 'ovo', 'shiesty']
+  );
+  assert.equal(top4[0].entry.bestScore, 240);
+  assert.equal(top4[0].entry.playCount, 4);
+  assert.deepEqual(getRecentlyPlayedGames(GAMES_CATALOG, [], 4), []);
+});
+
+test('matchesCommandQuery matches command palette actions across label, hint, and alias keywords', () => {
+  assert.equal(matchesCommandQuery('View Daily Quests', 'Bonus XP', ['missions', 'challenges'], ''), true);
+  assert.equal(matchesCommandQuery('View Daily Quests', 'Bonus XP', ['missions', 'challenges'], 'daily'), true);
+  assert.equal(matchesCommandQuery('View Daily Quests', 'Bonus XP', ['missions', 'challenges'], 'MISSIONS'), true);
+  assert.equal(matchesCommandQuery('View Daily Quests', 'Bonus XP', ['missions', 'challenges'], 'bonus'), true);
+  assert.equal(matchesCommandQuery('View Daily Quests', 'Bonus XP', ['missions', 'challenges'], 'tetris'), false);
+});
+
+test('filterAndOrderTheaterGames prioritizes current game, recent plays, and prefix search matches', () => {
+  const recents = [
+    { gameId: 'ovo' as const, lastPlayedAt: 2000, playCount: 1, bestScore: 0 },
+    { gameId: 'scritchy-scratchy' as const, lastPlayedAt: 5000, playCount: 2, bestScore: 0 },
+  ];
+
+  const defaultList = filterAndOrderTheaterGames(GAMES_CATALOG, recents, '', 'drive-mad');
+  assert.equal(defaultList.length, GAMES_CATALOG.length);
+  assert.equal(defaultList[0].game.id, 'drive-mad');
+  assert.equal(defaultList[0].isCurrent, true);
+  assert.equal(defaultList[1].game.id, 'scritchy-scratchy');
+  assert.equal(defaultList[1].isRecent, true);
+  assert.equal(defaultList[2].game.id, 'ovo');
+  assert.equal(defaultList[2].isRecent, true);
+
+  const filtered = filterAndOrderTheaterGames(GAMES_CATALOG, recents, 'drive', 'ovo');
+  assert.ok(filtered.length >= 2);
+  assert.ok(filtered.every((item) => item.game.title.toLowerCase().includes('drive')));
+  assert.equal(filtered[0].game.title.toLowerCase().startsWith('drive'), true);
+});
+
+test('filterGamesByPlayStatus partitions played and unplayed games across scores, playtime, recents, and levels', () => {
+  const save = createDefaultSave();
+  save.highScores = { 'nitro-2048': 512 };
+  save.gamePlaySeconds = { 'scritchy-scratchy': 45 };
+  save.recentPlays = [{ gameId: 'ovo', lastPlayedAt: 1000, playCount: 1, bestScore: 0 }];
+  save.gameLevels = { 'drive-mad': { unlockedLevel: 3, currentLevel: 2, highestLevel: 3, completedLevels: [1, 2] } };
+
+  assert.equal(hasPlayedGame('nitro-2048', save), true);
+  assert.equal(hasPlayedGame('scritchy-scratchy', save), true);
+  assert.equal(hasPlayedGame('ovo', save), true);
+  assert.equal(hasPlayedGame('drive-mad', save), true);
+  assert.equal(hasPlayedGame('slope', save), false);
+
+  const played = filterGamesByPlayStatus(GAMES_CATALOG, 'played', save);
+  const unplayed = filterGamesByPlayStatus(GAMES_CATALOG, 'unplayed', save);
+  const all = filterGamesByPlayStatus(GAMES_CATALOG, 'all', save);
+
+  assert.equal(played.length, 4);
+  assert.equal(unplayed.length, GAMES_CATALOG.length - 4);
+  assert.equal(all.length, GAMES_CATALOG.length);
+  assert.equal(played.some((g) => g.id === 'slope'), false);
+  assert.equal(unplayed.some((g) => g.id === 'nitro-2048'), false);
+});
+
+
+
 
 

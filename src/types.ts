@@ -91,6 +91,7 @@ export interface SkillBounty {
   description: string;
   gameId?: GameId;
   targetScore?: number;
+  targetPlaySeconds?: number;
   targetMs?: number;
   xpReward: number;
   tier: 'Bronze' | 'Silver' | 'Gold';
@@ -141,6 +142,23 @@ export interface DailyActivityEntry {
   topGameId?: GameId;
 }
 
+export interface DailyQuestProgressState {
+  /** Local calendar date key in YYYY-MM-DD format */
+  date: string;
+  /** Active gameplay seconds recorded today */
+  playSecondsToday: number;
+  /** Distinct game IDs launched or played today */
+  gamesPlayedToday: GameId[];
+  /** Number of scored runs completed today */
+  sessionsToday: number;
+  /** Peak score achieved across any game today */
+  peakScoreToday: number;
+  /** Quest IDs whose rewards have been claimed today */
+  claimedQuestIds: string[];
+  /** Whether the All-3 Daily Sweep Chest has been claimed today */
+  sweepClaimed: boolean;
+}
+
 export interface HubSaveData {
   version: number;
   username: string;
@@ -164,6 +182,7 @@ export interface HubSaveData {
   ovoSaveSnapshot?: Record<string, string> | null;
   dailyStreak: DailyLoginStreak;
   dailyActivity: DailyActivityEntry[];
+  dailyQuests: DailyQuestProgressState;
   lastSavedAt: number | null;
   quietLeveling: boolean;
   preferences: HubPreferences;

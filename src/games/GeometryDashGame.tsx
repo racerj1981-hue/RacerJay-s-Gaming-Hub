@@ -460,13 +460,20 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
 
       <GameLoadingScreen
         visible={showGdLoader}
+        sessionKey={`gd-${effectiveSource}-${quality}-${reloadNonce}`}
         title="Geometry Dash"
         progress={combinedGdProgress}
         statusText={
           gdLoad.phase === 'booting'
-            ? `Initializing game (${gdLoad.bootPct}%)…`
+            ? 'Initializing game engine…'
             : gdLoad.trace
         }
+        onRetry={() => {
+          resetLoadState('Retrying Geometry Dash…');
+          setReloadNonce((n) => n + 1);
+        }}
+        onSwitchSource={() => switchSource(activeMode === 'proxy' ? 'direct' : 'proxy')}
+        switchSourceLabel={activeMode === 'proxy' ? 'Try Direct CDN' : 'Try Hub Proxy'}
       />
 
       {/* Clean Hub-Native Recovery Card if Browser Lacks WebAssembly JSPI/WebGL2 or Stream Errors */}
@@ -525,8 +532,8 @@ export const GeometryDashGame: React.FC<GeometryDashGameProps> = ({
         </div>
       )}
 
-      {/* Compact top-right controls (completely hidden in fullscreen so nothing floats over the game) */}
-      {!isFullscreen && (
+      {/* Compact top-right controls (hidden during loading and in fullscreen so nothing floats over the game) */}
+      {!isFullscreen && !showGdLoader && (
       <div
         role="group"
         aria-label="Geometry Dash controls"

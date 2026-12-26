@@ -7,6 +7,13 @@
   <title>Drive Mad - By Arham</title>
 <script>
 (function() {
+  try {
+    if (window.self !== window.top) {
+      document.documentElement.classList.add("is-embedded");
+    }
+  } catch (e) {
+    document.documentElement.classList.add("is-embedded");
+  }
   var initialMuted = /[?&]muted=1(?:&|$)/.test(window.location.search);
   var hubMuted = initialMuted;
   var trackedContexts = [];
@@ -41,7 +48,13 @@
   };
   window.__hubNotifyReady = function() {
     try {
+      window.parent.postMessage({ type: "hub:load-progress", gameId: "drive-mad-original", progress: 100, status: "Ready" }, "*");
       window.parent.postMessage({ type: "hub:game-ready", gameId: "drive-mad-original" }, "*");
+    } catch (e) {}
+  };
+  window.__hubNotifyError = function(msg) {
+    try {
+      window.parent.postMessage({ type: "hub:load-error", gameId: "drive-mad-original", message: String(msg || "Failed to start Drive Mad.") }, "*");
     } catch (e) {}
   };
   window.addEventListener("message", function(ev) {
@@ -212,6 +225,10 @@
       top: 0;
       width: 100%;
       height: 768px
+    }
+    html.is-embedded #gradient,
+    html.is-embedded #play_content {
+      display: none !important;
     }
 
     * {
@@ -849,12 +866,18 @@
         Module.setStatus.last.time = now;
         Module.setStatus.last.text = text;
         if (m) {
-          text = m[1];
-          loadProgressFrac = parseInt(m[2]) / parseInt(m[4]);
-        } else {
+          text = m[1].trim();
+          var denom = Math.max(1, parseInt(m[4], 10) || 1);
+          loadProgressFrac = Math.max(0, Math.min(1, parseInt(m[2], 10) / denom));
+        } else if (postRunDone || /all downloads complete/i.test(text)) {
           loadProgressFrac = 1;
+        } else {
+          loadProgressFrac = Math.max(loadProgressFrac, 0.15);
         }
-        updateLoadProgress(); if (window.__hubNotifyProgress) window.__hubNotifyProgress(loadProgressFrac, text || "Loading Drive Mad…");
+        updateLoadProgress();
+        if (window.__hubNotifyProgress) {
+          window.__hubNotifyProgress(loadProgressFrac, text || "Loading Drive Mad…");
+        }
       },
       totalDependencies: 0,
       monitorRunDependencies: function(left) {

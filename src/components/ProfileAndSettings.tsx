@@ -36,7 +36,7 @@ import { encodeSaveCode } from '../utils/saveCode';
 import {
   buildGamePerformanceRows,
   formatDurationExact,
-  formatMinutesReadable,
+  formatPlaytimeClear,
   GameRecordSortMode,
 } from '../utils/activityStats';
 import { formatLastSavedLabel } from '../utils/localAutoSave';
@@ -47,6 +47,8 @@ import { BrandEmblem } from './BrandEmblem';
 import { RankBadge } from './RankBadge';
 import { BountyTierCrest, ProfileAvatarFrame, TrophyMedallion } from './ProfileIcons';
 import { ProfileStatsChart } from './ProfileStatsChart';
+import { DailyQuestsPanel } from './DailyQuestsPanel';
+import { RankTierCarousel } from './RankTierCarousel';
 
 export interface CloudSyncState {
   signedIn: boolean;
@@ -63,22 +65,14 @@ interface ProfileViewProps {
   linkedFileName?: string | null;
   onUpdateUsername: (name: string) => void;
   onClaimDailyBonus?: () => void;
+  onClaimDailyQuest?: (questId: string) => void;
+  onClaimDailySweep?: () => void;
   onPlayGame?: (game: GameMeta) => void;
   onOpenReflexTool?: () => void;
   onOpenDataSettings?: () => void;
-  onPreviewRankCelebration?: () => void;
 }
 
-type ProfileSectionTab = 'all' | 'stats' | 'bounties' | 'trophies' | 'leaderboard';
-
-const SHORT_DIVISION_LABELS: Record<string, string> = {
-  'Rookie Driver': 'Rookie',
-  'Street Runner': 'Street',
-  'Track Specialist': 'Track',
-  'Apex Contender': 'Apex',
-  'Pro Circuit Driver': 'Pro',
-  'Grand Prix Legend': 'Legend',
-};
+type ProfileSectionTab = 'all' | 'stats' | 'bounties' | 'trophies' | 'records';
 
 function getTrophyProgress(
   achievementId: string,
@@ -145,10 +139,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   linkedFileName = null,
   onUpdateUsername,
   onClaimDailyBonus,
+  onClaimDailyQuest,
+  onClaimDailySweep,
   onPlayGame,
   onOpenReflexTool,
   onOpenDataSettings,
-  onPreviewRankCelebration,
 }) => {
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(save.username);
@@ -182,10 +177,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     0,
     HUB_RANK_TIERS.findIndex((t) => t.title === rankTier.title)
   );
-  const roadmapFillPercent =
-    HUB_RANK_TIERS.length > 1
-      ? Math.round((activeTierIndex / (HUB_RANK_TIERS.length - 1)) * 100)
-      : 100;
 
   const favoriteTitle = useMemo(() => {
     const byPlaytime = Object.entries(save.gamePlaySeconds ?? {}).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0));
@@ -198,12 +189,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       const found = GAMES_CATALOG.find((g) => g.id === top.gameId);
       if (found) return found.title;
     }
-    if (save.favorites.length > 0) {
-      const found = GAMES_CATALOG.find((g) => g.id === save.favorites[0]);
-      if (found) return found.title;
-    }
     return null;
-  }, [save.gamePlaySeconds, save.recentPlays, save.favorites]);
+  }, [save.gamePlaySeconds, save.recentPlays]);
 
   const performanceRows = useMemo(
     () => buildGamePerformanceRows(GAMES_CATALOG, save, recordSort),
@@ -216,8 +203,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   );
 
   const displayedRows = useMemo(() => {
-    if (showUnplayed || activeRows.length === 0) return performanceRows;
-    return activeRows;
+    if (showUnplayed) return performanceRows;
+    if (activeRows.length > 0) return activeRows;
+    return performanceRows.slice(0, 5);
   }, [showUnplayed, activeRows, performanceRows]);
 
   const podiumRows = useMemo(
@@ -257,10 +245,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     return vals.length > 0 ? Math.max(...vals) : 0;
   }, [save.highScores]);
 
+  const totalSessionRuns = useMemo(() => {
+    const recentSum = save.recentPlays.reduce((sum, entry) => sum + Math.max(0, entry.playCount || 0), 0);
+    return Math.max(save.totalGamesPlayed, recentSum);
+  }, [save.totalGamesPlayed, save.recentPlays]);
+
   const profileTabs: Array<{ id: ProfileSectionTab; label: string }> = [
     { id: 'all', label: 'Overview' },
     { id: 'stats', label: 'Gameplay Stats' },
-    { id: 'leaderboard', label: 'High Scores' },
+    { id: 'records', label: 'High Scores' },
     { id: 'bounties', label: `Bounties (${save.completedBounties.length}/${SKILL_BOUNTIES.length})` },
     { id: 'trophies', label: `Trophies (${save.unlockedAchievements.length}/${ACHIEVEMENTS.length})` },
   ];
@@ -268,7 +261,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const showStats = sectionTab === 'all' || sectionTab === 'stats';
   const showBounties = sectionTab === 'all' || sectionTab === 'bounties';
   const showTrophies = sectionTab === 'all' || sectionTab === 'trophies';
-  const showLeaderboard = sectionTab === 'all' || sectionTab === 'leaderboard';
+  const showRecords = sectionTab === 'all' || sectionTab === 'records';
 
   // Radial SVG ring geometry (124px tachometer dial)
   const ringRadius = 49;
@@ -283,7 +276,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--hub-accent-bright)]">
             <span>Driver Command</span>
             <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span className="text-zinc-400">Season Telemetry</span>
+            <span className="text-zinc-400">Player Stats</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]">
             Racer Profile
@@ -425,20 +418,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </form>
               )}
 
-              {/* Unboxed Editorial Telemetry Line */}
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
+              {/* Clean Editorial Metadata Line */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
                 <span>
                   {streakStatus.effectiveStreak > 0
                     ? `${streakStatus.effectiveStreak}-Day Login Streak`
                     : 'Daily Bonus Ready'}
                 </span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
                 <span>
                   {save.bestReactionMs
                     ? `Best Reflex ${save.bestReactionMs}ms`
                     : 'No Reflex Time Yet'}
                 </span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
                 <span>
                   {favoriteTitle ? `Most Played: ${favoriteTitle}` : 'Ready on the Grid'}
                 </span>
@@ -562,61 +555,61 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </div>
               </div>
 
-              {onPreviewRankCelebration && (
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                  <span className="text-[11px] text-zinc-400">
-                    Rank-ups animate right in the top bar without interrupting gameplay
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onPreviewRankCelebration}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-[#ff5a00]/20 border border-[#ff6a00]/40 hover:border-[#ff8a2b] text-xs font-display font-bold text-[#ff9d52] hover:text-white transition-all cursor-pointer shrink-0"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Test Level-Up FX</span>
-                  </button>
-                </div>
-              )}
+              <p className="text-[11px] text-zinc-400 pt-0.5">
+                Rank-ups celebrate smoothly in the top bar without interrupting gameplay.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Hairline-Divided 4-Column Telemetry Strip */}
-        <div className="relative z-10 border-t border-white/[0.08] bg-black/35 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-          <div className="px-6 py-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-              Total XP
+        {/* Hairline-Divided 4-Column Stat Strip (High Contrast & Easy to Read) */}
+        <div className="relative z-10 border-t border-white/[0.08] bg-black/40 grid grid-cols-2 sm:grid-cols-4">
+          <div className="px-4 sm:px-6 py-4 border-b sm:border-b-0 border-r border-white/[0.08]">
+            <div className="text-xs font-semibold text-zinc-300">
+              Total Gameplay Time
             </div>
-            <div className="font-mono-num text-xl font-bold text-white mt-0.5 tabular-nums">
-              {save.xp.toLocaleString()}
+            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-white mt-1 tabular-nums whitespace-nowrap">
+              {save.totalPlaySeconds > 0 ? formatPlaytimeClear(save.totalPlaySeconds) : '0 min'}
             </div>
-          </div>
-          <div className="px-6 py-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-              Gameplay Time
-            </div>
-            <div className="font-mono-num text-xl font-bold text-white mt-0.5 tabular-nums">
-              {save.totalPlaySeconds > 0 ? formatDurationExact(save.totalPlaySeconds) : '0m'}
+            <div className="text-[11px] text-zinc-400 mt-0.5">
+              {save.xp.toLocaleString()} total XP earned
             </div>
           </div>
-          <div className="px-6 py-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+          <div className="px-4 sm:px-6 py-4 border-b sm:border-b-0 sm:border-r border-white/[0.08]">
+            <div className="text-xs font-semibold text-zinc-300">
               Best High Score
             </div>
-            <div className="font-mono-num text-xl font-bold text-amber-300 mt-0.5 tabular-nums">
-              {bestOverallScore > 0 ? bestOverallScore.toLocaleString() : '—'}
+            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-amber-300 mt-1 tabular-nums whitespace-nowrap">
+              {bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : 'No score'}
+            </div>
+            <div className="text-[11px] text-zinc-400 mt-0.5">
+              {scoredGameCount} {scoredGameCount === 1 ? 'game' : 'games'} with scores
             </div>
           </div>
-          <div className="px-6 py-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+          <div className="px-4 sm:px-6 py-4 border-r border-white/[0.08]">
+            <div className="text-xs font-semibold text-zinc-300">
+              Games Played
+            </div>
+            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-white mt-1 tabular-nums whitespace-nowrap">
+              {totalSessionRuns.toLocaleString()} {totalSessionRuns === 1 ? 'run' : 'runs'}
+            </div>
+            <div className="text-[11px] text-zinc-400 mt-0.5">
+              {activeRows.length} of {GAMES_CATALOG.length} titles played
+            </div>
+          </div>
+          <div className="px-4 sm:px-6 py-4">
+            <div className="text-xs font-semibold text-zinc-300">
               Trophies &amp; Bounties
             </div>
-            <div className="font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5 tabular-nums">
+            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-[#ff8a2b] mt-1 tabular-nums whitespace-nowrap">
               {save.unlockedAchievements.length + save.completedBounties.length}
-              <span className="text-sm text-zinc-500 font-semibold">
+              <span className="text-sm text-zinc-400 font-semibold">
                 {' '}
                 / {ACHIEVEMENTS.length + SKILL_BOUNTIES.length}
               </span>
+            </div>
+            <div className="text-[11px] text-zinc-400 mt-0.5">
+              Tier {activeTierIndex + 1} of {HUB_RANK_TIERS.length}
             </div>
           </div>
         </div>
@@ -654,7 +647,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     {streakStatus.effectiveStreak === 1 ? 'Day' : 'Days'}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-400 mt-0.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-300 mt-0.5">
                   <span>
                     {streakStatus.canClaimToday
                       ? streakStatus.streakBroken
@@ -663,7 +656,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       : `Bonus claimed today · Return tomorrow for +${streakStatus.tomorrowRewardXp} XP`}
                   </span>
                   <span aria-hidden="true" className="text-zinc-600">·</span>
-                  <span className="font-mono-num text-zinc-300">
+                  <span className="font-mono-num text-zinc-200">
                     Best {save.dailyStreak.bestStreak}d
                   </span>
                   <span aria-hidden="true" className="text-zinc-600">·</span>
@@ -697,7 +690,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
           {/* 7-Day Escalating XP Ladder */}
           <div className="p-5 sm:p-6">
-            <div className="grid grid-cols-2 sm:grid-cols-7 gap-2.5">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 sm:grid sm:grid-cols-7 sm:overflow-visible sm:pb-0">
               {streakStatus.cycleDays.map((slot) => {
                 const isClaimed = slot.state === 'claimed';
                 const isAvailable = slot.state === 'available';
@@ -705,7 +698,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 return (
                   <div
                     key={slot.dayNumber}
-                    className={`rounded-2xl px-3 py-3 border transition-all flex flex-col justify-between gap-2 ${
+                    className={`snap-start shrink-0 w-[132px] sm:w-auto rounded-2xl px-3 py-3 border transition-all flex flex-col justify-between gap-2 ${
                       isAvailable
                         ? 'bg-[rgba(var(--hub-accent-glow),0.12)] border-[var(--hub-accent-border)] shadow-[0_12px_26px_-16px_rgba(var(--hub-accent-glow),0.75)]'
                         : isClaimed
@@ -722,7 +715,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                             ? 'text-[var(--hub-accent-bright)]'
                             : isClaimed
                             ? 'text-emerald-300'
-                            : 'text-zinc-400'
+                            : 'text-zinc-300'
                         }`}
                       >
                         Day {slot.dayNumber}
@@ -743,7 +736,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                             ? 'text-emerald-200'
                             : slot.isMilestone
                             ? 'text-amber-200'
-                            : 'text-zinc-300'
+                            : 'text-zinc-200'
                         }`}
                       >
                         +{slot.xpReward} XP
@@ -837,89 +830,24 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
-      {/* 6-Tier Hub Rank Division Roadmap (Shown in Overview) */}
+      {/* Compact Horizontally Scrollable 12-Tier Hub Rank Divisions (Shown in Overview) */}
       {sectionTab === 'all' && (
-        <section className="rounded-3xl hub-card-glass p-5 sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <Flame className="w-4 h-4 text-[#ff7a1a]" />
-              <h2 className="font-display text-lg text-white">Hub Rank Divisions</h2>
-            </div>
-            <span className="text-xs text-zinc-400">
-              Score Milestones + Active Play XP on embedded games
-            </span>
-          </div>
+        <RankTierCarousel
+          totalXp={save.xp}
+          activeTierIndex={activeTierIndex}
+          rankTier={rankTier}
+          totalGamesCount={GAMES_CATALOG.length}
+        />
+      )}
 
-          <div className="relative pt-1">
-            {/* Base & Active Connecting Track */}
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute top-[26px] left-10 right-10 h-[2px] bg-white/[0.1] rounded-full overflow-hidden"
-            >
-              <div
-                className="h-full rounded-full transition-all duration-500"
-                style={{
-                  width: `${roadmapFillPercent}%`,
-                  background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
-                }}
-              />
-            </div>
-
-            <div className="relative grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-2">
-              {HUB_RANK_TIERS.map((tier, idx) => {
-                const isCleared = idx < activeTierIndex;
-                const isCurrent = idx === activeTierIndex;
-                const isLocked = idx > activeTierIndex;
-                const shortLabel = SHORT_DIVISION_LABELS[tier.title] ?? tier.title;
-
-                return (
-                  <div
-                    key={tier.title}
-                    className={`flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 rounded-2xl p-2.5 sm:py-2.5 sm:px-2 border transition-all ${
-                      isCurrent
-                        ? 'bg-gradient-to-b from-white/[0.06] to-transparent border-[#ff6a00]/45 shadow-[0_12px_28px_-14px_rgba(255,90,0,0.55)]'
-                        : 'bg-white/[0.02] sm:bg-transparent border-white/[0.06] sm:border-transparent'
-                    }`}
-                  >
-                    <div
-                      className={`relative flex items-center justify-center rounded-2xl p-1 transition-transform duration-300 shrink-0 ${
-                        isCurrent ? 'scale-110' : isLocked ? 'opacity-90' : ''
-                      }`}
-                    >
-                      <RankBadge
-                        tier={tier}
-                        level={tier.minLevel}
-                        size="md"
-                        locked={isLocked}
-                        cleared={isCleared}
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div
-                        className={`font-display text-xs font-bold leading-tight ${
-                          isCurrent
-                            ? 'text-white'
-                            : isCleared
-                            ? 'text-zinc-200'
-                            : 'text-zinc-500'
-                        }`}
-                      >
-                        <span className="sm:hidden">{tier.title}</span>
-                        <span className="hidden sm:inline">{shortLabel}</span>
-                      </div>
-                      <div
-                        className="font-mono-num text-[10px] font-semibold mt-0.5"
-                        style={isCurrent ? { color: tier.accentTo } : undefined}
-                      >
-                        {isCurrent ? 'Active Tier' : `Lvl ${tier.minLevel}+`}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+      {/* Daily Quests & Sweep Reward Chest */}
+      {showBounties && onClaimDailyQuest && onClaimDailySweep && (
+        <DailyQuestsPanel
+          dailyQuests={save.dailyQuests}
+          variant="section"
+          onClaimQuest={onClaimDailyQuest}
+          onClaimSweep={onClaimDailySweep}
+        />
       )}
 
       {/* Skill Bounties — Concrete Score & Reflex Challenges with Game Cover Art */}
@@ -950,6 +878,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   ? 100
                   : Math.min(100, Math.round((currentBest / bounty.targetScore) * 100));
                 progressText = `${Math.min(currentBest, bounty.targetScore).toLocaleString()} / ${bounty.targetScore.toLocaleString()} pts`;
+              } else if (bounty.gameId && bounty.targetPlaySeconds !== undefined) {
+                const currentSec = save.gamePlaySeconds?.[bounty.gameId] ?? 0;
+                progressPercent = completed
+                  ? 100
+                  : Math.min(100, Math.round((currentSec / bounty.targetPlaySeconds) * 100));
+                const clampedSec = Math.min(currentSec, bounty.targetPlaySeconds);
+                const currentLabel = clampedSec > 0 ? formatDurationExact(clampedSec) : '0m';
+                progressText = `${currentLabel} / ${formatDurationExact(bounty.targetPlaySeconds)}`;
               } else if (bounty.targetMs !== undefined) {
                 progressPercent = completed
                   ? 100
@@ -1158,9 +1094,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       )}
 
       {/* High Scores & Game Records — Podium + Sortable Performance Table */}
-      {showLeaderboard && (
+      {showRecords && (
         <section
-          data-testid="high-scores-leaderboard"
+          data-testid="high-scores-records"
           aria-label="High Scores and Game Records"
           className="rounded-3xl hub-card-glass overflow-hidden"
         >
@@ -1216,7 +1152,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 })}
               </div>
 
-              {activeRows.length > 0 && activeRows.length < GAMES_CATALOG.length && (
+              {(activeRows.length < GAMES_CATALOG.length) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -1225,7 +1161,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   }}
                   className="px-3 py-2 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap"
                 >
-                  {showUnplayed ? `Played Only (${activeRows.length})` : `Show All (${GAMES_CATALOG.length})`}
+                  {showUnplayed
+                    ? activeRows.length > 0
+                      ? `Played Only (${activeRows.length})`
+                      : 'Compact View (5)'
+                    : `Show All (${GAMES_CATALOG.length})`}
                 </button>
               )}
             </div>
@@ -1270,7 +1210,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className={`font-mono-num text-xs font-extrabold ${rankAccent}`}>
-                            {rankLabel} {recordSort === 'playtime' ? 'Most Played' : recordSort === 'runs' ? 'Most Runs' : 'High Score'}
+                            {rankLabel}{' '}
+                            {recordSort === 'playtime'
+                              ? 'Most Played'
+                              : recordSort === 'runs'
+                              ? 'Most Runs'
+                              : row.bestScore > 0
+                              ? 'High Score'
+                              : 'Most Played'}
                           </span>
                           {savedLevelBadge && (
                             <span className="font-mono-num text-[10.5px] font-bold text-emerald-300 shrink-0">
@@ -1286,17 +1233,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     </div>
 
                     <div className="flex items-end justify-between gap-3 pt-1">
-                      <div className="flex items-baseline gap-4">
+                      <div className="flex items-baseline gap-5">
                         <div>
-                          <div className="text-[10.5px] text-zinc-500">Best Score</div>
-                          <div className="font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight">
-                            {row.bestScore > 0 ? row.bestScore.toLocaleString() : '—'}
+                          <div className="text-[11px] font-semibold text-zinc-300">Best Score</div>
+                          <div className="font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight mt-0.5">
+                            {row.bestScore > 0 ? `${row.bestScore.toLocaleString()} pts` : 'No score'}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[10.5px] text-zinc-500">Playtime</div>
-                          <div className="font-mono-num text-sm font-bold text-zinc-200 tabular-nums leading-tight">
-                            {row.playSeconds > 0 ? formatDurationExact(row.playSeconds) : '—'}
+                          <div className="text-[11px] font-semibold text-zinc-300">Playtime</div>
+                          <div className="font-mono-num text-sm font-bold text-white tabular-nums leading-tight mt-0.5">
+                            {row.playSeconds > 0 ? formatPlaytimeClear(row.playSeconds) : '0 min'}
                           </div>
                         </div>
                       </div>
@@ -1404,40 +1351,40 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 sm:gap-6 shrink-0">
-                    <div className="hidden sm:block text-right min-w-[66px]">
-                      <div className="text-[10.5px] text-zinc-500 flex items-center justify-end gap-1">
-                        <Clock className="w-3 h-3 text-zinc-500" />
-                        <span>Time</span>
+                    <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+                    <div className="hidden sm:block text-right min-w-[96px]">
+                      <div className="text-[11px] font-semibold text-zinc-300 flex items-center justify-end gap-1">
+                        <Clock className="w-3 h-3 text-[#ff9d3b]" />
+                        <span>Playtime</span>
                       </div>
                       <div
-                        className={`font-mono-num text-xs font-semibold tabular-nums ${
-                          playSeconds > 0 ? 'text-zinc-200' : 'text-zinc-600'
+                        className={`font-mono-num text-xs sm:text-sm font-bold tabular-nums mt-0.5 ${
+                          playSeconds > 0 ? 'text-white' : 'text-zinc-500'
                         }`}
                       >
-                        {playSeconds > 0 ? formatMinutesReadable(playSeconds) : '—'}
+                        {playSeconds > 0 ? formatPlaytimeClear(playSeconds) : '—'}
                       </div>
                     </div>
 
-                    <div className="hidden md:block text-right min-w-[40px]">
-                      <div className="text-[10.5px] text-zinc-500">Runs</div>
+                    <div className="hidden md:block text-right min-w-[44px]">
+                      <div className="text-[11px] font-semibold text-zinc-300">Runs</div>
                       <div
-                        className={`font-mono-num text-xs font-semibold tabular-nums ${
-                          runs > 0 ? 'text-zinc-300' : 'text-zinc-600'
+                        className={`font-mono-num text-xs sm:text-sm font-bold tabular-nums mt-0.5 ${
+                          runs > 0 ? 'text-zinc-200' : 'text-zinc-500'
                         }`}
                       >
                         {runs > 0 ? runs : '—'}
                       </div>
                     </div>
 
-                    <div className="text-right min-w-[76px]">
-                      <div className="text-[10.5px] text-zinc-500">Best Score</div>
+                    <div className="text-right min-w-[96px]">
+                      <div className="text-[11px] font-semibold text-zinc-300">Best Score</div>
                       <div
-                        className={`font-mono-num text-sm font-bold tabular-nums ${
-                          best > 0 ? 'text-amber-300' : 'text-zinc-600'
+                        className={`font-mono-num text-sm sm:text-base font-extrabold tabular-nums mt-0.5 ${
+                          best > 0 ? 'text-amber-300' : 'text-zinc-500'
                         }`}
                       >
-                        {best > 0 ? best.toLocaleString() : '—'}
+                        {best > 0 ? `${best.toLocaleString()} pts` : '—'}
                       </div>
                     </div>
 
@@ -1446,7 +1393,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                         type="button"
                         onClick={() => onPlayGame(game)}
                         aria-label={`Play ${game.title}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap hub-glass-btn hover:border-[var(--hub-accent-border)]"
                       >
                         <Play className="w-3 h-3 fill-current text-[var(--hub-accent-bright)]" />
                         Play

@@ -1,27 +1,60 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Calculator, CornerDownLeft, EyeOff, Gamepad2, Search, Settings, Shuffle, Trophy, X } from 'lucide-react';
+import {
+  Calculator,
+  Clock,
+  CornerDownLeft,
+  Dices,
+  EyeOff,
+  Gamepad2,
+  Search,
+  Settings,
+  Shuffle,
+  Target,
+  Trophy,
+  User,
+  X,
+} from 'lucide-react';
 import { GAMES_CATALOG } from '../data/catalog';
 import { GameId, GameMeta } from '../types';
+import { formatPlaytimeClear } from '../utils/activityStats';
+import { matchesCommandQuery } from '../utils/hubCatalog';
 import { soundFx } from '../utils/sound';
 
 interface CommandPaletteProps {
   open: boolean;
   highScores?: Partial<Record<GameId, number>>;
+  gamePlaySeconds?: Partial<Record<GameId, number>>;
   onClose: () => void;
   onLaunchGame: (game: GameMeta) => void;
   onLaunchRandom: () => void;
   onOpenCalculator: () => void;
+  onOpenProfile?: () => void;
+  onOpenDailyQuests?: () => void;
+  onOpenMysteryWheel?: () => void;
   onOpenSettings?: () => void;
   onActivateStealth: () => void;
+}
+
+interface QuickActionItem {
+  id: string;
+  label: string;
+  hint: string;
+  keywords: string[];
+  icon: React.ComponentType<{ className?: string }>;
+  run: () => void;
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   open,
   highScores = {},
+  gamePlaySeconds = {},
   onClose,
   onLaunchGame,
   onLaunchRandom,
   onOpenCalculator,
+  onOpenProfile,
+  onOpenDailyQuests,
+  onOpenMysteryWheel,
   onOpenSettings,
   onActivateStealth,
 }) => {
@@ -56,12 +89,58 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     [q]
   );
 
-  const quickActions = useMemo(
+  const allQuickActions = useMemo<QuickActionItem[]>(
     () => [
+      ...(onOpenProfile
+        ? [
+            {
+              id: 'profile',
+              label: 'Open Racer Profile & Stats',
+              hint: 'XP & Trophies',
+              keywords: ['profile', 'rank', 'xp', 'stats', 'bounties', 'trophies', 'achievements', 'streak'],
+              icon: User,
+              run: () => {
+                onOpenProfile();
+                onClose();
+              },
+            },
+          ]
+        : []),
+      ...(onOpenDailyQuests
+        ? [
+            {
+              id: 'quests',
+              label: 'View Today’s Daily Quests',
+              hint: 'Bonus XP',
+              keywords: ['quests', 'daily', 'missions', 'challenges', 'chest', 'xp'],
+              icon: Target,
+              run: () => {
+                onOpenDailyQuests();
+                onClose();
+              },
+            },
+          ]
+        : []),
+      ...(onOpenMysteryWheel
+        ? [
+            {
+              id: 'wheel',
+              label: 'Spin the Mystery Game Wheel',
+              hint: 'Pick a Game',
+              keywords: ['wheel', 'spin', 'surprise', 'mystery', 'lucky'],
+              icon: Dices,
+              run: () => {
+                onOpenMysteryWheel();
+                onClose();
+              },
+            },
+          ]
+        : []),
       {
         id: 'random',
         label: 'Launch Random Game',
         hint: 'Instant shuffle',
+        keywords: ['random', 'shuffle', 'play'],
         icon: Shuffle,
         run: () => {
           onLaunchRandom();
@@ -71,7 +150,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'stealth',
         label: 'Activate Stealth Calculator Disguise',
-        hint: 'Instant switch',
+        hint: 'Panic Switch',
+        keywords: ['stealth', 'panic', 'cloak', 'hide', 'boss', 'disguise'],
         icon: EyeOff,
         run: () => {
           onActivateStealth();
@@ -82,6 +162,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'calculator',
         label: 'Open Tools & Study Calculator',
         hint: 'Console Tools',
+        keywords: ['tools', 'calculator', 'notes', 'reflex', 'reaction', 'timer'],
         icon: Calculator,
         run: () => {
           onOpenCalculator();
@@ -92,8 +173,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         ? [
             {
               id: 'settings',
-              label: 'Open Hub Settings & Preferences',
+              label: 'Open Hub Settings & Save Backup',
               hint: 'Customize',
+              keywords: ['settings', 'theme', 'accent', 'sound', 'backup', 'export', 'import', 'save'],
               icon: Settings,
               run: () => {
                 onOpenSettings();
@@ -103,11 +185,27 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           ]
         : []),
     ],
-    [onLaunchRandom, onActivateStealth, onOpenCalculator, onOpenSettings, onClose]
+    [
+      onOpenProfile,
+      onOpenDailyQuests,
+      onOpenMysteryWheel,
+      onLaunchRandom,
+      onActivateStealth,
+      onOpenCalculator,
+      onOpenSettings,
+      onClose,
+    ]
   );
 
-  const showQuickActions = !q;
-  const totalItems = (showQuickActions ? quickActions.length : 0) + matchingGames.length;
+  const visibleQuickActions = useMemo(
+    () =>
+      q
+        ? allQuickActions.filter((act) => matchesCommandQuery(act.label, act.hint, act.keywords, q))
+        : allQuickActions,
+    [allQuickActions, q]
+  );
+
+  const totalItems = visibleQuickActions.length + matchingGames.length;
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -121,11 +219,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   };
 
   const triggerSelected = (idx: number) => {
-    if (showQuickActions && idx < quickActions.length) {
-      quickActions[idx].run();
+    if (idx < visibleQuickActions.length) {
+      visibleQuickActions[idx].run();
       return;
     }
-    const gameIdx = showQuickActions ? idx - quickActions.length : idx;
+    const gameIdx = idx - visibleQuickActions.length;
     const game = matchingGames[gameIdx];
     if (game) {
       onLaunchGame(game);
@@ -135,7 +233,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-start justify-center pt-[9vh] px-4"
       onClick={handleDismiss}
       role="dialog"
       aria-label="Quick Command Launcher"
@@ -179,10 +277,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 triggerSelected(selectedIndex);
               }
             }}
-            placeholder="Search games or run a hub command..."
+            placeholder="Search games, quests, or commands..."
             aria-label="Quick launcher search"
             className="flex-1 bg-transparent text-[15px] text-white placeholder:text-zinc-500 focus:outline-none"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear search query"
+              className="text-xs font-mono-num text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-white/[0.06] cursor-pointer"
+            >
+              Clear
+            </button>
+          )}
           <button
             type="button"
             onClick={handleDismiss}
@@ -194,110 +302,125 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Results List */}
-        <div className="max-h-[380px] overflow-y-auto p-3 space-y-1">
-          {showQuickActions && (
-            <>
-              <div className="px-3 py-1.5 text-xs font-semibold text-zinc-500">
-                Quick Actions
-              </div>
-              {quickActions.map((act, idx) => {
-                const Icon = act.icon;
-                const active = selectedIndex === idx;
-                return (
-                  <button
-                    key={act.id}
-                    ref={(el) => {
-                      itemRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    onClick={() => act.run()}
-                    className={`w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
-                      active
-                        ? 'bg-white/[0.08] border-[var(--hub-accent-border)] text-white'
-                        : 'border-transparent text-zinc-200 hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                          active ? 'hub-crimson-cta text-white' : 'bg-white/[0.06] text-[var(--hub-accent-bright)]'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <span className="font-semibold truncate">{act.label}</span>
-                    </span>
-                    <span className="text-xs text-zinc-500 shrink-0">{act.hint}</span>
-                  </button>
-                );
-              })}
-            </>
-          )}
-
-          <div className="px-3 pt-2.5 pb-1.5 text-xs font-semibold text-zinc-500">
-            Library ({matchingGames.length})
-          </div>
-          {matchingGames.length === 0 ? (
-            <p className="px-3 py-8 text-center text-sm text-zinc-500">
-              No games match "{query}".
+        <div className="max-h-[410px] overflow-y-auto p-3 space-y-1">
+          {totalItems === 0 ? (
+            <p className="px-3 py-10 text-center text-sm text-zinc-500">
+              No games or commands match "{query}".
             </p>
           ) : (
-            matchingGames.map((game, idx) => {
-              const globalIdx = (showQuickActions ? quickActions.length : 0) + idx;
-              const active = selectedIndex === globalIdx;
-              const best = highScores[game.id];
-              return (
-                <button
-                  key={game.id}
-                  ref={(el) => {
-                    itemRefs.current[globalIdx] = el;
-                  }}
-                  type="button"
-                  onMouseEnter={() => setSelectedIndex(globalIdx)}
-                  onClick={() => {
-                    onLaunchGame(game);
-                    onClose();
-                  }}
-                  className={`w-full px-3 py-2 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
-                    active
-                      ? 'bg-white/[0.08] border-[var(--hub-accent-border)] text-white'
-                      : 'border-transparent text-zinc-200 hover:bg-white/[0.04]'
-                  }`}
-                >
-                  <span className="flex items-center gap-3 min-w-0">
-                    {game.coverImage ? (
-                      <img
-                        src={game.coverImage}
-                        alt={game.title}
-                        referrerPolicy="no-referrer"
-                        className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
-                      />
-                    ) : (
-                      <span className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
-                        <Gamepad2 className="w-4 h-4 text-[var(--hub-accent-bright)]" />
-                      </span>
-                    )}
-                    <span className="min-w-0 text-left">
-                      <span className="block truncate font-display font-bold text-white leading-tight">
-                        {game.title}
-                      </span>
-                      <span className="block text-xs text-zinc-400">{game.category}</span>
-                    </span>
-                  </span>
+            <>
+              {visibleQuickActions.length > 0 && (
+                <>
+                  <div className="px-3 py-1.5 text-xs font-semibold text-zinc-500">
+                    Quick Actions
+                  </div>
+                  {visibleQuickActions.map((act, idx) => {
+                    const Icon = act.icon;
+                    const active = selectedIndex === idx;
+                    return (
+                      <button
+                        key={act.id}
+                        ref={(el) => {
+                          itemRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        onMouseEnter={() => setSelectedIndex(idx)}
+                        onClick={() => act.run()}
+                        className={`w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
+                          active
+                            ? 'bg-white/[0.08] border-[var(--hub-accent-border)] text-white'
+                            : 'border-transparent text-zinc-200 hover:bg-white/[0.04]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                              active ? 'hub-crimson-cta text-white' : 'bg-white/[0.06] text-[var(--hub-accent-bright)]'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <span className="font-semibold truncate">{act.label}</span>
+                        </span>
+                        <span className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs text-zinc-500">{act.hint}</span>
+                          {active && <CornerDownLeft className="w-3.5 h-3.5 text-zinc-300" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </>
+              )}
 
-                  <span className="flex items-center gap-3 shrink-0">
-                    {best && best > 0 ? (
-                      <span className="inline-flex items-center gap-1 font-mono-num text-xs font-bold text-[var(--hub-accent-bright)]">
-                        <Trophy className="w-3 h-3" />
-                        {best.toLocaleString()}
-                      </span>
-                    ) : null}
-                    {active && <CornerDownLeft className="w-3.5 h-3.5 text-zinc-300" />}
-                  </span>
-                </button>
-              );
-            })
+              {matchingGames.length > 0 && (
+                <>
+                  <div className="px-3 pt-2.5 pb-1.5 text-xs font-semibold text-zinc-500">
+                    Library ({matchingGames.length})
+                  </div>
+                  {matchingGames.map((game, idx) => {
+                    const globalIdx = visibleQuickActions.length + idx;
+                    const active = selectedIndex === globalIdx;
+                    const best = highScores[game.id];
+                    const playSecs = gamePlaySeconds[game.id] ?? 0;
+                    return (
+                      <button
+                        key={game.id}
+                        ref={(el) => {
+                          itemRefs.current[globalIdx] = el;
+                        }}
+                        type="button"
+                        onMouseEnter={() => setSelectedIndex(globalIdx)}
+                        onClick={() => {
+                          onLaunchGame(game);
+                          onClose();
+                        }}
+                        className={`w-full px-3 py-2 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${
+                          active
+                            ? 'bg-white/[0.08] border-[var(--hub-accent-border)] text-white'
+                            : 'border-transparent text-zinc-200 hover:bg-white/[0.04]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-3 min-w-0">
+                          {game.coverImage ? (
+                            <img
+                              src={game.coverImage}
+                              alt={game.title}
+                              referrerPolicy="no-referrer"
+                              className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+                            />
+                          ) : (
+                            <span className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
+                              <Gamepad2 className="w-4 h-4 text-[var(--hub-accent-bright)]" />
+                            </span>
+                          )}
+                          <span className="min-w-0 text-left">
+                            <span className="block truncate font-display font-bold text-white leading-tight">
+                              {game.title}
+                            </span>
+                            <span className="block text-xs text-zinc-400">{game.category}</span>
+                          </span>
+                        </span>
+
+                        <span className="flex items-center gap-3 shrink-0">
+                          {best && best > 0 ? (
+                            <span className="inline-flex items-center gap-1 font-mono-num text-xs font-bold text-amber-300">
+                              <Trophy className="w-3 h-3" />
+                              {best.toLocaleString()}
+                            </span>
+                          ) : playSecs > 0 ? (
+                            <span className="inline-flex items-center gap-1 font-mono-num text-xs font-semibold text-zinc-300">
+                              <Clock className="w-3 h-3 text-[var(--hub-accent-bright)]" />
+                              {formatPlaytimeClear(playSecs)}
+                            </span>
+                          ) : null}
+                          {active && <CornerDownLeft className="w-3.5 h-3.5 text-zinc-300" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </>
+              )}
+            </>
           )}
         </div>
 

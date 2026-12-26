@@ -11748,6 +11748,34 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CircleAlert = createLucideIcon("circle-alert", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "8",
+		y2: "12",
+		key: "1pkeuh"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12.01",
+		y1: "16",
+		y2: "16",
+		key: "4dfq90"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleCheck = createLucideIcon("circle-check", [["circle", {
 	cx: "12",
 	cy: "12",
@@ -12239,6 +12267,28 @@ var HardDrive = createLucideIcon("hard-drive", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Info = createLucideIcon("info", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 16v-4",
+		key: "1dtifu"
+	}],
+	["path", {
+		d: "M12 8h.01",
+		key: "e9boi3"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var KeyRound = createLucideIcon("key-round", [["path", {
 	d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z",
 	key: "1s6t7t"
@@ -12337,6 +12387,24 @@ var LayoutGrid = createLucideIcon("layout-grid", [
 		key: "1bb6yr"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Lock = createLucideIcon("lock", [["rect", {
+	width: "18",
+	height: "11",
+	x: "3",
+	y: "11",
+	rx: "2",
+	ry: "2",
+	key: "1w4ew1"
+}], ["path", {
+	d: "M7 11V7a5 5 0 0 1 10 0v4",
+	key: "fwvmzm"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12568,6 +12636,19 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 }], ["path", {
 	d: "M3 3v5h5",
 	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RotateCw = createLucideIcon("rotate-cw", [["path", {
+	d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8",
+	key: "1p45f6"
+}], ["path", {
+	d: "M21 3v5h-5",
+	key: "1q7to0"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12823,6 +12904,32 @@ var Star = createLucideIcon("star", [["path", {
 	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
 	key: "r04s7s"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Target = createLucideIcon("target", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "6",
+		key: "1vlfrh"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "2",
+		key: "1c9p78"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13529,13 +13636,11 @@ var GAME_SCORE_RULES = {
 	}
 };
 /**
-* Returns true for embedded / external / user-provided games that should charge
-* universal Active Play XP while actively focused & played (so leveling works
-* even when a game doesn't expose a native score counter).
+* Returns true for EVERY game in the hub so playing any title reliably grants
+* live Active Play XP (in addition to score milestones, new bests, and bounties).
 */
-function supportsActivePlayXp(gameId) {
-	const rule = GAME_SCORE_RULES[gameId];
-	return !rule || rule.step === null || gameId === "ovo";
+function supportsActivePlayXp(_gameId) {
+	return true;
 }
 /**
 * Evaluates live Active Play XP ticks for embedded / external games.
@@ -13543,21 +13648,21 @@ function supportsActivePlayXp(gameId) {
 * Rewards escalate smoothly across consecutive active play intervals:
 * Ticks 1-2: +20 XP, Ticks 3-5: +25 XP, Ticks 6+: +30 XP.
 */
-function evaluateActivePlayXpTick(activeSeconds, claimedTicks, intervalSec = 25) {
+function evaluateActivePlayXpTick(activeSeconds, claimedTicks, intervalSec = 15) {
 	const safeInterval = Math.max(5, Math.floor(intervalSec));
 	const safeSeconds = Math.max(0, Math.floor(activeSeconds));
-	const safeClaimed = Math.max(0, Math.min(16, Math.floor(claimedTicks)));
+	const safeClaimed = Math.max(0, Math.min(240, Math.floor(claimedTicks)));
 	const rewardForTick = (tickNumber) => {
 		if (tickNumber <= 2) return 20;
 		if (tickNumber <= 5) return 25;
 		return 30;
 	};
-	const reachedTicks = Math.min(16, Math.floor(safeSeconds / safeInterval));
+	const reachedTicks = Math.min(240, Math.floor(safeSeconds / safeInterval));
 	const deltaTicks = Math.max(0, reachedTicks - safeClaimed);
 	let xpGained = 0;
 	for (let i = 1; i <= deltaTicks; i += 1) xpGained += rewardForTick(safeClaimed + i);
 	const newClaimedTicks = safeClaimed + deltaTicks;
-	if (newClaimedTicks >= 16) return {
+	if (newClaimedTicks >= 240) return {
 		xpGained,
 		newClaimedTicks,
 		secondsUntilNext: 0,
@@ -13723,20 +13828,20 @@ var SKILL_BOUNTIES = [
 		tier: "Silver"
 	},
 	{
-		id: "bounty-scritchy-500",
+		id: "bounty-scritchy-2m",
 		title: "Golden Scratcher",
-		description: "Score $500+ total cashout in Scritchy Scratchy.",
+		description: "Play 2+ active minutes in Scritchy Scratchy.",
 		gameId: "scritchy-scratchy",
-		targetScore: 500,
+		targetPlaySeconds: 120,
 		xpReward: 55,
 		tier: "Silver"
 	},
 	{
-		id: "bounty-scritchy-2500",
+		id: "bounty-scritchy-10m",
 		title: "Super Jackpot Mogul",
-		description: "Reach $2,500+ in a Scritchy Scratchy run.",
+		description: "Play 10+ active minutes in Scritchy Scratchy.",
 		gameId: "scritchy-scratchy",
-		targetScore: 2500,
+		targetPlaySeconds: 600,
 		xpReward: 110,
 		tier: "Gold"
 	},
@@ -13797,7 +13902,7 @@ function computeSkillRunXp(game, finalScore, isFullRunCompletion) {
 	return Math.max(5, baseCompletion + dailyBonus);
 }
 /**
-* Evaluates skill bounties newly completed from either high scores, a live score, or F1 reflex time.
+* Evaluates skill bounties newly completed from high scores, live scores, active playtime, or F1 reflex time.
 */
 function evaluateNewBounties(save, liveOverride) {
 	const done = new Set(save.completedBounties);
@@ -13808,6 +13913,8 @@ function evaluateNewBounties(save, liveOverride) {
 			const savedBest = save.highScores[bounty.gameId] ?? 0;
 			const liveScore = liveOverride && liveOverride.gameId === bounty.gameId ? liveOverride.score : 0;
 			if (Math.max(savedBest, liveScore) >= bounty.targetScore) newlyCompleted.push(bounty);
+		} else if (bounty.gameId && bounty.targetPlaySeconds !== void 0) {
+			if ((save.gamePlaySeconds?.[bounty.gameId] ?? 0) >= bounty.targetPlaySeconds) newlyCompleted.push(bounty);
 		} else if (bounty.targetMs !== void 0) {
 			if (save.bestReactionMs !== null && save.bestReactionMs < bounty.targetMs) newlyCompleted.push(bounty);
 		}
@@ -14324,12 +14431,13 @@ function buildActivityChartData(entries, windowDays = 7, todayKey = getLocalActi
 		const monthName = SHORT_MONTHS[m - 1];
 		const entry = lookup.get(dateKey);
 		const playSeconds = entry?.playSeconds ?? 0;
-		const minutes = Number((playSeconds / 60).toFixed(1));
+		const minutes = playSeconds > 0 ? Math.max(.02, Number((playSeconds / 60).toFixed(2))) : 0;
 		const isToday = offset === 0;
 		const shortDate = `${monthName} ${d}`;
 		points.push({
 			date: dateKey,
 			label: isToday ? "Today" : windowDays === 14 ? `${m}/${d}` : weekday,
+			weekday,
 			shortDate,
 			fullDate: `${weekday}, ${shortDate}`,
 			isToday,
@@ -14396,18 +14504,8 @@ function summarize7DayActivity(chartData) {
 		hasAnyData: totalSeconds > 0 || peakScore > 0 || totalSessions > 0
 	};
 }
-function formatMinutesReadable(totalSeconds) {
-	const safe = Math.max(0, Math.round(totalSeconds));
-	if (safe === 0) return "0m";
-	if (safe < 60) return `${safe}s`;
-	const mins = Math.floor(safe / 60);
-	if (mins < 60) return `${mins}m`;
-	const hrs = Math.floor(mins / 60);
-	const remMins = mins % 60;
-	return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
-}
 function formatDurationExact(totalSeconds) {
-	const safe = Math.max(0, Math.round(totalSeconds));
+	const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.round(totalSeconds)) : 0;
 	if (safe === 0) return "0s";
 	if (safe < 60) return `${safe}s`;
 	const mins = Math.floor(safe / 60);
@@ -14417,14 +14515,37 @@ function formatDurationExact(totalSeconds) {
 	const remMins = mins % 60;
 	return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
 }
+/**
+* Extra-readable duration format with clear spelled-out units (e.g., "45 sec", "4 min 20 sec", "1 hr 12 min").
+*/
+function formatPlaytimeClear(totalSeconds) {
+	const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.round(totalSeconds)) : 0;
+	if (safe === 0) return "0 min";
+	if (safe < 60) return `${safe} sec`;
+	const mins = Math.floor(safe / 60);
+	const secs = safe % 60;
+	if (mins < 60) return secs > 0 ? `${mins} min ${secs} sec` : `${mins} min`;
+	const hrs = Math.floor(mins / 60);
+	const remMins = mins % 60;
+	return remMins > 0 ? `${hrs} hr ${remMins} min` : `${hrs} hr`;
+}
 function formatSessionClock(totalSeconds) {
-	const safe = Math.max(0, Math.floor(totalSeconds));
+	const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
 	const hrs = Math.floor(safe / 3600);
 	const mins = Math.floor(safe % 3600 / 60);
 	const secs = safe % 60;
 	const mm = String(mins).padStart(2, "0");
 	const ss = String(secs).padStart(2, "0");
 	return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+/**
+* Compact chart-axis formatter for high scores (e.g., 0, 500, 1k, 2.5k, 1.2M).
+*/
+function formatCompactScore(score) {
+	const safe = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
+	if (safe >= 1e6) return `${(safe / 1e6).toFixed(1).replace(/\.0$/, "")}M`;
+	if (safe >= 1e3) return `${(safe / 1e3).toFixed(1).replace(/\.0$/, "")}k`;
+	return `${safe}`;
 }
 function buildGamePerformanceRows(games, save, sortBy = "score") {
 	const recentMap = new Map(save.recentPlays.map((entry) => [entry.gameId, entry]));
@@ -14474,6 +14595,272 @@ function buildGamePerformanceRows(games, save, sortBy = "score") {
 	});
 	return rows;
 }
+var SLOT_1_PLAYTIME_POOL = [
+	{
+		id: "dq-play-90s",
+		slot: 1,
+		title: "Warm-Up Lap",
+		description: "Play any game for 90 seconds today.",
+		metric: "playSeconds",
+		target: 90,
+		xpReward: 55
+	},
+	{
+		id: "dq-play-2m",
+		slot: 1,
+		title: "Track Session",
+		description: "Log 2 minutes of active gameplay today.",
+		metric: "playSeconds",
+		target: 120,
+		xpReward: 70
+	},
+	{
+		id: "dq-play-4m",
+		slot: 1,
+		title: "Endurance Stint",
+		description: "Log 4 minutes of active gameplay today.",
+		metric: "playSeconds",
+		target: 240,
+		xpReward: 105
+	}
+];
+var SLOT_2_EXPLORER_POOL = [
+	{
+		id: "dq-games-2",
+		slot: 2,
+		title: "Multi-Class Driver",
+		description: "Play 2 different games today.",
+		metric: "uniqueGames",
+		target: 2,
+		xpReward: 65
+	},
+	{
+		id: "dq-games-3",
+		slot: 2,
+		title: "Circuit Explorer",
+		description: "Try 3 different games in the hub today.",
+		metric: "uniqueGames",
+		target: 3,
+		xpReward: 95
+	},
+	{
+		id: "dq-sessions-2",
+		slot: 2,
+		title: "Back-to-Back Runs",
+		description: "Finish 2 scored game runs today.",
+		metric: "sessions",
+		target: 2,
+		xpReward: 75
+	}
+];
+var SLOT_3_SCORE_POOL = [
+	{
+		id: "dq-score-100",
+		slot: 3,
+		title: "First Points",
+		description: "Hit a score of 100+ in any scored game today.",
+		metric: "peakScore",
+		target: 100,
+		xpReward: 65
+	},
+	{
+		id: "dq-score-250",
+		slot: 3,
+		title: "Score Chaser",
+		description: "Hit a score of 250+ in any scored game today.",
+		metric: "peakScore",
+		target: 250,
+		xpReward: 90
+	},
+	{
+		id: "dq-score-500",
+		slot: 3,
+		title: "Apex High Score",
+		description: "Score 500+ in a single run today.",
+		metric: "peakScore",
+		target: 500,
+		xpReward: 125
+	}
+];
+function hashDateKey(dateKey) {
+	let h = 0x811c9dc5;
+	for (let i = 0; i < dateKey.length; i += 1) {
+		h ^= dateKey.charCodeAt(i);
+		h = Math.imul(h, 16777619);
+	}
+	return Math.abs(h >>> 0);
+}
+function createDefaultDailyQuests(dateKey = getLocalDateKey()) {
+	return {
+		date: dateKey,
+		playSecondsToday: 0,
+		gamesPlayedToday: [],
+		sessionsToday: 0,
+		peakScoreToday: 0,
+		claimedQuestIds: [],
+		sweepClaimed: false
+	};
+}
+/**
+* Deterministically picks 3 balanced daily quests for a given YYYY-MM-DD local date.
+*/
+function getDailyQuestsForDate(dateKey = getLocalDateKey()) {
+	const seed = hashDateKey(dateKey);
+	return [
+		SLOT_1_PLAYTIME_POOL[seed % SLOT_1_PLAYTIME_POOL.length],
+		SLOT_2_EXPLORER_POOL[Math.floor(seed / 7) % SLOT_2_EXPLORER_POOL.length],
+		SLOT_3_SCORE_POOL[Math.floor(seed / 31) % SLOT_3_SCORE_POOL.length]
+	];
+}
+/**
+* Ensures the daily quest progress belongs to `todayKey`; automatically rolls over
+* cleanly to a fresh slate when a new calendar day starts.
+*/
+function ensureDailyQuestsForDate(state, todayKey = getLocalDateKey()) {
+	if (!state || state.date !== todayKey) return createDefaultDailyQuests(todayKey);
+	return state;
+}
+function validateDailyQuests(raw, todayKey = getLocalDateKey()) {
+	if (!raw || typeof raw !== "object") return createDefaultDailyQuests(todayKey);
+	const obj = raw;
+	const date = typeof obj.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(obj.date) ? obj.date : todayKey;
+	if (date !== todayKey) return createDefaultDailyQuests(todayKey);
+	return {
+		date,
+		playSecondsToday: typeof obj.playSecondsToday === "number" && Number.isFinite(obj.playSecondsToday) ? Math.max(0, Math.min(86400, Math.floor(obj.playSecondsToday))) : 0,
+		gamesPlayedToday: Array.isArray(obj.gamesPlayedToday) ? Array.from(new Set(obj.gamesPlayedToday.filter((id) => typeof id === "string" && id.length > 0 && id.length <= 32))).slice(0, 24) : [],
+		sessionsToday: typeof obj.sessionsToday === "number" && Number.isFinite(obj.sessionsToday) ? Math.max(0, Math.min(999, Math.floor(obj.sessionsToday))) : 0,
+		peakScoreToday: typeof obj.peakScoreToday === "number" && Number.isFinite(obj.peakScoreToday) ? Math.max(0, Math.min(1e8, Math.round(obj.peakScoreToday))) : 0,
+		claimedQuestIds: Array.isArray(obj.claimedQuestIds) ? Array.from(new Set(obj.claimedQuestIds.filter((id) => typeof id === "string"))).slice(0, 6) : [],
+		sweepClaimed: typeof obj.sweepClaimed === "boolean" ? obj.sweepClaimed : false
+	};
+}
+function mergeDailyQuests(primary, secondary) {
+	if (primary.date > secondary.date) return primary;
+	if (secondary.date > primary.date) return secondary;
+	return {
+		date: primary.date,
+		playSecondsToday: Math.max(primary.playSecondsToday, secondary.playSecondsToday),
+		gamesPlayedToday: Array.from(/* @__PURE__ */ new Set([...primary.gamesPlayedToday, ...secondary.gamesPlayedToday])).slice(0, 24),
+		sessionsToday: Math.max(primary.sessionsToday, secondary.sessionsToday),
+		peakScoreToday: Math.max(primary.peakScoreToday, secondary.peakScoreToday),
+		claimedQuestIds: Array.from(/* @__PURE__ */ new Set([...primary.claimedQuestIds, ...secondary.claimedQuestIds])).slice(0, 6),
+		sweepClaimed: primary.sweepClaimed || secondary.sweepClaimed
+	};
+}
+function recordQuestPlayTime(state, deltaSeconds, gameId, todayKey = getLocalDateKey()) {
+	const base = ensureDailyQuestsForDate(state, todayKey);
+	const safeDelta = Number.isFinite(deltaSeconds) ? Math.max(0, Math.round(deltaSeconds)) : 0;
+	const nextGames = gameId && !base.gamesPlayedToday.includes(gameId) ? [...base.gamesPlayedToday, gameId].slice(0, 24) : base.gamesPlayedToday;
+	if (safeDelta <= 0 && nextGames === base.gamesPlayedToday) return base;
+	return {
+		...base,
+		playSecondsToday: Math.min(86400, base.playSecondsToday + safeDelta),
+		gamesPlayedToday: nextGames
+	};
+}
+function recordQuestGameActivity(state, gameId, score, countedSession, todayKey = getLocalDateKey()) {
+	const base = ensureDailyQuestsForDate(state, todayKey);
+	const safeScore = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
+	const nextGames = base.gamesPlayedToday.includes(gameId) ? base.gamesPlayedToday : [...base.gamesPlayedToday, gameId].slice(0, 24);
+	const nextSessions = base.sessionsToday + (countedSession ? 1 : 0);
+	const nextPeak = Math.max(base.peakScoreToday, safeScore);
+	if (nextGames === base.gamesPlayedToday && nextSessions === base.sessionsToday && nextPeak === base.peakScoreToday) return base;
+	return {
+		...base,
+		gamesPlayedToday: nextGames,
+		sessionsToday: nextSessions,
+		peakScoreToday: nextPeak
+	};
+}
+function formatQuestProgressLabel(metric, current, target) {
+	const clamped = Math.min(current, target);
+	if (metric === "playSeconds") {
+		const fmt = (s) => s >= 60 ? s % 60 === 0 ? `${Math.floor(s / 60)}m` : `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
+		return `${fmt(clamped)} / ${fmt(target)}`;
+	}
+	if (metric === "uniqueGames") return `${clamped} / ${target} games`;
+	if (metric === "sessions") return `${clamped} / ${target} runs`;
+	return `${clamped.toLocaleString()} / ${target.toLocaleString()} pts`;
+}
+function evaluateDailyQuests(state, todayKey = getLocalDateKey()) {
+	const current = ensureDailyQuestsForDate(state, todayKey);
+	const defs = getDailyQuestsForDate(todayKey);
+	const claimedSet = new Set(current.claimedQuestIds);
+	const quests = defs.map((quest) => {
+		let rawValue = 0;
+		if (quest.metric === "playSeconds") rawValue = current.playSecondsToday;
+		else if (quest.metric === "uniqueGames") rawValue = current.gamesPlayedToday.length;
+		else if (quest.metric === "sessions") rawValue = current.sessionsToday;
+		else if (quest.metric === "peakScore") rawValue = current.peakScoreToday;
+		const completed = rawValue >= quest.target;
+		const claimed = claimedSet.has(quest.id);
+		const claimable = completed && !claimed;
+		const progressPercent = Math.min(100, Math.round(rawValue / Math.max(1, quest.target) * 100));
+		return {
+			quest,
+			current: Math.min(rawValue, quest.target),
+			target: quest.target,
+			progressPercent,
+			progressLabel: formatQuestProgressLabel(quest.metric, rawValue, quest.target),
+			completed,
+			claimed,
+			claimable
+		};
+	});
+	const completedCount = quests.filter((q) => q.completed).length;
+	const claimedCount = quests.filter((q) => q.claimed).length;
+	const claimableCount = quests.filter((q) => q.claimable).length;
+	const allQuestsClaimed = claimedCount === quests.length;
+	const sweepClaimable = allQuestsClaimed && !current.sweepClaimed;
+	return {
+		date: todayKey,
+		quests,
+		completedCount,
+		claimedCount,
+		claimableCount,
+		allQuestsClaimed,
+		sweepClaimed: current.sweepClaimed,
+		sweepClaimable,
+		sweepXpReward: 150,
+		totalClaimableActions: claimableCount + (sweepClaimable ? 1 : 0)
+	};
+}
+function claimDailyQuestReward(state, questId, todayKey = getLocalDateKey()) {
+	const current = ensureDailyQuestsForDate(state, todayKey);
+	const match = evaluateDailyQuests(current, todayKey).quests.find((q) => q.quest.id === questId);
+	if (!match || !match.claimable) return {
+		claimed: false,
+		updated: current,
+		xpReward: 0,
+		questTitle: match?.quest.title ?? ""
+	};
+	return {
+		claimed: true,
+		updated: {
+			...current,
+			claimedQuestIds: [...current.claimedQuestIds, questId]
+		},
+		xpReward: match.quest.xpReward,
+		questTitle: match.quest.title
+	};
+}
+function claimDailySweepChest(state, todayKey = getLocalDateKey()) {
+	const current = ensureDailyQuestsForDate(state, todayKey);
+	if (!evaluateDailyQuests(current, todayKey).sweepClaimable) return {
+		claimed: false,
+		updated: current,
+		xpReward: 0
+	};
+	return {
+		claimed: true,
+		updated: {
+			...current,
+			sweepClaimed: true
+		},
+		xpReward: 150
+	};
+}
 // src/utils/saveCode.ts
 var SAVE_CODE_PREFIX = "RJ1-";
 var IDB_NAME = "racerjay_hub_saves_v1";
@@ -14511,12 +14898,14 @@ function encodeSaveCode(save) {
 			prog.completedLevels && prog.completedLevels.length > 0 ? prog.completedLevels : void 0
 		];
 	}
+	const cleanHighScores = {};
+	for (const [gameId, score] of Object.entries(save.highScores || {})) if (typeof score === "number" && Number.isFinite(score) && score > 0) cleanHighScores[gameId] = Math.round(score);
 	const payload = {
 		u: save.username.slice(0, 24),
 		x: Math.max(0, Math.floor(save.xp)),
 		t: save.theme,
 		f: save.favorites.slice(0, 12),
-		h: save.highScores,
+		h: cleanHighScores,
 		l: compactLevels,
 		p: save.totalGamesPlayed,
 		a: save.unlockedAchievements.slice(0, 30),
@@ -14541,7 +14930,16 @@ function encodeSaveCode(save) {
 			e.sessions
 		]),
 		...save.gamePlaySeconds && Object.keys(save.gamePlaySeconds).length > 0 ? { gp: save.gamePlaySeconds } : {},
-		...save.totalPlaySeconds > 0 ? { tp: save.totalPlaySeconds } : {}
+		...save.totalPlaySeconds > 0 ? { tp: save.totalPlaySeconds } : {},
+		...save.dailyQuests ? { dq: [
+			save.dailyQuests.date,
+			save.dailyQuests.playSecondsToday,
+			save.dailyQuests.gamesPlayedToday.slice(0, 18),
+			save.dailyQuests.sessionsToday,
+			save.dailyQuests.peakScoreToday,
+			save.dailyQuests.claimedQuestIds.slice(0, 6),
+			save.dailyQuests.sweepClaimed ? 1 : 0
+		] } : {}
 	};
 	return `${SAVE_CODE_PREFIX}${toBase64Url(JSON.stringify(payload))}`;
 }
@@ -14588,7 +14986,16 @@ function decodeSaveCode(rawCode) {
 				...typeof row[4] === "string" && row[4] ? { topGameId: row[4] } : {}
 			})) : void 0,
 			gamePlaySeconds: parsed.gp,
-			totalPlaySeconds: parsed.tp
+			totalPlaySeconds: parsed.tp,
+			dailyQuests: Array.isArray(parsed.dq) && parsed.dq.length >= 7 ? {
+				date: String(parsed.dq[0]),
+				playSecondsToday: Number(parsed.dq[1]) || 0,
+				gamesPlayedToday: Array.isArray(parsed.dq[2]) ? parsed.dq[2] : [],
+				sessionsToday: Number(parsed.dq[3]) || 0,
+				peakScoreToday: Number(parsed.dq[4]) || 0,
+				claimedQuestIds: Array.isArray(parsed.dq[5]) ? parsed.dq[5] : [],
+				sweepClaimed: Boolean(parsed.dq[6])
+			} : void 0
 		});
 	} catch {
 		return null;
@@ -14828,6 +15235,7 @@ function createDefaultSave() {
 		ovoSaveSnapshot: null,
 		dailyStreak: createDefaultDailyStreak(),
 		dailyActivity: [],
+		dailyQuests: createDefaultDailyQuests(),
 		lastSavedAt: null,
 		quietLeveling: false,
 		preferences: createDefaultPreferences()
@@ -14894,7 +15302,67 @@ function claimDailyLoginBonus(save, todayKey = getLocalDateKey()) {
 	};
 }
 /**
-* Awards live XP earned during active gameplay and detects level-ups.
+* Claims a completed Daily Quest reward, granting bonus XP and detecting rank-ups.
+*/
+function claimHubDailyQuest(save, questId, todayKey = getLocalDateKey()) {
+	const prevInfo = computeLevelFromXp(save.xp);
+	const res = claimDailyQuestReward(save.dailyQuests, questId, todayKey);
+	if (!res.claimed) return {
+		updated: save,
+		claimed: false,
+		xpGained: 0,
+		questTitle: res.questTitle,
+		leveledUp: false,
+		prevLevel: prevInfo.level,
+		newLevel: prevInfo.level
+	};
+	const nextXp = save.xp + res.xpReward;
+	const nextInfo = computeLevelFromXp(nextXp);
+	return {
+		updated: {
+			...save,
+			xp: nextXp,
+			dailyQuests: res.updated
+		},
+		claimed: true,
+		xpGained: res.xpReward,
+		questTitle: res.questTitle,
+		leveledUp: nextInfo.level > prevInfo.level,
+		prevLevel: prevInfo.level,
+		newLevel: nextInfo.level
+	};
+}
+/**
+* Claims the All-3 Daily Sweep Chest once all three daily quests are claimed.
+*/
+function claimHubDailySweep(save, todayKey = getLocalDateKey()) {
+	const prevInfo = computeLevelFromXp(save.xp);
+	const res = claimDailySweepChest(save.dailyQuests, todayKey);
+	if (!res.claimed) return {
+		updated: save,
+		claimed: false,
+		xpGained: 0,
+		leveledUp: false,
+		prevLevel: prevInfo.level,
+		newLevel: prevInfo.level
+	};
+	const nextXp = save.xp + res.xpReward;
+	const nextInfo = computeLevelFromXp(nextXp);
+	return {
+		updated: {
+			...save,
+			xp: nextXp,
+			dailyQuests: res.updated
+		},
+		claimed: true,
+		xpGained: res.xpReward,
+		leveledUp: nextInfo.level > prevInfo.level,
+		prevLevel: prevInfo.level,
+		newLevel: nextInfo.level
+	};
+}
+/**
+* Awards live XP earned during active gameplay and detects level-ups reliably.
 */
 function awardLiveXp(save, xpDelta) {
 	const safeDelta = Math.max(0, Math.round(xpDelta));
@@ -14928,7 +15396,8 @@ function recordPlayTime(save, deltaSeconds, gameId, todayKey = getLocalActivityD
 		...save,
 		gamePlaySeconds: nextGamePlaySeconds,
 		totalPlaySeconds: Math.min(1e8, baseTotal + safeDelta),
-		dailyActivity: recordDailyPlayTime(save.dailyActivity, safeDelta, todayKey)
+		dailyActivity: recordDailyPlayTime(save.dailyActivity, safeDelta, todayKey),
+		dailyQuests: recordQuestPlayTime(save.dailyQuests, safeDelta, gameId, todayKey)
 	};
 }
 /**
@@ -14941,11 +15410,19 @@ function recordLiveHighScore(save, gameId, liveScore, todayKey = getLocalActivit
 	const beatPersonalBest = roundedScore > (save.highScores[gameId] ?? 0);
 	const nextDaily = recordDailyHighScore(save.dailyActivity, roundedScore, false, todayKey, gameId);
 	const dailyChanged = nextDaily.length !== save.dailyActivity.length || nextDaily.some((entry, i) => entry.date !== save.dailyActivity[i]?.date || entry.highScore !== save.dailyActivity[i]?.highScore || entry.topGameId !== save.dailyActivity[i]?.topGameId);
-	if (!beatPersonalBest && !dailyChanged) return save;
-	const nextRecent = beatPersonalBest ? save.recentPlays.map((entry) => entry.gameId === gameId ? {
+	const nextDailyQuests = recordQuestGameActivity(save.dailyQuests, gameId, roundedScore, false, todayKey);
+	const questsChanged = nextDailyQuests !== save.dailyQuests;
+	if (!beatPersonalBest && !dailyChanged && !questsChanged) return save;
+	const hasRecentEntry = save.recentPlays.some((entry) => entry.gameId === gameId);
+	const nextRecent = beatPersonalBest ? hasRecentEntry ? save.recentPlays.map((entry) => entry.gameId === gameId ? {
 		...entry,
 		bestScore: Math.max(entry.bestScore, roundedScore)
-	} : entry) : save.recentPlays;
+	} : entry) : [{
+		gameId,
+		lastPlayedAt: Date.now(),
+		playCount: 0,
+		bestScore: roundedScore
+	}, ...save.recentPlays].slice(0, 24) : save.recentPlays;
 	return {
 		...save,
 		highScores: beatPersonalBest ? {
@@ -14953,18 +15430,20 @@ function recordLiveHighScore(save, gameId, liveScore, todayKey = getLocalActivit
 			[gameId]: roundedScore
 		} : save.highScores,
 		recentPlays: nextRecent,
-		dailyActivity: nextDaily
+		dailyActivity: nextDaily,
+		dailyQuests: nextDailyQuests
 	};
 }
 /**
 * Marks a game as recently played so even unscored / embedded WebGL games
-* appear immediately in Continue Playing and remember play counts.
+* appear immediately in Continue Playing without prematurely inflating run counts.
 */
 function touchRecentPlay(save, gameId, now = Date.now(), incrementPlayCount = false) {
 	const existing = save.recentPlays.find((r) => r.gameId === gameId);
 	const filtered = save.recentPlays.filter((r) => r.gameId !== gameId);
 	const bestScore = Math.max(save.highScores[gameId] ?? 0, existing?.bestScore ?? 0);
-	const nextCount = existing ? existing.playCount + (incrementPlayCount ? 1 : 0) : 1;
+	const nextCount = existing ? existing.playCount + (incrementPlayCount ? 1 : 0) : incrementPlayCount ? 1 : 0;
+	const todayKey = getLocalDateKey(new Date(now));
 	return {
 		...save,
 		recentPlays: [{
@@ -14972,7 +15451,8 @@ function touchRecentPlay(save, gameId, now = Date.now(), incrementPlayCount = fa
 			lastPlayedAt: now,
 			playCount: nextCount,
 			bestScore
-		}, ...filtered].slice(0, 8)
+		}, ...filtered].slice(0, 24),
+		dailyQuests: recordQuestGameActivity(save.dailyQuests, gameId, 0, false, todayKey)
 	};
 }
 /**
@@ -15044,8 +15524,9 @@ function formatGameLevelBadge(gameId, progress) {
 * by preserving the highest XP, best scores, highest unlocked levels, and union of badges.
 */
 function mergeHubSaves(primary, secondary) {
-	const highScores = { ...primary.highScores };
-	for (const [gameId, score] of Object.entries(secondary.highScores)) if (typeof score === "number" && Number.isFinite(score)) highScores[gameId] = Math.max(highScores[gameId] ?? 0, Math.round(score));
+	const highScores = {};
+	for (const [gameId, score] of Object.entries(primary.highScores)) if (typeof score === "number" && Number.isFinite(score) && score > 0) highScores[gameId] = Math.round(score);
+	for (const [gameId, score] of Object.entries(secondary.highScores)) if (typeof score === "number" && Number.isFinite(score) && score > 0) highScores[gameId] = Math.max(highScores[gameId] ?? 0, Math.round(score));
 	const gameLevels = { ...primary.gameLevels };
 	for (const [gameId, secProg] of Object.entries(secondary.gameLevels)) {
 		if (!secProg) continue;
@@ -15066,15 +15547,20 @@ function mergeHubSaves(primary, secondary) {
 	const recentMap = /* @__PURE__ */ new Map();
 	for (const entry of [...primary.recentPlays, ...secondary.recentPlays]) {
 		const existing = recentMap.get(entry.gameId);
-		if (!existing) recentMap.set(entry.gameId, { ...entry });
+		const reconciledBest = Math.max(existing?.bestScore ?? 0, entry.bestScore, highScores[entry.gameId] ?? 0);
+		if (reconciledBest > 0) highScores[entry.gameId] = reconciledBest;
+		if (!existing) recentMap.set(entry.gameId, {
+			...entry,
+			bestScore: reconciledBest
+		});
 		else recentMap.set(entry.gameId, {
 			gameId: entry.gameId,
 			lastPlayedAt: Math.max(existing.lastPlayedAt, entry.lastPlayedAt),
 			playCount: Math.max(existing.playCount, entry.playCount),
-			bestScore: Math.max(existing.bestScore, entry.bestScore)
+			bestScore: reconciledBest
 		});
 	}
-	const recentPlays = Array.from(recentMap.values()).sort((a, b) => b.lastPlayedAt - a.lastPlayedAt).slice(0, 8);
+	const recentPlays = Array.from(recentMap.values()).sort((a, b) => b.lastPlayedAt - a.lastPlayedAt).slice(0, 24);
 	const favorites = Array.from(/* @__PURE__ */ new Set([...primary.favorites, ...secondary.favorites])).slice(0, 12);
 	const unlockedAchievements = Array.from(/* @__PURE__ */ new Set([...primary.unlockedAchievements, ...secondary.unlockedAchievements])).slice(0, 40);
 	const completedBounties = Array.from(/* @__PURE__ */ new Set([...primary.completedBounties, ...secondary.completedBounties])).slice(0, 40);
@@ -15111,6 +15597,7 @@ function mergeHubSaves(primary, secondary) {
 		ovoSaveSnapshot,
 		dailyStreak: mergeDailyStreaks(primary.dailyStreak, secondary.dailyStreak),
 		dailyActivity: mergedDailyActivity,
+		dailyQuests: mergeDailyQuests(primary.dailyQuests ?? createDefaultDailyQuests(), secondary.dailyQuests ?? createDefaultDailyQuests()),
 		lastSavedAt
 	};
 }
@@ -15144,42 +15631,45 @@ function evaluateNewAchievements(save) {
 function getAchievementXpReward(achievementId) {
 	return ACHIEVEMENTS.find((a) => a.id === achievementId)?.xpReward ?? 25;
 }
-function recordGameSession(save, gameId, score, xpEarned, now = Date.now()) {
-	const safeScore = Math.max(0, Math.round(score));
-	const safeXp = Math.max(0, Math.round(xpEarned));
+function recordGameSession(save, gameId, score, xpEarned, now = Date.now(), options) {
+	const safeScore = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
+	const safeXp = Number.isFinite(xpEarned) ? Math.max(0, Math.round(xpEarned)) : 0;
 	const prevBest = save.highScores[gameId] ?? 0;
-	const newBest = Math.max(prevBest, safeScore);
-	const countedAsScoredRun = safeScore > 0 || safeXp > 0;
 	const existingRecent = save.recentPlays.find((r) => r.gameId === gameId);
+	const newBest = Math.max(prevBest, existingRecent?.bestScore ?? 0, safeScore);
+	const countedAsRun = safeScore > 0 || safeXp > 0 || Boolean(options?.countSession);
 	const filteredRecent = save.recentPlays.filter((r) => r.gameId !== gameId);
 	const nextRecent = [{
 		gameId,
 		lastPlayedAt: now,
-		playCount: (existingRecent?.playCount ?? 0) + (countedAsScoredRun ? 1 : 0) || 1,
+		playCount: (existingRecent?.playCount ?? 0) + (countedAsRun ? 1 : 0),
 		bestScore: newBest
-	}, ...filteredRecent].slice(0, 8);
+	}, ...filteredRecent].slice(0, 24);
 	const todayKey = getLocalActivityDateKey(new Date(now));
-	const nextDailyActivity = safeScore > 0 || countedAsScoredRun ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsScoredRun, todayKey, gameId) : save.dailyActivity;
+	const nextDailyActivity = safeScore > 0 || countedAsRun ? recordDailyHighScore(save.dailyActivity, safeScore, countedAsRun, todayKey, gameId) : save.dailyActivity;
+	const nextDailyQuests = recordQuestGameActivity(save.dailyQuests, gameId, safeScore, countedAsRun, todayKey);
+	const nextHighScores = { ...save.highScores };
+	if (newBest > 0) nextHighScores[gameId] = newBest;
+	else delete nextHighScores[gameId];
 	const candidate = {
 		...save,
 		xp: save.xp + safeXp,
-		totalGamesPlayed: save.totalGamesPlayed + (countedAsScoredRun ? 1 : 0),
-		highScores: {
-			...save.highScores,
-			[gameId]: newBest
-		},
+		totalGamesPlayed: save.totalGamesPlayed + (countedAsRun ? 1 : 0),
+		highScores: nextHighScores,
 		recentPlays: nextRecent,
-		dailyActivity: nextDailyActivity
+		dailyActivity: nextDailyActivity,
+		dailyQuests: nextDailyQuests
 	};
 	const newlyUnlocked = evaluateNewAchievements(candidate);
 	const achievementBonusXp = newlyUnlocked.reduce((sum, id) => sum + getAchievementXpReward(id), 0);
 	const newBounties = evaluateNewBounties(candidate);
 	const bountyBonusXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
 	const newlyCompletedBounties = newBounties.map((b) => b.id);
+	const finalXp = candidate.xp + achievementBonusXp + bountyBonusXp;
 	return {
 		updated: {
 			...candidate,
-			xp: candidate.xp + achievementBonusXp + bountyBonusXp,
+			xp: finalXp,
 			unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
 			completedBounties: [...candidate.completedBounties, ...newlyCompletedBounties]
 		},
@@ -15236,7 +15726,7 @@ function validateSaveData(raw) {
 	const favorites = Array.isArray(obj.favorites) ? obj.favorites.filter((id) => typeof id === "string" && VALID_GAME_IDS.has(id)).slice(0, 20) : base.favorites;
 	const highScores = {};
 	if (obj.highScores && typeof obj.highScores === "object") {
-		for (const [k, v] of Object.entries(obj.highScores)) if (VALID_GAME_IDS.has(k) && typeof v === "number" && Number.isFinite(v) && v >= 0) highScores[k] = Math.round(v);
+		for (const [k, v] of Object.entries(obj.highScores)) if (VALID_GAME_IDS.has(k) && typeof v === "number" && Number.isFinite(v) && v > 0) highScores[k] = Math.round(v);
 	}
 	const gameLevels = {};
 	if (obj.gameLevels && typeof obj.gameLevels === "object") for (const [k, v] of Object.entries(obj.gameLevels)) {
@@ -15265,12 +15755,17 @@ function validateSaveData(raw) {
 			label: "Stage"
 		};
 	}
-	const recentPlays = Array.isArray(obj.recentPlays) ? obj.recentPlays.filter((entry) => Boolean(entry) && typeof entry === "object" && typeof entry.gameId === "string" && VALID_GAME_IDS.has(entry.gameId)).map((entry) => ({
-		gameId: entry.gameId,
-		lastPlayedAt: typeof entry.lastPlayedAt === "number" ? entry.lastPlayedAt : Date.now(),
-		playCount: typeof entry.playCount === "number" ? Math.max(1, Math.round(entry.playCount)) : 1,
-		bestScore: typeof entry.bestScore === "number" ? Math.max(0, Math.round(entry.bestScore)) : 0
-	})).slice(0, 8) : [];
+	const recentPlays = Array.isArray(obj.recentPlays) ? obj.recentPlays.filter((entry) => Boolean(entry) && typeof entry === "object" && typeof entry.gameId === "string" && VALID_GAME_IDS.has(entry.gameId)).map((entry) => {
+		const entryBest = typeof entry.bestScore === "number" && Number.isFinite(entry.bestScore) ? Math.max(0, Math.round(entry.bestScore)) : 0;
+		const reconciledBest = Math.max(highScores[entry.gameId] ?? 0, entryBest);
+		if (reconciledBest > 0) highScores[entry.gameId] = reconciledBest;
+		return {
+			gameId: entry.gameId,
+			lastPlayedAt: typeof entry.lastPlayedAt === "number" && Number.isFinite(entry.lastPlayedAt) ? entry.lastPlayedAt : Date.now(),
+			playCount: typeof entry.playCount === "number" && Number.isFinite(entry.playCount) ? Math.max(0, Math.round(entry.playCount)) : 0,
+			bestScore: reconciledBest
+		};
+	}).slice(0, 24) : [];
 	const totalGamesPlayed = typeof obj.totalGamesPlayed === "number" && Number.isFinite(obj.totalGamesPlayed) ? Math.max(0, Math.floor(obj.totalGamesPlayed)) : recentPlays.reduce((acc, r) => acc + r.playCount, 0);
 	const unlockedAchievements = Array.isArray(obj.unlockedAchievements) ? obj.unlockedAchievements.filter((a) => typeof a === "string").slice(0, 40) : [];
 	const completedBounties = Array.isArray(obj.completedBounties) ? obj.completedBounties.filter((b) => typeof b === "string").slice(0, 40) : [];
@@ -15284,6 +15779,7 @@ function validateSaveData(raw) {
 	const ovoSaveSnapshot = validateOvoSnapshot(obj.ovoSaveSnapshot);
 	const dailyStreak = validateDailyStreak(obj.dailyStreak);
 	const dailyActivity = validateDailyActivity(obj.dailyActivity);
+	const dailyQuests = validateDailyQuests(obj.dailyQuests);
 	const sumPerGameSeconds = Object.values(gamePlaySeconds).reduce((sum, s) => sum + (s ?? 0), 0);
 	const sumDailySeconds = dailyActivity.reduce((sum, entry) => sum + entry.playSeconds, 0);
 	return {
@@ -15309,6 +15805,7 @@ function validateSaveData(raw) {
 		ovoSaveSnapshot,
 		dailyStreak,
 		dailyActivity,
+		dailyQuests,
 		lastSavedAt: typeof obj.lastSavedAt === "number" && Number.isFinite(obj.lastSavedAt) && obj.lastSavedAt > 0 ? Math.floor(obj.lastSavedAt) : null,
 		quietLeveling: typeof obj.quietLeveling === "boolean" ? obj.quietLeveling : false,
 		preferences: validatePreferences(obj.preferences)
@@ -15375,6 +15872,13 @@ var HUB_RANK_TIERS = [
 		crestColor: "#f59e0b"
 	},
 	{
+		title: "Drift Specialist",
+		minLevel: 3,
+		accentFrom: "#059669",
+		accentTo: "#6ee7b7",
+		crestColor: "#34d399"
+	},
+	{
 		title: "Track Specialist",
 		minLevel: 4,
 		accentFrom: "#0284c7",
@@ -15389,6 +15893,13 @@ var HUB_RANK_TIERS = [
 		crestColor: "#fbbf24"
 	},
 	{
+		title: "Turbo Ace",
+		minLevel: 8,
+		accentFrom: "#7c3aed",
+		accentTo: "#c4b5fd",
+		crestColor: "#a78bfa"
+	},
+	{
 		title: "Pro Circuit Driver",
 		minLevel: 10,
 		accentFrom: "#dc2626",
@@ -15396,11 +15907,39 @@ var HUB_RANK_TIERS = [
 		crestColor: "#f43f5e"
 	},
 	{
+		title: "Velocity Master",
+		minLevel: 13,
+		accentFrom: "#2563eb",
+		accentTo: "#93c5fd",
+		crestColor: "#60a5fa"
+	},
+	{
 		title: "Grand Prix Legend",
 		minLevel: 15,
 		accentFrom: "#f59e0b",
 		accentTo: "#fef08a",
 		crestColor: "#fde047"
+	},
+	{
+		title: "Hypernova Champion",
+		minLevel: 20,
+		accentFrom: "#db2777",
+		accentTo: "#f9a8d4",
+		crestColor: "#f472b6"
+	},
+	{
+		title: "Obsidian Overlord",
+		minLevel: 28,
+		accentFrom: "#b91c1c",
+		accentTo: "#fcd34d",
+		crestColor: "#f87171"
+	},
+	{
+		title: "Immortal Apex",
+		minLevel: 40,
+		accentFrom: "#06b6d4",
+		accentTo: "#fef08a",
+		crestColor: "#67e8f9"
 	}
 ];
 function getRankTier(level) {
@@ -15413,6 +15952,45 @@ function getNextRankTier(level) {
 	const safeLevel = Math.max(1, Math.floor(level));
 	for (const tier of HUB_RANK_TIERS) if (tier.minLevel > safeLevel) return tier;
 	return null;
+}
+/**
+* Returns the cumulative total XP required to reach `level` (Level 1 = 0 XP).
+*/
+function getTotalXpForLevel(level) {
+	const target = Math.max(1, Math.floor(level));
+	let total = 0;
+	for (let l = 1; l < target; l += 1) total += getXpRequiredForLevel(l);
+	return total;
+}
+/**
+* Formats a concise level span label for a division tier (e.g. "Lvl 1", "Lvl 4–5", "Lvl 40+").
+*/
+function getTierLevelRangeLabel(tierIndex) {
+	const clampedIdx = Math.max(0, Math.min(HUB_RANK_TIERS.length - 1, Math.floor(tierIndex)));
+	const tier = HUB_RANK_TIERS[clampedIdx];
+	const next = HUB_RANK_TIERS[clampedIdx + 1];
+	if (!next) return `Lvl ${tier.minLevel}+`;
+	const maxLevel = next.minLevel - 1;
+	return maxLevel <= tier.minLevel ? `Lvl ${tier.minLevel}` : `Lvl ${tier.minLevel}–${maxLevel}`;
+}
+/**
+* Computes deterministic unlock status, level range, and XP targets for any of the 12 tiers.
+*/
+function getTierProgressSummary(tierIndex, currentXp) {
+	const clampedIdx = Math.max(0, Math.min(HUB_RANK_TIERS.length - 1, Math.floor(tierIndex)));
+	const safeXp = Math.max(0, Math.floor(currentXp));
+	const currentTier = getRankTier(computeLevelFromXp(safeXp).level);
+	const activeIdx = Math.max(0, HUB_RANK_TIERS.findIndex((t) => t.title === currentTier.title));
+	const tier = HUB_RANK_TIERS[clampedIdx];
+	const unlockTotalXp = getTotalXpForLevel(tier.minLevel);
+	return {
+		tier,
+		index: clampedIdx,
+		status: clampedIdx < activeIdx ? "cleared" : clampedIdx === activeIdx ? "active" : "locked",
+		levelRangeLabel: getTierLevelRangeLabel(clampedIdx),
+		unlockTotalXp,
+		xpRemaining: Math.max(0, unlockTotalXp - safeXp)
+	};
 }
 /**
 * Pure detector for hub rank / level-up events whenever player XP increases.
@@ -16609,7 +17187,7 @@ var CustomGamePosterArt = ({ gameId }) => {
 };
 // src/components/ConsoleSpotlight.tsx
 var AUTO_CYCLE_MS = 8500;
-var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoCycleEnabled = true, onPlay, onToggleFavorite, onLaunchRandom, onSelectSpotlight }) => {
+var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFavorite, autoCycleEnabled = true, onPlay, onToggleFavorite, onLaunchRandom, onSelectSpotlight }) => {
 	const [paused, setPaused] = import_react.useState(false);
 	const featuredIndex = featuredGames.findIndex((g) => g.id === game.id);
 	const canCycle = featuredGames.length > 1 && Boolean(onSelectSpotlight);
@@ -16725,7 +17303,14 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 									className: "text-zinc-600",
 									children: "·"
 								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								playSeconds !== void 0 && playSeconds > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 font-mono-num text-zinc-200",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }),
+										formatPlaytimeClear(playSeconds),
+										" played"
+									]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "font-mono-num text-zinc-300/90",
 									children: game.estimatedSession
 								}),
@@ -16743,10 +17328,10 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 								})] })
 							]
 						}, `meta-${game.id}`), canCycle && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "hidden sm:flex items-center gap-2",
+							className: "flex items-center gap-1.5 sm:gap-2 shrink-0",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "font-mono-num text-xs font-bold tracking-wider text-white pr-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.95),0_0_14px_rgba(0,0,0,0.85)]",
+									className: "font-mono-num text-[11px] sm:text-xs font-bold tracking-wider text-white pr-0.5 sm:pr-1 [text-shadow:0_1px_8px_rgba(0,0,0,0.95),0_0_14px_rgba(0,0,0,0.85)]",
 									children: [
 										String(Math.max(1, featuredIndex + 1)).padStart(2, "0"),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -16777,26 +17362,25 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 						className: "max-w-[560px] space-y-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
 							className: "hub-spotlight-swap font-display text-4xl sm:text-5xl lg:text-[56px] font-black tracking-[-0.02em] text-white leading-[1.02] [text-wrap:balance] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]",
-							style: { animationDelay: "40ms" },
+							style: { animationDelay: "0ms" },
 							children: game.title
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "hub-spotlight-swap text-sm sm:text-[15.5px] text-zinc-200/90 leading-relaxed max-w-[500px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]",
-							style: { animationDelay: "95ms" },
+							style: { animationDelay: "35ms" },
 							children: game.description
 						})]
 					}, game.id),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "hub-spotlight-swap space-y-3",
-							style: { animationDelay: "130ms" },
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center gap-2.5",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							className: "space-y-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: () => onPlay(game),
-										className: "relative overflow-hidden inline-flex items-center gap-2.5 px-7 py-3 rounded-xl hub-crimson-cta font-display font-bold text-[15px] tracking-[0.01em] cursor-pointer whitespace-nowrap",
+										className: "relative overflow-hidden inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl hub-crimson-cta font-display font-bold text-sm sm:text-[15px] tracking-[0.01em] cursor-pointer whitespace-nowrap w-full sm:w-auto",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
@@ -16808,26 +17392,65 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 												children: "Play Now"
 											})
 										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onToggleFavorite(game.id),
-										"aria-pressed": isFavorite,
-										className: `inline-flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap backdrop-blur-md ${isFavorite ? "border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/20 text-[var(--hub-accent-bright)] hover:bg-[var(--hub-accent)]/30" : "border-white/14 bg-black/50 text-zinc-200 hover:bg-black/75 hover:border-white/25 hover:text-white"}`,
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` }), isFavorite ? "Favorited" : "Favorite"]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: onLaunchRandom,
-										className: "inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/75 hover:border-white/25 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Surprise Me"]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => onToggleFavorite(game.id),
+											"aria-pressed": isFavorite,
+											className: `inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap backdrop-blur-md ${isFavorite ? "border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/20 text-[var(--hub-accent-bright)] hover:bg-[var(--hub-accent)]/30" : "border-white/14 bg-black/50 text-zinc-200 hover:bg-black/75 hover:border-white/25 hover:text-white"}`,
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 shrink-0 ${isFavorite ? "fill-current" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isFavorite ? "Saved" : "Favorite" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: onLaunchRandom,
+											className: "inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/75 hover:border-white/25 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 shrink-0 text-[var(--hub-accent-bright)]" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "sm:hidden",
+													children: "Spin Wheel"
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "hidden sm:inline",
+													children: "Surprise Me"
+												})
+											]
+										})]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-zinc-300/90 font-medium tracking-wide line-clamp-2 sm:truncate max-w-[540px]",
+									children: game.controls
+								}),
+								featuredGames.length > 1 && onSelectSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex lg:hidden items-center gap-1.5 pt-1",
+									role: "group",
+									"aria-label": "Select featured spotlight game",
+									children: featuredGames.map((item) => {
+										const active = item.id === game.id;
+										return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => {
+												if (!active) {
+													soundFx.uiNav();
+													onSelectSpotlight(item.id);
+												}
+											},
+											"aria-label": `Spotlight ${item.title}`,
+											"aria-pressed": active,
+											className: "group/bar flex-1 py-1.5 cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: `block h-1.5 rounded-full overflow-hidden transition-all ${active ? "bg-white/25" : "bg-white/15 group-hover/bar:bg-white/30"}`,
+												children: active && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: `block h-full w-full origin-left rounded-full bg-[var(--hub-accent-bright)] ${!paused && autoCycleEnabled ? "hub-spotlight-progress" : ""}`,
+													style: !paused && autoCycleEnabled ? { animationDuration: `${AUTO_CYCLE_MS}ms` } : void 0
+												}, `mob-prog-${item.id}`)
+											})
+										}, `mob-${item.id}`);
 									})
-								]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-zinc-400/90 font-medium tracking-wide truncate max-w-[540px]",
-								children: game.controls
-							})]
-						}, `actions-${game.id}`), featuredGames.length > 1 && onSelectSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								})
+							]
+						}), featuredGames.length > 1 && onSelectSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "hidden lg:flex items-center gap-2.5 shrink-0",
 							role: "group",
 							"aria-label": "Featured spotlight games",
@@ -16847,7 +17470,7 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 									title: item.title,
 									"aria-label": `Spotlight ${item.title}`,
 									"aria-pressed": active,
-									className: `group/thumb relative w-[64px] h-[64px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${active ? "ring-2 ring-[#fde047] scale-[1.07] shadow-[0_12px_26px_-6px_rgba(0,0,0,0.9),0_0_22px_-4px_rgba(250,204,21,0.65)]" : "ring-1 ring-white/15 opacity-75 hover:opacity-100 hover:ring-2 hover:ring-[#fde047] hover:scale-[1.04]"}`,
+									className: `group/thumb relative w-[78px] h-[66px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${active ? "ring-2 ring-[var(--hub-accent-bright)] scale-[1.06] shadow-[0_12px_26px_-6px_rgba(0,0,0,0.9),0_0_22px_-4px_rgba(var(--hub-accent-glow),0.55)]" : "ring-1 ring-white/15 opacity-75 hover:opacity-100 hover:ring-2 hover:ring-[var(--hub-accent-bright)]/80 hover:scale-[1.03]"}`,
 									children: [
 										item.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 											src: item.coverImage,
@@ -16858,15 +17481,15 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 										}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: item.id }),
 										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											"aria-hidden": "true",
-											className: `absolute inset-0 transition-opacity ${active ? "bg-gradient-to-t from-black/75 via-transparent via-35% to-transparent" : "bg-black/35 group-hover/thumb:bg-black/10"}`
+											className: `absolute inset-0 transition-opacity ${active ? "bg-gradient-to-t from-black/80 via-transparent via-40% to-transparent" : "bg-black/35 group-hover/thumb:bg-black/10"}`
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "absolute inset-x-1 bottom-1 z-[2] text-[8.5px] font-display font-bold tracking-tight text-white truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] text-left",
+											className: "absolute inset-x-1.5 bottom-1 z-[2] text-[9px] font-display font-bold tracking-tight text-white truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] text-left",
 											children: item.title
 										}),
 										active && !paused && autoCycleEnabled && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											"aria-hidden": "true",
-											className: "hub-spotlight-progress absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-[#fde047]",
+											className: "hub-spotlight-progress absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-[var(--hub-accent-bright)]",
 											style: { animationDuration: `${AUTO_CYCLE_MS}ms` }
 										}, `${item.id}-progress`)
 									]
@@ -16879,8 +17502,511 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, isFavorite, autoC
 		]
 	});
 };
+// src/utils/hubCatalog.ts
+var BOUNTY_TIER_ORDER = {
+	Bronze: 0,
+	Silver: 1,
+	Gold: 2
+};
+/**
+* Returns a new sorted array of games based on the active sort mode without mutating the input.
+*/
+function sortGames(games, sortMode, save) {
+	if (sortMode === "featured") return [...games];
+	const playCountByGame = /* @__PURE__ */ new Map();
+	for (const entry of save.recentPlays) playCountByGame.set(entry.gameId, entry.playCount);
+	return [...games].sort((a, b) => {
+		if (sortMode === "alphabetical") return a.title.localeCompare(b.title);
+		if (sortMode === "most-played") {
+			const countDiff = (playCountByGame.get(b.id) ?? 0) - (playCountByGame.get(a.id) ?? 0);
+			if (countDiff !== 0) return countDiff;
+			return a.title.localeCompare(b.title);
+		}
+		const scoreDiff = (save.highScores[b.id] ?? 0) - (save.highScores[a.id] ?? 0);
+		if (scoreDiff !== 0) return scoreDiff;
+		return a.title.localeCompare(b.title);
+	});
+}
+/**
+* Finds the next actionable uncompleted Skill Bounty (Bronze -> Silver -> Gold),
+* along with real progress calculated from the player's saved high scores or reflex best.
+*/
+function getNextActiveBounty(save) {
+	const completed = new Set(save.completedBounties);
+	const remaining = SKILL_BOUNTIES.filter((b) => !completed.has(b.id));
+	if (remaining.length === 0) return null;
+	const next = [...remaining].sort((a, b) => {
+		const tierDiff = BOUNTY_TIER_ORDER[a.tier] - BOUNTY_TIER_ORDER[b.tier];
+		if (tierDiff !== 0) return tierDiff;
+		return a.xpReward - b.xpReward;
+	})[0];
+	if (next.targetMs !== void 0) {
+		const currentMs = save.bestReactionMs ?? 0;
+		const progressPercent = save.bestReactionMs !== null ? Math.max(0, Math.min(99, Math.round(next.targetMs / Math.max(next.targetMs, save.bestReactionMs) * 100))) : 0;
+		return {
+			bounty: next,
+			currentValue: currentMs,
+			targetValue: next.targetMs,
+			progressPercent,
+			isReactionBounty: true,
+			isPlaytimeBounty: false
+		};
+	}
+	if (next.targetPlaySeconds !== void 0) {
+		const currentSeconds = next.gameId ? save.gamePlaySeconds?.[next.gameId] ?? 0 : 0;
+		const targetSeconds = Math.max(1, next.targetPlaySeconds);
+		return {
+			bounty: next,
+			currentValue: currentSeconds,
+			targetValue: targetSeconds,
+			progressPercent: Math.max(0, Math.min(99, Math.round(currentSeconds / targetSeconds * 100))),
+			isReactionBounty: false,
+			isPlaytimeBounty: true
+		};
+	}
+	const currentScore = next.gameId ? save.highScores[next.gameId] ?? 0 : 0;
+	const targetScore = Math.max(1, next.targetScore ?? 100);
+	return {
+		bounty: next,
+		currentValue: currentScore,
+		targetValue: targetScore,
+		progressPercent: Math.max(0, Math.min(99, Math.round(currentScore / targetScore * 100))),
+		isReactionBounty: false,
+		isPlaytimeBounty: false
+	};
+}
+/**
+* Deduplicates recent play records by gameId, filters out unknown IDs,
+* and returns up to `maxItems` entries ordered strictly by most recent play first.
+*/
+function getRecentlyPlayedGames(catalog, recentPlays, maxItems = 4) {
+	if (!Array.isArray(recentPlays) || recentPlays.length === 0 || maxItems <= 0) return [];
+	const catalogById = /* @__PURE__ */ new Map();
+	for (const game of catalog) catalogById.set(game.id, game);
+	const deduped = /* @__PURE__ */ new Map();
+	for (const entry of recentPlays) {
+		if (!entry || !catalogById.has(entry.gameId)) continue;
+		const existing = deduped.get(entry.gameId);
+		if (!existing) {
+			deduped.set(entry.gameId, entry);
+			continue;
+		}
+		deduped.set(entry.gameId, {
+			gameId: entry.gameId,
+			lastPlayedAt: Math.max(existing.lastPlayedAt || 0, entry.lastPlayedAt || 0),
+			playCount: Math.max(existing.playCount || 0, entry.playCount || 0),
+			bestScore: Math.max(existing.bestScore || 0, entry.bestScore || 0)
+		});
+	}
+	return Array.from(deduped.values()).sort((a, b) => (b.lastPlayedAt || 0) - (a.lastPlayedAt || 0)).slice(0, maxItems).map((entry) => ({
+		game: catalogById.get(entry.gameId),
+		entry
+	}));
+}
+/**
+* Matches a Command Palette quick action against a normalized search query
+* across its display label, hint text, and alias keywords.
+*/
+function matchesCommandQuery(label, hint, keywords, rawQuery) {
+	const q = rawQuery.trim().toLowerCase();
+	if (!q) return true;
+	if (label.toLowerCase().includes(q)) return true;
+	if (hint.toLowerCase().includes(q)) return true;
+	return keywords.some((kw) => kw.toLowerCase().includes(q));
+}
+/**
+* Filters and orders games for the in-Theater Quick Switcher:
+* - Empty query: current game first, then recently played games (newest first), then catalog order.
+* - Non-empty query: matches title, category, tagline, or id, ranking prefix title matches first.
+*/
+function filterAndOrderTheaterGames(allGames, recentPlays, rawQuery, currentGameId) {
+	const q = rawQuery.trim().toLowerCase();
+	const recentOrder = /* @__PURE__ */ new Map();
+	for (const entry of recentPlays) {
+		if (!entry) continue;
+		const prev = recentOrder.get(entry.gameId) ?? 0;
+		if ((entry.lastPlayedAt || 0) > prev) recentOrder.set(entry.gameId, entry.lastPlayedAt || 0);
+	}
+	const matches = q ? allGames.filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q) || g.tagline.toLowerCase().includes(q) || g.id.toLowerCase().includes(q)) : [...allGames];
+	const catalogIndex = /* @__PURE__ */ new Map();
+	allGames.forEach((g, idx) => catalogIndex.set(g.id, idx));
+	matches.sort((a, b) => {
+		if (!q) {
+			if (a.id === currentGameId) return -1;
+			if (b.id === currentGameId) return 1;
+			const aRecent = recentOrder.get(a.id) ?? 0;
+			const bRecent = recentOrder.get(b.id) ?? 0;
+			if (aRecent !== bRecent) return bRecent - aRecent;
+			return (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
+		}
+		const aPrefix = a.title.toLowerCase().startsWith(q) ? 1 : 0;
+		const bPrefix = b.title.toLowerCase().startsWith(q) ? 1 : 0;
+		if (aPrefix !== bPrefix) return bPrefix - aPrefix;
+		const aRecent = recentOrder.get(a.id) ?? 0;
+		const bRecent = recentOrder.get(b.id) ?? 0;
+		if (aRecent !== bRecent) return bRecent - aRecent;
+		return (catalogIndex.get(a.id) ?? 0) - (catalogIndex.get(b.id) ?? 0);
+	});
+	return matches.map((game) => ({
+		game,
+		isCurrent: game.id === currentGameId,
+		isRecent: game.id !== currentGameId && (recentOrder.get(game.id) ?? 0) > 0
+	}));
+}
+/**
+* Determines whether a game has recorded player activity (high score, playtime, recent run, or level progress).
+*/
+function hasPlayedGame(gameId, save) {
+	if ((save.highScores[gameId] ?? 0) > 0) return true;
+	if ((save.gamePlaySeconds?.[gameId] ?? 0) > 0) return true;
+	if (save.recentPlays.some((r) => r.gameId === gameId && (r.playCount > 0 || r.lastPlayedAt > 0))) return true;
+	const lvl = save.gameLevels?.[gameId];
+	if (lvl && (lvl.highestLevel > 1 || (lvl.completedLevels?.length ?? 0) > 0)) return true;
+	return false;
+}
+/**
+* Filters a list of games by play status ('all' | 'played' | 'unplayed') without mutating input.
+*/
+function filterGamesByPlayStatus(games, status, save) {
+	if (status === "all") return [...games];
+	const wantPlayed = status === "played";
+	return games.filter((g) => hasPlayedGame(g.id, save) === wantPlayed);
+}
+// src/components/ContinuePlayingStrip.tsx
+var ContinuePlayingStrip = ({ catalog, recentPlays, highScores, gameLevels, gamePlaySeconds = {}, onPlay }) => {
+	const recentGames = getRecentlyPlayedGames(catalog, recentPlays, 4);
+	if (recentGames.length === 0) return null;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+		"aria-label": "Continue playing",
+		className: "space-y-3",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "flex items-baseline justify-between gap-2",
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-baseline gap-2.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+					className: "font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white",
+					children: "Continue Playing"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-xs font-mono-num text-zinc-500",
+					children: "Jump right back in"
+				})]
+			})
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3",
+			children: recentGames.map(({ game, entry }) => {
+				const savedBadge = formatGameLevelBadge(game.id, gameLevels[game.id]);
+				const bestForCard = Math.max(highScores[game.id] ?? 0, entry.bestScore || 0);
+				const playedSecs = gamePlaySeconds[game.id] ?? 0;
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onMouseEnter: () => soundFx.uiHover(),
+					onClick: () => onPlay(game),
+					"aria-label": `Resume ${game.title}`,
+					className: "group relative flex items-center gap-3 p-2.5 pr-3.5 rounded-2xl hub-card-glass hover:border-[var(--hub-accent-border)] transition-all duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)] overflow-hidden",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "relative w-13 h-13 rounded-xl overflow-hidden ring-1 ring-white/15 group-hover:ring-[var(--hub-accent-border)] shrink-0",
+							children: [game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: game.coverImage,
+								alt: game.title,
+								referrerPolicy: "no-referrer",
+								className: "w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-300"
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
+								size: 52,
+								className: "rounded-xl"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								"aria-hidden": "true",
+								className: "absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 text-white fill-current drop-shadow" })
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0 flex-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-display text-[15px] font-extrabold tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate leading-tight",
+								children: game.title
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate",
+								children: [savedBadge ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-emerald-300 font-bold shrink-0",
+									children: savedBadge
+								}) : bestForCard > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 text-amber-300 font-bold shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestForCard.toLocaleString()]
+								}) : playedSecs > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 text-zinc-200 font-semibold shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" }), formatPlaytimeClear(playedSecs)]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: game.category }), savedBadge && bestForCard > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-300 font-bold truncate",
+									children: bestForCard.toLocaleString()
+								})] }) : !savedBadge && bestForCard > 0 && playedSecs > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-400 truncate",
+									children: formatPlaytimeClear(playedSecs)
+								})] }) : entry.playCount > 0 && !savedBadge && !(bestForCard > 0 && playedSecs > 0) ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-zinc-500 truncate",
+									children: [
+										entry.playCount,
+										" ",
+										entry.playCount === 1 ? "run" : "runs"
+									]
+								})] }) : null]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4 h-4 text-zinc-500 group-hover:text-[var(--hub-accent-bright)] group-hover:translate-x-0.5 transition-all shrink-0" })
+					]
+				}, game.id);
+			})
+		})]
+	});
+};
+// src/components/DailyQuestsPanel.tsx
+function QuestMetricIcon({ metric, completed }) {
+	const colorClass = completed ? "text-emerald-300" : "text-[var(--hub-accent-bright)]";
+	if (metric === "playSeconds") return /* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: `w-4 h-4 ${colorClass}` });
+	if (metric === "uniqueGames") return /* @__PURE__ */ import_jsx_runtime.jsx(Gamepad2, { className: `w-4 h-4 ${colorClass}` });
+	if (metric === "sessions") return /* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: `w-4 h-4 ${colorClass}` });
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: `w-4 h-4 ${colorClass}` });
+}
+var DailyQuestsPanel = ({ dailyQuests, variant, open = true, onClose, onClaimQuest, onClaimSweep }) => {
+	const evaluated = import_react.useMemo(() => evaluateDailyQuests(dailyQuests), [dailyQuests]);
+	import_react.useEffect(() => {
+		if (variant !== "modal" || !open || !onClose) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") {
+				e.preventDefault();
+				soundFx.uiClose();
+				onClose();
+			}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [
+		variant,
+		open,
+		onClose
+	]);
+	if (variant === "modal" && !open) return null;
+	const content = /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2.5 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2229]/25 to-[#ff8a2b]/20 border border-[#ff7a18]/45 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-4.5 h-4.5 text-[var(--hub-accent-bright)]" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-lg sm:text-xl font-black text-white tracking-[-0.02em] leading-tight",
+							children: "Daily Quests"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-zinc-400",
+							children: "3 fresh missions every day · Earn bonus XP automatically as you play."
+						})]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2.5 shrink-0",
+					children: [
+						evaluated.quests.filter((q) => q.claimable).length >= 2 && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								for (const item of evaluated.quests) if (item.claimable) onClaimQuest(item.quest.id);
+							},
+							className: "px-3 py-1.5 rounded-xl hub-crimson-cta font-bold text-xs text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5" }),
+								"Claim All (",
+								evaluated.quests.filter((q) => q.claimable).length,
+								")"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono-num text-xs font-bold text-zinc-300 tabular-nums",
+							children: [
+								evaluated.claimedCount,
+								" / ",
+								evaluated.quests.length,
+								" claimed"
+							]
+						}),
+						variant === "modal" && onClose && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => {
+								soundFx.uiClose();
+								onClose();
+							},
+							"aria-label": "Close Daily Quests",
+							className: "w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "grid grid-cols-1 md:grid-cols-3 gap-3.5",
+				children: evaluated.quests.map((item) => {
+					const { quest, progressPercent, progressLabel, completed, claimed, claimable } = item;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						"data-daily-quest-id": quest.id,
+						className: `relative rounded-2xl overflow-hidden flex flex-col justify-between transition-all ${claimable ? "bg-gradient-to-br from-amber-500/15 via-[#14131c] to-[#ff5a1f]/12 border border-amber-400/60 shadow-[0_14px_30px_-16px_rgba(251,191,36,0.45)]" : claimed ? "bg-emerald-500/[0.06] border border-emerald-400/30" : "hub-card-glass"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: `h-[2px] w-full bg-gradient-to-r ${claimed ? "from-emerald-400 to-emerald-400/20" : claimable ? "from-amber-300 via-[#ff8a2b] to-transparent" : "from-white/15 to-transparent"}`
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-4 flex-1 flex flex-col justify-between gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex items-start justify-between gap-2",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2.5 min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: `w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${completed ? "bg-emerald-500/15 border-emerald-400/40" : "bg-white/[0.05] border-white/10"}`,
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(QuestMetricIcon, {
+												metric: quest.metric,
+												completed
+											})
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+											className: "font-display font-extrabold text-[15px] text-white truncate",
+											children: quest.title
+										})]
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-zinc-400 leading-relaxed",
+									children: quest.description
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2 text-xs font-mono-num",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-zinc-300 font-semibold tabular-nums",
+											children: progressLabel
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-[var(--hub-accent-bright)] font-bold shrink-0",
+											children: [
+												"+",
+												quest.xpReward,
+												" XP"
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-1.5 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.08]",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: `h-full rounded-full transition-all duration-300 ${claimed || completed ? "bg-emerald-400" : "bg-gradient-to-r from-[#ff2229] to-[#ff8a2b]"}`,
+											style: { width: `${progressPercent}%` }
+										})
+									}),
+									claimable ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => onClaimQuest(quest.id),
+										className: "w-full py-2 px-3 rounded-xl hub-crimson-cta font-bold text-xs text-white inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5" }), "Claim Reward"]
+									}) : claimed ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "w-full py-1.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 font-semibold text-xs inline-flex items-center justify-center gap-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), "Claimed Today"]
+									}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[11px] font-mono-num text-zinc-500 text-right tabular-nums",
+										children: [progressPercent, "% complete"]
+									})
+								]
+							})]
+						})]
+					}, quest.id);
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				"data-daily-sweep-chest": "true",
+				className: `rounded-2xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border transition-all ${evaluated.sweepClaimable ? "bg-gradient-to-r from-amber-500/18 via-[#19141d] to-[#ff5a1f]/18 border-amber-400/65 shadow-[0_14px_34px_-14px_rgba(251,191,36,0.45)]" : evaluated.sweepClaimed ? "bg-emerald-500/[0.06] border-emerald-400/30" : "bg-white/[0.03] border-white/[0.08]"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-3.5 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: `w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${evaluated.sweepClaimable ? "bg-amber-400/20 border-amber-300/60 text-amber-300" : evaluated.sweepClaimed ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300" : "bg-white/[0.05] border-white/10 text-zinc-400"}`,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-5 h-5" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+								className: "font-display font-extrabold text-base text-white",
+								children: "Daily Sweep Chest"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-xs font-bold text-amber-300",
+								children: [
+									"+",
+									evaluated.sweepXpReward,
+									" XP"
+								]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-zinc-400 mt-0.5",
+							children: evaluated.sweepClaimed ? "All 3 daily missions swept! Come back tomorrow for a fresh set." : evaluated.sweepClaimable ? "All 3 missions claimed — pop open your bonus chest now!" : `Claim all 3 daily missions (${evaluated.claimedCount}/3 claimed) to unlock this bonus chest.`
+						})]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "shrink-0",
+					children: evaluated.sweepClaimable ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onClaimSweep,
+						className: "w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-[#ff7a18] hover:brightness-110 text-black font-display font-black text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-lg cursor-pointer whitespace-nowrap",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-4 h-4" }), "Open Chest"]
+					}) : evaluated.sweepClaimed ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/12 border border-emerald-400/30 text-emerald-300 text-xs font-bold whitespace-nowrap",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), "Chest Opened"]
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex items-center gap-1.5",
+						children: [
+							0,
+							1,
+							2
+						].map((idx) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							"aria-hidden": "true",
+							className: `w-6 h-2 rounded-full transition-colors ${idx < evaluated.claimedCount ? "bg-emerald-400" : idx < evaluated.completedCount ? "bg-amber-300" : "bg-white/10"}`
+						}, idx))
+					})
+				})]
+			})
+		]
+	});
+	if (variant === "section") return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
+		"aria-label": "Daily Quests",
+		className: "rounded-3xl hub-card-glass p-5 sm:p-6",
+		children: content
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 bg-black/78 backdrop-blur-md flex items-center justify-center p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "Daily Quests",
+		onClick: () => {
+			soundFx.uiClose();
+			onClose?.();
+		},
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "hub-pop-enter w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl hub-cabinet border border-white/12 p-5 sm:p-6 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)]",
+			onClick: (e) => e.stopPropagation(),
+			children: content
+		})
+	});
+};
 // src/components/GamePosterCard.tsx
-var GamePosterCard = ({ game, isFavorite, bestScore, levelBadge, isSelected = false, onPlay, onToggleFavorite, onHoverGame }) => {
+var GamePosterCard = ({ game, isFavorite, bestScore, playSeconds, levelBadge, isSelected = false, onPlay, onToggleFavorite, onHoverGame }) => {
 	const [imgFailed, setImgFailed] = import_react.useState(false);
 	const hitRef = import_react.useRef(null);
 	const visualRef = import_react.useRef(null);
@@ -16961,31 +18087,42 @@ var GamePosterCard = ({ game, isFavorite, bestScore, levelBadge, isSelected = fa
 							children: game.title
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "shrink-0",
-								children: game.category
-							}), levelBadge ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								"aria-hidden": "true",
-								className: "text-zinc-500 shrink-0",
-								children: "·"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-mono-num font-bold text-emerald-300 truncate",
-								children: levelBadge
-							})] }) : bestScore !== void 0 && bestScore > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								"aria-hidden": "true",
-								className: "text-zinc-500 shrink-0",
-								children: "·"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] truncate",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestScore.toLocaleString()]
-							})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								"aria-hidden": "true",
-								className: "text-zinc-500 shrink-0",
-								children: "·"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-mono-num text-zinc-400 truncate",
-								children: game.estimatedSession
-							})] })]
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "shrink-0",
+									children: game.category
+								}),
+								bestScore !== void 0 && bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-500 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestScore.toLocaleString()]
+								})] }),
+								levelBadge ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-500 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono-num font-bold text-emerald-300 truncate",
+									children: levelBadge
+								})] }) : !(bestScore !== void 0 && bestScore > 0) ? playSeconds !== void 0 && playSeconds > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-500 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 font-mono-num font-semibold text-zinc-200 truncate",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" }), formatPlaytimeClear(playSeconds)]
+								})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-500 shrink-0",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono-num text-zinc-400 truncate",
+									children: game.estimatedSession
+								})] }) : null
+							]
 						})]
 					}),
 					isSelected && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -17018,115 +18155,205 @@ var GamePosterCard = ({ game, isFavorite, bestScore, levelBadge, isSelected = fa
 };
 // src/utils/loadingProgress.ts
 /**
-* Clamps a progress percentage to [0, 100] and prevents jarring backwards jumps
-* while a loading session is active (e.g. during chunk retries or phase handoffs).
+* Clamps a numeric progress value into [0, 100] and enforces monotonic
+* non-decreasing updates while a loading session is in flight.
 */
-function clampMonotonicProgress(previous, incoming) {
-	if (incoming === null || !Number.isFinite(incoming)) return previous;
-	const normalized = Math.max(0, Math.min(100, Math.round(incoming)));
-	if (previous === null || !Number.isFinite(previous)) return normalized;
-	return Math.max(previous, normalized);
+function clampMonotonicProgress(prev, next) {
+	if (typeof next !== "number" || !Number.isFinite(next)) return prev;
+	const clamped = Math.max(0, Math.min(100, Math.round(next)));
+	if (prev === null) return clamped;
+	return Math.max(prev, clamped);
 }
 /**
-* Formats the right-hand indicator on GameLoadingScreen so indeterminate states
-* never duplicate "Loading…" next to a "Loading…" status message.
+* Advances a loading progress state while automatically resetting when
+* `sessionKey` changes (e.g., user clicked Retry or Switched Server while
+* the loading screen remained visible).
 */
-function formatLoadingPercentLabel(progress) {
-	if (progress === null || !Number.isFinite(progress)) return null;
+function advanceLoadingProgress(prev, nextProgress, sessionKey = null) {
+	if (prev.sessionKey !== sessionKey) return {
+		sessionKey,
+		progress: typeof nextProgress === "number" && Number.isFinite(nextProgress) ? Math.max(0, Math.min(100, Math.round(nextProgress))) : null
+	};
+	return {
+		sessionKey,
+		progress: clampMonotonicProgress(prev.progress, nextProgress)
+	};
+}
+/**
+* Formats a loading progress percentage for display, or returns null when
+* loading is indeterminate.
+*/
+function formatLoadingPercent(progress) {
+	if (typeof progress !== "number" || !Number.isFinite(progress)) return null;
 	return `${Math.max(0, Math.min(100, Math.round(progress)))}%`;
 }
 /**
-* Computes a smooth, strictly forward-moving 0–99% progress bar value across
-* Geometry Dash's download phase (0–88%) and engine boot phase (88–99%).
+* Strips redundant embedded percentage tokens (e.g. "Initializing (20%)…" or
+* "Loading · 45%") from status text whenever a dedicated right-hand percentage
+* readout is already displayed, preventing conflicting duplicate numbers.
 */
-function computeGeometryDashCombinedProgress(options) {
-	if (options.checking || options.phase === "checking") return null;
-	if (options.phase === "playing") return 100;
-	if (options.phase === "booting") {
-		const scaledBoot = 88 + Math.round(Math.max(0, Math.min(100, options.bootPct)) * .11);
-		return Math.max(88, Math.min(99, scaledBoot));
+function sanitizeLoadingStatus(statusText, displayProgress) {
+	const raw = (statusText ?? "").trim();
+	if (!raw) return "Loading…";
+	if (displayProgress === null) return raw;
+	return raw.replace(/\s*\(\s*\d{1,3}(?:\.\d+)?%\s*\)/g, "").replace(/\s*[·•-]\s*\d{1,3}(?:\.\d+)?%/g, "").replace(/\s+\d{1,3}(?:\.\d+)?%$/g, "").replace(/\s{2,}/g, " ").trim() || "Loading…";
+}
+/**
+* Computes the visual bar fill width percentage (minimum 4% once determinate
+* so the track visibly reflects active progress without looking stuck at 0).
+*/
+function getProgressBarFillPercent(progress) {
+	if (progress === null || !Number.isFinite(progress)) return 0;
+	const clamped = Math.max(0, Math.min(100, Math.round(progress)));
+	if (clamped === 0) return 3;
+	return Math.max(4, clamped);
+}
+/**
+* Maps Geometry Dash download (0-88%) and engine boot (88-99%) into a single
+* monotonic percentage that never regresses between phases.
+*/
+function computeGeometryDashCombinedProgress(input) {
+	if (input.checking || input.phase === "checking") return null;
+	if (input.phase === "ready" || input.phase === "playing") return 100;
+	if (input.phase === "booting") {
+		const boot = Math.max(0, Math.min(100, input.bootPct));
+		return Math.min(99, 88 + Math.round(boot / 100 * 11));
 	}
-	const rawDownload = Math.max(0, Math.min(100, options.wasmPct)) * .3 + Math.max(0, Math.min(100, options.dataPct)) * .7;
-	return Math.max(0, Math.min(88, Math.round(rawDownload * .88)));
+	const wasm = Math.max(0, Math.min(100, input.wasmPct));
+	const data = Math.max(0, Math.min(100, input.dataPct));
+	return Math.min(88, Math.round((wasm + data) / 200 * 88));
 }
 // src/components/GameLoadingScreen.tsx
-var GameLoadingScreen = ({ visible, title, progress, statusText, detailText, accentColor }) => {
-	const [shouldRender, setShouldRender] = import_react.useState(visible);
-	const [displayProgress, setDisplayProgress] = import_react.useState(() => clampMonotonicProgress(null, progress));
-	const wasVisibleRef = import_react.useRef(visible);
+var GameLoadingScreen = ({ visible, title, sessionKey = "default", progress = null, statusText = "Loading…", detailText, error = null, onRetry, retryLabel = "Reload Game", onSwitchSource, switchSourceLabel = "Switch Server" }) => {
+	const [rendered, setRendered] = import_react.useState(visible);
+	const [fading, setFading] = import_react.useState(false);
+	const [progressState, setProgressState] = import_react.useState(() => advanceLoadingProgress({
+		sessionKey: null,
+		progress: null
+	}, progress, sessionKey));
+	const fadeTimerRef = import_react.useRef(null);
+	const prevSessionKeyRef = import_react.useRef(sessionKey);
 	import_react.useEffect(() => {
-		if (visible) {
-			setShouldRender(true);
-			if (!wasVisibleRef.current) setDisplayProgress(clampMonotonicProgress(null, progress));
-			wasVisibleRef.current = true;
-			return;
+		if (prevSessionKeyRef.current !== sessionKey) {
+			prevSessionKeyRef.current = sessionKey;
+			setProgressState(advanceLoadingProgress({
+				sessionKey: null,
+				progress: null
+			}, progress, sessionKey));
 		}
-		wasVisibleRef.current = false;
-		const timer = window.setTimeout(() => setShouldRender(false), 320);
-		return () => window.clearTimeout(timer);
-	}, [visible]);
+	}, [sessionKey, progress]);
+	import_react.useEffect(() => {
+		if (fadeTimerRef.current !== null) {
+			window.clearTimeout(fadeTimerRef.current);
+			fadeTimerRef.current = null;
+		}
+		if (visible) {
+			setRendered(true);
+			setFading(false);
+		} else if (rendered) {
+			setFading(true);
+			fadeTimerRef.current = window.setTimeout(() => {
+				setRendered(false);
+				setFading(false);
+				setProgressState({
+					sessionKey: null,
+					progress: null
+				});
+				fadeTimerRef.current = null;
+			}, 280);
+		}
+		return () => {
+			if (fadeTimerRef.current !== null) {
+				window.clearTimeout(fadeTimerRef.current);
+				fadeTimerRef.current = null;
+			}
+		};
+	}, [visible, rendered]);
 	import_react.useEffect(() => {
 		if (!visible) return;
-		setDisplayProgress((prev) => clampMonotonicProgress(prev, progress));
-	}, [progress, visible]);
-	import_react.useEffect(() => {
-		setDisplayProgress(clampMonotonicProgress(null, progress));
-	}, [title]);
-	if (!shouldRender) return null;
-	const pctLabel = formatLoadingPercentLabel(displayProgress);
-	const barWidth = displayProgress === null ? null : Math.max(2, Math.min(100, displayProgress));
+		setProgressState((prev) => advanceLoadingProgress(prev, progress, sessionKey));
+	}, [
+		progress,
+		sessionKey,
+		visible
+	]);
+	if (!rendered) return null;
+	const displayProgress = progressState.progress;
+	const pctLabel = formatLoadingPercent(displayProgress);
+	const barFillPct = getProgressBarFillPercent(displayProgress);
+	const isDeterminate = pctLabel !== null;
+	const cleanStatus = sanitizeLoadingStatus(statusText, displayProgress);
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		role: "status",
+		role: error ? "alert" : "status",
 		"aria-live": "polite",
-		"aria-busy": visible,
-		"data-game-loading-screen": "true",
-		"data-visible": visible ? "true" : "false",
-		className: `absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0b0b0f] select-none transition-opacity duration-300 ease-out ${visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`,
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "w-full max-w-[380px] px-6 flex flex-col items-center",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					"aria-hidden": "true",
-					className: "w-8 h-8 rounded-full border-2 border-white/15 border-t-white animate-spin mb-4",
-					style: accentColor ? { borderTopColor: accentColor } : void 0
-				}),
+		"aria-busy": !error && visible,
+		"data-loading-screen": "true",
+		"data-loading-state": error ? "error" : fading ? "fading" : "loading",
+		className: `absolute inset-0 z-30 flex items-center justify-center bg-[#09090b] px-6 transition-opacity duration-300 ease-out ${fading ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"}`,
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "w-full max-w-[340px] flex flex-col items-center text-center",
+			children: error ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "w-full rounded-2xl bg-[#111114] border border-white/12 p-6 shadow-2xl flex flex-col items-center",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center mb-3",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-5 h-5 text-rose-400" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "text-base font-semibold tracking-tight text-white",
+						children: title
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-2 text-xs leading-relaxed text-zinc-300 break-words select-text",
+						children: error
+					}),
+					(onRetry || onSwitchSource) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "mt-5 flex flex-wrap items-center justify-center gap-2 w-full",
+						children: [onRetry && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onRetry,
+							className: "inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), retryLabel]
+						}), onSwitchSource && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onSwitchSource,
+							className: "inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/12 text-white text-xs font-semibold transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3.5 h-3.5 text-zinc-300" }), switchSourceLabel]
+						})]
+					})
+				]
+			}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-					className: "text-lg font-bold tracking-tight text-white mb-4 text-center",
+					className: "text-lg font-semibold tracking-tight text-white mb-4",
 					children: title
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-full h-1.5 rounded-full bg-white/15 overflow-hidden relative",
 					role: "progressbar",
 					"aria-label": `Loading ${title}`,
 					"aria-valuemin": 0,
 					"aria-valuemax": 100,
-					"aria-valuenow": displayProgress ?? void 0,
-					className: "relative h-2 w-full rounded-full bg-white/10 overflow-hidden",
-					children: barWidth === null ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "hub-loader-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-white/85",
-						style: accentColor ? { backgroundColor: accentColor } : void 0
-					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					"aria-valuenow": isDeterminate ? displayProgress ?? 0 : void 0,
+					children: isDeterminate ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "h-full rounded-full bg-white transition-[width] duration-200 ease-out",
-						style: {
-							width: `${barWidth}%`,
-							backgroundColor: accentColor || "#ffffff"
-						}
-					})
+						style: { width: `${barFillPct}%` }
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "hub-loader-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-white/90" })
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "w-full mt-2.5 flex items-center justify-between gap-3 text-xs text-zinc-400",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "truncate",
-						children: statusText || "Loading…"
-					}), pctLabel !== null && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-mono-num text-zinc-200 font-semibold tabular-nums shrink-0",
+						className: "truncate text-left",
+						children: cleanStatus
+					}), pctLabel && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-mono-num text-zinc-200 font-medium tabular-nums shrink-0",
 						children: pctLabel
 					})]
 				}),
 				detailText && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "w-full mt-2 text-[11px] text-zinc-500 text-center truncate",
+					className: "mt-1.5 text-[11px] text-zinc-500 leading-relaxed max-w-full truncate",
 					children: detailText
 				})
-			]
+			] })
 		})
 	});
 };
@@ -17201,7 +18428,7 @@ var AutoHideCornerDock = ({ ariaLabel, children, initialDelayMs = 3e3, leaveDela
 // src/games/ShiestyGame.tsx
 var OFFICIAL_URL = "https://shiestyvr.com/play/";
 var PROXY_PING_URL$1 = "./m/s1/Build/ping.json";
-var PROXY_URL$1 = "./m/s1/index.html?v=2026-12-23a";
+var PROXY_URL$1 = "./m/s1/index.html?v=2026-12-25a&embedded=1";
 var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen = false, cornerDockAutoHide = "normal" }) => {
 	const dockTimings = getCornerDockTimings(cornerDockAutoHide);
 	const iframeRef = import_react.useRef(null);
@@ -17211,6 +18438,11 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 	const [source, setSource] = import_react.useState("checking");
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
 	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
+	const [isReady, setIsReady] = import_react.useState(false);
+	const [loadProgress, setLoadProgress] = import_react.useState(null);
+	const [loadStatus, setLoadStatus] = import_react.useState("Connecting to server…");
+	const [loadDetail, setLoadDetail] = import_react.useState("First load caches locally in your browser for faster relaunches.");
+	const [loadError, setLoadError] = import_react.useState(null);
 	import_react.useEffect(() => {
 		let cancelled = false;
 		const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -17229,16 +18461,52 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 			return res.json();
 		}).then((data) => {
 			if (cancelled) return;
-			setSource(data?.ok ? "proxy" : "official");
+			const chosen = data?.ok ? "proxy" : "official";
+			setSource(chosen);
+			setLoadStatus(chosen === "proxy" ? "Connecting to Shiesty proxy…" : "Loading Official Shiesty…");
 		}).catch(() => {
 			window.clearTimeout(timer);
-			if (!cancelled) setSource("official");
+			if (!cancelled) {
+				setSource("official");
+				setLoadStatus("Loading Official Shiesty…");
+			}
 		});
 		return () => {
 			cancelled = true;
 			window.clearTimeout(timer);
 			controller?.abort();
 		};
+	}, []);
+	import_react.useEffect(() => {
+		const onMessage = (ev) => {
+			if (iframeRef.current && ev.source !== iframeRef.current.contentWindow) return;
+			const data = ev.data;
+			if (!data || typeof data !== "object") return;
+			if (data.type === "shiesty:progress") {
+				if (typeof data.progress === "number" && Number.isFinite(data.progress)) {
+					const nextPct = Math.max(0, Math.min(100, Math.round(data.progress)));
+					setLoadProgress((prev) => prev === nextPct ? prev : nextPct);
+				}
+				if (typeof data.status === "string" && data.status) {
+					const nextStatus = data.status;
+					setLoadStatus((prev) => prev === nextStatus ? prev : nextStatus);
+				}
+				if (typeof data.detail === "string") {
+					const nextDetail = data.detail;
+					setLoadDetail((prev) => prev === nextDetail ? prev : nextDetail);
+				}
+			} else if (data.type === "shiesty:status") {
+				if (data.status === "ready" || data.status === "playing") {
+					setLoadProgress(100);
+					setLoadStatus("Ready");
+					setLoadDetail("");
+					setLoadError(null);
+					setIsReady(true);
+				} else if (data.status === "error") setLoadError(data.message || "Could not start Shiesty.");
+			}
+		};
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
 	}, []);
 	import_react.useEffect(() => {
 		if (isPausedExternally && document.pointerLockElement) document.exitPointerLock?.();
@@ -17256,8 +18524,23 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 	const switchSource = (next) => {
 		setSource(next);
 		setIframeLoaded(false);
+		setIsReady(false);
+		setLoadError(null);
+		setLoadProgress(null);
+		setLoadStatus(next === "proxy" ? "Switching to Hub Proxy…" : "Switching to Official CDN…");
+		setLoadDetail("First load caches locally in your browser for faster relaunches.");
 		setReloadNonce((n) => n + 1);
 	};
+	const handleReload = () => {
+		setIframeLoaded(false);
+		setIsReady(false);
+		setLoadError(null);
+		setLoadProgress(null);
+		setLoadStatus("Reloading Shiesty…");
+		setLoadDetail("First load caches locally in your browser for faster relaunches.");
+		setReloadNonce((n) => n + 1);
+	};
+	const showLoadingScreen = source === "checking" || Boolean(loadError) || (source === "official" ? !iframeLoaded : !isReady);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "w-full h-full bg-[#060609] relative overflow-hidden select-none",
 		children: [
@@ -17278,12 +18561,18 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 				className: "w-full h-full border-0 block bg-[#060609]"
 			}, `${source}-${reloadNonce}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
-				visible: source === "checking" || !iframeLoaded,
+				visible: showLoadingScreen,
+				sessionKey: `shiesty-${source === "checking" ? "proxy" : source}-${reloadNonce}`,
 				title: "Shiesty",
-				progress: null,
-				statusText: source === "checking" ? "Connecting to server…" : "Loading Shiesty…"
+				progress: source === "proxy" ? loadProgress : null,
+				statusText: loadStatus,
+				detailText: source === "proxy" && loadDetail ? loadDetail : void 0,
+				error: loadError,
+				onRetry: handleReload,
+				onSwitchSource: () => switchSource(source === "proxy" ? "official" : "proxy"),
+				switchSourceLabel: source === "proxy" ? "Try Official CDN" : "Try Hub Proxy"
 			}),
-			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
+			!isFullscreen && !showLoadingScreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
 				ariaLabel: "Shiesty server source",
 				initialDelayMs: dockTimings.initialDelayMs,
 				leaveDelayMs: dockTimings.leaveDelayMs,
@@ -17338,8 +18627,11 @@ var DriveMadOriginalGame = ({ isPausedExternally = false, soundEnabled = true, i
 	const soundEnabledRef = import_react.useRef(soundEnabled);
 	soundEnabledRef.current = soundEnabled;
 	const [source, setSource] = import_react.useState("checking");
-	const [loadProgress, setLoadProgress] = import_react.useState(8);
-	const [loadStatus, setLoadStatus] = import_react.useState("Loading Drive Mad Original…");
+	const [reloadNonce, setReloadNonce] = import_react.useState(0);
+	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
+	const [loadProgress, setLoadProgress] = import_react.useState(null);
+	const [loadStatus, setLoadStatus] = import_react.useState("Connecting to Drive Mad…");
+	const [loadError, setLoadError] = import_react.useState(null);
 	const [isReady, setIsReady] = import_react.useState(false);
 	import_react.useEffect(() => {
 		let cancelled = false;
@@ -17358,9 +18650,15 @@ var DriveMadOriginalGame = ({ isPausedExternally = false, soundEnabled = true, i
 		}).then((data) => {
 			if (cancelled) return;
 			setSource(data?.ok ? "neutral" : "static");
+			setLoadProgress(10);
+			setLoadStatus("Loading Drive Mad Original…");
 		}).catch(() => {
 			window.clearTimeout(timer);
-			if (!cancelled) setSource("static");
+			if (!cancelled) {
+				setSource("static");
+				setLoadProgress(10);
+				setLoadStatus("Loading Drive Mad Original…");
+			}
 		});
 		return () => {
 			cancelled = true;
@@ -17374,25 +18672,30 @@ var DriveMadOriginalGame = ({ isPausedExternally = false, soundEnabled = true, i
 			const data = e.data;
 			if (!data || typeof data !== "object" || data.gameId !== "drive-mad-original") return;
 			if (data.type === "hub:load-progress") {
-				if (typeof data.progress === "number") setLoadProgress((prev) => Math.max(prev, Math.min(99, Math.round(data.progress))));
+				if (typeof data.progress === "number" && Number.isFinite(data.progress)) setLoadProgress((prev) => Math.max(prev ?? 0, Math.min(99, Math.round(data.progress))));
 				if (typeof data.status === "string" && data.status) setLoadStatus(data.status);
 			} else if (data.type === "hub:game-ready") {
 				setLoadProgress(100);
 				setLoadStatus("Ready");
+				setLoadError(null);
 				setIsReady(true);
-			}
+			} else if (data.type === "hub:load-error") setLoadError(data.message || "Could not start Drive Mad Original.");
 		};
 		window.addEventListener("message", onMessage);
 		return () => window.removeEventListener("message", onMessage);
 	}, []);
 	import_react.useEffect(() => {
-		if (source === "checking" || isReady) return;
+		if (!iframeLoaded || isReady || loadError) return;
 		const fallbackTimer = window.setTimeout(() => {
 			setLoadProgress(100);
 			setIsReady(true);
-		}, 6500);
+		}, 9e3);
 		return () => window.clearTimeout(fallbackTimer);
-	}, [source, isReady]);
+	}, [
+		iframeLoaded,
+		isReady,
+		loadError
+	]);
 	import_react.useEffect(() => {
 		const win = iframeRef.current?.contentWindow;
 		if (!win) return;
@@ -17432,7 +18735,25 @@ var DriveMadOriginalGame = ({ isPausedExternally = false, soundEnabled = true, i
 			window.removeEventListener("keyup", onUp);
 		};
 	}, [isPausedExternally]);
-	const iframeSrc = `${source === "neutral" ? "./m/d1" : "./games/drive-mad-original"}/index.html?v=dm-1${initialMutedRef.current ? "&muted=1" : ""}`;
+	const handleReload = () => {
+		setIsReady(false);
+		setIframeLoaded(false);
+		setLoadError(null);
+		setLoadProgress(10);
+		setLoadStatus("Reloading Drive Mad Original…");
+		setReloadNonce((n) => n + 1);
+	};
+	const handleSwitchSource = () => {
+		const next = source === "neutral" ? "static" : "neutral";
+		setSource(next);
+		setIsReady(false);
+		setIframeLoaded(false);
+		setLoadError(null);
+		setLoadProgress(10);
+		setLoadStatus(next === "neutral" ? "Switching to Hub Proxy…" : "Switching to Direct Assets…");
+		setReloadNonce((n) => n + 1);
+	};
+	const iframeSrc = `${source === "neutral" ? "./m/d1" : "./games/drive-mad-original"}/index.html?v=dm-2${initialMutedRef.current ? "&muted=1" : ""}`;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `relative w-full h-full flex flex-col bg-[#050508] overflow-hidden ${isFullscreen ? "" : "rounded-xl"}`,
 		children: [source !== "checking" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
@@ -17441,7 +18762,8 @@ var DriveMadOriginalGame = ({ isPausedExternally = false, soundEnabled = true, i
 			title: "Drive Mad Original",
 			allow: "autoplay; fullscreen; gamepad",
 			onLoad: () => {
-				setLoadProgress((prev) => Math.max(prev, 28));
+				setIframeLoaded(true);
+				setLoadProgress((prev) => Math.max(prev ?? 0, 28));
 				try {
 					iframeRef.current?.contentWindow?.postMessage({
 						type: "hub:set-muted",
@@ -17451,11 +18773,18 @@ var DriveMadOriginalGame = ({ isPausedExternally = false, soundEnabled = true, i
 				} catch {}
 			},
 			className: "w-full h-full flex-1 border-0 bg-[#050508]"
-		}, source), /* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
-			visible: !isReady,
+		}, `${source}-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
+			visible: !isReady || Boolean(loadError),
+			sessionKey: `dm-orig-${source}-${reloadNonce}`,
 			title: "Drive Mad Original",
-			progress: loadProgress,
-			statusText: loadStatus
+			progress: source === "checking" ? null : loadProgress,
+			statusText: loadStatus,
+			error: loadError,
+			onRetry: handleReload,
+			onSwitchSource: handleSwitchSource,
+			switchSourceLabel: source === "neutral" ? "Try Direct Mode" : "Try Hub Proxy",
+			allowDismissWhenStalled: iframeLoaded,
+			onDismissSlowLoad: () => setIsReady(true)
 		})]
 	});
 };
@@ -18542,6 +19871,7 @@ var DriveMadGame = ({ bestScore, onScoreChange, onRunEnd, onEarnBonusXp, levelPr
 	}, [setPhaseSynced]);
 	const startStageFromTitle = import_react.useCallback((idx) => {
 		soundFx.click();
+		if (scoreRef.current > 0) callbacksRef.current.onRunEnd(scoreRef.current);
 		scoreRef.current = 0;
 		stagesClearedRef.current = 0;
 		callbacksRef.current.onScoreChange(0);
@@ -19786,9 +21116,16 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 			}, `${effectiveSource}-${quality}-${reloadNonce}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
 				visible: showGdLoader,
+				sessionKey: `gd-${effectiveSource}-${quality}-${reloadNonce}`,
 				title: "Geometry Dash",
 				progress: combinedGdProgress,
-				statusText: gdLoad.phase === "booting" ? `Initializing game (${gdLoad.bootPct}%)…` : gdLoad.trace
+				statusText: gdLoad.phase === "booting" ? "Initializing game engine…" : gdLoad.trace,
+				onRetry: () => {
+					resetLoadState("Retrying Geometry Dash…");
+					setReloadNonce((n) => n + 1);
+				},
+				onSwitchSource: () => switchSource(activeMode === "proxy" ? "direct" : "proxy"),
+				switchSourceLabel: activeMode === "proxy" ? "Try Direct CDN" : "Try Hub Proxy"
 			}),
 			!showGdLoader && !isPlaying && (gdLoad.phase === "error" || gdLoad.unsupportedBrowser) && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "absolute inset-0 z-20 flex items-center justify-center bg-[#06060b]/95 backdrop-blur-md p-6",
@@ -19842,7 +21179,7 @@ var GeometryDashGame = ({ isPausedExternally = false, isFullscreen = false, isNa
 					]
 				})
 			}),
-			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			!isFullscreen && !showGdLoader && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				role: "group",
 				"aria-label": "Geometry Dash controls",
 				className: `absolute top-2 right-3 z-30 flex items-center gap-1 rounded-xl bg-[#0b0b10]/85 backdrop-blur-md border border-white/10 p-1 shadow-lg transition-opacity duration-300 ${isPlaying ? "opacity-0 hover:opacity-100 focus-within:opacity-100" : "opacity-100"}`,
@@ -19940,8 +21277,11 @@ var SlopeGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen
 	const soundEnabledRef = import_react.useRef(soundEnabled);
 	soundEnabledRef.current = soundEnabled;
 	const [source, setSource] = import_react.useState("checking");
-	const [loadProgress, setLoadProgress] = import_react.useState(6);
-	const [loadStatus, setLoadStatus] = import_react.useState("Loading Slope…");
+	const [reloadNonce, setReloadNonce] = import_react.useState(0);
+	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
+	const [loadProgress, setLoadProgress] = import_react.useState(null);
+	const [loadStatus, setLoadStatus] = import_react.useState("Connecting to Slope server…");
+	const [loadError, setLoadError] = import_react.useState(null);
 	const [isReady, setIsReady] = import_react.useState(false);
 	import_react.useEffect(() => {
 		let cancelled = false;
@@ -19960,9 +21300,15 @@ var SlopeGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen
 		}).then((data) => {
 			if (cancelled) return;
 			setSource(data?.ok ? "neutral" : "static");
+			setLoadProgress(6);
+			setLoadStatus("Loading Slope…");
 		}).catch(() => {
 			window.clearTimeout(timer);
-			if (!cancelled) setSource("static");
+			if (!cancelled) {
+				setSource("static");
+				setLoadProgress(6);
+				setLoadStatus("Loading Slope…");
+			}
 		});
 		return () => {
 			cancelled = true;
@@ -19976,13 +21322,14 @@ var SlopeGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen
 			const data = e.data;
 			if (!data || typeof data !== "object" || data.gameId !== "slope") return;
 			if (data.type === "hub:load-progress") {
-				if (typeof data.progress === "number") setLoadProgress((prev) => Math.max(prev, Math.min(100, Math.round(data.progress))));
+				if (typeof data.progress === "number" && Number.isFinite(data.progress)) setLoadProgress((prev) => Math.max(prev ?? 0, Math.min(100, Math.round(data.progress))));
 				if (typeof data.status === "string" && data.status) setLoadStatus(data.status);
 			} else if (data.type === "hub:game-ready") {
 				setLoadProgress(100);
 				setLoadStatus("Ready");
+				setLoadError(null);
 				setIsReady(true);
-			}
+			} else if (data.type === "hub:load-error") setLoadError(data.message || "Could not start Slope WebGL.");
 		};
 		window.addEventListener("message", onMessage);
 		return () => window.removeEventListener("message", onMessage);
@@ -20026,7 +21373,25 @@ var SlopeGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen
 			window.removeEventListener("keyup", onUp);
 		};
 	}, [isPausedExternally]);
-	const iframeSrc = `${source === "neutral" ? "./m/p1" : "./games/slope"}/index.html?v=slope-4${initialMutedRef.current ? "&muted=1" : ""}`;
+	const handleReload = () => {
+		setIsReady(false);
+		setIframeLoaded(false);
+		setLoadError(null);
+		setLoadProgress(6);
+		setLoadStatus("Reloading Slope…");
+		setReloadNonce((n) => n + 1);
+	};
+	const handleSwitchSource = () => {
+		const next = source === "neutral" ? "static" : "neutral";
+		setSource(next);
+		setIsReady(false);
+		setIframeLoaded(false);
+		setLoadError(null);
+		setLoadProgress(6);
+		setLoadStatus(next === "neutral" ? "Switching to Hub Proxy…" : "Switching to Direct Assets…");
+		setReloadNonce((n) => n + 1);
+	};
+	const iframeSrc = `${source === "neutral" ? "./m/p1" : "./games/slope"}/index.html?v=slope-5${initialMutedRef.current ? "&muted=1" : ""}`;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `relative w-full h-full flex flex-col bg-[#040706] overflow-hidden ${isFullscreen ? "" : "rounded-xl"}`,
 		children: [source !== "checking" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
@@ -20035,7 +21400,8 @@ var SlopeGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen
 			title: "Slope",
 			allow: "autoplay; fullscreen; gamepad",
 			onLoad: () => {
-				setLoadProgress((prev) => Math.max(prev, 16));
+				setIframeLoaded(true);
+				setLoadProgress((prev) => Math.max(prev ?? 0, 16));
 				try {
 					iframeRef.current?.contentWindow?.postMessage({
 						type: "hub:set-muted",
@@ -20045,11 +21411,18 @@ var SlopeGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen
 				} catch {}
 			},
 			className: "w-full h-full flex-1 border-0 bg-[#040706]"
-		}, source), /* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
-			visible: !isReady,
+		}, `${source}-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
+			visible: !isReady || Boolean(loadError),
+			sessionKey: `slope-${source}-${reloadNonce}`,
 			title: "Slope",
-			progress: loadProgress,
-			statusText: loadStatus
+			progress: source === "checking" ? null : loadProgress,
+			statusText: loadStatus,
+			error: loadError,
+			onRetry: handleReload,
+			onSwitchSource: handleSwitchSource,
+			switchSourceLabel: source === "neutral" ? "Try Direct Mode" : "Try Hub Proxy",
+			allowDismissWhenStalled: iframeLoaded,
+			onDismissSlowLoad: () => setIsReady(true)
 		})]
 	});
 };
@@ -20080,6 +21453,8 @@ var OvoGame = ({ onScoreChange, isPausedExternally = false, soundEnabled = true,
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
 	const [loadProgress, setLoadProgress] = import_react.useState(null);
 	const [loadStatus, setLoadStatus] = import_react.useState("Connecting to school-safe OvO server…");
+	const [loadError, setLoadError] = import_react.useState(null);
+	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
 	const [isReady, setIsReady] = import_react.useState(false);
 	const readyFallbackRef = import_react.useRef(null);
 	const onScoreChangeRef = import_react.useRef(onScoreChange);
@@ -20144,12 +21519,19 @@ var OvoGame = ({ onScoreChange, isPausedExternally = false, soundEnabled = true,
 			if (data.type === "hub:load-progress" && data.gameId === "ovo") {
 				if (typeof data.progress === "number") setLoadProgress(Math.max(0, Math.min(100, Math.round(data.progress))));
 				if (typeof data.status === "string" && data.status) setLoadStatus(data.status);
+			} else if (data.type === "hub:load-error" && data.gameId === "ovo") {
+				if (readyFallbackRef.current) {
+					window.clearTimeout(readyFallbackRef.current);
+					readyFallbackRef.current = null;
+				}
+				setLoadError(data.message || "Could not start OvO.");
 			} else if (data.type === "hub:game-ready" && data.gameId === "ovo") {
 				if (readyFallbackRef.current) {
 					window.clearTimeout(readyFallbackRef.current);
 					readyFallbackRef.current = null;
 				}
 				setLoadProgress(100);
+				setLoadError(null);
 				setIsReady(true);
 			} else if (data.type === "hub:game-score" && data.gameId === "ovo" && typeof data.score === "number") {
 				onScoreChangeRef.current(Math.max(0, Math.round(data.score)));
@@ -20210,8 +21592,18 @@ var OvoGame = ({ onScoreChange, isPausedExternally = false, soundEnabled = true,
 	const switchSource = (next) => {
 		setSource(next);
 		setIsReady(false);
+		setIframeLoaded(false);
+		setLoadError(null);
 		setLoadProgress(22);
 		setLoadStatus(next === "proxy" ? "Switching to School-Safe Hub Proxy…" : "Switching to Direct CDN…");
+		setReloadNonce((n) => n + 1);
+	};
+	const handleReload = () => {
+		setIsReady(false);
+		setIframeLoaded(false);
+		setLoadError(null);
+		setLoadProgress(18);
+		setLoadStatus("Reloading OvO…");
 		setReloadNonce((n) => n + 1);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -20223,13 +21615,14 @@ var OvoGame = ({ onScoreChange, isPausedExternally = false, soundEnabled = true,
 				title: "OvO — Open Source Parkour Platformer",
 				allow: "gamepad; autoplay; fullscreen",
 				onLoad: () => {
+					setIframeLoaded(true);
 					setLoadProgress((prev) => Math.max(prev ?? 0, 82));
 					setLoadStatus("Initializing Parkour Levels & Saves…");
 					if (readyFallbackRef.current) window.clearTimeout(readyFallbackRef.current);
 					readyFallbackRef.current = window.setTimeout(() => {
 						setLoadProgress(100);
 						setIsReady(true);
-					}, source === "proxy" ? 900 : 650);
+					}, source === "proxy" ? 1200 : 700);
 					try {
 						iframeRef.current?.focus();
 						iframeRef.current?.contentWindow?.postMessage({
@@ -20245,12 +21638,19 @@ var OvoGame = ({ onScoreChange, isPausedExternally = false, soundEnabled = true,
 				className: "w-full h-full border-0 block bg-[#060609]"
 			}, `${source}-${reloadNonce}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
-				visible: !isReady,
+				visible: !isReady || Boolean(loadError),
+				sessionKey: `ovo-${source}-${reloadNonce}`,
 				title: "OvO",
-				progress: loadProgress,
-				statusText: loadStatus
+				progress: source === "checking" ? null : loadProgress,
+				statusText: loadStatus,
+				error: loadError,
+				onRetry: handleReload,
+				onSwitchSource: () => switchSource(source === "proxy" ? "direct" : "proxy"),
+				switchSourceLabel: source === "proxy" ? "Try Direct CDN" : "Try Hub Proxy",
+				allowDismissWhenStalled: iframeLoaded,
+				onDismissSlowLoad: () => setIsReady(true)
 			}),
-			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
+			!isFullscreen && isReady && !loadError && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
 				ariaLabel: "OvO server source",
 				initialDelayMs: dockTimings.initialDelayMs,
 				leaveDelayMs: dockTimings.leaveDelayMs,
@@ -57908,6 +59308,8 @@ var Portal2SourceGame = ({ bestScore, onScoreChange, onRunEnd, isPausedExternall
 	bestScoreRef.current = bestScore;
 	const chamberIndexRef = import_react.useRef(chamberIndex);
 	chamberIndexRef.current = chamberIndex;
+	const clearedSetRef = import_react.useRef(clearedSet);
+	clearedSetRef.current = clearedSet;
 	const playSfx = import_react.useCallback((kind) => {
 		if (!soundEnabledRef.current) return;
 		if (kind === "blue") soundFx.tone(540, .11, "sine", .14);
@@ -58414,20 +59816,19 @@ var Portal2SourceGame = ({ bestScore, onScoreChange, onRunEnd, isPausedExternall
 					setChamberCleared(true);
 					if (document.pointerLockElement) document.exitPointerLock?.();
 					const idx = chamberIndexRef.current;
-					setClearedSet((prev) => {
-						const next = new Set(prev);
-						if (idx >= 0 && idx < SOURCE_CHAMBERS.length) next.add(idx);
-						const score = Math.max(bestScoreRef.current, next.size * 250 + Math.max(0, 120 - st.portalsFired * 5));
-						onScoreChangeRef.current(score);
-						onRunEndRef.current(score);
-						if (idx >= 0 && idx < SOURCE_CHAMBERS.length) onLevelProgressRef.current?.({
-							completedLevel: idx + 1,
-							currentLevel: Math.min(SOURCE_CHAMBERS.length, idx + 2),
-							unlockedLevel: Math.min(SOURCE_CHAMBERS.length, Math.max(idx + 2, next.size + 1)),
-							highestLevel: Math.max(idx + 1, next.size),
-							label: "Chamber"
-						});
-						return next;
+					const next = new Set(clearedSetRef.current);
+					if (idx >= 0 && idx < SOURCE_CHAMBERS.length) next.add(idx);
+					clearedSetRef.current = next;
+					setClearedSet(next);
+					const score = next.size * 250 + Math.max(0, 120 - st.portalsFired * 5);
+					onScoreChangeRef.current(score);
+					onRunEndRef.current(score);
+					if (idx >= 0 && idx < SOURCE_CHAMBERS.length) onLevelProgressRef.current?.({
+						completedLevel: idx + 1,
+						currentLevel: Math.min(SOURCE_CHAMBERS.length, idx + 2),
+						unlockedLevel: Math.min(SOURCE_CHAMBERS.length, Math.max(idx + 2, next.size + 1)),
+						highestLevel: Math.max(idx + 1, next.size),
+						label: "Chamber"
 					});
 				}
 			}
@@ -58903,6 +60304,7 @@ var Portal2SourceGame = ({ bestScore, onScoreChange, onRunEnd, isPausedExternall
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
 				visible: !isSceneReady,
+				sessionKey: `p2s-${activeChamber.id}`,
 				title: "Portal 2: Source",
 				progress: loadProgress,
 				statusText: loadStatus
@@ -58910,10 +60312,9 @@ var Portal2SourceGame = ({ bestScore, onScoreChange, onRunEnd, isPausedExternall
 		]
 	});
 };
-// src/utils/scritchySlices.ts
 var SCRITCHY_PROXY_PING_URL = "./m/sc1/Build/ping.json";
-var SCRITCHY_PROXY_IFRAME_BASE = "./m/sc1/index.html?v=2026-12-24b";
-var SCRITCHY_STATIC_IFRAME_BASE = "./games/scritchy-scratchy/index.html?v=2026-12-24b";
+var SCRITCHY_PROXY_IFRAME_BASE = `./m/sc1/index.html?v=2026-12-25-r36`;
+var SCRITCHY_STATIC_IFRAME_BASE = `./games/scritchy-scratchy/index.html?v=2026-12-25-r36`;
 function buildScritchyIframeUrl(options) {
 	const base = options.source === "direct" ? SCRITCHY_STATIC_IFRAME_BASE : SCRITCHY_PROXY_IFRAME_BASE;
 	const params = [`mode=${options.source}`];
@@ -59049,8 +60450,7 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 				ref: iframeRef,
 				src: iframeSrc,
 				title: "Scritchy Scratchy — Full Game",
-				allow: "autoplay; fullscreen; gamepad; pointer-lock",
-				allowFullScreen: true,
+				allow: "autoplay; fullscreen; gamepad",
 				onLoad: () => {
 					try {
 						iframeRef.current?.contentWindow?.postMessage({
@@ -59063,11 +60463,14 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 			}, `scritchy-${iframeSource}-${reloadNonce}-${noCacheNext ? "nc" : "c"}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
 				visible: showLoadingScreen,
+				sessionKey: `scritchy-${iframeSource}-${reloadNonce}-${noCacheNext ? "nc" : "c"}`,
 				title: "Scritchy Scratchy",
 				progress: iframeSource === "checking" ? null : loadProgress,
 				statusText: loadStatus,
 				detailText: loadDetail,
-				accentColor: "#facc15"
+				onRetry: handleReload,
+				onSwitchSource: () => switchSource(activeMode === "proxy" ? "direct" : "proxy"),
+				switchSourceLabel: activeMode === "proxy" ? "Try Direct Mode" : "Try Hub Proxy"
 			}),
 			loadError && !unityReady && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "absolute inset-0 z-30 flex items-center justify-center bg-[#09090e]/95 backdrop-blur-md p-6",
@@ -59117,7 +60520,7 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 					]
 				})
 			}),
-			!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
+			!isFullscreen && !showLoadingScreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
 				ariaLabel: "Scritchy Scratchy controls",
 				initialDelayMs: dockTimings.initialDelayMs,
 				leaveDelayMs: dockTimings.leaveDelayMs,
@@ -63464,7 +64867,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 	const [score, setScore] = import_react.useState(() => hasValidResume && saved2048 ? saved2048.score : 0);
 	const [gameOver, setGameOver] = import_react.useState(false);
 	import_react.useEffect(() => {
-		if (hasValidResume && saved2048 && saved2048.score > 0) onScoreChange(saved2048.score);
+		if (hasValidResume && saved2048 && saved2048.score > 0) onScoreChange(saved2048.score, { isResume: true });
 	}, []);
 	import_react.useEffect(() => {
 		if (typeof document !== "undefined") document.body.dataset.state = gameOver ? "gameover" : "playing";
@@ -63709,6 +65112,19 @@ var TIER_METALS = [
 		glow: "rgba(245, 158, 11, 0.52)"
 	},
 	{
+		rimLight: "#d1fae5",
+		rimMid: "#10b981",
+		rimDeep: "#064e3b",
+		rimBounce: "#6ee7b7",
+		plateTop: "#0c1f19",
+		plateBottom: "#060e0b",
+		coreBright: "#ecfdf5",
+		coreMid: "#34d399",
+		wingLight: "#6ee7b7",
+		wingDark: "#047857",
+		glow: "rgba(16, 185, 129, 0.55)"
+	},
+	{
 		rimLight: "#bae6fd",
 		rimMid: "#0ea5e9",
 		rimDeep: "#0c4a6e",
@@ -63735,6 +65151,19 @@ var TIER_METALS = [
 		glow: "rgba(251, 191, 36, 0.6)"
 	},
 	{
+		rimLight: "#ede9fe",
+		rimMid: "#8b5cf6",
+		rimDeep: "#3b0764",
+		rimBounce: "#c4b5fd",
+		plateTop: "#1a1129",
+		plateBottom: "#090612",
+		coreBright: "#f5f3ff",
+		coreMid: "#a78bfa",
+		wingLight: "#ddd6fe",
+		wingDark: "#6d28d9",
+		glow: "rgba(139, 92, 246, 0.6)"
+	},
+	{
 		rimLight: "#fecaca",
 		rimMid: "#ef4444",
 		rimDeep: "#7f1d1d",
@@ -63748,6 +65177,19 @@ var TIER_METALS = [
 		glow: "rgba(239, 68, 68, 0.62)"
 	},
 	{
+		rimLight: "#dbeafe",
+		rimMid: "#3b82f6",
+		rimDeep: "#1e3a8a",
+		rimBounce: "#93c5fd",
+		plateTop: "#0d1730",
+		plateBottom: "#060a16",
+		coreBright: "#ffffff",
+		coreMid: "#60a5fa",
+		wingLight: "#bfdbfe",
+		wingDark: "#1d4ed8",
+		glow: "rgba(59, 130, 246, 0.65)"
+	},
+	{
 		rimLight: "#ffffff",
 		rimMid: "#fde047",
 		rimDeep: "#92400e",
@@ -63759,95 +65201,67 @@ var TIER_METALS = [
 		wingLight: "#fef9c3",
 		wingDark: "#d97706",
 		glow: "rgba(250, 204, 21, 0.72)"
+	},
+	{
+		rimLight: "#fce7f3",
+		rimMid: "#ec4899",
+		rimDeep: "#831843",
+		rimBounce: "#fde047",
+		plateTop: "#270d1d",
+		plateBottom: "#0e050b",
+		coreBright: "#ffffff",
+		coreMid: "#f472b6",
+		wingLight: "#fbcfe8",
+		wingDark: "#be185d",
+		glow: "rgba(236, 72, 153, 0.7)"
+	},
+	{
+		rimLight: "#fef08a",
+		rimMid: "#dc2626",
+		rimDeep: "#18181b",
+		rimBounce: "#f59e0b",
+		plateTop: "#181216",
+		plateBottom: "#050507",
+		coreBright: "#fef9c3",
+		coreMid: "#ef4444",
+		wingLight: "#fcd34d",
+		wingDark: "#7f1d1d",
+		glow: "rgba(220, 38, 38, 0.72)"
+	},
+	{
+		rimLight: "#ffffff",
+		rimMid: "#22d3ee",
+		rimDeep: "#0e7490",
+		rimBounce: "#fef08a",
+		plateTop: "#0d222b",
+		plateBottom: "#050b12",
+		coreBright: "#ffffff",
+		coreMid: "#67e8f9",
+		wingLight: "#fef9c3",
+		wingDark: "#0891b2",
+		glow: "rgba(103, 232, 249, 0.78)"
 	}
 ];
-var LOCKED_TIER_METALS = [
-	{
-		rimLight: "#9a7560",
-		rimMid: "#5c3c2a",
-		rimDeep: "#261812",
-		rimBounce: "#7a523c",
-		plateTop: "#161314",
-		plateBottom: "#0a090c",
-		coreBright: "#a87d63",
-		coreMid: "#6e452e",
-		wingLight: "#7a5540",
-		wingDark: "#332018",
-		glow: "rgba(234, 88, 12, 0.16)"
-	},
-	{
-		rimLight: "#94a3b8",
-		rimMid: "#475569",
-		rimDeep: "#1e293b",
-		rimBounce: "#a17a3c",
-		plateTop: "#14161e",
-		plateBottom: "#0a0b10",
-		coreBright: "#b8945c",
-		coreMid: "#7c5328",
-		wingLight: "#7c8ca3",
-		wingDark: "#2c3748",
-		glow: "rgba(148, 163, 184, 0.16)"
-	},
-	{
-		rimLight: "#6ca9c9",
-		rimMid: "#1f5a7a",
-		rimDeep: "#0d2638",
-		rimBounce: "#4589ab",
-		plateTop: "#0e1722",
-		plateBottom: "#080c12",
-		coreBright: "#7ec8e3",
-		coreMid: "#247399",
-		wingLight: "#5893b2",
-		wingDark: "#14384f",
-		glow: "rgba(56, 189, 248, 0.18)"
-	},
-	{
-		rimLight: "#bfa362",
-		rimMid: "#705824",
-		rimDeep: "#2b200c",
-		rimBounce: "#9e813c",
-		plateTop: "#191610",
-		plateBottom: "#0a0907",
-		coreBright: "#cfb36e",
-		coreMid: "#8a6b25",
-		wingLight: "#9e8240",
-		wingDark: "#3d2d10",
-		glow: "rgba(251, 191, 36, 0.18)"
-	},
-	{
-		rimLight: "#b8686d",
-		rimMid: "#6e282d",
-		rimDeep: "#2b1014",
-		rimBounce: "#9e7c3e",
-		plateTop: "#1a1114",
-		plateBottom: "#0b080a",
-		coreBright: "#c9856b",
-		coreMid: "#873038",
-		wingLight: "#9e7b40",
-		wingDark: "#471a1e",
-		glow: "rgba(239, 68, 68, 0.18)"
-	},
-	{
-		rimLight: "#d4c38e",
-		rimMid: "#806929",
-		rimDeep: "#2e240c",
-		rimBounce: "#b89f54",
-		plateTop: "#1c180f",
-		plateBottom: "#0c0a07",
-		coreBright: "#e0d3a4",
-		coreMid: "#9c7f2d",
-		wingLight: "#b39b52",
-		wingDark: "#453512",
-		glow: "rgba(250, 204, 21, 0.2)"
-	}
-];
+var LOCKED_TIER_METALS = TIER_METALS.map((m) => ({
+	rimLight: "#7a7e8f",
+	rimMid: "#3f4352",
+	rimDeep: "#1b1d26",
+	rimBounce: "#5b6073",
+	plateTop: "#14151d",
+	plateBottom: "#09090e",
+	coreBright: "#8e93a6",
+	coreMid: "#4c5163",
+	wingLight: "#61667a",
+	wingDark: "#262936",
+	glow: m.glow.replace(/0\.\d+\)$/, "0.14)")
+}));
 function getTierIndex(tier) {
 	const idx = HUB_RANK_TIERS.findIndex((t) => t.title === tier.title);
 	return idx >= 0 ? idx : 0;
 }
 /**
-* Multi-layered motorsport sculpted rank emblem across all 6 Hub Divisions.
-* Engineered to read crisply from 26px top-bar pills up to 68px profile showcases.
+* Multi-layered motorsport sculpted rank emblem across all 12 Hub Divisions.
+* Engineered to read crisply from 26px top-bar badges up to 68px profile showcases.
 */
 var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, celebrating = false, className = "" }) => {
 	const uid = import_react.useId().replace(/:/g, "");
@@ -63962,6 +65376,53 @@ var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, ce
 			case 2: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
 					id: crestClip,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M32 6 L51 15 L48 39 L32 58 L16 39 L13 15 Z" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M14 19 L4 16 L8 28 L15 30 Z M50 19 L60 16 L56 28 L49 30 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.5",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 6 L51 15 L48 39 L32 58 L16 39 L13 15 Z",
+					fill: `url(#${rimGrad})`,
+					stroke: "#050509",
+					strokeWidth: "2.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 11.5 L46 18.2 L43.5 37 L32 51.8 L20.5 37 L18 18.2 Z",
+					fill: `url(#${plateGrad})`,
+					stroke: m.rimLight,
+					strokeOpacity: "0.45",
+					strokeWidth: "0.9"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M21 38 L30 19 L35 19 L26 38 Z",
+					fill: `url(#${coreGrad})`
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M31 44 L40 24 L44 24 L35 44 Z",
+					fill: m.coreBright,
+					opacity: "0.9"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "16",
+					r: "2.2",
+					fill: m.coreBright
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M10 9 L36 6 L18 52 L8 44 Z",
+					fill: `url(#${glareGrad})`,
+					clipPath: `url(#${crestClip})`
+				})
+			] });
+			case 3: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+					id: crestClip,
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("polygon", { points: "32,6 49,15 51,37 32,57 13,37 15,15" })
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
@@ -64034,7 +65495,7 @@ var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, ce
 					clipPath: `url(#${crestClip})`
 				})
 			] });
-			case 3: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+			case 4: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
 					id: crestClip,
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M32 5 L50 13 L52 35 L32 58 L12 35 L14 13 Z" })
@@ -64093,7 +65554,58 @@ var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, ce
 					clipPath: `url(#${crestClip})`
 				})
 			] });
-			case 4: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+			case 5: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+					id: crestClip,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("polygon", { points: "32,5 52,16 49,40 32,58 15,40 12,16" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M14 18 L2 12 L7 25 L14 26 Z M14 29 L4 32 L10 41 L16 38 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.4",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M50 18 L62 12 L57 25 L50 26 Z M50 29 L60 32 L54 41 L48 38 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.4",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,5 52,16 49,40 32,58 15,40 12,16",
+					fill: `url(#${rimGrad})`,
+					stroke: "#050509",
+					strokeWidth: "2.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,10.8 46.5,19 44,37.8 32,52 20,37.8 17.5,19",
+					fill: `url(#${plateGrad})`,
+					stroke: m.rimLight,
+					strokeOpacity: "0.52",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "31",
+					r: "10.5",
+					stroke: `url(#${coreGrad})`,
+					strokeWidth: "2.4",
+					fill: "none"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M34 19 L25 32 L32 32 L29 44 L39 30 L32 30 Z",
+					fill: m.coreBright
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M10 8 L38 5 L20 53 L8 43 Z",
+					fill: `url(#${glareGrad})`,
+					clipPath: `url(#${crestClip})`
+				})
+			] });
+			case 6: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
 					id: crestClip,
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("polygon", { points: "32,6 51,16 51,39 32,58 13,39 13,16" })
@@ -64154,7 +65666,64 @@ var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, ce
 					clipPath: `url(#${crestClip})`
 				})
 			] });
-			default: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+			case 7: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+					id: crestClip,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("polygon", { points: "32,4 52,18 48,42 32,59 16,42 12,18" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M14 19 L2 9 L6 24 L14 26 Z M13 28 L3 30 L8 40 L16 38 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.35",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M50 19 L62 9 L58 24 L50 26 Z M51 28 L61 30 L56 40 L48 38 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.35",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,4 52,18 48,42 32,59 16,42 12,18",
+					fill: `url(#${rimGrad})`,
+					stroke: "#050509",
+					strokeWidth: "2.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,10 46.5,20 43.2,39.5 32,52.8 20.8,39.5 17.5,20",
+					fill: `url(#${plateGrad})`,
+					stroke: m.rimLight,
+					strokeOpacity: "0.6",
+					strokeWidth: "1.05"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,15 43,31 32,48 21,31",
+					fill: `url(#${coreGrad})`
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,15 43,31 32,31",
+					fill: "#ffffff",
+					opacity: "0.55"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,22 37.5,31 32,40 26.5,31",
+					fill: "#ffffff",
+					opacity: "0.88"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,26 35,31 32,36 29,31",
+					fill: m.rimMid
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M11 8 L39 5 L20 53 L9 44 Z",
+					fill: `url(#${glareGrad})`,
+					clipPath: `url(#${crestClip})`
+				})
+			] });
+			case 8: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
 					id: crestClip,
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M32 13 L51 20 L49.5 41 L32 60 L14.5 41 L13 20 Z" })
@@ -64233,6 +65802,224 @@ var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, ce
 					d: "M24 44.5 L32 50.5 L40 44.5 L38.5 47.6 L32 52.5 L25.5 47.6 Z",
 					fill: m.coreBright,
 					opacity: "0.85"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M11 13 L40 11 L21 56 L10 47 Z",
+					fill: `url(#${glareGrad})`,
+					clipPath: `url(#${crestClip})`
+				})
+			] });
+			case 9: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+					id: crestClip,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("polygon", { points: "32,10 52,20 49,42 32,60 15,42 12,20" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M14 20 L1 10 L5 24 L14 26 Z M13 28 L2 31 L7 40 L15 38 Z M16 42 L9 48 L17 52 L22 47 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M50 20 L63 10 L59 24 L50 26 Z M51 28 L62 31 L57 40 L49 38 Z M48 42 L55 48 L47 52 L42 47 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "25,12 32,3 39,12 32,16",
+					fill: m.rimBounce,
+					stroke: "#050509",
+					strokeWidth: "1.5",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,10 52,20 49,42 32,60 15,42 12,20",
+					fill: `url(#${rimGrad})`,
+					stroke: "#050509",
+					strokeWidth: "2.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,15.5 46.5,23 44.2,39.8 32,53.8 19.8,39.8 17.5,23",
+					fill: `url(#${plateGrad})`,
+					stroke: m.rimBounce,
+					strokeOpacity: "0.7",
+					strokeWidth: "1.15"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 19 L34.8 29 L44.5 26.5 L37.5 34 L44.5 41.5 L34.8 39 L32 49 L29.2 39 L19.5 41.5 L26.5 34 L19.5 26.5 L29.2 29 Z",
+					fill: `url(#${coreGrad})`
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "34",
+					r: "4.2",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "34",
+					r: "2.1",
+					fill: m.rimBounce
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M11 12 L40 10 L21 56 L10 47 Z",
+					fill: `url(#${glareGrad})`,
+					clipPath: `url(#${crestClip})`
+				})
+			] });
+			case 10: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+					id: crestClip,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M32 11 L52 17 L50 40 L32 60 L14 40 L12 17 Z" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M17 17 L10 4 L23 12 Z M47 17 L54 4 L41 12 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.6",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M14 21 L2 14 L5 27 L13 28 Z M13 31 L3 34 L9 44 L15 41 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.35",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M50 21 L62 14 L59 27 L51 28 Z M51 31 L61 34 L55 44 L49 41 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.35",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 11 L52 17 L50 40 L32 60 L14 40 L12 17 Z",
+					fill: `url(#${rimGrad})`,
+					stroke: "#050509",
+					strokeWidth: "2.4",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 16 L46.5 20.6 L44.8 38.4 L32 54 L19.2 38.4 L17.5 20.6 Z",
+					fill: `url(#${plateGrad})`,
+					stroke: m.rimLight,
+					strokeOpacity: "0.72",
+					strokeWidth: "1.2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M21 24 L32 34 L43 24 L43 29.5 L32 39.5 L21 29.5 Z",
+					fill: m.wingLight
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,20 37.5,27 32,34 26.5,27",
+					fill: `url(#${coreGrad})`
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,39 38,45 32,51 26,45",
+					fill: `url(#${coreGrad})`
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "27",
+					r: "2.2",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M11 12 L40 10 L21 56 L10 47 Z",
+					fill: `url(#${glareGrad})`,
+					clipPath: `url(#${crestClip})`
+				})
+			] });
+			default: return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("clipPath", {
+					id: crestClip,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M32 13 L52 21 L49.5 42 L32 60 L14.5 42 L12 21 Z" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "34",
+					r: "26.5",
+					stroke: m.rimBounce,
+					strokeOpacity: locked ? .2 : .65,
+					strokeWidth: "1.5",
+					strokeDasharray: "4 3",
+					fill: "none"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M14 21 L1 10 L5 24 L13 26 Z M13 28 L1.5 29 L6 39 L14 37 Z M15 40 L7 46 L15 52 L21 47 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M50 21 L63 10 L59 24 L51 26 Z M51 28 L62.5 29 L58 39 L50 37 Z M49 40 L57 46 L49 52 L43 47 Z",
+					fill: `url(#${wingGrad})`,
+					stroke: "#050509",
+					strokeWidth: "1.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M19 15.5 L17 6.5 L24.5 11.5 L32 2.5 L39.5 11.5 L47 6.5 L45 15.5 Z",
+					fill: m.rimBounce,
+					stroke: "#050509",
+					strokeWidth: "1.7",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "32",
+					cy: "3.2",
+					r: "2.2",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "17.5",
+					cy: "7.2",
+					r: "1.4",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: "46.5",
+					cy: "7.2",
+					r: "1.4",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 13 L52 21 L49.5 42 L32 60 L14.5 42 L12 21 Z",
+					fill: `url(#${rimGrad})`,
+					stroke: "#050509",
+					strokeWidth: "2.3",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 18.2 L46.5 24.2 L44.5 40 L32 54.2 L19.5 40 L17.5 24.2 Z",
+					fill: `url(#${plateGrad})`,
+					stroke: "#ffffff",
+					strokeOpacity: "0.72",
+					strokeWidth: "1.15"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 19.5 L35.8 30.2 L46 34 L35.8 37.8 L32 48.5 L28.2 37.8 L18 34 L28.2 30.2 Z",
+					fill: `url(#${coreGrad})`
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,24.5 39,34 32,43.5 25,34",
+					fill: "#ffffff",
+					opacity: "0.95"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,24.5 39,34 32,34",
+					fill: m.rimBounce,
+					opacity: "0.8"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "32,29 35.5,34 32,39 28.5,34",
+					fill: m.rimMid
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 					d: "M11 13 L40 11 L21 56 L10 47 Z",
@@ -64408,29 +66195,32 @@ var RankBadge = ({ tier, level, size = "md", locked = false, cleared = false, ce
 	});
 };
 // src/components/GameTheater.tsx
-var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, ovoSaveSnapshot = null, playerXp, bestScore, isFavorite, soundEnabled, stealthActive, quietLeveling, cornerDockAutoHide = "normal", recentRankUp = null, autostart = false, onSwitchGame, onToggleFavorite, onToggleSound, onActivateStealth, onEarnLiveXp, onCheckLiveBounties, onLevelProgress, onSave2048, onSaveOvoSnapshot, onSessionComplete, onRecordPlayTime, onClose }) => {
+var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {}, recentPlays = [], dailyQuests, panicKey = "`", saved2048 = null, ovoSaveSnapshot = null, playerXp, bestScore, isFavorite, soundEnabled, stealthActive, quietLeveling, cornerDockAutoHide = "normal", recentRankUp = null, autostart = false, onSwitchGame, onToggleFavorite, onToggleSound, onActivateStealth, onEarnLiveXp, onCheckLiveBounties, onClaimDailyQuest, onClaimDailySweep, onLevelProgress, onSave2048, onSaveOvoSnapshot, onSessionComplete, onRecordPlayTime, onClose }) => {
 	const stageRef = import_react.useRef(null);
 	const switcherRef = import_react.useRef(null);
+	const switcherInputRef = import_react.useRef(null);
 	const [liveScore, setLiveScore] = import_react.useState(0);
 	const [isFullscreen, setIsFullscreen] = import_react.useState(false);
 	const [isNativeFullscreen, setIsNativeFullscreen] = import_react.useState(false);
 	const [switcherOpen, setSwitcherOpen] = import_react.useState(false);
+	const [switcherQuery, setSwitcherQuery] = import_react.useState("");
+	const [pitStopOpen, setPitStopOpen] = import_react.useState(false);
 	const [runKey, setRunKey] = import_react.useState(0);
 	const [forceAutostart, setForceAutostart] = import_react.useState(autostart);
 	const [isNewBest, setIsNewBest] = import_react.useState(false);
 	const [sessionSeconds, setSessionSeconds] = import_react.useState(0);
 	const [sessionXpEarned, setSessionXpEarned] = import_react.useState(0);
-	const [milestoneInfo, setMilestoneInfo] = import_react.useState(() => evaluateLiveScoreMilestone(game.id, 0, 0));
 	const [xpBurst, setXpBurst] = import_react.useState(null);
 	const recordedRef = import_react.useRef(false);
+	const lastRunEndAtRef = import_react.useRef(0);
 	const maxSessionScoreRef = import_react.useRef(0);
 	const sessionXpRef = import_react.useRef(0);
+	const sessionSecondsRef = import_react.useRef(0);
 	const baselineBestRef = import_react.useRef(bestScore);
 	const celebratedBestRef = import_react.useRef(false);
 	const claimedMilestoneStepsRef = import_react.useRef(0);
 	const activeSecondsRef = import_react.useRef(0);
 	const claimedActiveTicksRef = import_react.useRef(0);
-	const lastUserActivityRef = import_react.useRef(Date.now());
 	const earnXpRef = import_react.useRef(onEarnLiveXp);
 	earnXpRef.current = onEarnLiveXp;
 	const checkBountiesRef = import_react.useRef(onCheckLiveBounties);
@@ -64439,26 +66229,38 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 	quietLevelingRef.current = quietLeveling;
 	const recordPlayTimeRef = import_react.useRef(onRecordPlayTime);
 	recordPlayTimeRef.current = onRecordPlayTime;
+	const sessionCompleteRef = import_react.useRef(onSessionComplete);
+	sessionCompleteRef.current = onSessionComplete;
 	const pendingPlaySecondsRef = import_react.useRef(0);
+	const lastPlayClockAtRef = import_react.useRef(null);
+	const fractionalSecondCarryRef = import_react.useRef(0);
 	const levelInfo = computeLevelFromXp(playerXp);
 	const rankTier = getRankTier(levelInfo.level);
 	const isScoredGame = GAME_SCORE_RULES[game.id]?.step !== null;
 	const usesActivePlayXp = supportsActivePlayXp(game.id);
+	const evaluatedQuests = import_react.useMemo(() => evaluateDailyQuests(dailyQuests), [dailyQuests]);
+	const currentGameLevelBadge = formatGameLevelBadge(game.id, gameLevels[game.id]);
+	const currentGamePlayCount = recentPlays.find((entry) => entry.gameId === game.id)?.playCount ?? 0;
+	const totalGameSecondsWithPending = (gamePlaySeconds[game.id] ?? 0) + pendingPlaySecondsRef.current;
 	import_react.useEffect(() => {
 		setLiveScore(0);
 		setSwitcherOpen(false);
+		setPitStopOpen(false);
 		setRunKey(0);
 		setForceAutostart(autostart);
 		setIsNewBest(false);
 		setSessionSeconds(0);
 		setSessionXpEarned(0);
 		sessionXpRef.current = 0;
+		sessionSecondsRef.current = 0;
+		pendingPlaySecondsRef.current = 0;
+		lastPlayClockAtRef.current = null;
+		fractionalSecondCarryRef.current = 0;
 		claimedMilestoneStepsRef.current = 0;
 		activeSecondsRef.current = 0;
 		claimedActiveTicksRef.current = 0;
-		lastUserActivityRef.current = Date.now();
-		setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
 		recordedRef.current = false;
+		lastRunEndAtRef.current = 0;
 		maxSessionScoreRef.current = 0;
 		baselineBestRef.current = bestScore;
 		celebratedBestRef.current = false;
@@ -64479,30 +66281,11 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 	}, []);
 	import_react.useEffect(() => {
 		if (!usesActivePlayXp) return;
-		const markActive = () => {
-			lastUserActivityRef.current = Date.now();
-		};
-		const onMessage = (e) => {
-			const data = e.data;
-			if (data?.type === "hub:active-input" || data?.type === "hub:game-score") markActive();
-		};
-		window.addEventListener("keydown", markActive, {
-			passive: true,
-			capture: true
-		});
-		window.addEventListener("pointerdown", markActive, {
-			passive: true,
-			capture: true
-		});
-		window.addEventListener("message", onMessage);
 		const interval = window.setInterval(() => {
-			if (stealthActive || switcherOpen) return;
+			if (stealthActive || switcherOpen || pitStopOpen) return;
 			if (document.visibilityState !== "visible") return;
-			const iframeFocused = document.hasFocus() && document.activeElement?.tagName === "IFRAME";
-			const recentInput = Date.now() - lastUserActivityRef.current < 15e3;
-			if (!iframeFocused && !recentInput) return;
 			activeSecondsRef.current += 1;
-			const tick = evaluateActivePlayXpTick(activeSecondsRef.current, claimedActiveTicksRef.current, 25);
+			const tick = evaluateActivePlayXpTick(activeSecondsRef.current, claimedActiveTicksRef.current, 15);
 			if (tick.xpGained > 0) {
 				claimedActiveTicksRef.current = tick.newClaimedTicks;
 				triggerLiveXp(tick.xpGained, `${game.title} Play Bonus`);
@@ -64510,50 +66293,92 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 		}, 1e3);
 		return () => {
 			window.clearInterval(interval);
-			window.removeEventListener("keydown", markActive, true);
-			window.removeEventListener("pointerdown", markActive, true);
-			window.removeEventListener("message", onMessage);
 		};
 	}, [
 		usesActivePlayXp,
 		stealthActive,
 		switcherOpen,
+		pitStopOpen,
 		game.title,
 		triggerLiveXp
 	]);
+	const isTimerPausedRef = import_react.useRef(false);
+	isTimerPausedRef.current = stealthActive || switcherOpen || pitStopOpen;
+	const sampleWallClockPlayTime = import_react.useCallback((allowHiddenSample = false) => {
+		if (isTimerPausedRef.current || !allowHiddenSample && document.visibilityState !== "visible") {
+			lastPlayClockAtRef.current = null;
+			return;
+		}
+		const now = Date.now();
+		if (lastPlayClockAtRef.current === null) {
+			lastPlayClockAtRef.current = now;
+			return;
+		}
+		const elapsedSec = Math.min(15, Math.max(0, (now - lastPlayClockAtRef.current) / 1e3));
+		lastPlayClockAtRef.current = now;
+		fractionalSecondCarryRef.current += elapsedSec;
+		const wholeSeconds = Math.floor(fractionalSecondCarryRef.current);
+		if (wholeSeconds > 0) {
+			fractionalSecondCarryRef.current -= wholeSeconds;
+			pendingPlaySecondsRef.current += wholeSeconds;
+			sessionSecondsRef.current += wholeSeconds;
+			setSessionSeconds(sessionSecondsRef.current);
+		}
+	}, []);
+	const flushPendingPlayTime = import_react.useCallback((targetGameId, sync = false) => {
+		sampleWallClockPlayTime(sync);
+		const pending = pendingPlaySecondsRef.current;
+		if (pending > 0) {
+			pendingPlaySecondsRef.current = 0;
+			recordPlayTimeRef.current?.(pending, targetGameId, sync ? { sync: true } : void 0);
+		}
+		if (!isScoredGame && !recordedRef.current && sessionSecondsRef.current >= 5) {
+			recordedRef.current = true;
+			sessionCompleteRef.current(targetGameId, 0, 0, true, sync);
+		}
+	}, [isScoredGame, sampleWallClockPlayTime]);
 	import_react.useEffect(() => {
 		const activeGameId = game.id;
-		const flushPending = () => {
-			const pending = pendingPlaySecondsRef.current;
-			if (pending > 0) {
-				pendingPlaySecondsRef.current = 0;
-				recordPlayTimeRef.current?.(pending, activeGameId);
-			}
-		};
+		if (stealthActive || switcherOpen || pitStopOpen) lastPlayClockAtRef.current = null;
+		else if (document.visibilityState === "visible") lastPlayClockAtRef.current = Date.now();
+		const flushAsync = () => flushPendingPlayTime(activeGameId, false);
+		const flushSync = () => flushPendingPlayTime(activeGameId, true);
 		const timer = window.setInterval(() => {
-			if (stealthActive || switcherOpen) return;
-			if (document.visibilityState !== "visible") return;
-			pendingPlaySecondsRef.current += 1;
-			setSessionSeconds((prev) => prev + 1);
-			if (pendingPlaySecondsRef.current >= 5) flushPending();
-		}, 1e3);
+			if (stealthActive || switcherOpen || pitStopOpen || document.visibilityState !== "visible") {
+				lastPlayClockAtRef.current = null;
+				return;
+			}
+			sampleWallClockPlayTime(false);
+			if (!isScoredGame && !recordedRef.current && sessionSecondsRef.current >= 5) {
+				recordedRef.current = true;
+				sessionCompleteRef.current(activeGameId, 0, 0, true, false);
+			}
+			if (pendingPlaySecondsRef.current >= 2) flushAsync();
+		}, 500);
 		const onVis = () => {
-			if (document.visibilityState === "hidden") flushPending();
+			if (document.visibilityState === "hidden") {
+				flushSync();
+				lastPlayClockAtRef.current = null;
+			} else if (!isTimerPausedRef.current) lastPlayClockAtRef.current = Date.now();
 		};
 		document.addEventListener("visibilitychange", onVis);
-		window.addEventListener("pagehide", flushPending);
-		window.addEventListener("beforeunload", flushPending);
+		window.addEventListener("pagehide", flushSync);
+		window.addEventListener("beforeunload", flushSync);
 		return () => {
 			window.clearInterval(timer);
 			document.removeEventListener("visibilitychange", onVis);
-			window.removeEventListener("pagehide", flushPending);
-			window.removeEventListener("beforeunload", flushPending);
-			flushPending();
+			window.removeEventListener("pagehide", flushSync);
+			window.removeEventListener("beforeunload", flushSync);
+			flushAsync();
 		};
 	}, [
 		game.id,
+		isScoredGame,
 		stealthActive,
-		switcherOpen
+		switcherOpen,
+		pitStopOpen,
+		flushPendingPlayTime,
+		sampleWallClockPlayTime
 	]);
 	import_react.useEffect(() => {
 		if (!xpBurst) return;
@@ -64568,20 +66393,25 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 		window.addEventListener("mousedown", onPointerDown);
 		return () => window.removeEventListener("mousedown", onPointerDown);
 	}, [switcherOpen]);
-	const handleScoreChange = (score) => {
-		if (score === 0 && (recordedRef.current || claimedMilestoneStepsRef.current > 0)) {
+	const handleScoreChange = (rawScore, options) => {
+		const score = Number.isFinite(rawScore) ? Math.max(0, Math.round(rawScore)) : 0;
+		if (options?.isResume) {
+			setLiveScore(score);
+			const rule = GAME_SCORE_RULES[game.id];
+			if (rule && rule.step && rule.step > 0) claimedMilestoneStepsRef.current = Math.min(rule.maxStepsPerRun, Math.floor(score / rule.step));
+			return;
+		}
+		if (score === 0 && (recordedRef.current || claimedMilestoneStepsRef.current > 0 || maxSessionScoreRef.current > 0) || recordedRef.current && Date.now() - lastRunEndAtRef.current > 250) {
 			recordedRef.current = false;
 			maxSessionScoreRef.current = 0;
 			claimedMilestoneStepsRef.current = 0;
 			baselineBestRef.current = Math.max(baselineBestRef.current, bestScore);
 			celebratedBestRef.current = false;
 			setIsNewBest(false);
-			setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
 		}
 		setLiveScore(score);
 		if (score > maxSessionScoreRef.current) maxSessionScoreRef.current = score;
 		const milestone = evaluateLiveScoreMilestone(game.id, score, claimedMilestoneStepsRef.current);
-		setMilestoneInfo(milestone);
 		if (milestone.xpGained > 0) {
 			claimedMilestoneStepsRef.current = milestone.newClaimedSteps;
 			triggerLiveXp(milestone.xpGained, `${score.toLocaleString()} pts milestone`);
@@ -64594,10 +66424,17 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 		}
 		if (score > 0) checkBountiesRef.current(game.id, score);
 	};
-	const handleRunEnd = (finalScore) => {
-		recordedRef.current = true;
-		maxSessionScoreRef.current = Math.max(maxSessionScoreRef.current, finalScore);
-		const bonusXp = computeSkillRunXp(game, maxSessionScoreRef.current, true);
+	const handleRunEnd = (rawFinalScore) => {
+		const safeFinal = Number.isFinite(rawFinalScore) ? Math.max(0, Math.round(rawFinalScore)) : 0;
+		const runBestScore = Math.max(maxSessionScoreRef.current, safeFinal);
+		if (runBestScore > liveScore) setLiveScore(runBestScore);
+		if (runBestScore > 0 && baselineBestRef.current > 0 && runBestScore > baselineBestRef.current && !celebratedBestRef.current) {
+			celebratedBestRef.current = true;
+			setIsNewBest(true);
+			if (!quietLevelingRef.current) soundFx.newBest();
+			triggerLiveXp(25, "New Personal Best!", true);
+		}
+		const bonusXp = computeSkillRunXp(game, runBestScore, true);
 		if (bonusXp > 0) {
 			setSessionXpEarned((prev) => prev + bonusXp);
 			if (!quietLevelingRef.current) setXpBurst({
@@ -64605,16 +66442,26 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 				label: `+${bonusXp} XP`
 			});
 		}
-		onSessionComplete(game.id, maxSessionScoreRef.current, bonusXp);
+		recordedRef.current = true;
+		lastRunEndAtRef.current = Date.now();
+		baselineBestRef.current = Math.max(baselineBestRef.current, bestScore, runBestScore);
+		maxSessionScoreRef.current = 0;
+		claimedMilestoneStepsRef.current = 0;
+		onSessionComplete(game.id, runBestScore, bonusXp, runBestScore > 0 || bonusXp > 0);
 	};
 	const handleRestart = () => {
 		soundFx.uiLaunch();
+		if (!recordedRef.current && maxSessionScoreRef.current > 0) {
+			const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
+			onSessionComplete(game.id, maxSessionScoreRef.current, xp, true);
+		}
+		if (game.id === "nitro-2048") onSave2048(null);
 		setLiveScore(0);
 		setIsNewBest(false);
 		recordedRef.current = false;
+		lastRunEndAtRef.current = 0;
 		maxSessionScoreRef.current = 0;
 		claimedMilestoneStepsRef.current = 0;
-		setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
 		baselineBestRef.current = Math.max(baselineBestRef.current, bestScore);
 		celebratedBestRef.current = false;
 		setForceAutostart(true);
@@ -64626,9 +66473,11 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 			soundFx.uiClose();
 			return;
 		}
-		if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0)) {
+		flushPendingPlayTime(game.id, false);
+		if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0 || sessionSecondsRef.current >= 5)) {
 			const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
-			onSessionComplete(game.id, maxSessionScoreRef.current, xp);
+			recordedRef.current = true;
+			onSessionComplete(game.id, maxSessionScoreRef.current, xp, true);
 		}
 		onSwitchGame(target);
 	};
@@ -64652,9 +66501,11 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 	}, []);
 	const handleExit = () => {
 		soundFx.uiClose();
-		if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0)) {
+		flushPendingPlayTime(game.id, false);
+		if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0 || sessionSecondsRef.current >= 5)) {
 			const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
-			onSessionComplete(game.id, maxSessionScoreRef.current, xp);
+			recordedRef.current = true;
+			onSessionComplete(game.id, maxSessionScoreRef.current, xp, true);
 		}
 		exitFullscreenSafe();
 		onClose();
@@ -64727,6 +66578,12 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 	import_react.useEffect(() => {
 		const onKeyDown = (e) => {
 			if (e.key === "Escape") {
+				if (pitStopOpen) {
+					e.preventDefault();
+					soundFx.uiClose();
+					setPitStopOpen(false);
+					return;
+				}
 				if (switcherOpen) {
 					e.preventDefault();
 					soundFx.uiClose();
@@ -64734,12 +66591,33 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 					return;
 				}
 				if (isFullscreen || getNativeFullscreenElement()) exitFullscreenSafe();
+				return;
+			}
+			const target = e.target;
+			if (!(target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) && !stealthActive && e.key === "?") {
+				e.preventDefault();
+				setSwitcherOpen(false);
+				setPitStopOpen((prev) => {
+					const next = !prev;
+					if (next) soundFx.uiOpen();
+					else soundFx.uiClose();
+					return next;
+				});
 			}
 		};
 		const onMessage = (e) => {
 			const data = e.data;
 			if (data?.type === "shiesty:exit-fullscreen") exitFullscreenSafe();
 			else if (data?.type === "gd:toggle-fullscreen") toggleNativeFullscreen();
+			else if (data?.type === "hub:toggle-pitstop" && !stealthActive) {
+				setSwitcherOpen(false);
+				setPitStopOpen((prev) => {
+					const next = !prev;
+					if (next) soundFx.uiOpen();
+					else soundFx.uiClose();
+					return next;
+				});
+			}
 		};
 		window.addEventListener("keydown", onKeyDown, true);
 		window.addEventListener("message", onMessage);
@@ -64751,9 +66629,26 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 		exitFullscreenSafe,
 		getNativeFullscreenElement,
 		isFullscreen,
+		pitStopOpen,
+		stealthActive,
 		switcherOpen,
 		toggleNativeFullscreen
 	]);
+	const switcherEntries = import_react.useMemo(() => filterAndOrderTheaterGames(allGames, recentPlays, switcherQuery, game.id), [
+		allGames,
+		recentPlays,
+		switcherQuery,
+		game.id
+	]);
+	import_react.useEffect(() => {
+		if (switcherOpen) {
+			const raf = window.requestAnimationFrame(() => {
+				switcherInputRef.current?.focus();
+			});
+			return () => window.cancelAnimationFrame(raf);
+		}
+		setSwitcherQuery("");
+	}, [switcherOpen]);
 	const handleCurrentGameLevelProgress = import_react.useCallback((patch) => {
 		onLevelProgress(game.id, patch);
 	}, [game.id, onLevelProgress]);
@@ -64762,7 +66657,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 		onScoreChange: handleScoreChange,
 		onRunEnd: handleRunEnd,
 		autostart: forceAutostart,
-		isPausedExternally: stealthActive || switcherOpen,
+		isPausedExternally: stealthActive || switcherOpen || pitStopOpen,
 		levelProgress: gameLevels[game.id] ?? null,
 		onLevelProgress: handleCurrentGameLevelProgress
 	};
@@ -64816,7 +66711,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 				bestScore: Math.max(bestScore, liveScore),
 				onScoreChange: handleScoreChange,
 				onRunEnd: handleRunEnd,
-				isPausedExternally: stealthActive || switcherOpen,
+				isPausedExternally: stealthActive || switcherOpen || pitStopOpen,
 				soundEnabled,
 				isFullscreen,
 				levelProgress: gameLevels["portal-2-source"],
@@ -64826,7 +66721,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 				bestScore: Math.max(bestScore, liveScore),
 				onScoreChange: handleScoreChange,
 				onRunEnd: handleRunEnd,
-				isPausedExternally: stealthActive || switcherOpen,
+				isPausedExternally: stealthActive || switcherOpen || pitStopOpen,
 				soundEnabled,
 				isFullscreen,
 				cornerDockAutoHide,
@@ -64849,7 +66744,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		ref: stageRef,
-		className: `hub-theater-stage fixed inset-0 z-40 bg-[#030305] flex flex-col ${isFullscreen ? "w-screen h-screen bg-black" : "hub-theater-enter"}`,
+		className: `hub-theater-stage fixed inset-0 z-40 bg-[#030305] flex flex-col ${isFullscreen ? "w-screen h-screen bg-black" : ""}`,
 		role: "dialog",
 		"aria-label": `Playing ${game.title}`,
 		children: [!isFullscreen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -64910,24 +66805,65 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 								children: game.controls
 							})]
 						})]
-					}), switcherOpen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					}), switcherOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						role: "menu",
 						"aria-label": "Switch to another game",
-						className: "hub-pop-enter absolute left-0 top-full mt-2 w-72 sm:w-80 rounded-2xl hub-cabinet overflow-hidden z-50",
-						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-2 max-h-[65vh] overflow-y-auto space-y-1",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500",
-								children: "Quick Switch Game"
-							}), allGames.map((item) => {
-								const current = item.id === game.id;
+						className: "hub-pop-enter absolute left-0 top-full mt-2 w-76 sm:w-84 rounded-2xl hub-cabinet overflow-hidden z-50",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "p-2.5 border-b border-white/[0.08] bg-black/35",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "relative",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										ref: switcherInputRef,
+										type: "text",
+										value: switcherQuery,
+										onChange: (e) => setSwitcherQuery(e.target.value),
+										onKeyDown: (e) => {
+											if (e.key === "Enter") {
+												e.preventDefault();
+												const targetEntry = switcherEntries.find((entry) => !entry.isCurrent) ?? switcherEntries[0];
+												if (targetEntry) handleSwitch(targetEntry.game);
+											}
+										},
+										placeholder: `Switch among ${allGames.length} games...`,
+										"aria-label": "Filter games to switch",
+										className: "w-full h-8 rounded-lg bg-white/[0.05] border border-white/[0.1] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs text-white placeholder:text-zinc-500"
+									}),
+									switcherQuery && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setSwitcherQuery(""),
+										"aria-label": "Clear game filter",
+										className: "absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
+									})
+								]
+							})
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-2 max-h-[60vh] overflow-y-auto space-y-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-2.5 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: switcherQuery.trim() ? "Matching Games" : "Quick Switch Game" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono-num",
+									children: switcherEntries.length
+								})]
+							}), switcherEntries.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-3 py-6 text-center text-xs text-zinc-400",
+								children: [
+									"No games match \"",
+									switcherQuery.trim(),
+									"\"."
+								]
+							}) : switcherEntries.map(({ game: item, isCurrent, isRecent }) => {
 								const itemBest = highScores[item.id] ?? 0;
+								const itemPlaySec = gamePlaySeconds[item.id] ?? 0;
 								const levelBadge = formatGameLevelBadge(item.id, gameLevels[item.id]);
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									role: "menuitem",
 									onClick: () => handleSwitch(item),
-									className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${current ? "bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]" : "border border-transparent hover:bg-white/[0.05] text-zinc-200"}`,
+									className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${isCurrent ? "bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]" : "border border-transparent hover:bg-white/[0.05] text-zinc-200"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "flex items-center gap-2.5 min-w-0",
 										children: [item.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
@@ -64944,28 +66880,31 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 												className: "block font-display text-xs font-bold text-white truncate",
 												children: item.title
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "block text-[11px] text-zinc-400",
-												children: levelBadge ? `${item.category} · ${levelBadge}` : item.category
+												className: "block text-[11px] text-zinc-400 truncate",
+												children: levelBadge ? `${item.category} · ${levelBadge}` : isRecent ? `${item.category} · Recent` : item.category
 											})]
 										})]
 									}), itemBest > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] shrink-0",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), itemBest.toLocaleString()]
-									}) : current ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									}) : isCurrent ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] shrink-0",
 										children: "Playing"
+									}) : itemPlaySec > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1 font-mono-num text-[11px] font-semibold text-zinc-400 shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-zinc-500" }), formatDurationExact(itemPlaySec)]
 									}) : null]
 								}, item.id);
 							})]
-						})
+						})]
 					})]
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-center gap-2 shrink-0",
 				children: [
 					!quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${recentRankUp ? "hub-rankup-flash border border-[#ffb84d]/80" : "border border-white/[0.09]"}`,
-						title: isScoredGame && !usesActivePlayXp ? milestoneInfo.nextTargetScore ? `${rankTier.title} · Score ${milestoneInfo.nextTargetScore.toLocaleString()} pts for +${milestoneInfo.xpPerStep} XP (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})` : `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}` : `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`,
+						className: `hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${recentRankUp ? "hub-rankup-flash border border-[#ffb84d]/80" : "border border-white/[0.09]"}`,
+						title: `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`,
 						"aria-label": `Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP`,
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -64981,7 +66920,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 								}, `theater-lvl-${levelInfo.level}`)]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "w-20",
+								className: "w-16 lg:w-20",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "h-1.5 rounded-full bg-white/10 overflow-hidden",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -65046,13 +66985,13 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 						]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "hidden sm:flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]",
+						className: "flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]",
 						title: `Active session playtime for ${game.title} (auto-saved)`,
 						"aria-label": `Session time ${formatSessionClock(sessionSeconds)}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatSessionClock(sessionSeconds) })]
 					}),
 					isScoredGame && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "hidden md:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]",
+						className: "hidden sm:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Score ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 								className: "text-[var(--hub-accent-bright)]",
@@ -65072,6 +67011,26 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), " New Best"]
 							})
 						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => {
+							setSwitcherOpen(false);
+							setPitStopOpen((prev) => {
+								const next = !prev;
+								if (next) soundFx.uiOpen();
+								else soundFx.uiClose();
+								return next;
+							});
+						},
+						"aria-expanded": pitStopOpen,
+						"aria-label": "Toggle Pit-Stop controls and quests panel (?)",
+						title: "Pit-Stop Info, Controls & Daily Quests (?)",
+						className: `relative flex w-9 h-9 rounded-xl border items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0 ${pitStopOpen ? "hub-crimson-cta border-transparent text-white" : evaluatedQuests.totalClaimableActions > 0 ? "border-amber-300/60 bg-amber-400/15 text-amber-200 hover:bg-amber-400/25" : "border-white/10 bg-white/[0.04] hover:border-[var(--hub-accent-border)] hover:bg-white/[0.08] text-zinc-300 hover:text-white"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-4 h-4" }), evaluatedQuests.totalClaimableActions > 0 && !pitStopOpen && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-black font-mono-num text-[10px] font-black flex items-center justify-center leading-none",
+							children: evaluatedQuests.totalClaimableActions
+						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
@@ -65118,12 +67077,208 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, saved2048 = null, o
 					})
 				]
 			})]
-		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "flex-1 min-h-0 w-full h-full relative",
-			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: `w-full h-full ${isFullscreen ? "" : "hub-stage-swap"}`,
 				children: renderGame()
-			}, `${game.id}-${runKey}`)
+			}, `${game.id}-${runKey}`), pitStopOpen && !stealthActive && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"data-pit-stop-panel": "true",
+				className: "absolute inset-0 z-40 bg-black/55 backdrop-blur-[3px] flex items-start justify-end p-3 sm:p-5",
+				onClick: () => {
+					soundFx.uiClose();
+					setPitStopOpen(false);
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
+					role: "region",
+					"aria-label": "Game Pit-Stop Info and Daily Quests",
+					className: "hub-pop-enter w-full max-w-md max-h-full overflow-y-auto rounded-2xl hub-cabinet border border-white/14 p-5 space-y-4 shadow-[0_26px_70px_-14px_rgba(0,0,0,0.95)]",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[var(--hub-accent-bright)]",
+										children: "Pit-Stop Telemetry"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+										className: "font-display text-xl font-black text-white truncate",
+										children: game.title
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 mt-0.5 leading-relaxed",
+										children: game.description
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => {
+									soundFx.uiClose();
+									setPitStopOpen(false);
+								},
+								"aria-label": "Close Pit-Stop panel",
+								className: "w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer shrink-0",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-white/[0.04] border border-white/[0.08] p-3.5 space-y-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gamepad2, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Controls" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs sm:text-sm font-semibold text-white",
+								children: game.controls
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-3 gap-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-white/[0.03] border border-white/[0.07] p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] font-bold uppercase tracking-wider text-zinc-400",
+										children: "Best Score"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-sm font-black text-amber-300 mt-1 tabular-nums",
+										children: Math.max(bestScore, liveScore) > 0 ? Math.max(bestScore, liveScore).toLocaleString() : "—"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-white/[0.03] border border-white/[0.07] p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] font-bold uppercase tracking-wider text-zinc-400",
+										children: "Playtime"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-sm font-black text-white mt-1 tabular-nums",
+										children: totalGameSecondsWithPending > 0 ? formatDurationExact(totalGameSecondsWithPending) : formatSessionClock(sessionSeconds)
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-white/[0.03] border border-white/[0.07] p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] font-bold uppercase tracking-wider text-zinc-400",
+										children: currentGameLevelBadge ? "Progress" : "Sessions"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-sm font-black text-emerald-300 mt-1 truncate",
+										children: currentGameLevelBadge ?? `${currentGamePlayCount}x`
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-2 sm:grid-cols-4 gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										setPitStopOpen(false);
+										handleRestart();
+									},
+									className: "py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Restart" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: onToggleFavorite,
+									"aria-pressed": isFavorite,
+									className: `py-2 px-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${isFavorite ? "bg-[var(--hub-accent)]/20 border-[var(--hub-accent-border)] text-[var(--hub-accent-bright)]" : "bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.09] text-zinc-200 hover:text-white"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isFavorite ? "Saved" : "Favorite" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: onToggleSound,
+									className: "py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+									children: [soundEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-3.5 h-3.5 text-rose-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: soundEnabled ? "Sound On" : "Muted" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										soundFx.uiClick();
+										setPitStopOpen(false);
+										toggleFullscreen();
+									},
+									className: "py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+									children: [isFullscreen ? /* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isFullscreen ? "Exit Full" : "Fullscreen" })]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2.5 pt-2 border-t border-white/[0.08]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-white",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Today’s Daily Quests" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-mono-num text-[11px] text-zinc-400 tabular-nums",
+										children: [evaluatedQuests.claimedCount, "/3 claimed"]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "space-y-2",
+									children: evaluatedQuests.quests.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: `rounded-xl p-3 border space-y-1.5 ${item.claimable ? "bg-amber-400/10 border-amber-300/50" : item.claimed ? "bg-emerald-500/[0.06] border-emerald-400/25" : "bg-white/[0.025] border-white/[0.07]"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-xs font-bold text-white truncate",
+												children: item.quest.title
+											}), item.claimable && onClaimDailyQuest ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => onClaimDailyQuest(item.quest.id),
+												className: "px-2.5 py-1 rounded-lg hub-crimson-cta text-[11px] font-bold text-white inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3 h-3" }), "Claim"]
+											}) : item.claimed ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-[11px] font-semibold text-emerald-300 inline-flex items-center gap-1 shrink-0",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3 h-3" }), " Done"]
+											}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-mono-num text-[11px] text-zinc-400 shrink-0 tabular-nums",
+												children: item.progressLabel
+											})]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "h-1 rounded-full bg-black/75 overflow-hidden",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: `h-full rounded-full transition-all duration-300 ${item.completed || item.claimed ? "bg-emerald-400" : "bg-gradient-to-r from-[#ff2229] to-[#ff8a2b]"}`,
+												style: { width: `${item.progressPercent}%` }
+											})
+										})]
+									}, item.quest.id))
+								}),
+								evaluatedQuests.sweepClaimable && onClaimDailySweep && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: onClaimDailySweep,
+									className: "w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-[#ff7a18] hover:brightness-110 text-black font-display font-black text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-4 h-4" }),
+										"Open Daily Sweep Chest (+",
+										evaluatedQuests.sweepXpReward,
+										" XP)"
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "pt-2 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+								"Press ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("kbd", {
+									className: "px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200",
+									children: "?"
+								}),
+								" to resume"
+							] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Stealth Panic: ", /* @__PURE__ */ import_jsx_runtime.jsx("kbd", {
+								className: "px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200",
+								children: panicKey
+							})] })]
+						})
+					]
+				})
+			})]
 		})]
 	});
 };
@@ -65365,65 +67520,329 @@ var MysterySpinCard = ({ totalGames, onSpin }) => {
 		})
 	});
 };
-// src/utils/hubCatalog.ts
-var BOUNTY_TIER_ORDER = {
-	Bronze: 0,
-	Silver: 1,
-	Gold: 2
-};
+// src/utils/mysteryWheel.ts
 /**
-* Returns a new sorted array of games based on the active sort mode without mutating the input.
+* Returns the pool of games eligible for a Mystery Wheel spin under the
+* requested filter. Automatically falls back to the full catalog if a filter
+* (like Favorites) has no matching entries.
 */
-function sortGames(games, sortMode, save) {
-	if (sortMode === "featured") return [...games];
-	const playCountByGame = /* @__PURE__ */ new Map();
-	for (const entry of save.recentPlays) playCountByGame.set(entry.gameId, entry.playCount);
-	return [...games].sort((a, b) => {
-		if (sortMode === "alphabetical") return a.title.localeCompare(b.title);
-		if (sortMode === "most-played") {
-			const countDiff = (playCountByGame.get(b.id) ?? 0) - (playCountByGame.get(a.id) ?? 0);
-			if (countDiff !== 0) return countDiff;
-			return a.title.localeCompare(b.title);
-		}
-		const scoreDiff = (save.highScores[b.id] ?? 0) - (save.highScores[a.id] ?? 0);
-		if (scoreDiff !== 0) return scoreDiff;
-		return a.title.localeCompare(b.title);
-	});
-}
-/**
-* Finds the next actionable uncompleted Skill Bounty (Bronze -> Silver -> Gold),
-* along with real progress calculated from the player's saved high scores or reflex best.
-*/
-function getNextActiveBounty(save) {
-	const completed = new Set(save.completedBounties);
-	const remaining = SKILL_BOUNTIES.filter((b) => !completed.has(b.id));
-	if (remaining.length === 0) return null;
-	const next = [...remaining].sort((a, b) => {
-		const tierDiff = BOUNTY_TIER_ORDER[a.tier] - BOUNTY_TIER_ORDER[b.tier];
-		if (tierDiff !== 0) return tierDiff;
-		return a.xpReward - b.xpReward;
-	})[0];
-	if (next.targetMs !== void 0) {
-		const currentMs = save.bestReactionMs ?? 0;
-		const progressPercent = save.bestReactionMs !== null ? Math.max(0, Math.min(99, Math.round(next.targetMs / Math.max(next.targetMs, save.bestReactionMs) * 100))) : 0;
-		return {
-			bounty: next,
-			currentValue: currentMs,
-			targetValue: next.targetMs,
-			progressPercent,
-			isReactionBounty: true
-		};
+function getEligibleWheelGames(catalog, favorites, filter = "All") {
+	if (catalog.length === 0) return [];
+	if (filter === "All") return catalog;
+	if (filter === "Favorites") {
+		const favSet = new Set(favorites);
+		const favPool = catalog.filter((g) => favSet.has(g.id));
+		return favPool.length > 0 ? favPool : catalog;
 	}
-	const currentScore = next.gameId ? save.highScores[next.gameId] ?? 0 : 0;
-	const targetScore = Math.max(1, next.targetScore ?? 100);
-	return {
-		bounty: next,
-		currentValue: currentScore,
-		targetValue: targetScore,
-		progressPercent: Math.max(0, Math.min(99, Math.round(currentScore / targetScore * 100))),
-		isReactionBounty: false
-	};
+	const categoryPool = catalog.filter((g) => g.category === filter);
+	return categoryPool.length > 0 ? categoryPool : catalog;
 }
+/**
+* Picks a random game from `eligible`, avoiding `lastPickedId` whenever 2+ games exist.
+*/
+function pickMysteryWheelGame(eligible, lastPickedId, rng = Math.random) {
+	if (eligible.length === 0) return null;
+	const candidates = eligible.length > 1 && lastPickedId ? eligible.filter((g) => g.id !== lastPickedId) : eligible;
+	const safePool = candidates.length > 0 ? candidates : eligible;
+	const r = Math.max(0, Math.min(.999999, rng()));
+	return safePool[Math.floor(r * safePool.length)];
+}
+/**
+* Builds an ordered sequence of games for the animated reel strip, guaranteed to
+* land cleanly on `winner` at the final slot.
+*/
+function buildSpinReelSequence(eligible, winner, totalSlots = 16) {
+	const count = Math.max(4, Math.floor(totalSlots));
+	const pool = eligible.length > 0 ? eligible : [winner];
+	const result = [];
+	for (let i = 0; i < count - 1; i += 1) result.push(pool[i % pool.length]);
+	result.push(winner);
+	return result;
+}
+// src/components/MysteryWheelModal.tsx
+var WHEEL_FILTERS = [
+	"All",
+	"Favorites",
+	"Racing",
+	"Arcade",
+	"Action",
+	"Strategy",
+	"Puzzle"
+];
+var MysteryWheelModal = ({ open, catalog, favorites, highScores, gamePlaySeconds = {}, reducedMotion = false, onClose, onLaunchGame }) => {
+	const [filter, setFilter] = import_react.useState("All");
+	const [spinning, setSpinning] = import_react.useState(false);
+	const [displayedGame, setDisplayedGame] = import_react.useState(null);
+	const [winner, setWinner] = import_react.useState(null);
+	const lastWinnerIdRef = import_react.useRef(null);
+	const timersRef = import_react.useRef([]);
+	const eligibleGames = import_react.useMemo(() => getEligibleWheelGames(catalog, favorites, filter), [
+		catalog,
+		favorites,
+		filter
+	]);
+	const clearTimers = import_react.useCallback(() => {
+		for (const id of timersRef.current) window.clearTimeout(id);
+		timersRef.current = [];
+	}, []);
+	const runSpin = import_react.useCallback((pool) => {
+		clearTimers();
+		const chosen = pickMysteryWheelGame(pool, lastWinnerIdRef.current);
+		if (!chosen) return;
+		lastWinnerIdRef.current = chosen.id;
+		if (reducedMotion) {
+			setSpinning(false);
+			setDisplayedGame(chosen);
+			setWinner(chosen);
+			soundFx.newBest();
+			return;
+		}
+		const sequence = buildSpinReelSequence(pool, chosen, 15);
+		setSpinning(true);
+		setWinner(null);
+		setDisplayedGame(sequence[0]);
+		soundFx.uiLaunch();
+		let elapsed = 0;
+		sequence.forEach((item, idx) => {
+			const stepDelay = idx === 0 ? 0 : Math.round(55 + Math.pow(idx / sequence.length, 2.2) * 180);
+			elapsed += stepDelay;
+			const timerId = window.setTimeout(() => {
+				setDisplayedGame(item);
+				if (idx < sequence.length - 1) soundFx.uiHover();
+				else {
+					setSpinning(false);
+					setWinner(chosen);
+					soundFx.newBest();
+				}
+			}, elapsed);
+			timersRef.current.push(timerId);
+		});
+	}, [clearTimers, reducedMotion]);
+	import_react.useEffect(() => {
+		if (!open) {
+			clearTimers();
+			setSpinning(false);
+			return;
+		}
+		const initialPool = getEligibleWheelGames(catalog, favorites, filter);
+		runSpin(initialPool);
+		return () => clearTimers();
+	}, [open]);
+	import_react.useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") {
+				e.preventDefault();
+				soundFx.uiClose();
+				onClose();
+				return;
+			}
+			if (e.code === "Space" && !e.repeat && !spinning && eligibleGames.length > 0) {
+				const target = e.target;
+				if (target && (target.tagName === "BUTTON" || target.tagName === "INPUT")) return;
+				e.preventDefault();
+				runSpin(eligibleGames);
+				return;
+			}
+			if (e.key === "Enter" && !spinning && winner) {
+				const target = e.target;
+				if (target && target.tagName === "BUTTON") return;
+				e.preventDefault();
+				onClose();
+				onLaunchGame(winner);
+			}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [
+		open,
+		onClose,
+		onLaunchGame,
+		spinning,
+		eligibleGames,
+		runSpin,
+		winner
+	]);
+	if (!open) return null;
+	const activeCard = displayedGame ?? eligibleGames[0] ?? catalog[0];
+	const activeBest = activeCard ? highScores[activeCard.id] ?? 0 : 0;
+	const activePlaySeconds = activeCard ? gamePlaySeconds[activeCard.id] ?? 0 : 0;
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "Mystery Wheel Game Picker",
+		onClick: () => {
+			soundFx.uiClose();
+			onClose();
+		},
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "hub-pop-enter w-full max-w-xl rounded-3xl hub-cabinet border border-white/12 overflow-hidden shadow-[0_32px_90px_-18px_rgba(0,0,0,0.96)]",
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "h-[3px] w-full bg-gradient-to-r from-[#ff2229] via-[#ff8a2b] to-amber-300"
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-5 sm:p-6 space-y-5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start justify-between gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-3 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "w-10 h-10 rounded-xl hub-crimson-cta flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-5 h-5 text-white" })
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "font-display text-xl sm:text-2xl font-black text-white tracking-[-0.02em] leading-tight",
+									children: "Mystery Wheel"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs text-zinc-400",
+									children: [
+										"Spin to pick from ",
+										eligibleGames.length,
+										" ",
+										filter === "All" ? "games" : `${filter.toLowerCase()} picks`
+									]
+								})]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => {
+								soundFx.uiClose();
+								onClose();
+							},
+							"aria-label": "Close Mystery Wheel",
+							className: "w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						role: "radiogroup",
+						"aria-label": "Filter Mystery Wheel pool",
+						className: "flex flex-wrap items-center gap-1.5",
+						children: WHEEL_FILTERS.map((item) => {
+							const active = filter === item;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								role: "radio",
+								"aria-checked": active,
+								onClick: () => {
+									soundFx.uiClick();
+									setFilter(item);
+									const nextPool = getEligibleWheelGames(catalog, favorites, item);
+									runSpin(nextPool);
+								},
+								className: `px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${active ? "hub-segment-active text-white" : "bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-400 hover:text-white"}`,
+								children: [item === "Favorites" && /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 text-amber-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item })]
+							}, item);
+						})
+					}),
+					activeCard && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						"data-wheel-spinning": spinning ? "true" : "false",
+						"data-wheel-winner": winner?.id ?? "",
+						className: `relative rounded-2xl overflow-hidden border transition-all duration-200 ${winner && !spinning ? "border-amber-400/70 shadow-[0_18px_45px_-16px_rgba(251,191,36,0.45)]" : "border-white/12"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "relative h-48 sm:h-52 w-full bg-[#090910] overflow-hidden",
+							children: [
+								activeCard.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+									src: activeCard.coverImage,
+									alt: activeCard.title,
+									referrerPolicy: "no-referrer",
+									className: `w-full h-full object-cover transition-transform duration-150 ${spinning ? "scale-108 blur-[1px] brightness-75" : "scale-100 brightness-90"}`
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#08080e] via-[#08080e]/45 to-transparent" }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "absolute top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-lg bg-black/75 border border-white/15 backdrop-blur-md flex items-center gap-1.5 text-[11px] font-display font-extrabold uppercase tracking-[0.14em] text-amber-300 whitespace-nowrap",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: `w-3.5 h-3.5 ${spinning ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: spinning ? "Spinning Grid…" : "Selected Pick" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-[11px] font-mono-num uppercase tracking-wider text-[var(--hub-accent-bright)] font-bold",
+												children: activeCard.category
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+												className: "font-display text-2xl sm:text-3xl font-black text-white tracking-[-0.02em] truncate",
+												children: activeCard.title
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-xs text-zinc-300 truncate mt-0.5",
+												children: activeCard.tagline
+											})
+										]
+									}), !spinning && activeBest > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "px-2.5 py-1.5 rounded-xl bg-black/75 border border-white/12 text-right shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[10px] uppercase tracking-wider text-zinc-400",
+											children: "Best"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "font-mono-num text-xs font-extrabold text-amber-300 inline-flex items-center gap-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), activeBest.toLocaleString()]
+										})]
+									}) : !spinning && activePlaySeconds > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "px-2.5 py-1.5 rounded-xl bg-black/75 border border-white/12 text-right shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[10px] uppercase tracking-wider text-zinc-400",
+											children: "Played"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "font-mono-num text-xs font-extrabold text-zinc-200 inline-flex items-center gap-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[var(--hub-accent-bright)]" }), formatDurationExact(activePlaySeconds)]
+										})]
+									}) : null]
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "px-4 py-2.5 bg-white/[0.03] border-t border-white/[0.07] flex items-center justify-between gap-3 text-xs text-zinc-400",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "truncate",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-zinc-200 font-semibold",
+										children: "Controls:"
+									}),
+									" ",
+									activeCard.controls
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "hidden sm:inline font-mono-num text-[11px] text-zinc-500 shrink-0",
+								children: "Space spin · Enter play"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: spinning || eligibleGames.length === 0,
+							onClick: () => runSpin(eligibleGames),
+							className: "flex-1 py-3 px-4 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-sm font-bold text-white inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCw, { className: `w-4 h-4 text-[var(--hub-accent-bright)] ${spinning ? "animate-spin" : ""}` }), spinning ? "Spinning…" : "Spin Again"]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: spinning || !winner,
+							onClick: () => {
+								if (!winner) return;
+								onClose();
+								onLaunchGame(winner);
+							},
+							className: "flex-1 py-3 px-5 rounded-xl hub-crimson-cta text-sm font-display font-black uppercase tracking-wider text-white inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 fill-current" }),
+								"Play ",
+								winner ? winner.title : "Pick"
+							]
+						})]
+					})
+				]
+			})]
+		})
+	});
+};
 // src/components/ProfileIcons.tsx
 /**
 * Sculpted Motorsport Driver Avatar Medallion with dual-arc tachometer orbit,
@@ -65563,18 +67982,12 @@ var ProfileAvatarFrame = ({ rankTier, level }) => {
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "absolute bottom-0 left-1/2 -translate-x-1/2 p-[1.5px] rounded-lg shadow-[0_8px_20px_-4px_rgba(0,0,0,0.95)]",
 				style: { background: `linear-gradient(135deg, #ffffffcc 0%, ${rankTier.accentTo} 45%, ${rankTier.accentFrom} 100%)` },
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "px-2.5 py-[2px] rounded-[6.5px] bg-[#0a0910] flex items-center gap-1 whitespace-nowrap",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "w-1.5 h-1.5 rounded-full shrink-0",
-						style: {
-							backgroundColor: rankTier.accentTo,
-							boxShadow: `0 0 6px ${rankTier.accentTo}`
-						}
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "px-2.5 py-[2px] rounded-[6.5px] bg-[#0a0910] flex items-center justify-center whitespace-nowrap",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 						className: "font-mono-num text-[10px] font-black tracking-[0.06em] text-white",
 						children: ["LVL ", level]
-					})]
+					})
 				})
 			})
 		]
@@ -66116,10 +68529,12 @@ var BountyTierCrest = ({ tier = "Bronze", size = 44, className = "" }) => {
 	});
 };
 // src/components/RacerCommandStrip.tsx
-var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpenReflexTool }) => {
+var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpenReflexTool, onOpenDailyQuests, onClaimDailyBonus }) => {
 	const levelInfo = computeLevelFromXp(save.xp);
 	const rankTier = getRankTier(levelInfo.level);
 	const nextBounty = getNextActiveBounty(save);
+	const dailyQuestsEval = evaluateDailyQuests(save.dailyQuests);
+	const streakStatus = getDailyStreakStatus(save.dailyStreak);
 	const bountyGame = nextBounty?.bounty.gameId ? GAMES_CATALOG.find((g) => g.id === nextBounty.bounty.gameId) : null;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 		"aria-label": "Driver progress and active challenge",
@@ -66176,26 +68591,20 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 							})
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2 text-[11px] font-mono-num text-zinc-400 whitespace-nowrap overflow-hidden",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-									levelInfo.currentLevelXp,
-									"/",
-									levelInfo.nextLevelXp,
-									" XP"
-								] }),
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									"aria-hidden": "true",
-									className: "text-zinc-600",
-									children: "·"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-									save.unlockedAchievements.length,
-									"/",
-									ACHIEVEMENTS.length,
-									" trophies"
-								] })
-							]
+							className: "flex items-center justify-between gap-2 text-[11px] font-mono-num text-zinc-300 whitespace-nowrap overflow-hidden",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+								levelInfo.currentLevelXp,
+								"/",
+								levelInfo.nextLevelXp,
+								" XP"
+							] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-zinc-500",
+								children: [
+									Math.max(0, levelInfo.nextLevelXp - levelInfo.currentLevelXp).toLocaleString(),
+									" XP to LVL ",
+									levelInfo.level + 1
+								]
+							})]
 						})
 					]
 				})]
@@ -66248,7 +68657,7 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 									})
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "font-mono-num text-[10.5px] text-zinc-400 shrink-0",
-									children: nextBounty.isReactionBounty ? save.bestReactionMs !== null ? `Best ${save.bestReactionMs}ms` : `Target <${nextBounty.targetValue}ms` : `${nextBounty.currentValue}/${nextBounty.targetValue}`
+									children: nextBounty.isReactionBounty ? save.bestReactionMs !== null ? `Best ${save.bestReactionMs}ms` : `Target <${nextBounty.targetValue}ms` : nextBounty.isPlaytimeBounty ? `${nextBounty.currentValue >= 60 ? `${Math.floor(nextBounty.currentValue / 60)}m` : `${nextBounty.currentValue}s`} / ${Math.round(nextBounty.targetValue / 60)}m` : `${nextBounty.currentValue}/${nextBounty.targetValue}`
 								})]
 							})
 						]
@@ -66274,11 +68683,11 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-center justify-between gap-3 px-5 py-4",
+				className: "flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-5 py-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onPlayGame(dailyPickGame),
-					className: "group flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer",
+					className: "group flex items-center gap-3 min-w-[160px] flex-1 text-left cursor-pointer",
 					children: [dailyPickGame.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 						src: dailyPickGame.coverImage,
 						alt: dailyPickGame.title,
@@ -66287,25 +68696,60 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-1.5 text-[11px] font-semibold text-[var(--hub-accent-bright)]",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-3 h-3 shrink-0 text-[var(--hub-accent)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "truncate",
-								children: "Today’s Pick · +15 Bonus XP"
-							})]
+							className: "flex items-center gap-1.5 text-[11px] font-semibold text-[var(--hub-accent-bright)] whitespace-nowrap",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-3 h-3 shrink-0 text-[var(--hub-accent)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Daily Pick · +15 XP" })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "font-display font-extrabold text-[15px] tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate",
 							children: dailyPickGame.title
 						})]
 					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-					type: "button",
-					onClick: onOpenReflexTool,
-					title: "Test your F1 start reaction speed for bonus XP",
-					className: "px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap",
-					children: save.bestReactionMs !== null ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Timer, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "font-mono-num text-white",
-						children: [save.bestReactionMs, "ms"]
-					})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reflex" })] })
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-1.5 shrink-0",
+					children: [
+						onClaimDailyBonus && streakStatus.canClaimToday && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onClaimDailyBonus,
+							title: `Claim Day ${streakStatus.nextClaimStreak} Daily Streak (+${streakStatus.todayRewardXp} XP)`,
+							"aria-label": `Claim Day ${streakStatus.nextClaimStreak} daily login bonus for +${streakStatus.todayRewardXp} XP`,
+							className: "px-3 py-2 rounded-xl bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-100 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num",
+								children: [
+									"Day ",
+									streakStatus.nextClaimStreak,
+									" +",
+									streakStatus.todayRewardXp
+								]
+							})]
+						}),
+						onOpenDailyQuests && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onOpenDailyQuests,
+							title: "Open today's 3 Daily Quests & Sweep Chest",
+							className: `px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all ${dailyQuestsEval.totalClaimableActions > 0 ? "bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-200" : "hub-glass-btn hover:border-[var(--hub-accent-border)] text-zinc-200"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: `w-3.5 h-3.5 ${dailyQuestsEval.totalClaimableActions > 0 ? "text-amber-300" : "text-[var(--hub-accent-bright)]"}` }), dailyQuestsEval.totalClaimableActions > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num",
+								children: ["Claim ", dailyQuestsEval.totalClaimableActions]
+							}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num",
+								children: [
+									"Quests ",
+									dailyQuestsEval.claimedCount,
+									"/3"
+								]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onOpenReflexTool,
+							title: "Test your F1 start reaction speed for bonus XP",
+							className: "px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap",
+							children: save.bestReactionMs !== null ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Timer, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-white",
+								children: [save.bestReactionMs, "ms"]
+							})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reflex" })] })
+						})
+					]
 				})]
 			})
 		]
@@ -66335,6 +68779,8 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 		res: "7"
 	}]);
 	const justEvaluatedRef = import_react.useRef(false);
+	const displayRef = import_react.useRef(display);
+	displayRef.current = display;
 	const playCalcTap = import_react.useCallback(() => {
 		if (!disguiseMode) soundFx.uiClick();
 	}, [disguiseMode]);
@@ -66394,18 +68840,17 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 	};
 	const evaluate = import_react.useCallback(() => {
 		if (!disguiseMode) soundFx.uiNav();
-		setDisplay((curr) => {
-			const res = safeEvaluate(curr);
-			if (res !== "Error") {
-				setLastExpr(curr);
-				setHistory((h) => [{
-					expr: curr,
-					res
-				}, ...h].slice(0, 8));
-				justEvaluatedRef.current = true;
-			} else justEvaluatedRef.current = false;
-			return res;
-		});
+		const curr = displayRef.current;
+		const res = safeEvaluate(curr);
+		setDisplay(res);
+		if (res !== "Error") {
+			setLastExpr(curr);
+			setHistory((h) => [{
+				expr: curr,
+				res
+			}, ...h].slice(0, 8));
+			justEvaluatedRef.current = true;
+		} else justEvaluatedRef.current = false;
 	}, [disguiseMode]);
 	const backspace = import_react.useCallback(() => {
 		playCalcTap();
@@ -66641,12 +69086,71 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 		})]
 	});
 };
+/**
+* Classifies an F1 start-light reaction time in milliseconds into a driver reflex tier.
+*/
+function getReflexTier(ms) {
+	if (ms === null || !Number.isFinite(ms) || ms <= 0) return null;
+	if (ms < 200) return "F1 Apex Pro";
+	if (ms < 260) return "Podium Reflex";
+	if (ms < 350) return "Track Ready";
+	return "Warmup Lap";
+}
+/**
+* Appends a valid reaction time to the rolling session history, keeping the latest `maxRuns`.
+*/
+function recordReflexRun(history, ms, maxRuns = 5) {
+	if (!Number.isFinite(ms) || ms <= 0 || maxRuns <= 0) return [...history];
+	const rounded = Math.max(1, Math.round(ms));
+	const next = [...history, rounded];
+	if (next.length <= maxRuns) return next;
+	return next.slice(next.length - maxRuns);
+}
+/**
+* Computes rolling session statistics (average, best, worst, consistency spread, and delta vs PB)
+* from a list of recent F1 reflex reaction times in milliseconds.
+*/
+function computeReflexSessionStats(history, personalBestMs) {
+	const valid = history.filter((n) => Number.isFinite(n) && n > 0).map((n) => Math.round(n));
+	if (valid.length === 0) return {
+		count: 0,
+		averageMs: null,
+		bestMs: null,
+		worstMs: null,
+		spreadMs: null,
+		latestMs: null,
+		latestDeltaVsPb: null
+	};
+	let sum = 0;
+	let best = valid[0];
+	let worst = valid[0];
+	for (const val of valid) {
+		sum += val;
+		if (val < best) best = val;
+		if (val > worst) worst = val;
+	}
+	const latestMs = valid[valid.length - 1];
+	const averageMs = Math.round(sum / valid.length);
+	const spreadMs = valid.length >= 2 ? worst - best : null;
+	const latestDeltaVsPb = personalBestMs !== null && Number.isFinite(personalBestMs) && personalBestMs > 0 ? latestMs - Math.round(personalBestMs) : null;
+	return {
+		count: valid.length,
+		averageMs,
+		bestMs: best,
+		worstMs: worst,
+		spreadMs,
+		latestMs,
+		latestDeltaVsPb
+	};
+}
 // src/components/ToolsSuite.tsx
 var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNotesChange, onRecordReaction, onOpenStealth, onActivateStealth, onLaunchRandom }) => {
 	const [activeTool, setActiveTool] = import_react.useState(initialTool);
 	const [lightState, setLightState] = import_react.useState("idle");
 	const [litLights, setLitLights] = import_react.useState(0);
 	const [lastMs, setLastMs] = import_react.useState(null);
+	const [sessionRuns, setSessionRuns] = import_react.useState([]);
+	const [lastWasNewPb, setLastWasNewPb] = import_react.useState(false);
 	const [copiedNotes, setCopiedNotes] = import_react.useState(false);
 	import_react.useEffect(() => {
 		setActiveTool(initialTool);
@@ -66696,9 +69200,13 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNot
 			soundFx.hit();
 		} else if (lightState === "go") {
 			const elapsed = Math.max(1, Math.round(performance.now() - goTimeRef.current));
+			const beatPb = bestReactionMs === null || elapsed < bestReactionMs;
 			setLastMs(elapsed);
+			setLastWasNewPb(beatPb);
+			setSessionRuns((prev) => recordReflexRun(prev, elapsed, 5));
 			setLightState("result");
-			soundFx.score();
+			if (beatPb) soundFx.newBest();
+			else soundFx.score();
 			onRecordReaction(elapsed);
 		}
 	};
@@ -66716,7 +69224,8 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNot
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [activeTool]);
-	const reflexTier = lastMs === null ? null : lastMs < 200 ? "F1 Apex Pro" : lastMs < 260 ? "Podium Reflex" : lastMs < 350 ? "Track Ready" : "Warmup Lap";
+	const reflexTier = getReflexTier(lastMs);
+	const reflexStats = import_react.useMemo(() => computeReflexSessionStats(sessionRuns, bestReactionMs), [sessionRuns, bestReactionMs]);
 	const workspaceTabs = [
 		{
 			id: "calculator",
@@ -66746,6 +69255,17 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNot
 		setCopiedNotes(true);
 		if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
 		copyTimerRef.current = window.setTimeout(() => setCopiedNotes(false), 1800);
+	};
+	const handleDownloadNotes = () => {
+		if (!notesText.trim()) return;
+		soundFx.uiCopy();
+		const blob = new Blob([notesText], { type: "text/plain;charset=utf-8" });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = "racerjay-studio-notes.txt";
+		a.click();
+		URL.revokeObjectURL(url);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-6",
@@ -66866,21 +69386,31 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNot
 									]
 								}), notesText.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: handleCopyNotes,
-										className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
-										children: copiedNotes ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-400" }), "Copied"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5 text-zinc-400" }), "Copy"] })
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => {
-											soundFx.uiReset();
-											onNotesChange("");
-										},
-										"aria-label": "Clear notes",
-										className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/40 text-zinc-400 hover:text-rose-300 text-xs font-semibold transition-colors cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Clear"]
-									})]
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: handleCopyNotes,
+											className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
+											children: copiedNotes ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-400" }), "Copied"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5 text-zinc-400" }), "Copy"] })
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: handleDownloadNotes,
+											"aria-label": "Export notes as text file",
+											className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Export .txt"]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => {
+												soundFx.uiReset();
+												onNotesChange("");
+											},
+											"aria-label": "Clear notes",
+											className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/40 text-zinc-400 hover:text-rose-300 text-xs font-semibold transition-colors cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Clear"]
+										})
+									]
 								})]
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -66916,6 +69446,20 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNot
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											className: "text-sm font-bold text-white",
 											children: lastMs !== null ? `${lastMs} ms` : "—"
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-7 w-px bg-white/[0.08]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-right",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[11px] text-zinc-500",
+											children: "Session Avg"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-sm font-bold text-zinc-200",
+											children: reflexStats.averageMs !== null ? `${reflexStats.averageMs} ms` : "—"
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -66994,10 +69538,70 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, onNot
 												children: [lastMs, " ms"]
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 												className: "text-xs font-sans font-semibold text-[var(--hub-accent-bright)]",
-												children: [reflexTier, " · Click or press Space to run again"]
+												children: [
+													lastWasNewPb ? "New Personal Best · " : "",
+													reflexTier,
+													" · Click or press Space to run again"
+												]
 											})]
 										})
 									]
+								}),
+								reflexStats.count > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "max-w-xl mx-auto rounded-2xl bg-white/[0.025] border border-white/[0.08] px-4 py-3 text-left space-y-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-3 font-mono-num text-zinc-300",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+													className: "text-zinc-500 uppercase tracking-wider text-[10px] font-bold",
+													children: [
+														"Last ",
+														reflexStats.count,
+														" ",
+														reflexStats.count === 1 ? "Run" : "Runs"
+													]
+												}),
+												reflexStats.spreadMs !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+													"Spread ±",
+													Math.round(reflexStats.spreadMs / 2),
+													"ms"
+												] }),
+												reflexStats.latestDeltaVsPb !== null && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: reflexStats.latestDeltaVsPb <= 0 ? "text-emerald-400 font-semibold" : "text-zinc-400",
+													children: reflexStats.latestDeltaVsPb <= 0 ? "Matched PB" : `+${reflexStats.latestDeltaVsPb}ms vs PB`
+												})
+											]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => {
+												soundFx.uiReset();
+												setSessionRuns([]);
+												setLastMs(null);
+												setLastWasNewPb(false);
+												setLightState("idle");
+											},
+											className: "inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3 h-3" }), "Reset Session"]
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "grid grid-cols-5 gap-2",
+										children: Array.from({ length: 5 }).map((_, idx) => {
+											const val = sessionRuns[idx];
+											const isSessionBest = val !== void 0 && reflexStats.bestMs !== null && val === reflexStats.bestMs;
+											return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: `rounded-xl px-2 py-1.5 text-center font-mono-num border ${val === void 0 ? "bg-black/30 border-white/[0.05] text-zinc-600" : isSessionBest ? "bg-emerald-500/12 border-emerald-400/35 text-emerald-200" : "bg-white/[0.04] border-white/[0.08] text-zinc-200"}`,
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "text-[10px] text-zinc-500",
+													children: ["#", idx + 1]
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "text-xs font-bold tabular-nums",
+													children: val !== void 0 ? `${val}ms` : "—"
+												})]
+											}, idx);
+										})
+									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "max-w-xl mx-auto pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-zinc-400 font-mono-num",
@@ -67251,7 +69855,7 @@ var StealthCenter = ({ activePresetId, panicKey, onSelectPreset, onChangePanicKe
 	});
 };
 // src/components/CommandPalette.tsx
-var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRandom, onOpenCalculator, onOpenSettings, onActivateStealth }) => {
+var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, onClose, onLaunchGame, onLaunchRandom, onOpenCalculator, onOpenProfile, onOpenDailyQuests, onOpenMysteryWheel, onOpenSettings, onActivateStealth }) => {
 	const [query, setQuery] = import_react.useState("");
 	const [selectedIndex, setSelectedIndex] = import_react.useState(0);
 	const inputRef = import_react.useRef(null);
@@ -67273,11 +69877,71 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 	}, [open, selectedIndex]);
 	const q = query.trim().toLowerCase();
 	const matchingGames = import_react.useMemo(() => GAMES_CATALOG.filter((g) => !q || g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)), [q]);
-	const quickActions = import_react.useMemo(() => [
+	const allQuickActions = import_react.useMemo(() => [
+		...onOpenProfile ? [{
+			id: "profile",
+			label: "Open Racer Profile & Stats",
+			hint: "XP & Trophies",
+			keywords: [
+				"profile",
+				"rank",
+				"xp",
+				"stats",
+				"bounties",
+				"trophies",
+				"achievements",
+				"streak"
+			],
+			icon: User,
+			run: () => {
+				onOpenProfile();
+				onClose();
+			}
+		}] : [],
+		...onOpenDailyQuests ? [{
+			id: "quests",
+			label: "View Today’s Daily Quests",
+			hint: "Bonus XP",
+			keywords: [
+				"quests",
+				"daily",
+				"missions",
+				"challenges",
+				"chest",
+				"xp"
+			],
+			icon: Target,
+			run: () => {
+				onOpenDailyQuests();
+				onClose();
+			}
+		}] : [],
+		...onOpenMysteryWheel ? [{
+			id: "wheel",
+			label: "Spin the Mystery Game Wheel",
+			hint: "Pick a Game",
+			keywords: [
+				"wheel",
+				"spin",
+				"surprise",
+				"mystery",
+				"lucky"
+			],
+			icon: Dices,
+			run: () => {
+				onOpenMysteryWheel();
+				onClose();
+			}
+		}] : [],
 		{
 			id: "random",
 			label: "Launch Random Game",
 			hint: "Instant shuffle",
+			keywords: [
+				"random",
+				"shuffle",
+				"play"
+			],
 			icon: Shuffle,
 			run: () => {
 				onLaunchRandom();
@@ -67287,7 +69951,15 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 		{
 			id: "stealth",
 			label: "Activate Stealth Calculator Disguise",
-			hint: "Instant switch",
+			hint: "Panic Switch",
+			keywords: [
+				"stealth",
+				"panic",
+				"cloak",
+				"hide",
+				"boss",
+				"disguise"
+			],
 			icon: EyeOff,
 			run: () => {
 				onActivateStealth();
@@ -67298,6 +69970,14 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 			id: "calculator",
 			label: "Open Tools & Study Calculator",
 			hint: "Console Tools",
+			keywords: [
+				"tools",
+				"calculator",
+				"notes",
+				"reflex",
+				"reaction",
+				"timer"
+			],
 			icon: Calculator,
 			run: () => {
 				onOpenCalculator();
@@ -67306,8 +69986,18 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 		},
 		...onOpenSettings ? [{
 			id: "settings",
-			label: "Open Hub Settings & Preferences",
+			label: "Open Hub Settings & Save Backup",
 			hint: "Customize",
+			keywords: [
+				"settings",
+				"theme",
+				"accent",
+				"sound",
+				"backup",
+				"export",
+				"import",
+				"save"
+			],
 			icon: Settings,
 			run: () => {
 				onOpenSettings();
@@ -67315,14 +70005,17 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 			}
 		}] : []
 	], [
+		onOpenProfile,
+		onOpenDailyQuests,
+		onOpenMysteryWheel,
 		onLaunchRandom,
 		onActivateStealth,
 		onOpenCalculator,
 		onOpenSettings,
 		onClose
 	]);
-	const showQuickActions = !q;
-	const totalItems = (showQuickActions ? quickActions.length : 0) + matchingGames.length;
+	const visibleQuickActions = import_react.useMemo(() => q ? allQuickActions.filter((act) => matchesCommandQuery(act.label, act.hint, act.keywords, q)) : allQuickActions, [allQuickActions, q]);
+	const totalItems = visibleQuickActions.length + matchingGames.length;
 	import_react.useEffect(() => {
 		setSelectedIndex(0);
 	}, [q]);
@@ -67332,11 +70025,11 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 		onClose();
 	};
 	const triggerSelected = (idx) => {
-		if (showQuickActions && idx < quickActions.length) {
-			quickActions[idx].run();
+		if (idx < visibleQuickActions.length) {
+			visibleQuickActions[idx].run();
 			return;
 		}
-		const gameIdx = showQuickActions ? idx - quickActions.length : idx;
+		const gameIdx = idx - visibleQuickActions.length;
 		const game = matchingGames[gameIdx];
 		if (game) {
 			onLaunchGame(game);
@@ -67344,7 +70037,7 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 		}
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4",
+		className: "fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-start justify-center pt-[9vh] px-4",
 		onClick: handleDismiss,
 		role: "dialog",
 		"aria-label": "Quick Command Launcher",
@@ -67385,9 +70078,16 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 									triggerSelected(selectedIndex);
 								}
 							},
-							placeholder: "Search games or run a hub command...",
+							placeholder: "Search games, quests, or commands...",
 							"aria-label": "Quick launcher search",
 							className: "flex-1 bg-transparent text-[15px] text-white placeholder:text-zinc-500 focus:outline-none"
+						}),
+						query && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setQuery(""),
+							"aria-label": "Clear search query",
+							className: "text-xs font-mono-num text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-white/[0.06] cursor-pointer",
+							children: "Clear"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
@@ -67398,98 +70098,101 @@ var CommandPalette = ({ open, highScores = {}, onClose, onLaunchGame, onLaunchRa
 						})
 					]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-h-[380px] overflow-y-auto p-3 space-y-1",
-					children: [
-						showQuickActions && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "px-3 py-1.5 text-xs font-semibold text-zinc-500",
-							children: "Quick Actions"
-						}), quickActions.map((act, idx) => {
-							const Icon = act.icon;
-							const active = selectedIndex === idx;
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								ref: (el) => {
-									itemRefs.current[idx] = el;
-								},
-								type: "button",
-								onMouseEnter: () => setSelectedIndex(idx),
-								onClick: () => act.run(),
-								className: `w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${active ? "bg-white/[0.08] border-[var(--hub-accent-border)] text-white" : "border-transparent text-zinc-200 hover:bg-white/[0.04]"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "flex items-center gap-3 min-w-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${active ? "hub-crimson-cta text-white" : "bg-white/[0.06] text-[var(--hub-accent-bright)]"}`,
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4" })
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-semibold truncate",
-										children: act.label
-									})]
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "max-h-[410px] overflow-y-auto p-3 space-y-1",
+					children: totalItems === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "px-3 py-10 text-center text-sm text-zinc-500",
+						children: [
+							"No games or commands match \"",
+							query,
+							"\"."
+						]
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [visibleQuickActions.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "px-3 py-1.5 text-xs font-semibold text-zinc-500",
+						children: "Quick Actions"
+					}), visibleQuickActions.map((act, idx) => {
+						const Icon = act.icon;
+						const active = selectedIndex === idx;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							ref: (el) => {
+								itemRefs.current[idx] = el;
+							},
+							type: "button",
+							onMouseEnter: () => setSelectedIndex(idx),
+							onClick: () => act.run(),
+							className: `w-full px-3 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${active ? "bg-white/[0.08] border-[var(--hub-accent-border)] text-white" : "border-transparent text-zinc-200 hover:bg-white/[0.04]"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "flex items-center gap-3 min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: `w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${active ? "hub-crimson-cta text-white" : "bg-white/[0.06] text-[var(--hub-accent-bright)]"}`,
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4" })
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-xs text-zinc-500 shrink-0",
+									className: "font-semibold truncate",
+									children: act.label
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "flex items-center gap-2 shrink-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs text-zinc-500",
 									children: act.hint
-								})]
-							}, act.id);
-						})] }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "px-3 pt-2.5 pb-1.5 text-xs font-semibold text-zinc-500",
-							children: [
-								"Library (",
-								matchingGames.length,
-								")"
-							]
-						}),
-						matchingGames.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "px-3 py-8 text-center text-sm text-zinc-500",
-							children: [
-								"No games match \"",
-								query,
-								"\"."
-							]
-						}) : matchingGames.map((game, idx) => {
-							const globalIdx = (showQuickActions ? quickActions.length : 0) + idx;
-							const active = selectedIndex === globalIdx;
-							const best = highScores[game.id];
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								ref: (el) => {
-									itemRefs.current[globalIdx] = el;
-								},
-								type: "button",
-								onMouseEnter: () => setSelectedIndex(globalIdx),
-								onClick: () => {
-									onLaunchGame(game);
-									onClose();
-								},
-								className: `w-full px-3 py-2 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${active ? "bg-white/[0.08] border-[var(--hub-accent-border)] text-white" : "border-transparent text-zinc-200 hover:bg-white/[0.04]"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "flex items-center gap-3 min-w-0",
-									children: [game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-										src: game.coverImage,
-										alt: game.title,
-										referrerPolicy: "no-referrer",
-										className: "w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
-									}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(Gamepad2, { className: "w-4 h-4 text-[var(--hub-accent-bright)]" })
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "min-w-0 text-left",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "block truncate font-display font-bold text-white leading-tight",
-											children: game.title
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "block text-xs text-zinc-400",
-											children: game.category
-										})]
-									})]
+								}), active && /* @__PURE__ */ import_jsx_runtime.jsx(CornerDownLeft, { className: "w-3.5 h-3.5 text-zinc-300" })]
+							})]
+						}, act.id);
+					})] }), matchingGames.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-3 pt-2.5 pb-1.5 text-xs font-semibold text-zinc-500",
+						children: [
+							"Library (",
+							matchingGames.length,
+							")"
+						]
+					}), matchingGames.map((game, idx) => {
+						const globalIdx = visibleQuickActions.length + idx;
+						const active = selectedIndex === globalIdx;
+						const best = highScores[game.id];
+						const playSecs = gamePlaySeconds[game.id] ?? 0;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							ref: (el) => {
+								itemRefs.current[globalIdx] = el;
+							},
+							type: "button",
+							onMouseEnter: () => setSelectedIndex(globalIdx),
+							onClick: () => {
+								onLaunchGame(game);
+								onClose();
+							},
+							className: `w-full px-3 py-2 rounded-2xl border flex items-center justify-between gap-3 text-sm transition-all cursor-pointer ${active ? "bg-white/[0.08] border-[var(--hub-accent-border)] text-white" : "border-transparent text-zinc-200 hover:bg-white/[0.04]"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "flex items-center gap-3 min-w-0",
+								children: [game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+									src: game.coverImage,
+									alt: game.title,
+									referrerPolicy: "no-referrer",
+									className: "w-10 h-10 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Gamepad2, { className: "w-4 h-4 text-[var(--hub-accent-bright)]" })
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "flex items-center gap-3 shrink-0",
-									children: [best && best > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 font-mono-num text-xs font-bold text-[var(--hub-accent-bright)]",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), best.toLocaleString()]
-									}) : null, active && /* @__PURE__ */ import_jsx_runtime.jsx(CornerDownLeft, { className: "w-3.5 h-3.5 text-zinc-300" })]
+									className: "min-w-0 text-left",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "block truncate font-display font-bold text-white leading-tight",
+										children: game.title
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "block text-xs text-zinc-400",
+										children: game.category
+									})]
 								})]
-							}, game.id);
-						})
-					]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "flex items-center gap-3 shrink-0",
+								children: [best && best > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 font-mono-num text-xs font-bold text-amber-300",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), best.toLocaleString()]
+								}) : playSecs > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 font-mono-num text-xs font-semibold text-zinc-300",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[var(--hub-accent-bright)]" }), formatPlaytimeClear(playSecs)]
+								}) : null, active && /* @__PURE__ */ import_jsx_runtime.jsx(CornerDownLeft, { className: "w-3.5 h-3.5 text-zinc-300" })]
+							})]
+						}, game.id);
+					})] })] })
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "px-5 py-2.5 border-t border-white/[0.07] bg-black/40 flex items-center justify-between text-[11px] text-zinc-500",
@@ -98741,27 +101444,27 @@ var ActivityTooltip = ({ active, payload, mode, gameTitleById }) => {
 	if (!point) return null;
 	const topGameTitle = point.topGameId ? gameTitleById.get(point.topGameId) : null;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "rounded-xl border border-white/15 bg-[#09090f]/95 backdrop-blur-xl px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.9)] min-w-[204px]",
+		className: "rounded-xl border border-white/20 bg-[#09090f]/98 backdrop-blur-xl px-4 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.95)] min-w-[224px]",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "flex items-center justify-between gap-3 pb-2 mb-2 border-b border-white/[0.08]",
+			className: "flex items-center justify-between gap-3 pb-2 mb-2.5 border-b border-white/[0.1]",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "text-xs font-display font-bold text-white tracking-tight",
+				className: "text-sm font-display font-bold text-white tracking-tight",
 				children: point.fullDate
 			}), point.isToday && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "text-[10px] font-mono-num font-bold uppercase tracking-wider text-amber-300",
+				className: "text-[11px] font-mono-num font-bold uppercase tracking-wider text-amber-300",
 				children: "Today"
 			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "space-y-2 text-xs",
+			className: "space-y-2.5 text-xs",
 			children: [
 				(mode === "combined" || mode === "playtime") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "inline-flex items-center gap-2 text-zinc-400",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2 h-2 rounded-sm bg-[#ff7518]" }), "Gameplay Time"]
+						className: "inline-flex items-center gap-2 text-zinc-300 font-medium",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-sm bg-[#ff7518]" }), "Playtime"]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-mono-num font-bold text-white tabular-nums",
-						children: point.playSeconds > 0 ? formatDurationExact(point.playSeconds) : "0m"
+						className: "font-mono-num text-sm font-bold text-white tabular-nums",
+						children: formatPlaytimeClear(point.playSeconds)
 					})]
 				}),
 				(mode === "combined" || mode === "scores") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -98769,27 +101472,27 @@ var ActivityTooltip = ({ active, payload, mode, gameTitleById }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center justify-between gap-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "inline-flex items-center gap-2 text-zinc-400",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2 h-2 rounded-full bg-[#facc15]" }), "Peak High Score"]
+							className: "inline-flex items-center gap-2 text-zinc-300 font-medium",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#facc15]" }), "High Score"]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "font-mono-num font-bold text-amber-300 tabular-nums",
-							children: point.highScore > 0 ? point.highScore.toLocaleString() : "—"
+							className: "font-mono-num text-sm font-bold text-amber-300 tabular-nums",
+							children: point.highScore > 0 ? `${point.highScore.toLocaleString()} pts` : "No score"
 						})]
 					}), topGameTitle && point.highScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "text-[11px] text-zinc-400 text-right truncate",
+						className: "text-xs text-zinc-300 text-right truncate",
 						children: ["Set in ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-zinc-200 font-medium",
+							className: "text-white font-semibold",
 							children: topGameTitle
 						})]
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center justify-between gap-4 pt-1.5 border-t border-white/[0.07] text-[11px]",
+					className: "flex items-center justify-between gap-4 pt-2 border-t border-white/[0.08] text-xs",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-zinc-500",
-						children: "Scored Sessions"
+						className: "text-zinc-400",
+						children: "Games Played"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-mono-num font-semibold text-zinc-200 tabular-nums",
+						className: "font-mono-num font-bold text-zinc-100 tabular-nums",
 						children: point.sessions
 					})]
 				})
@@ -98803,6 +101506,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 	const gameTitleById = import_react.useMemo(() => new Map(GAMES_CATALOG.map((g) => [g.id, g.title])), []);
 	const chartData = import_react.useMemo(() => buildActivityChartData(dailyActivity, windowDays), [dailyActivity, windowDays]);
 	const summary = import_react.useMemo(() => summarize7DayActivity(chartData), [chartData]);
+	const recentBreakdownDays = import_react.useMemo(() => chartData.slice(-7), [chartData]);
 	const topPlayedGames = import_react.useMemo(() => buildGamePerformanceRows(GAMES_CATALOG, {
 		highScores,
 		gamePlaySeconds,
@@ -98817,6 +101521,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 	const peakGameTitle = summary.peakScoreGameId ? gameTitleById.get(summary.peakScoreGameId) ?? null : null;
 	const maxMinutes = import_react.useMemo(() => {
 		const raw = Math.max(...chartData.map((d) => d.minutes), 0);
+		if (raw <= .85) return 1;
 		if (raw <= 2) return 2;
 		if (raw <= 4) return 4;
 		const step = raw <= 16 ? 4 : raw <= 40 ? 10 : raw <= 100 ? 20 : 30;
@@ -98825,10 +101530,17 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 	const maxScore = import_react.useMemo(() => {
 		const raw = Math.max(...chartData.map((d) => d.highScore), 0);
 		if (raw <= 100) return 100;
-		const step = raw <= 400 ? 100 : raw <= 2e3 ? 250 : raw <= 1e4 ? 1e3 : 5e3;
-		return Math.ceil(raw * 1.18 / step) * step;
+		const target = raw * 1.18;
+		const magnitude = Math.pow(10, Math.floor(Math.log10(target)));
+		const normalized = target / magnitude;
+		return Math.ceil((normalized <= 1.25 ? 1.25 : normalized <= 1.5 ? 1.5 : normalized <= 2 ? 2 : normalized <= 2.5 ? 2.5 : normalized <= 4 ? 4 : normalized <= 5 ? 5 : normalized <= 8 ? 8 : 10) * magnitude);
 	}, [chartData]);
-	const avgPlaytimeMinutes = summary.activeDays > 0 && summary.totalSeconds > 0 ? Number((summary.avgSecondsPerActiveDay / 60).toFixed(1)) : 0;
+	const avgPlaytimeMinutes = summary.activeDays > 0 && summary.avgSecondsPerActiveDay > 0 ? Math.max(.02, Number((summary.avgSecondsPerActiveDay / 60).toFixed(2))) : 0;
+	const formatMinutesTick = (v) => {
+		if (v <= 0) return "0m";
+		if (v < 1) return `${Math.round(v * 60)}s`;
+		return `${Number.isInteger(v) ? `${v}` : v.toFixed(1).replace(/\.0$/, "")}m`;
+	};
 	const featuredStarterGame = GAMES_CATALOG[0];
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 		"data-testid": "profile-stats-chart",
@@ -98845,20 +101557,20 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 				style: { background: "radial-gradient(circle, var(--hub-accent), transparent 72%)" }
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "relative z-10 px-5 sm:px-6 pt-5 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.07]",
+				className: "relative z-10 px-5 sm:px-6 pt-5 pb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "space-y-0.5",
+					className: "space-y-1",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2 text-xs text-zinc-400",
+						className: "flex items-center gap-2 text-xs text-zinc-300",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(Activity, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "font-semibold text-[var(--hub-accent-bright)]",
-								children: "Activity Telemetry"
+								children: "Activity Summary"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								"aria-hidden": "true",
-								className: "text-zinc-600",
+								className: "text-zinc-500",
 								children: "·"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -98867,7 +101579,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 							})
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "font-display text-xl sm:text-2xl font-extrabold text-white tracking-[-0.02em]",
+						className: "font-display text-2xl sm:text-[26px] font-extrabold text-white tracking-[-0.02em]",
 						children: "Gameplay Time & High Scores"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -98875,7 +101587,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						role: "tablist",
 						"aria-label": "Time window",
-						className: "inline-flex items-center rounded-xl bg-black/55 p-1 border border-white/[0.08]",
+						className: "inline-flex items-center rounded-xl bg-black/55 p-1 border border-white/[0.1]",
 						children: [7, 14].map((days) => {
 							const active = windowDays === days;
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -98888,18 +101600,22 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 										setWindowDays(days);
 									}
 								},
-								className: `px-2.5 py-1.5 rounded-lg text-xs font-mono-num font-bold transition-all cursor-pointer whitespace-nowrap ${active ? "bg-white/[0.13] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`,
-								children: [days, "D"]
+								className: `px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold transition-all cursor-pointer whitespace-nowrap ${active ? "bg-white/[0.15] text-white shadow-sm" : "text-zinc-300 hover:text-white"}`,
+								children: [
+									"Last ",
+									days,
+									" Days"
+								]
 							}, days);
 						})
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						role: "tablist",
 						"aria-label": "Chart metric view",
-						className: "inline-flex items-center rounded-xl bg-black/55 p-1 border border-white/[0.08]",
+						className: "inline-flex items-center rounded-xl bg-black/55 p-1 border border-white/[0.1]",
 						children: [
 							{
 								id: "combined",
-								label: "Combined"
+								label: "Both"
 							},
 							{
 								id: "playtime",
@@ -98921,7 +101637,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 										setMode(tab.id);
 									}
 								},
-								className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-zinc-200"}`,
+								className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white" : "text-zinc-300 hover:text-white"}`,
 								children: tab.label
 							}, tab.id);
 						})
@@ -98929,73 +101645,79 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "relative z-10 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.07] border-b border-white/[0.07] bg-black/25",
+				className: "relative z-10 grid grid-cols-2 lg:grid-cols-4 border-b border-white/[0.08] bg-black/30",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-5 sm:px-6 py-4 space-y-1 border-b lg:border-b-0 border-r border-white/[0.08]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "text-xs font-semibold text-zinc-300 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[#ff8a2b] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [windowDays, "-Day Playtime"] })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-mono-num text-2xl sm:text-[26px] font-black text-white tabular-nums tracking-tight leading-tight",
+								children: formatPlaytimeClear(summary.totalSeconds)
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-xs text-zinc-300 font-mono-num tabular-nums truncate",
+								children: summary.activeDays > 0 ? `Today: ${formatPlaytimeClear(summary.todaySeconds)}` : totalPlaySeconds > 0 ? `All-time: ${formatPlaytimeClear(totalPlaySeconds)}` : "Tracks automatically as you play"
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-5 sm:px-6 py-4 space-y-1 border-b lg:border-b-0 lg:border-r border-white/[0.08]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "text-xs font-semibold text-zinc-300 flex items-center gap-1.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [windowDays, "-Day Best Score"] })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-mono-num text-2xl sm:text-[26px] font-black text-amber-300 tabular-nums tracking-tight leading-tight",
+								children: summary.peakScore > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [summary.peakScore.toLocaleString(), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-sm font-bold text-amber-200/80 ml-1",
+									children: "pts"
+								})] }) : "0 pts"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-xs text-zinc-300 truncate",
+								children: summary.peakScore > 0 ? peakGameTitle ? `${peakGameTitle} · ${summary.peakScoreDateLabel}` : summary.peakScoreDateLabel : bestOverallScore > 0 ? `All-time: ${bestOverallScore.toLocaleString()} pts` : "Play any game to set a score"
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-5 sm:px-6 py-4 space-y-1 border-r border-white/[0.08]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-xs font-semibold text-zinc-300",
+								children: "Longest Day"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-mono-num text-2xl sm:text-[26px] font-black text-white tabular-nums tracking-tight leading-tight",
+								children: summary.bestDaySeconds > 0 ? formatPlaytimeClear(summary.bestDaySeconds) : "0 min"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-xs text-zinc-300 truncate",
+								children: summary.bestDayLabel ? `${summary.bestDayLabel} · ${summary.activeDays} of ${windowDays} days` : `${summary.activeDays} of ${windowDays} active days`
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "px-5 sm:px-6 py-4 space-y-1",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "text-xs text-zinc-400 font-medium",
-								children: [windowDays, "-Day Playtime"]
+								className: "text-xs font-semibold text-zinc-300",
+								children: [windowDays, "-Day Runs"]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "font-mono-num text-xl sm:text-2xl font-black text-white tabular-nums tracking-tight",
-								children: summary.totalSeconds > 0 ? formatDurationExact(summary.totalSeconds) : "0m"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] text-zinc-500 font-mono-num tabular-nums truncate",
-								children: summary.activeDays > 0 ? `Avg ${formatMinutesReadable(summary.avgSecondsPerActiveDay)}/day · Today ${formatMinutesReadable(summary.todaySeconds)}` : totalPlaySeconds > 0 ? `All-time ${formatDurationExact(totalPlaySeconds)}` : "Auto-tracks while playing"
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "px-5 sm:px-6 py-4 space-y-1",
-						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "text-xs text-zinc-400 font-medium",
-								children: [windowDays, "-Day Peak Score"]
+								className: "font-mono-num text-2xl sm:text-[26px] font-black text-white tabular-nums tracking-tight leading-tight",
+								children: [summary.totalSessions.toLocaleString(), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-sm font-semibold text-zinc-400 ml-1",
+									children: summary.totalSessions === 1 ? "run" : "runs"
+								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "font-mono-num text-xl sm:text-2xl font-black text-amber-300 tabular-nums tracking-tight",
-								children: summary.peakScore > 0 ? summary.peakScore.toLocaleString() : "—"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] text-zinc-400 truncate",
-								children: summary.peakScore > 0 ? peakGameTitle ? `${peakGameTitle} · ${summary.peakScoreDateLabel}` : summary.peakScoreDateLabel : bestOverallScore > 0 ? `All-time best ${bestOverallScore.toLocaleString()}` : "Score in any game to chart"
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "px-5 sm:px-6 py-4 space-y-1",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-xs text-zinc-400 font-medium",
-								children: "Most Active Day"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "font-mono-num text-xl sm:text-2xl font-black text-white tabular-nums tracking-tight",
-								children: summary.bestDaySeconds > 0 ? formatMinutesReadable(summary.bestDaySeconds) : "—"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] text-zinc-500 truncate",
-								children: summary.bestDayLabel ? `${summary.bestDayLabel} · ${summary.activeDays}/${windowDays} active days` : `${summary.activeDays} / ${windowDays} active days`
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "px-5 sm:px-6 py-4 space-y-1",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-xs text-zinc-400 font-medium",
-								children: "Scored Runs"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "font-mono-num text-xl sm:text-2xl font-black text-white tabular-nums tracking-tight",
-								children: summary.totalSessions.toLocaleString()
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] text-zinc-500 font-mono-num tabular-nums truncate",
-								children: bestOverallScore > 0 ? `All-time best ${bestOverallScore.toLocaleString()} pts` : "Every run saves automatically"
+								className: "text-xs text-zinc-300 font-mono-num tabular-nums truncate",
+								children: bestOverallScore > 0 ? `Best ever: ${bestOverallScore.toLocaleString()} pts` : "Auto-saved on this computer"
 							})
 						]
 					})
@@ -99003,35 +101725,31 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "relative z-10 px-4 sm:px-6 py-5",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center justify-between gap-2 pb-4 text-xs",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center gap-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap items-center justify-between gap-2 pb-4 text-xs sm:text-[13px]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center gap-5",
 						children: [
 							(mode === "combined" || mode === "playtime") && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-2 font-medium text-zinc-300",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-3 h-2.5 rounded-[3px] bg-gradient-to-t from-[#ff2e1f] to-[#ff8c1a]" }), "Gameplay Time (min)"]
+								className: "inline-flex items-center gap-2 font-semibold text-zinc-200",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-3.5 h-3 rounded-[3px] bg-gradient-to-t from-[#ff2e1f] to-[#ff8c1a]" }), "Orange Bars = Playtime"]
 							}),
 							(mode === "combined" || mode === "scores") && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-2 font-medium text-zinc-300",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#facc15] ring-2 ring-[#facc15]/30" }), "Daily High Score (pts)"]
+								className: "inline-flex items-center gap-2 font-semibold text-amber-200",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-3 h-3 rounded-full bg-[#facc15] ring-2 ring-[#facc15]/35" }), "Gold Line = Daily High Score (points)"]
 							}),
-							(mode === "combined" || mode === "playtime") && avgPlaytimeMinutes > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-1.5 text-zinc-400 font-mono-num tabular-nums text-[11px]",
+							(mode === "combined" || mode === "playtime") && summary.avgSecondsPerActiveDay > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1.5 text-zinc-300 font-mono-num tabular-nums text-xs",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-3 border-t border-dashed border-[#ff8c1a]/70" }),
-									"Avg ",
-									avgPlaytimeMinutes,
-									"m"
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-3.5 border-t-2 border-dashed border-[#ff8c1a]/80" }),
+									"Daily Avg: ",
+									formatPlaytimeClear(summary.avgSecondsPerActiveDay)
 								]
 							})
 						]
-					}), summary.hasAnyData && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-[11px] text-zinc-500",
-						children: "Hover any day for exact time & winning game"
-					})]
+					})
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "relative w-full h-[256px] sm:h-[284px]",
+					className: "relative w-full h-[264px] sm:h-[292px]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ResponsiveContainer, {
 						width: "100%",
 						height: "100%",
@@ -99039,9 +101757,9 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 							data: chartData,
 							margin: {
 								top: 12,
-								right: mode === "combined" ? 8 : 14,
-								left: -10,
-								bottom: 2
+								right: mode === "combined" ? 12 : 16,
+								left: -4,
+								bottom: 4
 							},
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("defs", { children: [
@@ -99054,18 +101772,18 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 												offset: "0%",
-												stopColor: "#ff8a2b",
-												stopOpacity: .96
+												stopColor: "#ff9436",
+												stopOpacity: .98
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 												offset: "55%",
-												stopColor: "#ff5514",
-												stopOpacity: .78
+												stopColor: "#ff5a14",
+												stopOpacity: .82
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 												offset: "100%",
 												stopColor: "#ff2229",
-												stopOpacity: .28
+												stopOpacity: .34
 											})
 										]
 									}),
@@ -99078,11 +101796,11 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 											offset: "0%",
 											stopColor: "#ff7a18",
-											stopOpacity: .42
+											stopOpacity: .45
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 											offset: "100%",
 											stopColor: "#ff4500",
-											stopOpacity: .02
+											stopOpacity: .04
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
@@ -99094,29 +101812,29 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 											offset: "0%",
 											stopColor: "#facc15",
-											stopOpacity: .36
+											stopOpacity: .4
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 											offset: "100%",
 											stopColor: "#facc15",
-											stopOpacity: .02
+											stopOpacity: .04
 										})]
 									})
 								] }),
 								/* @__PURE__ */ import_jsx_runtime.jsx(CartesianGrid, {
-									stroke: "rgba(255,255,255,0.06)",
+									stroke: "rgba(255,255,255,0.09)",
 									strokeDasharray: "3 4",
 									vertical: false
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx(XAxis, {
 									dataKey: "label",
-									axisLine: false,
+									axisLine: { stroke: "rgba(255,255,255,0.12)" },
 									tickLine: false,
 									tick: {
-										fill: "#a1a1aa",
-										fontSize: 11,
+										fill: "#e4e4e7",
+										fontSize: 12,
 										fontWeight: 600
 									},
-									dy: 6,
+									dy: 8,
 									interval: windowDays === 14 ? 1 : 0
 								}),
 								(mode === "combined" || mode === "playtime") && /* @__PURE__ */ import_jsx_runtime.jsx(YAxis, {
@@ -99127,11 +101845,12 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 									axisLine: false,
 									tickLine: false,
 									tick: {
-										fill: "#a1a1aa",
-										fontSize: 11
+										fill: "#e4e4e7",
+										fontSize: 12,
+										fontWeight: 600
 									},
-									tickFormatter: (v) => `${v}m`,
-									width: 44
+									tickFormatter: formatMinutesTick,
+									width: 48
 								}),
 								(mode === "combined" || mode === "scores") && /* @__PURE__ */ import_jsx_runtime.jsx(YAxis, {
 									yAxisId: "score",
@@ -99142,13 +101861,14 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 									tickLine: false,
 									tick: {
 										fill: "#fde047",
-										fontSize: 11
+										fontSize: 12,
+										fontWeight: 700
 									},
-									tickFormatter: (v) => v >= 1e3 ? `${(v / 1e3).toFixed(1)}k` : `${v}`,
-									width: 48
+									tickFormatter: formatCompactScore,
+									width: 54
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx(Tooltip, {
-									cursor: { fill: "rgba(255,255,255,0.045)" },
+									cursor: { fill: "rgba(255,255,255,0.06)" },
 									content: /* @__PURE__ */ import_jsx_runtime.jsx(ActivityTooltip, {
 										mode,
 										gameTitleById
@@ -99157,7 +101877,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 								(mode === "combined" || mode === "playtime") && avgPlaytimeMinutes > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(ReferenceLine, {
 									yAxisId: "minutes",
 									y: avgPlaytimeMinutes,
-									stroke: "rgba(255, 138, 43, 0.45)",
+									stroke: "rgba(255, 148, 54, 0.55)",
 									strokeDasharray: "4 4"
 								}),
 								mode === "combined" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bar, {
@@ -99166,7 +101886,7 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 									name: "Playtime (min)",
 									fill: "url(#rjPlaytimeBarGrad)",
 									background: {
-										fill: "rgba(255,255,255,0.025)",
+										fill: "rgba(255,255,255,0.03)",
 										radius: 6
 									},
 									radius: [
@@ -99175,7 +101895,8 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 										2,
 										2
 									],
-									maxBarSize: windowDays === 14 ? 20 : 38,
+									maxBarSize: windowDays === 14 ? 22 : 42,
+									minPointSize: (value) => typeof value === "number" && value > 0 ? 5 : 0,
 									animationDuration: 380
 								}), /* @__PURE__ */ import_jsx_runtime.jsx(Line, {
 									yAxisId: "score",
@@ -99183,15 +101904,15 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 									dataKey: "highScore",
 									name: "High Score",
 									stroke: "#facc15",
-									strokeWidth: 2.75,
+									strokeWidth: 3,
 									dot: {
-										r: windowDays === 14 ? 3 : 4,
+										r: windowDays === 14 ? 3.5 : 4.5,
 										fill: "#0b0a10",
 										stroke: "#facc15",
-										strokeWidth: 2.25
+										strokeWidth: 2.5
 									},
 									activeDot: {
-										r: 6,
+										r: 6.5,
 										fill: "#facc15",
 										stroke: "#ffffff",
 										strokeWidth: 2
@@ -99204,16 +101925,16 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 									dataKey: "minutes",
 									name: "Playtime (min)",
 									stroke: "#ff7a18",
-									strokeWidth: 2.6,
+									strokeWidth: 2.8,
 									fill: "url(#rjPlaytimeAreaGrad)",
 									dot: {
-										r: windowDays === 14 ? 3 : 4,
+										r: windowDays === 14 ? 3.5 : 4.5,
 										fill: "#0b0a10",
 										stroke: "#ff7a18",
-										strokeWidth: 2.25
+										strokeWidth: 2.5
 									},
 									activeDot: {
-										r: 6,
+										r: 6.5,
 										fill: "#ff7a18",
 										stroke: "#ffffff",
 										strokeWidth: 2
@@ -99226,16 +101947,16 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 									dataKey: "highScore",
 									name: "High Score",
 									stroke: "#facc15",
-									strokeWidth: 2.6,
+									strokeWidth: 2.8,
 									fill: "url(#rjScoreAreaGrad)",
 									dot: {
-										r: windowDays === 14 ? 3 : 4,
+										r: windowDays === 14 ? 3.5 : 4.5,
 										fill: "#0b0a10",
 										stroke: "#facc15",
-										strokeWidth: 2.25
+										strokeWidth: 2.5
 									},
 									activeDot: {
-										r: 6,
+										r: 6.5,
 										fill: "#facc15",
 										stroke: "#ffffff",
 										strokeWidth: 2
@@ -99247,15 +101968,15 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 					}), !summary.hasAnyData && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "absolute inset-0 flex items-center justify-center pointer-events-none px-4",
 						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "pointer-events-auto rounded-2xl bg-[#090910]/90 backdrop-blur-md border border-white/[0.1] px-5 py-4 text-center max-w-sm space-y-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.8)]",
+							className: "pointer-events-auto rounded-2xl bg-[#090910]/94 backdrop-blur-md border border-white/[0.12] px-5 py-4 text-center max-w-sm space-y-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.85)]",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-display font-bold text-sm text-white",
-									children: "Ready to track your gameplay"
+									className: "font-display font-bold text-base text-white",
+									children: totalPlaySeconds > 0 || bestOverallScore > 0 ? `No games logged in the last ${windowDays} days` : "Ready to track your gameplay"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 leading-relaxed",
-									children: "Play any game and your time, high scores, and levels will auto-save right here on this computer."
+									className: "text-xs sm:text-sm text-zinc-300 leading-relaxed",
+									children: totalPlaySeconds > 0 || bestOverallScore > 0 ? `Your all-time records (${formatPlaytimeClear(totalPlaySeconds)}${bestOverallScore > 0 ? ` · ${bestOverallScore.toLocaleString()} pts best` : ""}) are saved. Play today to chart a new streak.` : "Play any game and your playtime, high scores, and levels will show up automatically here."
 								}),
 								onPlayGame && featuredStarterGame && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
@@ -99272,37 +101993,98 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 					})]
 				})]
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "relative z-10 border-t border-white/[0.08] bg-black/25 px-5 sm:px-6 py-4 space-y-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-xs font-bold text-zinc-200",
+						children: "Daily Breakdown (Last 7 Days)"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-xs text-zinc-400",
+						children: "Exact time & best score per day"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 sm:grid sm:grid-cols-4 lg:grid-cols-7 sm:overflow-visible sm:pb-0",
+					children: recentBreakdownDays.map((day) => {
+						const hasDayData = day.playSeconds > 0 || day.highScore > 0 || day.sessions > 0;
+						const topTitle = day.topGameId ? gameTitleById.get(day.topGameId) : null;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `snap-start shrink-0 w-[138px] sm:w-auto rounded-xl px-3 py-2.5 border transition-colors ${day.isToday ? "bg-[rgba(var(--hub-accent-glow),0.1)] border-[var(--hub-accent-border)]" : hasDayData ? "bg-white/[0.04] border-white/[0.1]" : "bg-white/[0.015] border-white/[0.06]"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center justify-between gap-1 text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: `font-bold ${day.isToday ? "text-[var(--hub-accent-bright)]" : "text-zinc-200"}`,
+									children: day.isToday ? "Today" : day.weekday
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono-num text-[11px] text-zinc-400",
+									children: day.shortDate
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mt-2 space-y-1",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-1 text-xs",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-zinc-400",
+											children: "Time"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `font-mono-num font-bold tabular-nums ${day.playSeconds > 0 ? "text-white" : "text-zinc-500"}`,
+											children: day.playSeconds > 0 ? formatDurationExact(day.playSeconds) : "0m"
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-1 text-xs",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-zinc-400",
+											children: "Score"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `font-mono-num font-bold tabular-nums ${day.highScore > 0 ? "text-amber-300" : "text-zinc-500"}`,
+											children: day.highScore > 0 ? day.highScore.toLocaleString() : "—"
+										})]
+									}),
+									topTitle && day.highScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] text-zinc-300 truncate pt-0.5",
+										title: topTitle,
+										children: topTitle
+									})
+								]
+							})]
+						}, day.date);
+					})
+				})]
+			}),
 			topPlayedGames.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "relative z-10 border-t border-white/[0.07] bg-black/20 px-5 sm:px-6 py-4 space-y-3",
+				className: "relative z-10 border-t border-white/[0.08] bg-black/20 px-5 sm:px-6 py-4 space-y-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center justify-between gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2 text-xs font-semibold text-zinc-200",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Time by Game" })]
+						className: "flex items-center gap-2 text-xs font-bold text-zinc-200",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Most Played Games" })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "font-mono-num text-[11px] text-zinc-500 tabular-nums",
-						children: ["Lifetime total ", formatDurationExact(Math.max(totalPlaySeconds, summary.totalSeconds))]
+						className: "font-mono-num text-xs text-zinc-300 tabular-nums",
+						children: ["Lifetime Total: ", formatPlaytimeClear(Math.max(totalPlaySeconds, summary.totalSeconds))]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3",
 					children: topPlayedGames.map((row) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col justify-between gap-2 py-2.5 px-3 rounded-xl bg-white/[0.025] border border-white/[0.06]",
+						className: "flex flex-col justify-between gap-2 py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/[0.08]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-2.5 min-w-0",
 							children: [row.game.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 								src: row.game.coverImage,
 								alt: row.game.title,
 								referrerPolicy: "no-referrer",
-								className: "w-8 h-8 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+								className: "w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "min-w-0 flex-1",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "text-xs font-semibold text-white truncate",
+									className: "text-xs font-bold text-white truncate",
 									children: row.game.title
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between gap-1 text-[11px] font-mono-num tabular-nums text-zinc-400",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatDurationExact(row.playSeconds) }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-zinc-500",
+									className: "flex items-center justify-between gap-1 text-xs font-mono-num tabular-nums text-zinc-300",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatPlaytimeClear(row.playSeconds) }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-zinc-400",
 										children: [row.playSharePercent, "%"]
 									})]
 								})]
@@ -99323,15 +102105,290 @@ var ProfileStatsChart = ({ dailyActivity, highScores, gamePlaySeconds, recentPla
 		]
 	});
 };
-// src/components/ProfileAndSettings.tsx
+// src/components/RankTierCarousel.tsx
 var SHORT_DIVISION_LABELS = {
 	"Rookie Driver": "Rookie",
 	"Street Runner": "Street",
+	"Drift Specialist": "Drift",
 	"Track Specialist": "Track",
 	"Apex Contender": "Apex",
+	"Turbo Ace": "Turbo",
 	"Pro Circuit Driver": "Pro",
-	"Grand Prix Legend": "Legend"
+	"Velocity Master": "Velocity",
+	"Grand Prix Legend": "Legend",
+	"Hypernova Champion": "Hypernova",
+	"Obsidian Overlord": "Overlord",
+	"Immortal Apex": "Immortal"
 };
+var RankTierCarousel = ({ totalXp, activeTierIndex, rankTier, totalGamesCount }) => {
+	const scrollerRef = import_react.useRef(null);
+	const cardRefs = import_react.useRef([]);
+	const [selectedIdx, setSelectedIdx] = import_react.useState(activeTierIndex);
+	const [canScrollLeft, setCanScrollLeft] = import_react.useState(false);
+	const [canScrollRight, setCanScrollRight] = import_react.useState(true);
+	const [activeOffscreen, setActiveOffscreen] = import_react.useState(false);
+	import_react.useEffect(() => {
+		setSelectedIdx(activeTierIndex);
+	}, [activeTierIndex]);
+	const updateScrollAffordances = import_react.useCallback(() => {
+		const el = scrollerRef.current;
+		if (!el) return;
+		const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+		setCanScrollLeft(el.scrollLeft > 8);
+		setCanScrollRight(el.scrollLeft < maxScroll - 8);
+		const activeCard = cardRefs.current[activeTierIndex];
+		if (activeCard) {
+			const cardLeft = activeCard.offsetLeft;
+			const cardRight = cardLeft + activeCard.offsetWidth;
+			const viewLeft = el.scrollLeft;
+			const viewRight = viewLeft + el.clientWidth;
+			setActiveOffscreen(cardRight < viewLeft + 16 || cardLeft > viewRight - 16);
+		} else setActiveOffscreen(false);
+	}, [activeTierIndex]);
+	const scrollToTier = import_react.useCallback((idx, smooth = true) => {
+		const el = scrollerRef.current;
+		const card = cardRefs.current[idx];
+		if (!el || !card) return;
+		const targetLeft = Math.max(0, card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2);
+		el.scrollTo({
+			left: targetLeft,
+			behavior: smooth ? "smooth" : "auto"
+		});
+	}, []);
+	import_react.useEffect(() => {
+		scrollToTier(activeTierIndex, false);
+		const raf = window.requestAnimationFrame(updateScrollAffordances);
+		const onResize = () => updateScrollAffordances();
+		window.addEventListener("resize", onResize);
+		return () => {
+			window.cancelAnimationFrame(raf);
+			window.removeEventListener("resize", onResize);
+		};
+	}, [
+		activeTierIndex,
+		scrollToTier,
+		updateScrollAffordances
+	]);
+	const handleWheel = (e) => {
+		const el = scrollerRef.current;
+		if (!el) return;
+		const maxScroll = el.scrollWidth - el.clientWidth;
+		if (maxScroll <= 0) return;
+		if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+			const scrollingRight = e.deltaY > 0;
+			const atStart = el.scrollLeft <= 1;
+			const atEnd = el.scrollLeft >= maxScroll - 1;
+			if (scrollingRight && !atEnd || !scrollingRight && !atStart) {
+				e.preventDefault();
+				el.scrollLeft += e.deltaY;
+				updateScrollAffordances();
+			}
+		}
+	};
+	const handleTrackKeyDown = (e) => {
+		if (e.key === "ArrowRight") {
+			e.preventDefault();
+			const next = Math.min(HUB_RANK_TIERS.length - 1, selectedIdx + 1);
+			setSelectedIdx(next);
+			scrollToTier(next, true);
+		} else if (e.key === "ArrowLeft") {
+			e.preventDefault();
+			const prev = Math.max(0, selectedIdx - 1);
+			setSelectedIdx(prev);
+			scrollToTier(prev, true);
+		}
+	};
+	const inspectedSummary = import_react.useMemo(() => getTierProgressSummary(selectedIdx, totalXp), [selectedIdx, totalXp]);
+	const roadmapFillPercent = HUB_RANK_TIERS.length > 1 ? Math.round(activeTierIndex / (HUB_RANK_TIERS.length - 1) * 100) : 100;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+		"aria-label": "Hub Rank Divisions",
+		"data-testid": "rank-divisions-carousel",
+		className: "rounded-3xl hub-card-glass overflow-hidden",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-5 sm:px-6 pt-4 pb-3.5 border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "min-w-0 space-y-0.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center gap-x-2.5 gap-y-0.5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-4 h-4 text-[#ff7a1a] shrink-0" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-base sm:text-lg font-extrabold text-white",
+								children: "Rank Levels & Divisions"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-xs font-bold text-zinc-300 tabular-nums",
+								children: [
+									"Tier ",
+									activeTierIndex + 1,
+									"/",
+									HUB_RANK_TIERS.length
+								]
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "text-xs text-zinc-400",
+						children: [
+							"Scroll through all ",
+							HUB_RANK_TIERS.length,
+							" rank tiers · Earn XP on all ",
+							totalGamesCount,
+							" games"
+						]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 shrink-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "hidden md:flex items-center gap-2 mr-1",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-24 h-1.5 rounded-full bg-white/[0.08] overflow-hidden",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "h-full rounded-full transition-all duration-500",
+								style: {
+									width: `${Math.max(8, roadmapFillPercent)}%`,
+									background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`
+								}
+							})
+						})
+					}), activeOffscreen && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => {
+							soundFx.uiClick();
+							setSelectedIdx(activeTierIndex);
+							scrollToTier(activeTierIndex, true);
+						},
+						className: "inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg hub-glass-btn hover:border-[var(--hub-accent-border)] text-[11px] font-bold text-[var(--hub-accent-bright)] cursor-pointer whitespace-nowrap",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Compass, { className: "w-3.5 h-3.5" }), "My Tier"]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "relative px-4 sm:px-5 pt-4 pb-3",
+				children: [
+					canScrollLeft && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-y-0 left-0 w-10 z-10 bg-gradient-to-r from-[#0d0c13] via-[#0d0c13]/75 to-transparent"
+					}),
+					canScrollRight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-y-0 right-0 w-10 z-10 bg-gradient-to-l from-[#0d0c13] via-[#0d0c13]/75 to-transparent"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						ref: scrollerRef,
+						onScroll: updateScrollAffordances,
+						onWheel: handleWheel,
+						onKeyDown: handleTrackKeyDown,
+						role: "region",
+						"aria-label": "Scrollable rank levels track",
+						tabIndex: 0,
+						className: "relative flex items-stretch gap-2.5 overflow-x-auto snap-x snap-proximity pb-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent)]/60 rounded-xl",
+						children: HUB_RANK_TIERS.map((tier, idx) => {
+							const summary = getTierProgressSummary(idx, totalXp);
+							const isCleared = summary.status === "cleared";
+							const isCurrent = summary.status === "active";
+							const isLocked = summary.status === "locked";
+							const isSelected = idx === selectedIdx;
+							const shortLabel = SHORT_DIVISION_LABELS[tier.title] ?? tier.title;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								ref: (node) => {
+									cardRefs.current[idx] = node;
+								},
+								type: "button",
+								"aria-pressed": isSelected,
+								"aria-label": `Tier ${idx + 1}: ${tier.title}, ${summary.levelRangeLabel}, ${isCurrent ? "Active tier" : isCleared ? "Cleared" : "Locked"}`,
+								onClick: () => {
+									soundFx.uiClick();
+									setSelectedIdx(idx);
+									scrollToTier(idx, true);
+								},
+								className: `snap-start shrink-0 w-[124px] sm:w-[132px] rounded-2xl px-2.5 py-3 border text-center flex flex-col items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${isCurrent ? "bg-gradient-to-b from-white/[0.09] to-white/[0.025] border-[#ff6a00]/65 shadow-[0_10px_24px_-14px_rgba(255,90,0,0.65)]" : isSelected ? "bg-white/[0.07] border-white/30" : isCleared ? "bg-emerald-500/[0.05] border-emerald-400/25 hover:border-emerald-400/45" : "bg-white/[0.02] border-white/[0.07] hover:bg-white/[0.045] hover:border-white/15"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "w-full flex items-center justify-between text-[10px] font-mono-num font-bold tabular-nums px-0.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: isCurrent ? "text-[#ff9d3b]" : isCleared ? "text-emerald-300" : "text-zinc-500",
+											children: ["T", String(idx + 1).padStart(2, "0")]
+										}), isCleared ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3 h-3 text-emerald-400" }) : isLocked ? /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-2.5 h-2.5 text-zinc-500" }) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[9.5px] uppercase tracking-wider text-[#ff9d3b]",
+											children: "Now"
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: `transition-transform duration-200 ${isCurrent ? "scale-105" : isLocked && !isSelected ? "opacity-80" : ""}`,
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(RankBadge, {
+											tier,
+											level: tier.minLevel,
+											size: "sm",
+											locked: isLocked && !isSelected,
+											cleared: isCleared
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "w-full min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: `font-display text-xs font-bold leading-tight truncate ${isCurrent ? "text-white" : isCleared ? "text-emerald-200" : isSelected ? "text-zinc-100" : "text-zinc-300"}`,
+											title: tier.title,
+											children: shortLabel
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "font-mono-num text-[10.5px] font-semibold mt-0.5 tabular-nums",
+											style: isCurrent ? { color: tier.accentTo } : isCleared ? { color: "#6ee7b7" } : { color: "#a1a1aa" },
+											children: summary.levelRangeLabel
+										})]
+									})
+								]
+							}, tier.title);
+						})
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-5 sm:px-6 py-2.5 bg-black/30 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "font-display font-bold",
+						style: { color: inspectedSummary.tier.accentTo },
+						children: [
+							"Tier ",
+							inspectedSummary.index + 1,
+							": ",
+							inspectedSummary.tier.title
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-mono-num text-zinc-300 tabular-nums",
+						children: inspectedSummary.levelRangeLabel
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "font-mono-num text-[11px] font-semibold tabular-nums shrink-0",
+					children: inspectedSummary.status === "active" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[#ff9d3b]",
+						children: "Your Current Division"
+					}) : inspectedSummary.status === "cleared" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-emerald-300",
+						children: "Unlocked & Cleared"
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-zinc-300",
+						children: [
+							inspectedSummary.xpRemaining.toLocaleString(),
+							" XP to unlock",
+							" ",
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-zinc-500",
+								children: [
+									"(",
+									inspectedSummary.unlockTotalXp.toLocaleString(),
+									" total XP)"
+								]
+							})
+						]
+					})
+				})]
+			})
+		]
+	});
+};
+// src/components/ProfileAndSettings.tsx
 function getTrophyProgress(achievementId, save, unlocked) {
 	if (unlocked) return {
 		label: "Unlocked",
@@ -99379,7 +102436,7 @@ function getTrophyProgress(achievementId, save, unlocked) {
 		};
 	}
 }
-var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUpdateUsername, onClaimDailyBonus, onPlayGame, onOpenReflexTool, onOpenDataSettings, onPreviewRankCelebration }) => {
+var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUpdateUsername, onClaimDailyBonus, onClaimDailyQuest, onClaimDailySweep, onPlayGame, onOpenReflexTool, onOpenDataSettings }) => {
 	const [editingName, setEditingName] = import_react.useState(false);
 	const [draftName, setDraftName] = import_react.useState(save.username);
 	const [savedNotice, setSavedNotice] = import_react.useState(false);
@@ -99401,7 +102458,6 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 	const xpToNext = Math.max(0, lvl.nextLevelXp - lvl.currentLevelXp);
 	const streakStatus = import_react.useMemo(() => getDailyStreakStatus(save.dailyStreak), [save.dailyStreak]);
 	const activeTierIndex = Math.max(0, HUB_RANK_TIERS.findIndex((t) => t.title === rankTier.title));
-	const roadmapFillPercent = HUB_RANK_TIERS.length > 1 ? Math.round(activeTierIndex / (HUB_RANK_TIERS.length - 1) * 100) : 100;
 	const favoriteTitle = import_react.useMemo(() => {
 		const byPlaytime = Object.entries(save.gamePlaySeconds ?? {}).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0));
 		if (byPlaytime.length > 0 && (byPlaytime[0][1] ?? 0) > 0) {
@@ -99413,21 +102469,14 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 			const found = GAMES_CATALOG.find((g) => g.id === top.gameId);
 			if (found) return found.title;
 		}
-		if (save.favorites.length > 0) {
-			const found = GAMES_CATALOG.find((g) => g.id === save.favorites[0]);
-			if (found) return found.title;
-		}
 		return null;
-	}, [
-		save.gamePlaySeconds,
-		save.recentPlays,
-		save.favorites
-	]);
+	}, [save.gamePlaySeconds, save.recentPlays]);
 	const performanceRows = import_react.useMemo(() => buildGamePerformanceRows(GAMES_CATALOG, save, recordSort), [save, recordSort]);
 	const activeRows = import_react.useMemo(() => performanceRows.filter((row) => row.hasActivity), [performanceRows]);
 	const displayedRows = import_react.useMemo(() => {
-		if (showUnplayed || activeRows.length === 0) return performanceRows;
-		return activeRows;
+		if (showUnplayed) return performanceRows;
+		if (activeRows.length > 0) return activeRows;
+		return performanceRows.slice(0, 5);
 	}, [
 		showUnplayed,
 		activeRows,
@@ -99451,6 +102500,10 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 		const vals = Object.values(save.highScores).filter((v) => typeof v === "number" && v > 0);
 		return vals.length > 0 ? Math.max(...vals) : 0;
 	}, [save.highScores]);
+	const totalSessionRuns = import_react.useMemo(() => {
+		const recentSum = save.recentPlays.reduce((sum, entry) => sum + Math.max(0, entry.playCount || 0), 0);
+		return Math.max(save.totalGamesPlayed, recentSum);
+	}, [save.totalGamesPlayed, save.recentPlays]);
 	const profileTabs = [
 		{
 			id: "all",
@@ -99461,7 +102514,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 			label: "Gameplay Stats"
 		},
 		{
-			id: "leaderboard",
+			id: "records",
 			label: "High Scores"
 		},
 		{
@@ -99476,7 +102529,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 	const showStats = sectionTab === "all" || sectionTab === "stats";
 	const showBounties = sectionTab === "all" || sectionTab === "bounties";
 	const showTrophies = sectionTab === "all" || sectionTab === "trophies";
-	const showLeaderboard = sectionTab === "all" || sectionTab === "leaderboard";
+	const showRecords = sectionTab === "all" || sectionTab === "records";
 	const ringRadius = 49;
 	const ringCircumference = 2 * Math.PI * ringRadius;
 	const ringDashOffset = ringCircumference * (1 - Math.max(0, Math.min(100, lvl.progressPercent)) / 100);
@@ -99499,7 +102552,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-zinc-400",
-									children: "Season Telemetry"
+									children: "Player Stats"
 								})
 							]
 						}),
@@ -99641,18 +102694,18 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 										]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400",
+										className: "flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: streakStatus.effectiveStreak > 0 ? `${streakStatus.effectiveStreak}-Day Login Streak` : "Daily Bonus Ready" }),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
-												className: "text-zinc-600",
+												className: "hidden sm:inline text-zinc-600",
 												children: "·"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: save.bestReactionMs ? `Best Reflex ${save.bestReactionMs}ms` : "No Reflex Time Yet" }),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
-												className: "text-zinc-600",
+												className: "hidden sm:inline text-zinc-600",
 												children: "·"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: favoriteTitle ? `Most Played: ${favoriteTitle}` : "Ready on the Grid" })
@@ -99807,71 +102860,110 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 											})
 										})
 									}),
-									onPreviewRankCelebration && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-2 pt-0.5",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-zinc-400",
-											children: "Rank-ups animate right in the top bar without interrupting gameplay"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: onPreviewRankCelebration,
-											className: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-[#ff5a00]/20 border border-[#ff6a00]/40 hover:border-[#ff8a2b] text-xs font-display font-bold text-[#ff9d52] hover:text-white transition-all cursor-pointer shrink-0",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Test Level-Up FX" })]
-										})]
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-[11px] text-zinc-400 pt-0.5",
+										children: "Rank-ups celebrate smoothly in the top bar without interrupting gameplay."
 									})
 								]
 							})]
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative z-10 border-t border-white/[0.08] bg-black/35 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]",
+						className: "relative z-10 border-t border-white/[0.08] bg-black/40 grid grid-cols-2 sm:grid-cols-4",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-6 py-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500",
-									children: "Total XP"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "font-mono-num text-xl font-bold text-white mt-0.5 tabular-nums",
-									children: save.xp.toLocaleString()
-								})]
+								className: "px-4 sm:px-6 py-4 border-b sm:border-b-0 border-r border-white/[0.08]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-xs font-semibold text-zinc-300",
+										children: "Total Gameplay Time"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-lg sm:text-2xl font-extrabold text-white mt-1 tabular-nums whitespace-nowrap",
+										children: save.totalPlaySeconds > 0 ? formatPlaytimeClear(save.totalPlaySeconds) : "0 min"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[11px] text-zinc-400 mt-0.5",
+										children: [save.xp.toLocaleString(), " total XP earned"]
+									})
+								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-6 py-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500",
-									children: "Gameplay Time"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "font-mono-num text-xl font-bold text-white mt-0.5 tabular-nums",
-									children: save.totalPlaySeconds > 0 ? formatDurationExact(save.totalPlaySeconds) : "0m"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-6 py-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500",
-									children: "Best High Score"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "font-mono-num text-xl font-bold text-amber-300 mt-0.5 tabular-nums",
-									children: bestOverallScore > 0 ? bestOverallScore.toLocaleString() : "—"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-6 py-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500",
-									children: "Trophies & Bounties"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "font-mono-num text-xl font-bold text-[#ff8a2b] mt-0.5 tabular-nums",
-									children: [save.unlockedAchievements.length + save.completedBounties.length, /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-sm text-zinc-500 font-semibold",
+								className: "px-4 sm:px-6 py-4 border-b sm:border-b-0 sm:border-r border-white/[0.08]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-xs font-semibold text-zinc-300",
+										children: "Best High Score"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-lg sm:text-2xl font-extrabold text-amber-300 mt-1 tabular-nums whitespace-nowrap",
+										children: bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : "No score"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[11px] text-zinc-400 mt-0.5",
 										children: [
+											scoredGameCount,
 											" ",
-											"/ ",
-											ACHIEVEMENTS.length + SKILL_BOUNTIES.length
+											scoredGameCount === 1 ? "game" : "games",
+											" with scores"
 										]
-									})]
-								})]
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-4 sm:px-6 py-4 border-r border-white/[0.08]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-xs font-semibold text-zinc-300",
+										children: "Games Played"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "font-mono-num text-lg sm:text-2xl font-extrabold text-white mt-1 tabular-nums whitespace-nowrap",
+										children: [
+											totalSessionRuns.toLocaleString(),
+											" ",
+											totalSessionRuns === 1 ? "run" : "runs"
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[11px] text-zinc-400 mt-0.5",
+										children: [
+											activeRows.length,
+											" of ",
+											GAMES_CATALOG.length,
+											" titles played"
+										]
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-4 sm:px-6 py-4",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-xs font-semibold text-zinc-300",
+										children: "Trophies & Bounties"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "font-mono-num text-lg sm:text-2xl font-extrabold text-[#ff8a2b] mt-1 tabular-nums whitespace-nowrap",
+										children: [save.unlockedAchievements.length + save.completedBounties.length, /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-sm text-zinc-400 font-semibold",
+											children: [
+												" ",
+												"/ ",
+												ACHIEVEMENTS.length + SKILL_BOUNTIES.length
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-[11px] text-zinc-400 mt-0.5",
+										children: [
+											"Tier ",
+											activeTierIndex + 1,
+											" of ",
+											HUB_RANK_TIERS.length
+										]
+									})
+								]
 							})
 						]
 					})
@@ -99903,7 +102995,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 									]
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-400 mt-0.5",
+								className: "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-300 mt-0.5",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: streakStatus.canClaimToday ? streakStatus.streakBroken ? `Previous streak ended · Start fresh today for +${streakStatus.todayRewardXp} XP` : `Visit consecutively for bigger XP rewards · Day ${streakStatus.nextClaimStreak} ready` : `Bonus claimed today · Return tomorrow for +${streakStatus.tomorrowRewardXp} XP` }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -99912,7 +103004,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 										children: "·"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-mono-num text-zinc-300",
+										className: "font-mono-num text-zinc-200",
 										children: [
 											"Best ",
 											save.dailyStreak.bestStreak,
@@ -99956,20 +103048,20 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "p-5 sm:p-6",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "grid grid-cols-2 sm:grid-cols-7 gap-2.5",
+						className: "flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 sm:grid sm:grid-cols-7 sm:overflow-visible sm:pb-0",
 						children: streakStatus.cycleDays.map((slot) => {
 							const isClaimed = slot.state === "claimed";
 							const isAvailable = slot.state === "available";
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: `rounded-2xl px-3 py-3 border transition-all flex flex-col justify-between gap-2 ${isAvailable ? "bg-[rgba(var(--hub-accent-glow),0.12)] border-[var(--hub-accent-border)] shadow-[0_12px_26px_-16px_rgba(var(--hub-accent-glow),0.75)]" : isClaimed ? "bg-emerald-500/[0.08] border-emerald-400/35" : slot.isMilestone ? "bg-amber-400/[0.04] border-amber-300/20" : "bg-white/[0.025] border-white/[0.07]"}`,
+								className: `snap-start shrink-0 w-[132px] sm:w-auto rounded-2xl px-3 py-3 border transition-all flex flex-col justify-between gap-2 ${isAvailable ? "bg-[rgba(var(--hub-accent-glow),0.12)] border-[var(--hub-accent-border)] shadow-[0_12px_26px_-16px_rgba(var(--hub-accent-glow),0.75)]" : isClaimed ? "bg-emerald-500/[0.08] border-emerald-400/35" : slot.isMilestone ? "bg-amber-400/[0.04] border-amber-300/20" : "bg-white/[0.025] border-white/[0.07]"}`,
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center justify-between gap-1",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `font-mono-num text-[11px] font-bold ${isAvailable ? "text-[var(--hub-accent-bright)]" : isClaimed ? "text-emerald-300" : "text-zinc-400"}`,
+										className: `font-mono-num text-[11px] font-bold ${isAvailable ? "text-[var(--hub-accent-bright)]" : isClaimed ? "text-emerald-300" : "text-zinc-300"}`,
 										children: ["Day ", slot.dayNumber]
 									}), isClaimed ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-400 shrink-0" }) : slot.isMilestone ? /* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" }) : null]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: `font-mono-num text-sm font-extrabold tabular-nums ${isAvailable ? "text-white" : isClaimed ? "text-emerald-200" : slot.isMilestone ? "text-amber-200" : "text-zinc-300"}`,
+									className: `font-mono-num text-sm font-extrabold tabular-nums ${isAvailable ? "text-white" : isClaimed ? "text-emerald-200" : slot.isMilestone ? "text-amber-200" : "text-zinc-200"}`,
 									children: [
 										"+",
 										slot.xpReward,
@@ -100061,71 +103153,17 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Backup & Transfer"]
 				})]
 			}),
-			sectionTab === "all" && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "rounded-3xl hub-card-glass p-5 sm:p-6 space-y-5",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center justify-between gap-2",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2.5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-4 h-4 text-[#ff7a1a]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-lg text-white",
-							children: "Hub Rank Divisions"
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-xs text-zinc-400",
-						children: "Score Milestones + Active Play XP on embedded games"
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "relative pt-1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "hidden sm:block absolute top-[26px] left-10 right-10 h-[2px] bg-white/[0.1] rounded-full overflow-hidden",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "h-full rounded-full transition-all duration-500",
-							style: {
-								width: `${roadmapFillPercent}%`,
-								background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`
-							}
-						})
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "relative grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-2",
-						children: HUB_RANK_TIERS.map((tier, idx) => {
-							const isCleared = idx < activeTierIndex;
-							const isCurrent = idx === activeTierIndex;
-							const isLocked = idx > activeTierIndex;
-							const shortLabel = SHORT_DIVISION_LABELS[tier.title] ?? tier.title;
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: `flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 rounded-2xl p-2.5 sm:py-2.5 sm:px-2 border transition-all ${isCurrent ? "bg-gradient-to-b from-white/[0.06] to-transparent border-[#ff6a00]/45 shadow-[0_12px_28px_-14px_rgba(255,90,0,0.55)]" : "bg-white/[0.02] sm:bg-transparent border-white/[0.06] sm:border-transparent"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: `relative flex items-center justify-center rounded-2xl p-1 transition-transform duration-300 shrink-0 ${isCurrent ? "scale-110" : isLocked ? "opacity-90" : ""}`,
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(RankBadge, {
-										tier,
-										level: tier.minLevel,
-										size: "md",
-										locked: isLocked,
-										cleared: isCleared
-									})
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "min-w-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: `font-display text-xs font-bold leading-tight ${isCurrent ? "text-white" : isCleared ? "text-zinc-200" : "text-zinc-500"}`,
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "sm:hidden",
-											children: tier.title
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "hidden sm:inline",
-											children: shortLabel
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "font-mono-num text-[10px] font-semibold mt-0.5",
-										style: isCurrent ? { color: tier.accentTo } : void 0,
-										children: isCurrent ? "Active Tier" : `Lvl ${tier.minLevel}+`
-									})]
-								})]
-							}, tier.title);
-						})
-					})]
-				})]
+			sectionTab === "all" && /* @__PURE__ */ import_jsx_runtime.jsx(RankTierCarousel, {
+				totalXp: save.xp,
+				activeTierIndex,
+				rankTier,
+				totalGamesCount: GAMES_CATALOG.length
+			}),
+			showBounties && onClaimDailyQuest && onClaimDailySweep && /* @__PURE__ */ import_jsx_runtime.jsx(DailyQuestsPanel, {
+				dailyQuests: save.dailyQuests,
+				variant: "section",
+				onClaimQuest: onClaimDailyQuest,
+				onClaimSweep: onClaimDailySweep
 			}),
 			showBounties && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "space-y-4",
@@ -100157,6 +103195,11 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 							const currentBest = save.highScores[bounty.gameId] ?? 0;
 							progressPercent = completed ? 100 : Math.min(100, Math.round(currentBest / bounty.targetScore * 100));
 							progressText = `${Math.min(currentBest, bounty.targetScore).toLocaleString()} / ${bounty.targetScore.toLocaleString()} pts`;
+						} else if (bounty.gameId && bounty.targetPlaySeconds !== void 0) {
+							const currentSec = save.gamePlaySeconds?.[bounty.gameId] ?? 0;
+							progressPercent = completed ? 100 : Math.min(100, Math.round(currentSec / bounty.targetPlaySeconds * 100));
+							const clampedSec = Math.min(currentSec, bounty.targetPlaySeconds);
+							progressText = `${clampedSec > 0 ? formatDurationExact(clampedSec) : "0m"} / ${formatDurationExact(bounty.targetPlaySeconds)}`;
 						} else if (bounty.targetMs !== void 0) {
 							progressPercent = completed ? 100 : save.bestReactionMs ? Math.min(95, Math.round(bounty.targetMs / save.bestReactionMs * 100)) : 0;
 							progressText = save.bestReactionMs ? `Best ${save.bestReactionMs}ms · Goal <${bounty.targetMs}ms` : `Goal <${bounty.targetMs}ms`;
@@ -100333,8 +103376,8 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 					})
 				})]
 			}),
-			showLeaderboard && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				"data-testid": "high-scores-leaderboard",
+			showRecords && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				"data-testid": "high-scores-records",
 				"aria-label": "High Scores and Game Records",
 				className: "rounded-3xl hub-card-glass overflow-hidden",
 				children: [
@@ -100397,14 +103440,14 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 										children: opt.label
 									}, opt.id);
 								})
-							}), activeRows.length > 0 && activeRows.length < GAMES_CATALOG.length && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							}), activeRows.length < GAMES_CATALOG.length && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => {
 									soundFx.uiClick();
 									setShowUnplayed((prev) => !prev);
 								},
 								className: "px-3 py-2 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap",
-								children: showUnplayed ? `Played Only (${activeRows.length})` : `Show All (${GAMES_CATALOG.length})`
+								children: showUnplayed ? activeRows.length > 0 ? `Played Only (${activeRows.length})` : "Compact View (5)" : `Show All (${GAMES_CATALOG.length})`
 							})]
 						})]
 					}),
@@ -100441,7 +103484,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 														children: [
 															rankLabel,
 															" ",
-															recordSort === "playtime" ? "Most Played" : recordSort === "runs" ? "Most Runs" : "High Score"
+															recordSort === "playtime" ? "Most Played" : recordSort === "runs" ? "Most Runs" : row.bestScore > 0 ? "High Score" : "Most Played"
 														]
 													}), savedLevelBadge && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 														className: "font-mono-num text-[10.5px] font-bold text-emerald-300 shrink-0",
@@ -100462,19 +103505,19 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex items-end justify-between gap-3 pt-1",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-baseline gap-4",
+											className: "flex items-baseline gap-5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "text-[10.5px] text-zinc-500",
+												className: "text-[11px] font-semibold text-zinc-300",
 												children: "Best Score"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight",
-												children: row.bestScore > 0 ? row.bestScore.toLocaleString() : "—"
+												className: "font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight mt-0.5",
+												children: row.bestScore > 0 ? `${row.bestScore.toLocaleString()} pts` : "No score"
 											})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "text-[10.5px] text-zinc-500",
+												className: "text-[11px] font-semibold text-zinc-300",
 												children: "Playtime"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "font-mono-num text-sm font-bold text-zinc-200 tabular-nums leading-tight",
-												children: row.playSeconds > 0 ? formatDurationExact(row.playSeconds) : "—"
+												className: "font-mono-num text-sm font-bold text-white tabular-nums leading-tight mt-0.5",
+												children: row.playSeconds > 0 ? formatPlaytimeClear(row.playSeconds) : "0 min"
 											})] })]
 										}), onPlayGame && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
@@ -100563,40 +103606,40 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 										className: "flex items-center gap-4 sm:gap-6 shrink-0",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "hidden sm:block text-right min-w-[66px]",
+												className: "hidden sm:block text-right min-w-[96px]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "text-[10.5px] text-zinc-500 flex items-center justify-end gap-1",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-zinc-500" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Time" })]
+													className: "text-[11px] font-semibold text-zinc-300 flex items-center justify-end gap-1",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[#ff9d3b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Playtime" })]
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: `font-mono-num text-xs font-semibold tabular-nums ${playSeconds > 0 ? "text-zinc-200" : "text-zinc-600"}`,
-													children: playSeconds > 0 ? formatMinutesReadable(playSeconds) : "—"
+													className: `font-mono-num text-xs sm:text-sm font-bold tabular-nums mt-0.5 ${playSeconds > 0 ? "text-white" : "text-zinc-500"}`,
+													children: playSeconds > 0 ? formatPlaytimeClear(playSeconds) : "—"
 												})]
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "hidden md:block text-right min-w-[40px]",
+												className: "hidden md:block text-right min-w-[44px]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-[10.5px] text-zinc-500",
+													className: "text-[11px] font-semibold text-zinc-300",
 													children: "Runs"
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: `font-mono-num text-xs font-semibold tabular-nums ${runs > 0 ? "text-zinc-300" : "text-zinc-600"}`,
+													className: `font-mono-num text-xs sm:text-sm font-bold tabular-nums mt-0.5 ${runs > 0 ? "text-zinc-200" : "text-zinc-500"}`,
 													children: runs > 0 ? runs : "—"
 												})]
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "text-right min-w-[76px]",
+												className: "text-right min-w-[96px]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-[10.5px] text-zinc-500",
+													className: "text-[11px] font-semibold text-zinc-300",
 													children: "Best Score"
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: `font-mono-num text-sm font-bold tabular-nums ${best > 0 ? "text-amber-300" : "text-zinc-600"}`,
-													children: best > 0 ? best.toLocaleString() : "—"
+													className: `font-mono-num text-sm sm:text-base font-extrabold tabular-nums mt-0.5 ${best > 0 ? "text-amber-300" : "text-zinc-500"}`,
+													children: best > 0 ? `${best.toLocaleString()} pts` : "—"
 												})]
 											}),
 											onPlayGame && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 												type: "button",
 												onClick: () => onPlayGame(game),
 												"aria-label": `Play ${game.title}`,
-												className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold cursor-pointer",
+												className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap hub-glass-btn hover:border-[var(--hub-accent-border)]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3 h-3 fill-current text-[var(--hub-accent-bright)]" }), "Play"]
 											})
 										]
@@ -101611,12 +104654,15 @@ function App() {
 	const [selectedTool, setSelectedTool] = import_react.useState("calculator");
 	const [searchQuery, setSearchQuery] = import_react.useState("");
 	const [category, setCategory] = import_react.useState("All");
+	const [playStatusFilter, setPlayStatusFilter] = import_react.useState("all");
 	const [sortMode, setSortMode] = import_react.useState(() => save.preferences.defaultSortMode);
 	const [spotlightGameId, setSpotlightGameId] = import_react.useState(GAMES_CATALOG[0].id);
 	const [activeGame, setActiveGame] = import_react.useState(null);
 	const [autoStartGame, setAutoStartGame] = import_react.useState(false);
 	const [stealthActive, setStealthActive] = import_react.useState(false);
 	const [paletteOpen, setPaletteOpen] = import_react.useState(false);
+	const [questsModalOpen, setQuestsModalOpen] = import_react.useState(false);
+	const [wheelModalOpen, setWheelModalOpen] = import_react.useState(false);
 	const [mobileMenuOpen, setMobileMenuOpen] = import_react.useState(false);
 	const [toast, setToast] = import_react.useState(null);
 	const [recentRankUp, setRecentRankUp] = import_react.useState(null);
@@ -101626,6 +104672,7 @@ function App() {
 	const [backupFileHandle, setBackupFileHandle] = import_react.useState(null);
 	const fileBackupSupported = import_react.useMemo(() => isComputerFileBackupSupported(), []);
 	const importInputRef = import_react.useRef(null);
+	const librarySearchInputRef = import_react.useRef(null);
 	const topNavRef = import_react.useRef(null);
 	const topNavBtnRefs = import_react.useRef({});
 	const [navGlider, setNavGlider] = import_react.useState({
@@ -101706,34 +104753,6 @@ function App() {
 			};
 		});
 	}, []);
-	const handlePreviewRankCelebration = import_react.useCallback(() => {
-		const info = computeLevelFromXp(save.xp);
-		const isFreshStarter = info.level <= 1;
-		const previewNewLevel = isFreshStarter ? 2 : info.level;
-		const previewPrevLevel = Math.max(1, previewNewLevel - 1);
-		const prevTier = getRankTier(previewPrevLevel);
-		const tier = getRankTier(previewNewLevel);
-		const previewLevel2Xp = getXpRequiredForLevel(1) + 25;
-		const previewXpInfo = isFreshStarter ? computeLevelFromXp(previewLevel2Xp) : info;
-		const previewEvent = {
-			prevLevel: previewPrevLevel,
-			newLevel: previewNewLevel,
-			levelsGained: Math.max(1, previewNewLevel - previewPrevLevel),
-			prevRankTitle: prevTier.title,
-			newRankTitle: tier.title,
-			promotedRankTier: isFreshStarter || tier.title !== prevTier.title,
-			rankTier: tier,
-			nextTier: getNextRankTier(previewNewLevel),
-			totalXp: isFreshStarter ? Math.max(previewLevel2Xp, save.xp) : save.xp,
-			currentLevelXp: previewXpInfo.currentLevelXp,
-			nextLevelXp: previewXpInfo.nextLevelXp,
-			progressPercent: previewXpInfo.progressPercent,
-			source: isFreshStarter ? "Rank Promotion Preview" : "Racer Profile Rank Showcase",
-			timestamp: Date.now()
-		};
-		soundFx.levelUp(previewEvent.promotedRankTier);
-		setRecentRankUp(previewEvent);
-	}, [save.xp]);
 	const handleClaimDailyBonus = import_react.useCallback(() => {
 		const current = saveRef.current;
 		const prevXp = current.xp;
@@ -101746,6 +104765,34 @@ function App() {
 		if (res.leveledUp) triggerRankUpIfReached(prevXp, res.updated.xp, `Day ${res.newStreakCount} Login Streak`);
 		else soundFx.xpTick();
 		showToast(`Day ${res.newStreakCount} Streak Bonus: +${res.xpGained} XP!`);
+	}, [
+		showToast,
+		triggerRankUpIfReached,
+		updateSave
+	]);
+	const handleClaimDailyQuest = import_react.useCallback((questId) => {
+		const current = saveRef.current;
+		const prevXp = current.xp;
+		const res = claimHubDailyQuest(current, questId);
+		if (!res.claimed) return;
+		updateSave(res.updated);
+		if (res.leveledUp) triggerRankUpIfReached(prevXp, res.updated.xp, `Daily Quest: ${res.questTitle}`);
+		else soundFx.achievement();
+		showToast(`Quest Claimed: ${res.questTitle} (+${res.xpGained} XP)`);
+	}, [
+		showToast,
+		triggerRankUpIfReached,
+		updateSave
+	]);
+	const handleClaimDailySweep = import_react.useCallback(() => {
+		const current = saveRef.current;
+		const prevXp = current.xp;
+		const res = claimHubDailySweep(current);
+		if (!res.claimed) return;
+		updateSave(res.updated);
+		if (res.leveledUp) triggerRankUpIfReached(prevXp, res.updated.xp, "Daily Sweep Chest");
+		else soundFx.levelUp(true);
+		showToast(`Daily Sweep Chest Opened! (+${res.xpGained} XP)`);
 	}, [
 		showToast,
 		triggerRankUpIfReached,
@@ -101861,13 +104908,27 @@ function App() {
 	}, [save, backupFileHandle]);
 	import_react.useEffect(() => {
 		if (new URLSearchParams(window.location.search).get("autostart") === "1") {
-			setActiveGame(GAMES_CATALOG[0]);
+			const starter = GAMES_CATALOG[0];
+			updateSave((prev) => touchRecentPlay(prev, starter.id));
+			setActiveGame(starter);
 			setAutoStartGame(true);
 		}
-	}, []);
+	}, [updateSave]);
 	import_react.useEffect(() => {
 		const onKeyDown = (e) => {
 			if (e.key === "Escape") {
+				if (questsModalOpen) {
+					e.preventDefault();
+					soundFx.uiClose();
+					setQuestsModalOpen(false);
+					return;
+				}
+				if (wheelModalOpen) {
+					e.preventDefault();
+					soundFx.uiClose();
+					setWheelModalOpen(false);
+					return;
+				}
 				if (paletteOpen) {
 					e.preventDefault();
 					soundFx.uiClose();
@@ -101894,9 +104955,22 @@ function App() {
 			}
 			const target = e.target;
 			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) && e.key !== "F2") return;
+			if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !paletteOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
+				e.preventDefault();
+				if (librarySearchInputRef.current) {
+					librarySearchInputRef.current.focus();
+					librarySearchInputRef.current.select();
+				} else {
+					soundFx.uiOpen();
+					setPaletteOpen(true);
+				}
+				return;
+			}
 			if (e.key === save.panicKey) {
 				e.preventDefault();
 				setPaletteOpen(false);
+				setQuestsModalOpen(false);
+				setWheelModalOpen(false);
 				setMobileMenuOpen(false);
 				setStealthActive((prev) => {
 					const next = !prev;
@@ -101910,20 +104984,29 @@ function App() {
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [
 		save.panicKey,
+		activeGame,
+		questsModalOpen,
+		wheelModalOpen,
 		paletteOpen,
 		mobileMenuOpen
 	]);
 	const levelInfo = import_react.useMemo(() => computeLevelFromXp(save.xp), [save.xp]);
 	const rankTier = import_react.useMemo(() => getRankTier(levelInfo.level), [levelInfo.level]);
 	const dailyPickGame = import_react.useMemo(() => GAMES_CATALOG.find((g) => g.dailyPick) ?? GAMES_CATALOG[2], []);
-	const filteredGames = import_react.useMemo(() => sortGames(filterGames(GAMES_CATALOG, searchQuery, category, activeNav === "favorites", save.favorites), sortMode, save), [
+	const filteredGames = import_react.useMemo(() => {
+		const baseFiltered = filterGames(GAMES_CATALOG, searchQuery, category, activeNav === "favorites", save.favorites);
+		return sortGames(activeNav === "games" ? filterGamesByPlayStatus(baseFiltered, playStatusFilter, save) : baseFiltered, sortMode, save);
+	}, [
 		searchQuery,
 		category,
+		playStatusFilter,
 		activeNav,
 		save.favorites,
 		sortMode,
 		save.recentPlays,
-		save.highScores
+		save.highScores,
+		save.gamePlaySeconds,
+		save.gameLevels
 	]);
 	const openPalette = import_react.useCallback(() => {
 		soundFx.uiOpen();
@@ -101937,9 +105020,21 @@ function App() {
 		soundFx.uiClose();
 		setMobileMenuOpen(false);
 	}, []);
+	const openDailyQuests = import_react.useCallback(() => {
+		soundFx.uiOpen();
+		setQuestsModalOpen(true);
+		setMobileMenuOpen(false);
+	}, []);
+	const openMysteryWheel = import_react.useCallback(() => {
+		soundFx.uiOpen();
+		setWheelModalOpen(true);
+		setMobileMenuOpen(false);
+	}, []);
 	const activateStealth = import_react.useCallback(() => {
 		soundFx.uiStealth();
 		setPaletteOpen(false);
+		setQuestsModalOpen(false);
+		setWheelModalOpen(false);
 		setMobileMenuOpen(false);
 		setStealthActive(true);
 	}, []);
@@ -101999,10 +105094,47 @@ function App() {
 			return updated;
 		});
 	}, [triggerRankUpIfReached, updateSave]);
-	const handleRecordPlayTime = import_react.useCallback((deltaSeconds, gameId) => {
+	const handleRecordPlayTime = import_react.useCallback((deltaSeconds, gameId, options) => {
 		if (deltaSeconds <= 0) return;
-		updateSave((prev) => recordPlayTime(prev, deltaSeconds, gameId));
-	}, [updateSave]);
+		const applyPlayTimeUpdate = (prev) => {
+			const withPlayTime = recordPlayTime(prev, deltaSeconds, gameId);
+			const completed = evaluateNewBounties(withPlayTime);
+			if (completed.length === 0) return withPlayTime;
+			const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
+			const nextXp = withPlayTime.xp + bountyXp;
+			const rankUp = detectRankUpEvent(withPlayTime.xp, nextXp, completed[0].title);
+			if (!withPlayTime.quietLeveling && !options?.sync) {
+				if (rankUp) triggerRankUpIfReached(withPlayTime.xp, nextXp, completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`);
+				else soundFx.achievement();
+				if (completed.length === 1) showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
+				else showToast(`${completed.length} Skill Bounties Complete (+${bountyXp} XP)`);
+			}
+			return {
+				...withPlayTime,
+				xp: nextXp,
+				completedBounties: [...withPlayTime.completedBounties, ...completed.map((b) => b.id)]
+			};
+		};
+		if (options?.sync) {
+			const next = applyPlayTimeUpdate(saveRef.current);
+			if (next !== saveRef.current) {
+				const stamped = {
+					...next,
+					lastSavedAt: Date.now()
+				};
+				saveRef.current = stamped;
+				persistHubSave(stamped);
+				lastPersistedFpRef.current = computeLocalSaveFingerprint(stamped);
+				setSave(stamped);
+			}
+			return;
+		}
+		updateSave(applyPlayTimeUpdate);
+	}, [
+		showToast,
+		triggerRankUpIfReached,
+		updateSave
+	]);
 	const handleCheckLiveBounties = import_react.useCallback((gameId, liveScore) => {
 		if (liveScore <= 0) return;
 		updateSave((prev) => {
@@ -102033,9 +105165,24 @@ function App() {
 		triggerRankUpIfReached,
 		updateSave
 	]);
-	const handleSessionComplete = import_react.useCallback((gameId, finalScore, xpEarned) => {
+	const handleSessionComplete = import_react.useCallback((gameId, finalScore, xpEarned, countSession, sync) => {
+		if (sync) {
+			const prev = saveRef.current;
+			const { updated } = recordGameSession(prev, gameId, finalScore, xpEarned, Date.now(), countSession ? { countSession: true } : void 0);
+			if (updated !== prev) {
+				const stamped = {
+					...updated,
+					lastSavedAt: Date.now()
+				};
+				saveRef.current = stamped;
+				persistHubSave(stamped);
+				lastPersistedFpRef.current = computeLocalSaveFingerprint(stamped);
+				setSave(stamped);
+			}
+			return;
+		}
 		updateSave((prev) => {
-			const { updated, newlyUnlocked, newlyCompletedBounties } = recordGameSession(prev, gameId, finalScore, xpEarned);
+			const { updated, newlyUnlocked, newlyCompletedBounties } = recordGameSession(prev, gameId, finalScore, xpEarned, Date.now(), countSession ? { countSession: true } : void 0);
 			const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Arcade Run";
 			const rankUp = detectRankUpEvent(prev.xp, updated.xp, gameTitle);
 			if (!prev.quietLeveling) {
@@ -102223,7 +105370,7 @@ function App() {
 				if (rankUp) triggerRankUpIfReached(prev.xp, nextXp, `F1 Reflex (${ms}ms)`);
 				if (newBounties.length > 0 || newlyUnlocked.length > 0) {
 					if (!rankUp) soundFx.achievement();
-					showToast(`F1 Reflex ${ms}ms · +${totalXp} XP unlocked!`);
+					showToast(`F1 Reflex ${ms}ms · +${totalXp} XP!`);
 				} else if (xpGained > 0) {
 					if (!rankUp) soundFx.xpTick();
 					showToast(isNewBest ? `New Best Reflex (${ms}ms) · +${xpGained} XP` : `Fast Reflex (${ms}ms) · +${xpGained} XP`);
@@ -102333,6 +105480,7 @@ function App() {
 						entranceIndex: idx,
 						isFavorite: save.favorites.includes(game.id),
 						bestScore: save.highScores[game.id],
+						playSeconds: save.gamePlaySeconds[game.id],
 						levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
 						onPlay: launchGame,
 						onToggleFavorite: toggleFavorite
@@ -102372,10 +105520,11 @@ function App() {
 				showToast(`Handle updated to ${name}`);
 			},
 			onClaimDailyBonus: handleClaimDailyBonus,
+			onClaimDailyQuest: handleClaimDailyQuest,
+			onClaimDailySweep: handleClaimDailySweep,
 			onPlayGame: launchGame,
 			onOpenReflexTool: () => openTool("reaction"),
-			onOpenDataSettings: openDataSettings,
-			onPreviewRankCelebration: handlePreviewRankCelebration
+			onOpenDataSettings: openDataSettings
 		}),
 		activeNav === "settings" && /* @__PURE__ */ import_jsx_runtime.jsx(SettingsSection, {
 			save,
@@ -102428,7 +105577,7 @@ function App() {
 			className: "fixed inset-0 z-50 lg:hidden bg-black/80 backdrop-blur-sm flex",
 			onClick: closeMobileMenu,
 			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "w-64 bg-[#09090c] border-r border-white/10 p-4 flex flex-col gap-4",
+				className: "w-72 bg-[#09090c] border-r border-white/10 p-4 flex flex-col gap-3.5 overflow-y-auto",
 				onClick: (e) => e.stopPropagation(),
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -102436,7 +105585,7 @@ function App() {
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-2.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-								size: 40,
+								size: 38,
 								className: "rounded-xl"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx(BrandWordmark, { compact: true })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -102447,8 +105596,49 @@ function App() {
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
 						})]
 					}),
+					!save.quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => {
+							soundFx.uiNav();
+							setActiveNav("profile");
+							setMobileMenuOpen(false);
+						},
+						className: "w-full rounded-2xl hub-card-glass border-white/[0.1] p-3 text-left space-y-2 hover:border-[var(--hub-accent-border)] transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2 min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RankBadge, {
+									tier: rankTier,
+									level: levelInfo.level,
+									size: "xs"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-display text-sm font-bold text-white truncate",
+										children: save.username
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10.5px] text-zinc-400 truncate",
+										children: rankTier.title
+									})]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-xs font-extrabold text-[var(--hub-accent-bright)] shrink-0",
+								children: ["LVL ", levelInfo.level]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-1.5 rounded-full bg-black/80 overflow-hidden ring-1 ring-white/10",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "h-full rounded-full",
+								style: {
+									width: `${levelInfo.progressPercent > 0 ? Math.max(8, levelInfo.progressPercent) : 0}%`,
+									background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`
+								}
+							})
+						})]
+					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
-						className: "space-y-1.5",
+						className: "space-y-1",
 						children: [
 							...navItems,
 							{
@@ -102477,7 +105667,21 @@ function App() {
 						})
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "mt-auto space-y-2",
+						className: "grid grid-cols-2 gap-2 pt-1 border-t border-white/[0.07]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: openDailyQuests,
+							className: "py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-3.5 h-3.5 text-amber-300" }), "Quests"]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: openMysteryWheel,
+							className: "py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Spin Wheel"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "mt-auto space-y-2 pt-2",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
@@ -102507,6 +105711,10 @@ function App() {
 			allGames: GAMES_CATALOG,
 			highScores: save.highScores,
 			gameLevels: save.gameLevels,
+			gamePlaySeconds: save.gamePlaySeconds,
+			recentPlays: save.recentPlays,
+			dailyQuests: save.dailyQuests,
+			panicKey: save.panicKey,
 			saved2048: save.saved2048,
 			ovoSaveSnapshot: save.ovoSaveSnapshot,
 			playerXp: save.xp,
@@ -102524,6 +105732,8 @@ function App() {
 			onActivateStealth: activateStealth,
 			onEarnLiveXp: handleEarnLiveXp,
 			onCheckLiveBounties: handleCheckLiveBounties,
+			onClaimDailyQuest: handleClaimDailyQuest,
+			onClaimDailySweep: handleClaimDailySweep,
 			onSessionComplete: handleSessionComplete,
 			onRecordPlayTime: handleRecordPlayTime,
 			onLevelProgress: handleLevelProgress,
@@ -102534,13 +105744,38 @@ function App() {
 				setAutoStartGame(false);
 			}
 		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx(DailyQuestsPanel, {
+			dailyQuests: save.dailyQuests,
+			variant: "modal",
+			open: questsModalOpen,
+			onClose: () => setQuestsModalOpen(false),
+			onClaimQuest: handleClaimDailyQuest,
+			onClaimSweep: handleClaimDailySweep
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx(MysteryWheelModal, {
+			open: wheelModalOpen,
+			catalog: GAMES_CATALOG,
+			favorites: save.favorites,
+			highScores: save.highScores,
+			gamePlaySeconds: save.gamePlaySeconds,
+			reducedMotion: save.preferences.reducedMotion,
+			onClose: () => setWheelModalOpen(false),
+			onLaunchGame: (game) => launchGame(game, false)
+		}),
 		/* @__PURE__ */ import_jsx_runtime.jsx(CommandPalette, {
 			open: paletteOpen,
 			highScores: save.highScores,
+			gamePlaySeconds: save.gamePlaySeconds,
 			onClose: () => setPaletteOpen(false),
 			onLaunchGame: (game) => launchGame(game),
 			onLaunchRandom: launchRandomGame,
 			onOpenCalculator: () => openTool("calculator"),
+			onOpenProfile: () => {
+				soundFx.uiNav();
+				setActiveNav("profile");
+			},
+			onOpenDailyQuests: openDailyQuests,
+			onOpenMysteryWheel: openMysteryWheel,
 			onOpenSettings: () => {
 				soundFx.uiNav();
 				setActiveNav("settings");
@@ -102679,13 +105914,14 @@ function App() {
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										ref: librarySearchInputRef,
 										type: "text",
 										value: searchQuery,
 										onChange: (e) => {
 											setSearchQuery(e.target.value);
 											if (activeNav !== "games" && activeNav !== "favorites") setActiveNav("games");
 										},
-										placeholder: "Search games...",
+										placeholder: "Search games... (/)",
 										"aria-label": "Search games",
 										className: "w-full h-9 rounded-lg bg-[#07070a] border border-white/[0.08] focus:border-white/25 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-10 pr-10 text-sm text-white placeholder:text-zinc-500 transition-all"
 									}),
@@ -102719,35 +105955,46 @@ function App() {
 						className: "flex-1 px-5 py-6 space-y-6 max-w-[1260px] w-full",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "hub-view-enter",
-							children: activeNav === "games" ? /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-								className: "space-y-5 pb-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex flex-wrap items-center justify-between gap-3",
+							children: activeNav === "games" ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-6 pb-4",
+								children: [!searchQuery && category === "All" && save.recentPlays.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(ContinuePlayingStrip, {
+									catalog: GAMES_CATALOG,
+									recentPlays: save.recentPlays,
+									highScores: save.highScores,
+									gameLevels: save.gameLevels,
+									gamePlaySeconds: save.gamePlaySeconds,
+									onPlay: launchGame
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+									className: "space-y-5",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-baseline gap-2.5",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-											className: "font-display text-2xl sm:text-3xl text-white",
-											children: searchQuery ? `Results (${filteredGames.length})` : category !== "All" ? `${category} Games` : "All Games"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-xs font-mono-num font-semibold text-zinc-400",
-											children: [filteredGames.length, " playable"]
-										})]
-									}), renderGenreTabs()]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: getLibraryGridClasses(save.preferences.gridDensity, "deck"),
-									children: filteredGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "hub-grid-slot",
-										style: { animationDelay: `${Math.min(idx, 11) * 32}ms` },
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
-											game,
-											entranceIndex: idx,
-											isFavorite: save.favorites.includes(game.id),
-											bestScore: save.highScores[game.id],
-											levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
-											onPlay: launchGame,
-											onToggleFavorite: toggleFavorite
-										})
-									}, `deck-${category}-${game.id}`))
+										className: "flex flex-wrap items-center justify-between gap-3",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-baseline gap-2.5",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+												className: "font-display text-2xl sm:text-3xl text-white",
+												children: searchQuery ? `Results (${filteredGames.length})` : category !== "All" ? `${category} Games` : "All Games"
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-xs font-mono-num font-semibold text-zinc-400",
+												children: [filteredGames.length, " playable"]
+											})]
+										}), renderGenreTabs()]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: getLibraryGridClasses(save.preferences.gridDensity, "deck"),
+										children: filteredGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "hub-grid-slot",
+											style: { animationDelay: `${Math.min(idx, 11) * 32}ms` },
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
+												game,
+												entranceIndex: idx,
+												isFavorite: save.favorites.includes(game.id),
+												bestScore: save.highScores[game.id],
+												playSeconds: save.gamePlaySeconds[game.id],
+												levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
+												onPlay: launchGame,
+												onToggleFavorite: toggleFavorite
+											})
+										}, `deck-${category}-${game.id}`))
+									})]
 								})]
 							}) : renderSecondaryViews()
 						}, activeNav)
@@ -103077,6 +106324,7 @@ function App() {
 									soundFx.uiClick();
 									setActiveNav("games");
 									setCategory("All");
+									setPlayStatusFilter("all");
 									setSearchQuery("");
 								},
 								"aria-label": "RacerJay's Gaming Hub Home",
@@ -103087,7 +106335,7 @@ function App() {
 						/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
 							ref: topNavRef,
 							"aria-label": "Main navigation",
-							className: "relative hidden md:flex items-center justify-center gap-6 h-full justify-self-center",
+							className: "relative hidden md:flex items-center justify-center gap-5 h-full justify-self-center",
 							children: [navGlider.ready && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								"aria-hidden": "true",
 								className: "pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -103115,14 +106363,14 @@ function App() {
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-1 sm:gap-2 shrink-0 justify-self-end",
+							className: "flex items-center gap-1.5 sm:gap-2 shrink-0 justify-self-end",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: openPalette,
 									"aria-label": "Search games",
 									title: "Quick Launcher (Ctrl+K)",
-									className: "w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0",
+									className: "flex w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white items-center justify-center transition-all cursor-pointer shrink-0",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4" })
 								}),
 								!save.quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -103206,7 +106454,7 @@ function App() {
 									"aria-pressed": !save.soundEnabled,
 									title: save.soundEnabled ? "Mute all hub & game audio" : "Unmute hub & game audio",
 									"aria-label": save.soundEnabled ? "Mute sound effects" : "Enable sound effects",
-									className: `w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer shrink-0 ${save.soundEnabled ? "border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[var(--hub-accent-bright)] hover:text-white" : "border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20"}`,
+									className: `hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${save.soundEnabled ? "border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[var(--hub-accent-bright)] hover:text-white" : "border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20"}`,
 									children: save.soundEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -103224,17 +106472,6 @@ function App() {
 									"aria-label": "Activate Stealth Mode",
 									className: "w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-4 h-4" })
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => {
-										if (activeNav !== "settings") soundFx.uiNav();
-										setActiveNav("settings");
-									},
-									"aria-label": "Settings",
-									title: "Settings",
-									className: `flex md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${activeNav === "settings" ? "border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/15 text-[var(--hub-accent-bright)]" : "border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white"}`,
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(Settings, { className: "w-4 h-4" })
 								})
 							]
 						})
@@ -103252,11 +106489,12 @@ function App() {
 								game: spotlightGame,
 								featuredGames: GAMES_CATALOG.slice(0, 5),
 								bestScore: save.highScores[spotlightGame.id],
+								playSeconds: save.gamePlaySeconds[spotlightGame.id],
 								isFavorite: save.favorites.includes(spotlightGame.id),
 								autoCycleEnabled: save.preferences.autoCycleSpotlight && !save.preferences.reducedMotion,
 								onPlay: launchGame,
 								onToggleFavorite: toggleFavorite,
-								onLaunchRandom: launchRandomGame,
+								onLaunchRandom: openMysteryWheel,
 								onSelectSpotlight: setSpotlightGameId
 							}),
 							!searchQuery && category === "All" && !save.quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsx(RacerCommandStrip, {
@@ -103264,66 +106502,17 @@ function App() {
 								dailyPickGame,
 								onPlayGame: launchGame,
 								onOpenProfile: () => setActiveNav("profile"),
-								onOpenReflexTool: () => openTool("reaction")
+								onOpenReflexTool: () => openTool("reaction"),
+								onOpenDailyQuests: openDailyQuests,
+								onClaimDailyBonus: handleClaimDailyBonus
 							}),
-							!searchQuery && category === "All" && save.recentPlays.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-								"aria-label": "Continue playing",
-								className: "space-y-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-baseline justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-										className: "font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white",
-										children: "Continue Playing"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-xs font-mono-num text-zinc-500",
-										children: "Jump right back in"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5",
-									children: save.recentPlays.slice(0, 4).map((entry) => {
-										const recentGame = GAMES_CATALOG.find((g) => g.id === entry.gameId);
-										if (!recentGame) return null;
-										const savedBadge = formatGameLevelBadge(recentGame.id, save.gameLevels[recentGame.id]);
-										return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onMouseEnter: () => soundFx.uiHover(),
-											onClick: () => launchGame(recentGame),
-											className: "group flex items-center gap-3 p-2.5 rounded-2xl hub-card-glass hover:!border-[#fde047] hover:shadow-[0_14px_30px_-14px_rgba(250,204,21,0.42)] text-left transition-all cursor-pointer",
-											children: [recentGame.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-												src: recentGame.coverImage,
-												alt: recentGame.title,
-												referrerPolicy: "no-referrer",
-												className: "w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-[#fde047] shrink-0 group-hover:scale-[1.04] transition-all"
-											}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-												size: 56,
-												className: "rounded-xl shrink-0"
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "min-w-0 flex-1",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "font-display text-base font-extrabold tracking-[-0.015em] text-white group-hover:text-[#fde047] transition-colors truncate leading-tight",
-													children: recentGame.title
-												}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate",
-													children: [savedBadge ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-emerald-300 font-bold",
-														children: savedBadge
-													}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-														entry.playCount,
-														" ",
-														entry.playCount === 1 ? "run" : "runs"
-													] }), entry.bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														"aria-hidden": "true",
-														className: "text-zinc-600",
-														children: "·"
-													}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "text-[#ff8a2b] font-bold",
-														children: ["Best ", entry.bestScore.toLocaleString()]
-													})] })]
-												})]
-											})]
-										}, entry.gameId);
-									})
-								})]
+							!searchQuery && category === "All" && save.recentPlays.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(ContinuePlayingStrip, {
+								catalog: GAMES_CATALOG,
+								recentPlays: save.recentPlays,
+								highScores: save.highScores,
+								gameLevels: save.gameLevels,
+								gamePlaySeconds: save.gamePlaySeconds,
+								onPlay: launchGame
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 								className: "space-y-5 pt-4 border-t border-white/[0.06]",
@@ -103347,92 +106536,134 @@ function App() {
 											})
 										]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-2 w-full sm:w-auto",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "relative shrink-0",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
-												/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
-													value: sortMode,
-													onChange: (e) => {
-														soundFx.uiNav();
-														setSortMode(e.target.value);
+										className: "flex flex-wrap items-center gap-2 w-full sm:w-auto",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												role: "group",
+												"aria-label": "Filter by play status",
+												className: "inline-flex items-center h-9 p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0",
+												children: [
+													{
+														id: "all",
+														label: "All"
 													},
-													"aria-label": "Sort games",
-													className: "appearance-none h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors",
-													children: [
-														/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-															value: "featured",
-															className: "bg-[#0e0e14] text-white",
-															children: "Featured"
-														}),
-														/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-															value: "most-played",
-															className: "bg-[#0e0e14] text-white",
-															children: "Most Played"
-														}),
-														/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-															value: "top-score",
-															className: "bg-[#0e0e14] text-white",
-															children: "Top Score"
-														}),
-														/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-															value: "alphabetical",
-															className: "bg-[#0e0e14] text-white",
-															children: "A–Z"
-														})
-													]
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" })
-											]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "relative flex-1 sm:w-56 md:w-64",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-													type: "text",
-													value: searchQuery,
-													onChange: (e) => setSearchQuery(e.target.value),
-													placeholder: "Filter library...",
-													"aria-label": "Search games",
-													className: "w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1",
-													children: searchQuery ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+													{
+														id: "played",
+														label: "Played"
+													},
+													{
+														id: "unplayed",
+														label: "Unplayed"
+													}
+												].map((opt) => {
+													const active = playStatusFilter === opt.id;
+													return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 														type: "button",
+														"aria-pressed": active,
 														onClick: () => {
-															soundFx.uiClick();
-															setSearchQuery("");
+															if (!active) soundFx.uiNav();
+															setPlayStatusFilter(opt.id);
 														},
-														"aria-label": "Clear search",
-														className: "p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer",
-														children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
-													}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-														type: "button",
-														onClick: openPalette,
-														"aria-label": "Open Quick Launcher (Ctrl+K)",
-														className: "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer",
-														children: "⌘K"
-													})
+														className: `px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+														children: opt.label
+													}, opt.id);
 												})
-											]
-										})]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "relative shrink-0",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+													/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+														value: sortMode,
+														onChange: (e) => {
+															soundFx.uiNav();
+															setSortMode(e.target.value);
+														},
+														"aria-label": "Sort games",
+														className: "appearance-none h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors",
+														children: [
+															/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																value: "featured",
+																className: "bg-[#0e0e14] text-white",
+																children: "Featured"
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																value: "most-played",
+																className: "bg-[#0e0e14] text-white",
+																children: "Most Played"
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																value: "top-score",
+																className: "bg-[#0e0e14] text-white",
+																children: "Top Score"
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																value: "alphabetical",
+																className: "bg-[#0e0e14] text-white",
+																children: "A–Z"
+															})
+														]
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" })
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "relative flex-1 min-w-[160px] sm:w-52 md:w-60",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+														ref: librarySearchInputRef,
+														type: "text",
+														value: searchQuery,
+														onChange: (e) => setSearchQuery(e.target.value),
+														placeholder: "Filter library... (/)",
+														"aria-label": "Search games",
+														className: "w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1",
+														children: searchQuery ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+															type: "button",
+															onClick: () => {
+																soundFx.uiClick();
+																setSearchQuery("");
+															},
+															"aria-label": "Clear search",
+															className: "p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer",
+															children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
+														}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+															type: "button",
+															onClick: openPalette,
+															"aria-label": "Open Quick Launcher (Ctrl+K)",
+															className: "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer",
+															children: "⌘K"
+														})
+													})
+												]
+											}),
+											(category !== "All" || playStatusFilter !== "all" || searchQuery.trim() !== "") && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => {
+													soundFx.uiClick();
+													setCategory("All");
+													setPlayStatusFilter("all");
+													setSearchQuery("");
+												},
+												className: "h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset" })]
+											})
+										]
 									})]
 								}), filteredGames.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "rounded-3xl hub-card-glass p-12 text-center space-y-3",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 											className: "font-display text-2xl uppercase text-white",
-											children: [
-												"No games match \"",
-												searchQuery,
-												"\""
-											]
+											children: searchQuery.trim() ? `No games match "${searchQuery.trim()}"` : playStatusFilter === "played" ? "No played games here yet" : playStatusFilter === "unplayed" ? "You have played every game in this category" : "No games found"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 											className: "text-sm text-zinc-400",
-											children: "Try searching for Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, Nitro, or 2048."
+											children: searchQuery.trim() ? "Try searching for Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, Nitro, or 2048." : "Reset your filters to browse the full catalog."
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
@@ -103440,6 +106671,7 @@ function App() {
 												soundFx.uiClick();
 												setSearchQuery("");
 												setCategory("All");
+												setPlayStatusFilter("all");
 											},
 											className: "px-5 py-2 rounded-xl hub-crimson-cta text-xs font-semibold cursor-pointer",
 											children: "Show All Games"
@@ -103455,17 +106687,18 @@ function App() {
 											entranceIndex: idx,
 											isFavorite: save.favorites.includes(game.id),
 											bestScore: save.highScores[game.id],
+											playSeconds: save.gamePlaySeconds[game.id],
 											levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
 											isSelected: false,
 											onPlay: launchGame,
 											onToggleFavorite: toggleFavorite
 										})
-									}, `${category}-${sortMode}-${game.id}`)), !searchQuery && category === "All" && filteredGames.length % getLibraryGridColumnCount(save.preferences.gridDensity) !== 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									}, `${category}-${playStatusFilter}-${sortMode}-${game.id}`)), !searchQuery && category === "All" && playStatusFilter === "all" && filteredGames.length % getLibraryGridColumnCount(save.preferences.gridDensity) !== 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "hub-grid-slot",
 										style: { animationDelay: `${Math.min(filteredGames.length, 11) * 36}ms` },
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(MysterySpinCard, {
 											totalGames: GAMES_CATALOG.length,
-											onSpin: launchRandomGame
+											onSpin: openMysteryWheel
 										})
 									})]
 								})]

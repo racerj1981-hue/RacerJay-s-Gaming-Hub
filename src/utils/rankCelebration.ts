@@ -1,4 +1,4 @@
-import { computeLevelFromXp } from './storage';
+import { computeLevelFromXp, getXpRequiredForLevel } from './storage';
 
 export interface RankTier {
   title: string;
@@ -24,6 +24,13 @@ export const HUB_RANK_TIERS: RankTier[] = [
     crestColor: '#f59e0b',
   },
   {
+    title: 'Drift Specialist',
+    minLevel: 3,
+    accentFrom: '#059669',
+    accentTo: '#6ee7b7',
+    crestColor: '#34d399',
+  },
+  {
     title: 'Track Specialist',
     minLevel: 4,
     accentFrom: '#0284c7',
@@ -38,6 +45,13 @@ export const HUB_RANK_TIERS: RankTier[] = [
     crestColor: '#fbbf24',
   },
   {
+    title: 'Turbo Ace',
+    minLevel: 8,
+    accentFrom: '#7c3aed',
+    accentTo: '#c4b5fd',
+    crestColor: '#a78bfa',
+  },
+  {
     title: 'Pro Circuit Driver',
     minLevel: 10,
     accentFrom: '#dc2626',
@@ -45,11 +59,39 @@ export const HUB_RANK_TIERS: RankTier[] = [
     crestColor: '#f43f5e',
   },
   {
+    title: 'Velocity Master',
+    minLevel: 13,
+    accentFrom: '#2563eb',
+    accentTo: '#93c5fd',
+    crestColor: '#60a5fa',
+  },
+  {
     title: 'Grand Prix Legend',
     minLevel: 15,
     accentFrom: '#f59e0b',
     accentTo: '#fef08a',
     crestColor: '#fde047',
+  },
+  {
+    title: 'Hypernova Champion',
+    minLevel: 20,
+    accentFrom: '#db2777',
+    accentTo: '#f9a8d4',
+    crestColor: '#f472b6',
+  },
+  {
+    title: 'Obsidian Overlord',
+    minLevel: 28,
+    accentFrom: '#b91c1c',
+    accentTo: '#fcd34d',
+    crestColor: '#f87171',
+  },
+  {
+    title: 'Immortal Apex',
+    minLevel: 40,
+    accentFrom: '#06b6d4',
+    accentTo: '#fef08a',
+    crestColor: '#67e8f9',
   },
 ];
 
@@ -76,6 +118,71 @@ export function getNextRankTier(level: number): RankTier | null {
     }
   }
   return null;
+}
+
+/**
+ * Returns the cumulative total XP required to reach `level` (Level 1 = 0 XP).
+ */
+export function getTotalXpForLevel(level: number): number {
+  const target = Math.max(1, Math.floor(level));
+  let total = 0;
+  for (let l = 1; l < target; l += 1) {
+    total += getXpRequiredForLevel(l);
+  }
+  return total;
+}
+
+/**
+ * Formats a concise level span label for a division tier (e.g. "Lvl 1", "Lvl 4–5", "Lvl 40+").
+ */
+export function getTierLevelRangeLabel(tierIndex: number): string {
+  const clampedIdx = Math.max(0, Math.min(HUB_RANK_TIERS.length - 1, Math.floor(tierIndex)));
+  const tier = HUB_RANK_TIERS[clampedIdx];
+  const next = HUB_RANK_TIERS[clampedIdx + 1];
+  if (!next) {
+    return `Lvl ${tier.minLevel}+`;
+  }
+  const maxLevel = next.minLevel - 1;
+  return maxLevel <= tier.minLevel ? `Lvl ${tier.minLevel}` : `Lvl ${tier.minLevel}–${maxLevel}`;
+}
+
+export interface TierProgressSummary {
+  tier: RankTier;
+  index: number;
+  status: 'cleared' | 'active' | 'locked';
+  levelRangeLabel: string;
+  unlockTotalXp: number;
+  xpRemaining: number;
+}
+
+/**
+ * Computes deterministic unlock status, level range, and XP targets for any of the 12 tiers.
+ */
+export function getTierProgressSummary(
+  tierIndex: number,
+  currentXp: number
+): TierProgressSummary {
+  const clampedIdx = Math.max(0, Math.min(HUB_RANK_TIERS.length - 1, Math.floor(tierIndex)));
+  const safeXp = Math.max(0, Math.floor(currentXp));
+  const lvl = computeLevelFromXp(safeXp);
+  const currentTier = getRankTier(lvl.level);
+  const activeIdx = Math.max(
+    0,
+    HUB_RANK_TIERS.findIndex((t) => t.title === currentTier.title)
+  );
+  const tier = HUB_RANK_TIERS[clampedIdx];
+  const unlockTotalXp = getTotalXpForLevel(tier.minLevel);
+  const status: TierProgressSummary['status'] =
+    clampedIdx < activeIdx ? 'cleared' : clampedIdx === activeIdx ? 'active' : 'locked';
+
+  return {
+    tier,
+    index: clampedIdx,
+    status,
+    levelRangeLabel: getTierLevelRangeLabel(clampedIdx),
+    unlockTotalXp,
+    xpRemaining: Math.max(0, unlockTotalXp - safeXp),
+  };
 }
 
 export interface LevelUpEvent {

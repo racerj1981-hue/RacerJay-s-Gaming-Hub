@@ -26,6 +26,7 @@ import {
   validateSlopeSliceRange,
 } from './src/utils/slopeSlices.ts';
 import {
+  SCRITCHY_BUILD_REV,
   SCRITCHY_FILE_LIST,
   SCRITCHY_MAX_SLICE_BYTES,
   resolveScritchyFileByIndex,
@@ -458,7 +459,7 @@ async function getScritchySliceBuffer(
   end: number,
   sliceLen: number
 ): Promise<Buffer> {
-  const cacheName = `sc_${encodedName}_${start}_${end}`;
+  const cacheName = `sc_r${SCRITCHY_BUILD_REV}_${encodedName}_${start}_${end}`;
   const cached = sliceLruCache.get(cacheName);
   if (cached && cached.byteLength === sliceLen) {
     sliceLruCache.delete(cacheName);
@@ -929,6 +930,7 @@ async function startServer() {
       res.json({
         ok: true,
         version: '1.2.98d',
+        buildRev: SCRITCHY_BUILD_REV,
         maxSliceBytes: SCRITCHY_MAX_SLICE_BYTES,
         files: SCRITCHY_FILE_LIST.map((f) => ({ index: f.index, kind: f.kind, size: f.size })),
       });

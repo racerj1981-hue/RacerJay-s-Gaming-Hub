@@ -7,10 +7,18 @@
   <script>
     (function () {
       var isMuted = false;
+      var isEmbedded = false;
       try {
         var qs = new URLSearchParams(window.location.search);
         isMuted = qs.get('muted') === '1';
-      } catch (e) {}
+        isEmbedded = qs.get('embedded') === '1' || window.self !== window.top;
+      } catch (e) {
+        isEmbedded = true;
+      }
+      if (isEmbedded) {
+        document.documentElement.classList.add('is-embedded');
+      }
+      window.__rjIsEmbedded = isEmbedded;
 
       var masterGains = [];
       var ctxGainMap = typeof WeakMap === 'function' ? new WeakMap() : null;
@@ -131,6 +139,10 @@
       background: #0b0b0f;
     }
     #overlay.hidden { display: none; }
+    /* When embedded inside Hub Theater, parent GameLoadingScreen owns the loading UI (no double overlay) */
+    html.is-embedded #overlay {
+      display: none !important;
+    }
     .card {
       width: min(360px, 100%);
       margin: auto;
@@ -290,10 +302,47 @@
       var canvas = document.getElementById("unity-canvas");
       var failed = false;
 
-      function notifyParent(eventStatus) {
+      function notifyParent(eventStatus, extra) {
         try {
           if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: "shiesty:status", status: eventStatus }, "*");
+            window.parent.postMessage(
+              Object.assign({ type: "shiesty:status", status: eventStatus }, extra || {}),
+              "*"
+            );
+          }
+        } catch (e) {}
+      }
+
+      var lastPostedPct = -1;
+      var lastPostedStatus = "";
+      var lastPostedAt = 0;
+      function postProgress(pct, label, detail, force) {
+        var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        if (clamped < lastPostedPct) clamped = lastPostedPct;
+        var nextStatus = label || "Loading Shiesty…";
+        var now = typeof performance !== "undefined" ? performance.now() : Date.now();
+        if (
+          !force &&
+          clamped < 100 &&
+          nextStatus === lastPostedStatus &&
+          now - lastPostedAt < 180
+        ) {
+          return;
+        }
+        lastPostedPct = clamped;
+        lastPostedStatus = nextStatus;
+        lastPostedAt = now;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              {
+                type: "shiesty:progress",
+                progress: clamped,
+                status: nextStatus,
+                detail: typeof detail === "string" ? detail : ""
+              },
+              "*"
+            );
           }
         } catch (e) {}
       }
@@ -308,7 +357,7 @@
         play.textContent = "Could not start";
         play.disabled = true;
         retry.style.display = "inline-block";
-        notifyParent("error");
+        notifyParent("error", { message: String(msg || "Failed to load Shiesty.") });
       }
 
       window.addEventListener("error", function (ev) {
@@ -323,8 +372,15 @@
         }
       });
 
-      function setBar(f) {
-        fill.style.width = Math.max(0, Math.min(100, f * 100)).toFixed(1) + "%";
+      function setBar(f, label, detail, force) {
+        var clampedFrac = Math.max(0, Math.min(1, f));
+        fill.style.width = (clampedFrac * 100).toFixed(1) + "%";
+        postProgress(
+          clampedFrac * 100,
+          label || status.textContent || "Loading Shiesty…",
+          detail,
+          force
+        );
       }
 
       function formatMb(n) {
@@ -509,18 +565,38 @@
         });
       }
 
-      function updateProgress(loadedArr, downloadStart, totalBytes) {
+      var maxDownloadedBytes = 0;
+      var lastDomProgressAt = 0;
+      function updateProgress(loadedArr, downloadStart, totalBytes, fromCache) {
         var denom = totalBytes || DATA_BYTES;
         var sum = 0;
         for (var i = 0; i < loadedArr.length; i++) sum += loadedArr[i];
-        var pct = Math.min(100, Math.round((sum / denom) * 100));
-        setBar((0.88 * sum) / denom);
-        if (!failed && sum > 0) {
-          var elapsedSec = Math.max(0.3, (performance.now() - downloadStart) / 1000);
-          var speed = (sum / 1048576 / elapsedSec).toFixed(1);
-          status.textContent =
-            "Downloading game… " + formatMb(sum) + " / " + formatMb(denom) + " MB (" + pct + "% · " + speed + " MB/s)";
+        if (sum > maxDownloadedBytes) {
+          maxDownloadedBytes = sum;
         }
+        var shownBytes = Math.min(denom, maxDownloadedBytes);
+        var now = typeof performance !== "undefined" ? performance.now() : Date.now();
+        var isComplete = shownBytes >= denom;
+        if (!isComplete && now - lastDomProgressAt < 180) {
+          return;
+        }
+        lastDomProgressAt = now;
+
+        var barFrac = (0.88 * shownBytes) / denom;
+        var displayPct = Math.min(88, Math.round(barFrac * 100));
+        var detail = "";
+        var label = fromCache ? "Loading cached files…" : "Downloading Shiesty…";
+        if (!failed && shownBytes > 0) {
+          var elapsedSec = Math.max(0.1, (now - downloadStart) / 1000);
+          var mbPerSec = shownBytes / 1048576 / elapsedSec;
+          if (!fromCache && elapsedSec >= 0.8 && mbPerSec < 250) {
+            detail = formatMb(shownBytes) + " / " + formatMb(denom) + " MB · " + mbPerSec.toFixed(1) + " MB/s";
+          } else {
+            detail = formatMb(shownBytes) + " / " + formatMb(denom) + " MB";
+          }
+          status.textContent = label + " " + detail + " (" + displayPct + "%)";
+        }
+        setBar(barFrac, label, detail, isComplete);
       }
 
       // PATH A: Same-origin 2 MB WebP-typed chunks for BOTH data (0..6) AND wasm (7) — zero .unityweb/.wasm URLs!
@@ -576,7 +652,7 @@
                 return cached.blob().then(function (b) {
                   if (b.size === slice.len) {
                     loaded[idx] = b.size;
-                    updateProgress(loaded, downloadStart, totalExpectedBytes);
+                    updateProgress(loaded, downloadStart, totalExpectedBytes, true);
                     return b;
                   }
                   return fetchLive();
@@ -683,7 +759,7 @@
                 return cached.blob().then(function (b) {
                   if (b.size === file.size) {
                     loaded[idx] = b.size;
-                    updateProgress(loaded, downloadStart);
+                    updateProgress(loaded, downloadStart, DATA_BYTES, true);
                     return b;
                   }
                   return fetchLivePart();
@@ -788,10 +864,11 @@
               if (cs && pkg.cacheName) cs.delete(pkg.cacheName).catch(function () {});
               throw new Error("Game download size mismatch. Click Retry to try again.");
             }
-            setBar(0.90);
+            status.textContent = "Unpacking game files…";
+            setBar(0.90, "Unpacking game files…", "Decompressing game data…", true);
             var dataBlob = pkg.dataBlob;
             pkg.dataBlob = null;
-            return inflate(dataBlob, "Unpacking the game…").then(function (unpackedData) {
+            return inflate(dataBlob, "Unpacking game files…").then(function (unpackedData) {
               dataBlob = null;
               return {
                 dataUrl: URL.createObjectURL(unpackedData),
@@ -866,13 +943,14 @@
       function boot() {
         try {
           status.textContent = "Connecting to Shiesty server…";
+          postProgress(3, "Connecting to Shiesty server…", "", true);
           Promise.all([
             getData(),
             loadScript(LOCAL_BUILD + NAME + ".loader.js?v=" + BUILD)
           ]).then(function (r) {
             var urls = r[0];
-            status.textContent = "Starting the city…";
-            setBar(0.92);
+            status.textContent = "Starting WebGL engine…";
+            setBar(0.92, "Starting WebGL engine…", "Preparing city world…", true);
             return createUnityInstance(canvas, {
               dataUrl: urls.dataUrl,
               frameworkUrl: urls.frameworkUrl,
@@ -889,17 +967,28 @@
                 else console.warn(msg);
               }
             }, function (p) {
-              setBar(0.92 + 0.08 * p);
+              setBar(0.92 + 0.08 * p, "Starting Shiesty…", "Almost ready…");
             }).then(function (instance) {
               URL.revokeObjectURL(urls.dataUrl);
               if (urls.revokeCodeUrl) URL.revokeObjectURL(urls.codeUrl);
               window.unityInstance = instance;
               if (loaderSpin) loaderSpin.classList.add("done");
-              setBar(1);
+              setBar(1, "Ready", "", true);
               status.textContent = "Ready";
+              document.body.classList.add("ready");
               play.disabled = false;
               enterVr.disabled = false;
               play.textContent = "Play";
+              if (window.__rjIsEmbedded) {
+                overlay.className = "hidden";
+                document.body.classList.add("playing");
+                canvas.focus();
+                canvas.addEventListener("pointerdown", function () {
+                  canvas.focus();
+                }, { passive: true });
+                notifyParent("ready");
+                return;
+              }
               play.focus();
               notifyParent("ready");
               play.addEventListener("click", function () {

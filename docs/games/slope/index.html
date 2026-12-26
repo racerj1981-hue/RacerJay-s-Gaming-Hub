@@ -8,6 +8,17 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <title>Slope — RacerJay's Gaming Hub</title>
+    <script>
+      (function () {
+        try {
+          if (window.self !== window.top) {
+            document.documentElement.classList.add('is-embedded');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('is-embedded');
+        }
+      })();
+    </script>
     <style>
       * {
         box-sizing: border-box;
@@ -57,6 +68,9 @@
       }
       #slopeLoader.hidden {
         opacity: 0;
+      }
+      html.is-embedded #slopeLoader {
+        display: none !important;
       }
       .slope-spinner {
         width: 32px;
@@ -293,10 +307,22 @@
 
         function reportWebGLError(reason) {
           var msg = String(reason || 'WebGL is unavailable in this browser.');
-          postSlopeLoad('hub:load-progress', { progress: 0, status: msg });
+          postSlopeLoad('hub:load-error', { message: msg });
           var st = document.getElementById('slopeStatus');
           if (st) st.textContent = msg;
         }
+
+        window.addEventListener('error', function (ev) {
+          if (!slopeReadyPosted && ev && ev.message) {
+            reportWebGLError('Runtime error: ' + ev.message);
+          }
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (!slopeReadyPosted && ev && ev.reason) {
+            var r = ev.reason;
+            reportWebGLError('Load error: ' + (r && r.message ? r.message : String(r)));
+          }
+        });
 
         if (!hasWebGLSupport()) {
           reportWebGLError('WebGL is disabled in this browser.');

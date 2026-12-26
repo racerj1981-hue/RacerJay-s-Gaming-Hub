@@ -1,18 +1,34 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Check,
   ChevronDown,
   Clock,
   EyeOff,
+  Gamepad2,
+  Gift,
+  Info,
   Maximize2,
   Minimize2,
   RotateCcw,
+  Search,
+  Sparkles,
   Star,
+  Target,
   Trophy,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
-import { CornerDockAutoHideMode, GameId, GameLevelProgress, GameMeta, Saved2048State } from '../types';
+import {
+  CornerDockAutoHideMode,
+  DailyQuestProgressState,
+  GameId,
+  GameLevelProgress,
+  GameMeta,
+  RecentPlayEntry,
+  Saved2048State,
+} from '../types';
 import { ShiestyGame } from '../games/ShiestyGame';
 import { DriveMadOriginalGame } from '../games/DriveMadOriginalGame';
 import { DriveMadGame } from '../games/DriveMadGame';
@@ -31,7 +47,9 @@ import { ApexBreakerGame } from '../games/ApexBreakerGame';
 import { TurboSnakeGame } from '../games/TurboSnakeGame';
 import { Game2048Nitro } from '../games/Game2048Nitro';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
-import { formatSessionClock } from '../utils/activityStats';
+import { formatDurationExact, formatSessionClock } from '../utils/activityStats';
+import { evaluateDailyQuests } from '../utils/dailyQuests';
+import { filterAndOrderTheaterGames } from '../utils/hubCatalog';
 import {
   ACTIVE_PLAY_INTERVAL_SECONDS,
   GAME_SCORE_RULES,
@@ -51,6 +69,10 @@ interface GameTheaterProps {
   allGames: GameMeta[];
   highScores: Partial<Record<GameId, number>>;
   gameLevels: Partial<Record<GameId, GameLevelProgress>>;
+  gamePlaySeconds?: Partial<Record<GameId, number>>;
+  recentPlays?: RecentPlayEntry[];
+  dailyQuests?: DailyQuestProgressState;
+  panicKey?: string;
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
   playerXp: number;
@@ -68,11 +90,19 @@ interface GameTheaterProps {
   onActivateStealth: () => void;
   onEarnLiveXp: (amount: number, reason: string) => void;
   onCheckLiveBounties: (gameId: GameId, liveScore: number) => void;
+  onClaimDailyQuest?: (questId: string) => void;
+  onClaimDailySweep?: () => void;
   onLevelProgress: (gameId: GameId, patch: Partial<GameLevelProgress> & { completedLevel?: number }) => void;
   onSave2048: (state: Saved2048State | null) => void;
   onSaveOvoSnapshot: (snapshot: Record<string, string>) => void;
-  onSessionComplete: (gameId: GameMeta['id'], finalScore: number, xpEarned: number) => void;
-  onRecordPlayTime?: (deltaSeconds: number, gameId: GameId) => void;
+  onSessionComplete: (
+    gameId: GameMeta['id'],
+    finalScore: number,
+    xpEarned: number,
+    countSession?: boolean,
+    sync?: boolean
+  ) => void;
+  onRecordPlayTime?: (deltaSeconds: number, gameId: GameId, options?: { sync?: boolean }) => void;
   onClose: () => void;
 }
 
@@ -81,6 +111,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   allGames,
   highScores,
   gameLevels,
+  gamePlaySeconds = {},
+  recentPlays = [],
+  dailyQuests,
+  panicKey = '`',
   saved2048 = null,
   ovoSaveSnapshot = null,
   playerXp,
@@ -98,6 +132,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   onActivateStealth,
   onEarnLiveXp,
   onCheckLiveBounties,
+  onClaimDailyQuest,
+  onClaimDailySweep,
   onLevelProgress,
   onSave2048,
   onSaveOvoSnapshot,
@@ -107,31 +143,32 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const switcherRef = useRef<HTMLDivElement | null>(null);
+  const switcherInputRef = useRef<HTMLInputElement | null>(null);
   const [liveScore, setLiveScore] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [switcherQuery, setSwitcherQuery] = useState('');
+  const [pitStopOpen, setPitStopOpen] = useState(false);
   const [runKey, setRunKey] = useState(0);
   const [forceAutostart, setForceAutostart] = useState(autostart);
   const [isNewBest, setIsNewBest] = useState(false);
   const [sessionSeconds, setSessionSeconds] = useState(0);
 
-  // Skill-based live XP & score milestone state + Universal Active Play XP for embedded games
+  // Skill-based live XP & score milestone state + Universal Active Play XP across all 17 games
   const [sessionXpEarned, setSessionXpEarned] = useState(0);
-  const [milestoneInfo, setMilestoneInfo] = useState(() =>
-    evaluateLiveScoreMilestone(game.id, 0, 0)
-  );
   const [xpBurst, setXpBurst] = useState<{ id: number; label: string } | null>(null);
 
   const recordedRef = useRef(false);
+  const lastRunEndAtRef = useRef(0);
   const maxSessionScoreRef = useRef(0);
   const sessionXpRef = useRef(0);
+  const sessionSecondsRef = useRef(0);
   const baselineBestRef = useRef(bestScore);
   const celebratedBestRef = useRef(false);
   const claimedMilestoneStepsRef = useRef(0);
   const activeSecondsRef = useRef(0);
   const claimedActiveTicksRef = useRef(0);
-  const lastUserActivityRef = useRef(Date.now());
   const earnXpRef = useRef(onEarnLiveXp);
   earnXpRef.current = onEarnLiveXp;
   const checkBountiesRef = useRef(onCheckLiveBounties);
@@ -140,28 +177,42 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   quietLevelingRef.current = quietLeveling;
   const recordPlayTimeRef = useRef(onRecordPlayTime);
   recordPlayTimeRef.current = onRecordPlayTime;
+  const sessionCompleteRef = useRef(onSessionComplete);
+  sessionCompleteRef.current = onSessionComplete;
   const pendingPlaySecondsRef = useRef(0);
+  const lastPlayClockAtRef = useRef<number | null>(null);
+  const fractionalSecondCarryRef = useRef(0);
 
   const levelInfo = computeLevelFromXp(playerXp);
   const rankTier = getRankTier(levelInfo.level);
   const isScoredGame = GAME_SCORE_RULES[game.id]?.step !== null;
   const usesActivePlayXp = supportsActivePlayXp(game.id);
+  const evaluatedQuests = useMemo(() => evaluateDailyQuests(dailyQuests), [dailyQuests]);
+  const currentGameLevelBadge = formatGameLevelBadge(game.id, gameLevels[game.id]);
+  const currentGamePlayCount =
+    recentPlays.find((entry) => entry.gameId === game.id)?.playCount ?? 0;
+  const totalGameSecondsWithPending =
+    (gamePlaySeconds[game.id] ?? 0) + pendingPlaySecondsRef.current;
 
   useEffect(() => {
     setLiveScore(0);
     setSwitcherOpen(false);
+    setPitStopOpen(false);
     setRunKey(0);
     setForceAutostart(autostart);
     setIsNewBest(false);
     setSessionSeconds(0);
     setSessionXpEarned(0);
     sessionXpRef.current = 0;
+    sessionSecondsRef.current = 0;
+    pendingPlaySecondsRef.current = 0;
+    lastPlayClockAtRef.current = null;
+    fractionalSecondCarryRef.current = 0;
     claimedMilestoneStepsRef.current = 0;
     activeSecondsRef.current = 0;
     claimedActiveTicksRef.current = 0;
-    lastUserActivityRef.current = Date.now();
-    setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
     recordedRef.current = false;
+    lastRunEndAtRef.current = 0;
     maxSessionScoreRef.current = 0;
     baselineBestRef.current = bestScore;
     celebratedBestRef.current = false;
@@ -173,7 +224,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     sessionXpRef.current += amount;
     setSessionXpEarned((prev) => prev + amount);
     if (!quietLevelingRef.current) {
-      setXpBurst({ id: Date.now() + Math.random(), label: `+${amount} XP` });
+      setXpBurst({
+        id: Date.now() + Math.random(),
+        label: `+${amount} XP`,
+      });
       if (!silentAudio) {
         soundFx.xpTick();
       }
@@ -181,33 +235,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     earnXpRef.current(amount, reason);
   }, []);
 
-  // Universal Active Play XP Ticker for embedded / external / user-given games (Shiesty, Geometry Dash, OvO, etc.)
+  // Universal Active Play XP Ticker — runs reliably across ALL 17 games (native + WebGL + iframes)
+  // whenever the game tab is visible and unpaused so leveling NEVER freezes at 0.
   useEffect(() => {
     if (!usesActivePlayXp) return;
 
-    const markActive = () => {
-      lastUserActivityRef.current = Date.now();
-    };
-
-    const onMessage = (e: MessageEvent) => {
-      const data = e.data as { type?: string } | null;
-      if (data?.type === 'hub:active-input' || data?.type === 'hub:game-score') {
-        markActive();
-      }
-    };
-
-    window.addEventListener('keydown', markActive, { passive: true, capture: true });
-    window.addEventListener('pointerdown', markActive, { passive: true, capture: true });
-    window.addEventListener('message', onMessage);
-
     const interval = window.setInterval(() => {
-      if (stealthActive || switcherOpen) return;
+      if (stealthActive || switcherOpen || pitStopOpen) return;
       if (document.visibilityState !== 'visible') return;
-
-      const iframeFocused =
-        document.hasFocus() && document.activeElement?.tagName === 'IFRAME';
-      const recentInput = Date.now() - lastUserActivityRef.current < 15_000;
-      if (!iframeFocused && !recentInput) return;
 
       activeSecondsRef.current += 1;
       const tick = evaluateActivePlayXpTick(
@@ -223,48 +258,106 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
     return () => {
       window.clearInterval(interval);
-      window.removeEventListener('keydown', markActive, true);
-      window.removeEventListener('pointerdown', markActive, true);
-      window.removeEventListener('message', onMessage);
     };
-  }, [usesActivePlayXp, stealthActive, switcherOpen, game.title, triggerLiveXp]);
+  }, [usesActivePlayXp, stealthActive, switcherOpen, pitStopOpen, game.title, triggerLiveXp]);
 
-  // Universal active gameplay time tracker (flushes every 5s + on tab hide/close/unmount)
-  useEffect(() => {
-    const activeGameId = game.id;
-    const flushPending = () => {
+  // Universal active gameplay time tracker using wall-clock delta sampling so WebGL/WASM
+  // frame drops never undercount seconds, flushing every 2s + synchronously on tab hide/close/reload.
+  const isTimerPausedRef = useRef(false);
+  isTimerPausedRef.current = stealthActive || switcherOpen || pitStopOpen;
+
+  const sampleWallClockPlayTime = useCallback((allowHiddenSample = false) => {
+    const paused =
+      isTimerPausedRef.current || (!allowHiddenSample && document.visibilityState !== 'visible');
+    if (paused) {
+      lastPlayClockAtRef.current = null;
+      return;
+    }
+    const now = Date.now();
+    if (lastPlayClockAtRef.current === null) {
+      lastPlayClockAtRef.current = now;
+      return;
+    }
+    const elapsedSec = Math.min(15, Math.max(0, (now - lastPlayClockAtRef.current) / 1000));
+    lastPlayClockAtRef.current = now;
+    fractionalSecondCarryRef.current += elapsedSec;
+    const wholeSeconds = Math.floor(fractionalSecondCarryRef.current);
+    if (wholeSeconds > 0) {
+      fractionalSecondCarryRef.current -= wholeSeconds;
+      pendingPlaySecondsRef.current += wholeSeconds;
+      sessionSecondsRef.current += wholeSeconds;
+      setSessionSeconds(sessionSecondsRef.current);
+    }
+  }, []);
+
+  const flushPendingPlayTime = useCallback(
+    (targetGameId: GameId, sync = false) => {
+      // Sample any elapsed wall-clock seconds right before flushing (e.g. during pagehide/beforeunload)
+      sampleWallClockPlayTime(sync);
       const pending = pendingPlaySecondsRef.current;
       if (pending > 0) {
         pendingPlaySecondsRef.current = 0;
-        recordPlayTimeRef.current?.(pending, activeGameId);
+        recordPlayTimeRef.current?.(pending, targetGameId, sync ? { sync: true } : undefined);
       }
-    };
+      if (!isScoredGame && !recordedRef.current && sessionSecondsRef.current >= 5) {
+        recordedRef.current = true;
+        sessionCompleteRef.current(targetGameId, 0, 0, true, sync);
+      }
+    },
+    [isScoredGame, sampleWallClockPlayTime]
+  );
+
+  useEffect(() => {
+    const activeGameId = game.id;
+    const pausedNow = stealthActive || switcherOpen || pitStopOpen;
+    if (pausedNow) {
+      lastPlayClockAtRef.current = null;
+    } else if (document.visibilityState === 'visible') {
+      lastPlayClockAtRef.current = Date.now();
+    }
+
+    const flushAsync = () => flushPendingPlayTime(activeGameId, false);
+    const flushSync = () => flushPendingPlayTime(activeGameId, true);
 
     const timer = window.setInterval(() => {
-      if (stealthActive || switcherOpen) return;
-      if (document.visibilityState !== 'visible') return;
-      pendingPlaySecondsRef.current += 1;
-      setSessionSeconds((prev) => prev + 1);
-      if (pendingPlaySecondsRef.current >= 5) {
-        flushPending();
+      if (stealthActive || switcherOpen || pitStopOpen || document.visibilityState !== 'visible') {
+        lastPlayClockAtRef.current = null;
+        return;
       }
-    }, 1000);
+      sampleWallClockPlayTime(false);
+
+      // For unscored/sandbox games (WebGL & iframes), count the session automatically once
+      // 5 active seconds are played so closing or refreshing the tab still logs the run.
+      if (!isScoredGame && !recordedRef.current && sessionSecondsRef.current >= 5) {
+        recordedRef.current = true;
+        sessionCompleteRef.current(activeGameId, 0, 0, true, false);
+      }
+
+      if (pendingPlaySecondsRef.current >= 2) {
+        flushAsync();
+      }
+    }, 500);
 
     const onVis = () => {
-      if (document.visibilityState === 'hidden') flushPending();
+      if (document.visibilityState === 'hidden') {
+        flushSync();
+        lastPlayClockAtRef.current = null;
+      } else if (!isTimerPausedRef.current) {
+        lastPlayClockAtRef.current = Date.now();
+      }
     };
     document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('pagehide', flushPending);
-    window.addEventListener('beforeunload', flushPending);
+    window.addEventListener('pagehide', flushSync);
+    window.addEventListener('beforeunload', flushSync);
 
     return () => {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVis);
-      window.removeEventListener('pagehide', flushPending);
-      window.removeEventListener('beforeunload', flushPending);
-      flushPending();
+      window.removeEventListener('pagehide', flushSync);
+      window.removeEventListener('beforeunload', flushSync);
+      flushAsync();
     };
-  }, [game.id, stealthActive, switcherOpen]);
+  }, [game.id, isScoredGame, stealthActive, switcherOpen, pitStopOpen, flushPendingPlayTime, sampleWallClockPlayTime]);
 
   useEffect(() => {
     if (!xpBurst) return;
@@ -284,15 +377,34 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     return () => window.removeEventListener('mousedown', onPointerDown);
   }, [switcherOpen]);
 
-  const handleScoreChange = (score: number) => {
-    if (score === 0 && (recordedRef.current || claimedMilestoneStepsRef.current > 0)) {
+  const handleScoreChange = (rawScore: number, options?: { isResume?: boolean }) => {
+    const score = Number.isFinite(rawScore) ? Math.max(0, Math.round(rawScore)) : 0;
+
+    // Resumed board state (e.g., 2048 Nitro saved board): sync HUD and milestone floor
+    // without re-awarding already earned milestones or counting an idle open as a new run.
+    if (options?.isResume) {
+      setLiveScore(score);
+      const rule = GAME_SCORE_RULES[game.id];
+      if (rule && rule.step && rule.step > 0) {
+        claimedMilestoneStepsRef.current = Math.min(
+          rule.maxStepsPerRun,
+          Math.floor(score / rule.step)
+        );
+      }
+      return;
+    }
+
+    const startingFreshRun =
+      (score === 0 && (recordedRef.current || claimedMilestoneStepsRef.current > 0 || maxSessionScoreRef.current > 0)) ||
+      (recordedRef.current && Date.now() - lastRunEndAtRef.current > 250);
+
+    if (startingFreshRun) {
       recordedRef.current = false;
       maxSessionScoreRef.current = 0;
       claimedMilestoneStepsRef.current = 0;
       baselineBestRef.current = Math.max(baselineBestRef.current, bestScore);
       celebratedBestRef.current = false;
       setIsNewBest(false);
-      setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
     }
 
     setLiveScore(score);
@@ -302,7 +414,6 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
     // Evaluate live skill-based score milestones (0 score = 0 XP)
     const milestone = evaluateLiveScoreMilestone(game.id, score, claimedMilestoneStepsRef.current);
-    setMilestoneInfo(milestone);
     if (milestone.xpGained > 0) {
       claimedMilestoneStepsRef.current = milestone.newClaimedSteps;
       triggerLiveXp(milestone.xpGained, `${score.toLocaleString()} pts milestone`);
@@ -323,33 +434,65 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       triggerLiveXp(NEW_BEST_XP_BONUS, 'New Personal Best!', true);
     }
 
-    // Auto-complete any matching Skill Bounties mid-run
+    // Save high score immediately mid-run & auto-complete matching Skill Bounties
     if (score > 0) {
       checkBountiesRef.current(game.id, score);
     }
   };
 
-  const handleRunEnd = (finalScore: number) => {
-    recordedRef.current = true;
-    maxSessionScoreRef.current = Math.max(maxSessionScoreRef.current, finalScore);
-    const bonusXp = computeSkillRunXp(game, maxSessionScoreRef.current, true);
+  const handleRunEnd = (rawFinalScore: number) => {
+    const safeFinal = Number.isFinite(rawFinalScore) ? Math.max(0, Math.round(rawFinalScore)) : 0;
+    const runBestScore = Math.max(maxSessionScoreRef.current, safeFinal);
+    if (runBestScore > liveScore) {
+      setLiveScore(runBestScore);
+    }
+
+    if (
+      runBestScore > 0 &&
+      baselineBestRef.current > 0 &&
+      runBestScore > baselineBestRef.current &&
+      !celebratedBestRef.current
+    ) {
+      celebratedBestRef.current = true;
+      setIsNewBest(true);
+      if (!quietLevelingRef.current) {
+        soundFx.newBest();
+      }
+      triggerLiveXp(NEW_BEST_XP_BONUS, 'New Personal Best!', true);
+    }
+
+    const bonusXp = computeSkillRunXp(game, runBestScore, true);
     if (bonusXp > 0) {
       setSessionXpEarned((prev) => prev + bonusXp);
       if (!quietLevelingRef.current) {
         setXpBurst({ id: Date.now(), label: `+${bonusXp} XP` });
       }
     }
-    onSessionComplete(game.id, maxSessionScoreRef.current, bonusXp);
+
+    recordedRef.current = true;
+    lastRunEndAtRef.current = Date.now();
+    baselineBestRef.current = Math.max(baselineBestRef.current, bestScore, runBestScore);
+    maxSessionScoreRef.current = 0;
+    claimedMilestoneStepsRef.current = 0;
+
+    onSessionComplete(game.id, runBestScore, bonusXp, runBestScore > 0 || bonusXp > 0);
   };
 
   const handleRestart = () => {
     soundFx.uiLaunch();
+    if (!recordedRef.current && maxSessionScoreRef.current > 0) {
+      const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
+      onSessionComplete(game.id, maxSessionScoreRef.current, xp, true);
+    }
+    if (game.id === 'nitro-2048') {
+      onSave2048(null);
+    }
     setLiveScore(0);
     setIsNewBest(false);
     recordedRef.current = false;
+    lastRunEndAtRef.current = 0;
     maxSessionScoreRef.current = 0;
     claimedMilestoneStepsRef.current = 0;
-    setMilestoneInfo(evaluateLiveScoreMilestone(game.id, 0, 0));
     baselineBestRef.current = Math.max(baselineBestRef.current, bestScore);
     celebratedBestRef.current = false;
     setForceAutostart(true);
@@ -362,9 +505,16 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       soundFx.uiClose();
       return;
     }
-    if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0)) {
+    flushPendingPlayTime(game.id, false);
+    if (
+      !recordedRef.current &&
+      (maxSessionScoreRef.current > 0 ||
+        sessionXpRef.current > 0 ||
+        sessionSecondsRef.current >= 5)
+    ) {
       const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
-      onSessionComplete(game.id, maxSessionScoreRef.current, xp);
+      recordedRef.current = true;
+      onSessionComplete(game.id, maxSessionScoreRef.current, xp, true);
     }
     onSwitchGame(target);
   };
@@ -422,9 +572,16 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
 
   const handleExit = () => {
     soundFx.uiClose();
-    if (!recordedRef.current && (maxSessionScoreRef.current > 0 || sessionXpRef.current > 0)) {
+    flushPendingPlayTime(game.id, false);
+    if (
+      !recordedRef.current &&
+      (maxSessionScoreRef.current > 0 ||
+        sessionXpRef.current > 0 ||
+        sessionSecondsRef.current >= 5)
+    ) {
       const xp = computeSkillRunXp(game, maxSessionScoreRef.current, false);
-      onSessionComplete(game.id, maxSessionScoreRef.current, xp);
+      recordedRef.current = true;
+      onSessionComplete(game.id, maxSessionScoreRef.current, xp, true);
     }
     exitFullscreenSafe();
     onClose();
@@ -504,10 +661,16 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     }
   }, [stealthActive, isFullscreen, getNativeFullscreenElement, exitFullscreenSafe]);
 
-  // Allow Escape (and messages from embedded game iframes) to cleanly close switcher or exit fullscreen
+  // Allow Escape (and ? for Pit-Stop Info + messages from embedded game iframes)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (pitStopOpen) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setPitStopOpen(false);
+          return;
+        }
         if (switcherOpen) {
           e.preventDefault();
           soundFx.uiClose();
@@ -517,6 +680,22 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         if (isFullscreen || getNativeFullscreenElement()) {
           exitFullscreenSafe();
         }
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if (!isTyping && !stealthActive && e.key === '?') {
+        e.preventDefault();
+        setSwitcherOpen(false);
+        setPitStopOpen((prev) => {
+          const next = !prev;
+          if (next) soundFx.uiOpen();
+          else soundFx.uiClose();
+          return next;
+        });
       }
     };
     const onMessage = (e: MessageEvent) => {
@@ -525,6 +704,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         exitFullscreenSafe();
       } else if (data?.type === 'gd:toggle-fullscreen') {
         toggleNativeFullscreen();
+      } else if (data?.type === 'hub:toggle-pitstop' && !stealthActive) {
+        setSwitcherOpen(false);
+        setPitStopOpen((prev) => {
+          const next = !prev;
+          if (next) soundFx.uiOpen();
+          else soundFx.uiClose();
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
@@ -533,7 +720,30 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('message', onMessage);
     };
-  }, [exitFullscreenSafe, getNativeFullscreenElement, isFullscreen, switcherOpen, toggleNativeFullscreen]);
+  }, [
+    exitFullscreenSafe,
+    getNativeFullscreenElement,
+    isFullscreen,
+    pitStopOpen,
+    stealthActive,
+    switcherOpen,
+    toggleNativeFullscreen,
+  ]);
+
+  const switcherEntries = useMemo(
+    () => filterAndOrderTheaterGames(allGames, recentPlays, switcherQuery, game.id),
+    [allGames, recentPlays, switcherQuery, game.id]
+  );
+
+  useEffect(() => {
+    if (switcherOpen) {
+      const raf = window.requestAnimationFrame(() => {
+        switcherInputRef.current?.focus();
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+    setSwitcherQuery('');
+  }, [switcherOpen]);
 
   const handleCurrentGameLevelProgress = useCallback(
     (patch: Partial<GameLevelProgress> & { completedLevel?: number }) => {
@@ -547,7 +757,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     onScoreChange: handleScoreChange,
     onRunEnd: handleRunEnd,
     autostart: forceAutostart,
-    isPausedExternally: stealthActive || switcherOpen,
+    isPausedExternally: stealthActive || switcherOpen || pitStopOpen,
     levelProgress: gameLevels[game.id] ?? null,
     onLevelProgress: handleCurrentGameLevelProgress,
   };
@@ -633,7 +843,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             bestScore={Math.max(bestScore, liveScore)}
             onScoreChange={handleScoreChange}
             onRunEnd={handleRunEnd}
-            isPausedExternally={stealthActive || switcherOpen}
+            isPausedExternally={stealthActive || switcherOpen || pitStopOpen}
             soundEnabled={soundEnabled}
             isFullscreen={isFullscreen}
             levelProgress={gameLevels['portal-2-source']}
@@ -647,7 +857,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             bestScore={Math.max(bestScore, liveScore)}
             onScoreChange={handleScoreChange}
             onRunEnd={handleRunEnd}
-            isPausedExternally={stealthActive || switcherOpen}
+            isPausedExternally={stealthActive || switcherOpen || pitStopOpen}
             soundEnabled={soundEnabled}
             isFullscreen={isFullscreen}
             cornerDockAutoHide={cornerDockAutoHide}
@@ -685,7 +895,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     <div
       ref={stageRef}
       className={`hub-theater-stage fixed inset-0 z-40 bg-[#030305] flex flex-col ${
-        isFullscreen ? 'w-screen h-screen bg-black' : 'hub-theater-enter'
+        isFullscreen ? 'w-screen h-screen bg-black' : ''
       }`}
       role="dialog"
       aria-label={`Playing ${game.title}`}
@@ -751,61 +961,112 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
               <div
                 role="menu"
                 aria-label="Switch to another game"
-                className="hub-pop-enter absolute left-0 top-full mt-2 w-72 sm:w-80 rounded-2xl hub-cabinet overflow-hidden z-50"
+                className="hub-pop-enter absolute left-0 top-full mt-2 w-76 sm:w-84 rounded-2xl hub-cabinet overflow-hidden z-50"
               >
-                <div className="p-2 max-h-[65vh] overflow-y-auto space-y-1">
-                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                    Quick Switch Game
-                  </div>
-                  {allGames.map((item) => {
-                    const current = item.id === game.id;
-                    const itemBest = highScores[item.id] ?? 0;
-                    const levelBadge = formatGameLevelBadge(item.id, gameLevels[item.id]);
-                    return (
+                <div className="p-2.5 border-b border-white/[0.08] bg-black/35">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      ref={switcherInputRef}
+                      type="text"
+                      value={switcherQuery}
+                      onChange={(e) => setSwitcherQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const targetEntry =
+                            switcherEntries.find((entry) => !entry.isCurrent) ?? switcherEntries[0];
+                          if (targetEntry) {
+                            handleSwitch(targetEntry.game);
+                          }
+                        }
+                      }}
+                      placeholder={`Switch among ${allGames.length} games...`}
+                      aria-label="Filter games to switch"
+                      className="w-full h-8 rounded-lg bg-white/[0.05] border border-white/[0.1] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs text-white placeholder:text-zinc-500"
+                    />
+                    {switcherQuery && (
                       <button
-                        key={item.id}
                         type="button"
-                        role="menuitem"
-                        onClick={() => handleSwitch(item)}
-                        className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${
-                          current
-                            ? 'bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]'
-                            : 'border border-transparent hover:bg-white/[0.05] text-zinc-200'
-                        }`}
+                        onClick={() => setSwitcherQuery('')}
+                        aria-label="Clear game filter"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white cursor-pointer"
                       >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          {item.coverImage ? (
-                            <img
-                              src={item.coverImage}
-                              alt={item.title}
-                              referrerPolicy="no-referrer"
-                              className="w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
-                            />
-                          ) : (
-                            <BrandEmblem size={36} className="rounded-lg shrink-0" />
-                          )}
-                          <span className="min-w-0">
-                            <span className="block font-display text-xs font-bold text-white truncate">
-                              {item.title}
-                            </span>
-                            <span className="block text-[11px] text-zinc-400">
-                              {levelBadge ? `${item.category} · ${levelBadge}` : item.category}
-                            </span>
-                          </span>
-                        </span>
-                        {itemBest > 0 ? (
-                          <span className="inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] shrink-0">
-                            <Trophy className="w-3 h-3" />
-                            {itemBest.toLocaleString()}
-                          </span>
-                        ) : current ? (
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] shrink-0">
-                            Playing
-                          </span>
-                        ) : null}
+                        <X className="w-3 h-3" />
                       </button>
-                    );
-                  })}
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-2 max-h-[60vh] overflow-y-auto space-y-1">
+                  <div className="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                    <span>{switcherQuery.trim() ? 'Matching Games' : 'Quick Switch Game'}</span>
+                    <span className="font-mono-num">{switcherEntries.length}</span>
+                  </div>
+                  {switcherEntries.length === 0 ? (
+                    <div className="px-3 py-6 text-center text-xs text-zinc-400">
+                      No games match "{switcherQuery.trim()}".
+                    </div>
+                  ) : (
+                    switcherEntries.map(({ game: item, isCurrent, isRecent }) => {
+                      const itemBest = highScores[item.id] ?? 0;
+                      const itemPlaySec = gamePlaySeconds[item.id] ?? 0;
+                      const levelBadge = formatGameLevelBadge(item.id, gameLevels[item.id]);
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleSwitch(item)}
+                          className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${
+                            isCurrent
+                              ? 'bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]'
+                              : 'border border-transparent hover:bg-white/[0.05] text-zinc-200'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            {item.coverImage ? (
+                              <img
+                                src={item.coverImage}
+                                alt={item.title}
+                                referrerPolicy="no-referrer"
+                                className="w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+                              />
+                            ) : (
+                              <BrandEmblem size={36} className="rounded-lg shrink-0" />
+                            )}
+                            <span className="min-w-0">
+                              <span className="block font-display text-xs font-bold text-white truncate">
+                                {item.title}
+                              </span>
+                              <span className="block text-[11px] text-zinc-400 truncate">
+                                {levelBadge
+                                  ? `${item.category} · ${levelBadge}`
+                                  : isRecent
+                                  ? `${item.category} · Recent`
+                                  : item.category}
+                              </span>
+                            </span>
+                          </span>
+                          {itemBest > 0 ? (
+                            <span className="inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] shrink-0">
+                              <Trophy className="w-3 h-3" />
+                              {itemBest.toLocaleString()}
+                            </span>
+                          ) : isCurrent ? (
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] shrink-0">
+                              Playing
+                            </span>
+                          ) : itemPlaySec > 0 ? (
+                            <span className="inline-flex items-center gap-1 font-mono-num text-[11px] font-semibold text-zinc-400 shrink-0">
+                              <Clock className="w-3 h-3 text-zinc-500" />
+                              {formatDurationExact(itemPlaySec)}
+                            </span>
+                          ) : null}
+                        </button>
+                      );
+                    })
+                  )}
                 </div>
               </div>
             )}
@@ -813,21 +1074,15 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {/* Clean Level Progress Meter (hidden completely when Quiet Leveling is on) */}
+          {/* Clean Level Progress Meter (always visible on sm+, hidden when Quiet Leveling is on) */}
           {!quietLeveling && (
           <div
-            className={`hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${
+            className={`hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${
               recentRankUp
                 ? 'hub-rankup-flash border border-[#ffb84d]/80'
                 : 'border border-white/[0.09]'
             }`}
-            title={
-              isScoredGame && !usesActivePlayXp
-                ? milestoneInfo.nextTargetScore
-                  ? `${rankTier.title} · Score ${milestoneInfo.nextTargetScore.toLocaleString()} pts for +${milestoneInfo.xpPerStep} XP (${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1})`
-                  : `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`
-                : `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`
-            }
+            title={`${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`}
             aria-label={`Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP`}
           >
             <div className="flex items-center gap-1.5">
@@ -845,7 +1100,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
               </span>
             </div>
 
-            <div className="w-20">
+            <div className="w-16 lg:w-20">
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                 <div
                   className="relative h-full overflow-hidden transition-all duration-500 ease-out"
@@ -897,7 +1152,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           )}
 
           <div
-            className="hidden sm:flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]"
+            className="flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]"
             title={`Active session playtime for ${game.title} (auto-saved)`}
             aria-label={`Session time ${formatSessionClock(sessionSeconds)}`}
           >
@@ -906,7 +1161,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </div>
 
           {isScoredGame && (
-            <div className="hidden md:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]">
+            <div className="hidden sm:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]">
               <span>
                 Score <strong className="text-[var(--hub-accent-bright)]">{liveScore.toLocaleString()}</strong>
               </span>
@@ -921,6 +1176,36 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
               )}
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setSwitcherOpen(false);
+              setPitStopOpen((prev) => {
+                const next = !prev;
+                if (next) soundFx.uiOpen();
+                else soundFx.uiClose();
+                return next;
+              });
+            }}
+            aria-expanded={pitStopOpen}
+            aria-label="Toggle Pit-Stop controls and quests panel (?)"
+            title="Pit-Stop Info, Controls & Daily Quests (?)"
+            className={`relative flex w-9 h-9 rounded-xl border items-center justify-center transition-all active:scale-[0.94] cursor-pointer shrink-0 ${
+              pitStopOpen
+                ? 'hub-crimson-cta border-transparent text-white'
+                : evaluatedQuests.totalClaimableActions > 0
+                ? 'border-amber-300/60 bg-amber-400/15 text-amber-200 hover:bg-amber-400/25'
+                : 'border-white/10 bg-white/[0.04] hover:border-[var(--hub-accent-border)] hover:bg-white/[0.08] text-zinc-300 hover:text-white'
+            }`}
+          >
+            <Info className="w-4 h-4" />
+            {evaluatedQuests.totalClaimableActions > 0 && !pitStopOpen && (
+              <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-black font-mono-num text-[10px] font-black flex items-center justify-center leading-none">
+                {evaluatedQuests.totalClaimableActions}
+              </span>
+            )}
+          </button>
 
           <button
             type="button"
@@ -1003,6 +1288,226 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         >
           {renderGame()}
         </div>
+
+        {/* Theater Pit-Stop Overlay (? hotkey or Info button) */}
+        {pitStopOpen && !stealthActive && (
+          <div
+            data-pit-stop-panel="true"
+            className="absolute inset-0 z-40 bg-black/55 backdrop-blur-[3px] flex items-start justify-end p-3 sm:p-5"
+            onClick={() => {
+              soundFx.uiClose();
+              setPitStopOpen(false);
+            }}
+          >
+            <aside
+              role="region"
+              aria-label="Game Pit-Stop Info and Daily Quests"
+              className="hub-pop-enter w-full max-w-md max-h-full overflow-y-auto rounded-2xl hub-cabinet border border-white/14 p-5 space-y-4 shadow-[0_26px_70px_-14px_rgba(0,0,0,0.95)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[var(--hub-accent-bright)]">
+                    Pit-Stop Telemetry
+                  </div>
+                  <h3 className="font-display text-xl font-black text-white truncate">
+                    {game.title}
+                  </h3>
+                  <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                    {game.description}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.uiClose();
+                    setPitStopOpen(false);
+                  }}
+                  aria-label="Close Pit-Stop panel"
+                  className="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Controls Card */}
+              <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-3.5 space-y-1">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  <Gamepad2 className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                  <span>Controls</span>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-white">{game.controls}</p>
+              </div>
+
+              {/* Per-Game Stats Grid */}
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    Best Score
+                  </div>
+                  <div className="font-mono-num text-sm font-black text-amber-300 mt-1 tabular-nums">
+                    {Math.max(bestScore, liveScore) > 0
+                      ? Math.max(bestScore, liveScore).toLocaleString()
+                      : '—'}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    Playtime
+                  </div>
+                  <div className="font-mono-num text-sm font-black text-white mt-1 tabular-nums">
+                    {totalGameSecondsWithPending > 0
+                      ? formatDurationExact(totalGameSecondsWithPending)
+                      : formatSessionClock(sessionSeconds)}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    {currentGameLevelBadge ? 'Progress' : 'Sessions'}
+                  </div>
+                  <div className="font-mono-num text-sm font-black text-emerald-300 mt-1 truncate">
+                    {currentGameLevelBadge ?? `${currentGamePlayCount}x`}
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Theater Controls (especially helpful on mobile & touchscreens) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPitStopOpen(false);
+                    handleRestart();
+                  }}
+                  className="py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                  <span>Restart</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleFavorite}
+                  aria-pressed={isFavorite}
+                  className={`py-2 px-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                    isFavorite
+                      ? 'bg-[var(--hub-accent)]/20 border-[var(--hub-accent-border)] text-[var(--hub-accent-bright)]'
+                      : 'bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.09] text-zinc-200 hover:text-white'
+                  }`}
+                >
+                  <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
+                  <span>{isFavorite ? 'Saved' : 'Favorite'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleSound}
+                  className="py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  {soundEnabled ? (
+                    <Volume2 className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                  ) : (
+                    <VolumeX className="w-3.5 h-3.5 text-rose-300" />
+                  )}
+                  <span>{soundEnabled ? 'Sound On' : 'Muted'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.uiClick();
+                    setPitStopOpen(false);
+                    toggleFullscreen();
+                  }}
+                  className="py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                  ) : (
+                    <Maximize2 className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                  )}
+                  <span>{isFullscreen ? 'Exit Full' : 'Fullscreen'}</span>
+                </button>
+              </div>
+
+              {/* Compact Live Daily Quests Tracker */}
+              <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-white">
+                    <Target className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                    <span>Today’s Daily Quests</span>
+                  </div>
+                  <span className="font-mono-num text-[11px] text-zinc-400 tabular-nums">
+                    {evaluatedQuests.claimedCount}/3 claimed
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {evaluatedQuests.quests.map((item) => (
+                    <div
+                      key={item.quest.id}
+                      className={`rounded-xl p-3 border space-y-1.5 ${
+                        item.claimable
+                          ? 'bg-amber-400/10 border-amber-300/50'
+                          : item.claimed
+                          ? 'bg-emerald-500/[0.06] border-emerald-400/25'
+                          : 'bg-white/[0.025] border-white/[0.07]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-white truncate">
+                          {item.quest.title}
+                        </span>
+                        {item.claimable && onClaimDailyQuest ? (
+                          <button
+                            type="button"
+                            onClick={() => onClaimDailyQuest(item.quest.id)}
+                            className="px-2.5 py-1 rounded-lg hub-crimson-cta text-[11px] font-bold text-white inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+                          >
+                            <Sparkles className="w-3 h-3" />
+                            Claim
+                          </button>
+                        ) : item.claimed ? (
+                          <span className="text-[11px] font-semibold text-emerald-300 inline-flex items-center gap-1 shrink-0">
+                            <Check className="w-3 h-3" /> Done
+                          </span>
+                        ) : (
+                          <span className="font-mono-num text-[11px] text-zinc-400 shrink-0 tabular-nums">
+                            {item.progressLabel}
+                          </span>
+                        )}
+                      </div>
+                      <div className="h-1 rounded-full bg-black/75 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${
+                            item.completed || item.claimed
+                              ? 'bg-emerald-400'
+                              : 'bg-gradient-to-r from-[#ff2229] to-[#ff8a2b]'
+                          }`}
+                          style={{ width: `${item.progressPercent}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {evaluatedQuests.sweepClaimable && onClaimDailySweep && (
+                  <button
+                    type="button"
+                    onClick={onClaimDailySweep}
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-[#ff7a18] hover:brightness-110 text-black font-display font-black text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Gift className="w-4 h-4" />
+                    Open Daily Sweep Chest (+{evaluatedQuests.sweepXpReward} XP)
+                  </button>
+                )}
+              </div>
+
+              {/* Shortcuts Footer */}
+              <div className="pt-2 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+                <span>Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200">?</kbd> to resume</span>
+                <span>Stealth Panic: <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200">{panicKey}</kbd></span>
+              </div>
+            </aside>
+          </div>
+        )}
       </div>
     </div>
   );

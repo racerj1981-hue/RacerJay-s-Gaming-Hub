@@ -5,8 +5,10 @@ import {
   buildActivityChartData,
   buildGamePerformanceRows,
   buildLast7DaysChartData,
+  formatCompactScore,
   formatDurationExact,
   formatMinutesReadable,
+  formatPlaytimeClear,
   formatSessionClock,
   MAX_DAILY_ACTIVITY_DAYS,
   mergeDailyActivity,
@@ -15,7 +17,15 @@ import {
   summarize7DayActivity,
   validateDailyActivity,
 } from './activityStats';
-import { createDefaultSave, recordLiveHighScore, recordPlayTime, touchRecentPlay } from './storage';
+import {
+  createDefaultSave,
+  mergeHubSaves,
+  recordGameSession,
+  recordLiveHighScore,
+  recordPlayTime,
+  touchRecentPlay,
+  validateSaveData,
+} from './storage';
 
 test('validateDailyActivity sanitizes invalid entries, deduplicates dates, keeps topGameId, and caps length', () => {
   const raw = [
@@ -111,10 +121,11 @@ test('mergeDailyActivity merges two devices taking per-date maximums and winning
   });
 });
 
-test('buildActivityChartData supports both 7-day and 14-day rolling windows with rich summaries', () => {
+test('buildActivityChartData supports both 7-day and 14-day rolling windows, short sessions, and distinct weekdays', () => {
   const entries = [
     { date: '2026-12-12', playSeconds: 420, highScore: 5000, sessions: 5, topGameId: 'joker-deck' as const },
     { date: '2026-12-20', playSeconds: 360, highScore: 750, sessions: 2, topGameId: 'drive-mad' as const },
+    { date: '2026-12-23', playSeconds: 2, highScore: 0, sessions: 1 },
     { date: '2026-12-24', playSeconds: 900, highScore: 1450, sessions: 4, topGameId: 'nitro-drift' as const },
   ];
 
@@ -127,6 +138,9 @@ test('buildActivityChartData supports both 7-day and 14-day rolling windows with
   assert.equal(points7[6].minutes, 15);
   assert.equal(points7[6].highScore, 1450);
 
+  // A short 2-second session must remain > 0 minutes so chart bars stay visible
+  assert.ok(points7[5].minutes >= 0.02);
+
   const summary7 = summarize7DayActivity(points7);
   assert.equal(summary7.windowDays, 7);
   assert.equal(summary7.totalMinutes, 21);
@@ -134,32 +148,52 @@ test('buildActivityChartData supports both 7-day and 14-day rolling windows with
   assert.equal(summary7.peakScoreGameId, 'nitro-drift');
   assert.equal(summary7.bestDayLabel, 'Today');
   assert.equal(summary7.bestDaySeconds, 900);
-  assert.equal(summary7.activeDays, 2);
-  assert.equal(summary7.totalSessions, 6);
+  assert.equal(summary7.activeDays, 3);
+  assert.equal(summary7.totalSessions, 7);
   assert.equal(summary7.hasAnyData, true);
 
   const points14 = buildActivityChartData(entries, 14, '2026-12-24');
   assert.equal(points14.length, 14);
   assert.equal(points14[0].date, '2026-12-11');
+  // 14-day mode must provide distinct weekday label (e.g. 'Fri') instead of duplicating numeric date
+  assert.equal(points14[0].label, '12/11');
+  assert.equal(points14[0].weekday, 'Fri');
+  assert.notEqual(points14[0].weekday, points14[0].label);
+
   const summary14 = summarize7DayActivity(points14);
   assert.equal(summary14.peakScore, 5000);
   assert.equal(summary14.peakScoreGameId, 'joker-deck');
-  assert.equal(summary14.activeDays, 3);
+  assert.equal(summary14.activeDays, 4);
 });
 
-test('duration and session clock formatters produce readable tabular strings', () => {
+test('duration, session clock, and compact score formatters produce readable guarded strings', () => {
   assert.equal(formatMinutesReadable(0), '0m');
   assert.equal(formatMinutesReadable(45), '45s');
   assert.equal(formatMinutesReadable(3660), '1h 1m');
+  assert.equal(formatMinutesReadable(Number.NaN), '0m');
 
   assert.equal(formatDurationExact(0), '0s');
   assert.equal(formatDurationExact(45), '45s');
   assert.equal(formatDurationExact(195), '3m 15s');
   assert.equal(formatDurationExact(3720), '1h 2m');
+  assert.equal(formatDurationExact(-15), '0s');
+
+  assert.equal(formatPlaytimeClear(0), '0 min');
+  assert.equal(formatPlaytimeClear(45), '45 sec');
+  assert.equal(formatPlaytimeClear(125), '2 min 5 sec');
+  assert.equal(formatPlaytimeClear(Number.POSITIVE_INFINITY), '0 min');
 
   assert.equal(formatSessionClock(0), '00:00');
   assert.equal(formatSessionClock(84), '01:24');
   assert.equal(formatSessionClock(3912), '1:05:12');
+  assert.equal(formatSessionClock(Number.NaN), '00:00');
+
+  assert.equal(formatCompactScore(0), '0');
+  assert.equal(formatCompactScore(950), '950');
+  assert.equal(formatCompactScore(1000), '1k');
+  assert.equal(formatCompactScore(1500), '1.5k');
+  assert.equal(formatCompactScore(1_200_000), '1.2M');
+  assert.equal(formatCompactScore(-50), '0');
 });
 
 test('buildGamePerformanceRows ranks games by score, playtime, and runs with accurate share percentages', () => {
@@ -188,3 +222,82 @@ test('buildGamePerformanceRows ranks games by score, playtime, and runs with acc
   assert.equal(byRuns[0].game.id, 'shiesty');
   assert.equal(byRuns[0].runs, 2);
 });
+
+test('opening a game and finishing 1 run records exactly 1 run everywhere without double-counting', () => {
+  let save = createDefaultSave();
+  const now = new Date('2026-12-24T12:00:00').getTime();
+
+  // Launch game (does not increment playCount yet)
+  save = touchRecentPlay(save, 'nitro-2048', now, false);
+  assert.equal(save.recentPlays[0].playCount, 0);
+  assert.equal(save.totalGamesPlayed, 0);
+
+  // Finish 1 scored run
+  save = recordGameSession(save, 'nitro-2048', 256, 0, now + 5000).updated;
+  assert.equal(save.totalGamesPlayed, 1);
+  assert.equal(save.recentPlays[0].playCount, 1);
+  assert.equal(save.recentPlays[0].bestScore, 256);
+  assert.equal(save.highScores['nitro-2048'], 256);
+  assert.equal(save.dailyActivity[0].sessions, 1);
+  assert.equal(save.dailyActivity[0].highScore, 256);
+});
+
+test('unscored games record real sessions when countSession is true without polluting highScores with 0', () => {
+  let save = createDefaultSave();
+  const now = new Date('2026-12-24T12:00:00').getTime();
+
+  save = touchRecentPlay(save, 'shiesty', now, false);
+  save = recordPlayTime(save, 12, 'shiesty', '2026-12-24');
+  save = recordGameSession(save, 'shiesty', 0, 0, now + 12000, { countSession: true }).updated;
+
+  assert.equal(save.totalGamesPlayed, 1);
+  assert.equal(save.recentPlays[0].playCount, 1);
+  assert.equal(save.highScores['shiesty'], undefined);
+  assert.equal(save.dailyActivity[0].sessions, 1);
+  assert.equal(save.gamePlaySeconds['shiesty'], 12);
+});
+
+test('playing more than 8 games retains all per-game run counts and best scores without eviction', () => {
+  let save = createDefaultSave();
+  const baseTime = new Date('2026-12-24T10:00:00').getTime();
+  const twelveGames = GAMES_CATALOG.slice(0, 12);
+
+  twelveGames.forEach((game, idx) => {
+    save = touchRecentPlay(save, game.id, baseTime + idx * 1000, false);
+    save = recordGameSession(save, game.id, (idx + 1) * 100, 0, baseTime + idx * 1000 + 500).updated;
+  });
+
+  assert.equal(save.recentPlays.length, 12);
+  const rows = buildGamePerformanceRows(GAMES_CATALOG, save, 'runs');
+  const playedRows = rows.filter((r) => r.runs === 1);
+  assert.equal(playedRows.length, 12);
+});
+
+test('validateSaveData and mergeHubSaves reconcile highScores with recentPlays and strip 0 scores', () => {
+  const validated = validateSaveData({
+    version: 3,
+    highScores: { 'nitro-2048': 0, 'drive-mad': 400 },
+    recentPlays: [
+      { gameId: 'drive-mad', lastPlayedAt: 1000, playCount: 2, bestScore: 750 },
+      { gameId: 'turbo-snake', lastPlayedAt: 2000, playCount: 1, bestScore: 310 },
+    ],
+  });
+
+  assert.ok(validated);
+  assert.equal(validated.highScores['nitro-2048'], undefined);
+  assert.equal(validated.highScores['drive-mad'], 750);
+  assert.equal(validated.highScores['turbo-snake'], 310);
+  assert.equal(validated.recentPlays.find((r) => r.gameId === 'drive-mad')?.bestScore, 750);
+
+  let saveA = createDefaultSave();
+  saveA = recordLiveHighScore(saveA, 'joker-deck', 900, '2026-12-24');
+  assert.equal(saveA.recentPlays.find((r) => r.gameId === 'joker-deck')?.bestScore, 900);
+
+  let saveB = createDefaultSave();
+  saveB = recordGameSession(saveB, 'joker-deck', 1400, 0, Date.now()).updated;
+
+  const merged = mergeHubSaves(saveA, saveB);
+  assert.equal(merged.highScores['joker-deck'], 1400);
+  assert.equal(merged.recentPlays.find((r) => r.gameId === 'joker-deck')?.bestScore, 1400);
+});
+

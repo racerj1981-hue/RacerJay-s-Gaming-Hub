@@ -57,6 +57,8 @@ export const OvoGame: React.FC<OvoGameProps> = ({
   const [reloadNonce, setReloadNonce] = useState(0);
   const [loadProgress, setLoadProgress] = useState<number | null>(null);
   const [loadStatus, setLoadStatus] = useState<string>('Connecting to school-safe OvO server…');
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [iframeLoaded, setIframeLoaded] = useState<boolean>(false);
   const [isReady, setIsReady] = useState<boolean>(false);
   const readyFallbackRef = useRef<number | null>(null);
   const onScoreChangeRef = useRef(onScoreChange);
@@ -143,6 +145,7 @@ export const OvoGame: React.FC<OvoGameProps> = ({
         levelNumber?: number;
         progress?: number;
         status?: string;
+        message?: string;
         snapshot?: Record<string, string>;
       } | null;
       if (!data || typeof data !== 'object') return;
@@ -154,12 +157,19 @@ export const OvoGame: React.FC<OvoGameProps> = ({
         if (typeof data.status === 'string' && data.status) {
           setLoadStatus(data.status);
         }
+      } else if (data.type === 'hub:load-error' && data.gameId === 'ovo') {
+        if (readyFallbackRef.current) {
+          window.clearTimeout(readyFallbackRef.current);
+          readyFallbackRef.current = null;
+        }
+        setLoadError(data.message || 'Could not start OvO.');
       } else if (data.type === 'hub:game-ready' && data.gameId === 'ovo') {
         if (readyFallbackRef.current) {
           window.clearTimeout(readyFallbackRef.current);
           readyFallbackRef.current = null;
         }
         setLoadProgress(100);
+        setLoadError(null);
         setIsReady(true);
       } else if (data.type === 'hub:game-score' && data.gameId === 'ovo' && typeof data.score === 'number') {
         onScoreChangeRef.current(Math.max(0, Math.round(data.score)));
@@ -246,8 +256,19 @@ export const OvoGame: React.FC<OvoGameProps> = ({
   const switchSource = (next: 'proxy' | 'direct') => {
     setSource(next);
     setIsReady(false);
+    setIframeLoaded(false);
+    setLoadError(null);
     setLoadProgress(22);
     setLoadStatus(next === 'proxy' ? 'Switching to School-Safe Hub Proxy…' : 'Switching to Direct CDN…');
+    setReloadNonce((n) => n + 1);
+  };
+
+  const handleReload = () => {
+    setIsReady(false);
+    setIframeLoaded(false);
+    setLoadError(null);
+    setLoadProgress(18);
+    setLoadStatus('Reloading OvO…');
     setReloadNonce((n) => n + 1);
   };
 
@@ -261,13 +282,14 @@ export const OvoGame: React.FC<OvoGameProps> = ({
           title="OvO — Open Source Parkour Platformer"
           allow="gamepad; autoplay; fullscreen"
           onLoad={() => {
+            setIframeLoaded(true);
             setLoadProgress((prev) => Math.max(prev ?? 0, 82));
             setLoadStatus('Initializing Parkour Levels & Saves…');
             if (readyFallbackRef.current) window.clearTimeout(readyFallbackRef.current);
             readyFallbackRef.current = window.setTimeout(() => {
               setLoadProgress(100);
               setIsReady(true);
-            }, source === 'proxy' ? 900 : 650);
+            }, source === 'proxy' ? 1200 : 700);
             try {
               iframeRef.current?.focus();
               iframeRef.current?.contentWindow?.postMessage(
@@ -289,14 +311,21 @@ export const OvoGame: React.FC<OvoGameProps> = ({
       )}
 
       <GameLoadingScreen
-        visible={!isReady}
+        visible={!isReady || Boolean(loadError)}
+        sessionKey={`ovo-${source}-${reloadNonce}`}
         title="OvO"
-        progress={loadProgress}
+        progress={source === 'checking' ? null : loadProgress}
         statusText={loadStatus}
+        error={loadError}
+        onRetry={handleReload}
+        onSwitchSource={() => switchSource(source === 'proxy' ? 'direct' : 'proxy')}
+        switchSourceLabel={source === 'proxy' ? 'Try Direct CDN' : 'Try Hub Proxy'}
+        allowDismissWhenStalled={iframeLoaded}
+        onDismissSlowLoad={() => setIsReady(true)}
       />
 
-      {/* Auto-hiding bottom-left server switcher (reappears on hover, hidden in fullscreen) */}
-      {!isFullscreen && (
+      {/* Auto-hiding bottom-left server switcher (reappears on hover, hidden during loading and fullscreen) */}
+      {!isFullscreen && isReady && !loadError && (
         <AutoHideCornerDock
           ariaLabel="OvO server source"
           initialDelayMs={dockTimings.initialDelayMs}

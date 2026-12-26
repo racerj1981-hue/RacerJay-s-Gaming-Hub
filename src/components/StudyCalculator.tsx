@@ -41,6 +41,8 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
     { expr: '(18 + 24) / 6', res: '7' },
   ]);
   const justEvaluatedRef = useRef(false);
+  const displayRef = useRef(display);
+  displayRef.current = display;
 
   const playCalcTap = useCallback(() => {
     if (!disguiseMode) soundFx.uiClick();
@@ -106,17 +108,16 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
 
   const evaluate = useCallback(() => {
     if (!disguiseMode) soundFx.uiNav();
-    setDisplay((curr) => {
-      const res = safeEvaluate(curr);
-      if (res !== 'Error') {
-        setLastExpr(curr);
-        setHistory((h) => [{ expr: curr, res }, ...h].slice(0, 8));
-        justEvaluatedRef.current = true;
-      } else {
-        justEvaluatedRef.current = false;
-      }
-      return res;
-    });
+    const curr = displayRef.current;
+    const res = safeEvaluate(curr);
+    setDisplay(res);
+    if (res !== 'Error') {
+      setLastExpr(curr);
+      setHistory((h) => [{ expr: curr, res }, ...h].slice(0, 8));
+      justEvaluatedRef.current = true;
+    } else {
+      justEvaluatedRef.current = false;
+    }
   }, [disguiseMode]);
 
   const backspace = useCallback(() => {

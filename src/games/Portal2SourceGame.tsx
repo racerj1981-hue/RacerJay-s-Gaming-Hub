@@ -460,6 +460,8 @@ export const Portal2SourceGame: React.FC<Portal2SourceGameProps> = ({
   bestScoreRef.current = bestScore;
   const chamberIndexRef = useRef(chamberIndex);
   chamberIndexRef.current = chamberIndex;
+  const clearedSetRef = useRef<Set<number>>(clearedSet);
+  clearedSetRef.current = clearedSet;
 
   const playSfx = useCallback(
     (kind: 'blue' | 'orange' | 'fail' | 'teleport' | 'faith' | 'button' | 'fizzle' | 'clear') => {
@@ -1039,23 +1041,23 @@ export const Portal2SourceGame: React.FC<Portal2SourceGameProps> = ({
           if (document.pointerLockElement) document.exitPointerLock?.();
 
           const idx = chamberIndexRef.current;
-          setClearedSet((prev) => {
-            const next = new Set(prev);
-            if (idx >= 0 && idx < SOURCE_CHAMBERS.length) next.add(idx);
-            const score = Math.max(bestScoreRef.current, next.size * 250 + Math.max(0, 120 - st.portalsFired * 5));
-            onScoreChangeRef.current(score);
-            onRunEndRef.current(score);
-            if (idx >= 0 && idx < SOURCE_CHAMBERS.length) {
-              onLevelProgressRef.current?.({
-                completedLevel: idx + 1,
-                currentLevel: Math.min(SOURCE_CHAMBERS.length, idx + 2),
-                unlockedLevel: Math.min(SOURCE_CHAMBERS.length, Math.max(idx + 2, next.size + 1)),
-                highestLevel: Math.max(idx + 1, next.size),
-                label: 'Chamber',
-              });
-            }
-            return next;
-          });
+          const next = new Set(clearedSetRef.current);
+          if (idx >= 0 && idx < SOURCE_CHAMBERS.length) next.add(idx);
+          clearedSetRef.current = next;
+          setClearedSet(next);
+
+          const score = next.size * 250 + Math.max(0, 120 - st.portalsFired * 5);
+          onScoreChangeRef.current(score);
+          onRunEndRef.current(score);
+          if (idx >= 0 && idx < SOURCE_CHAMBERS.length) {
+            onLevelProgressRef.current?.({
+              completedLevel: idx + 1,
+              currentLevel: Math.min(SOURCE_CHAMBERS.length, idx + 2),
+              unlockedLevel: Math.min(SOURCE_CHAMBERS.length, Math.max(idx + 2, next.size + 1)),
+              highestLevel: Math.max(idx + 1, next.size),
+              label: 'Chamber',
+            });
+          }
         }
       }
 
@@ -1517,6 +1519,7 @@ export const Portal2SourceGame: React.FC<Portal2SourceGameProps> = ({
 
       <GameLoadingScreen
         visible={!isSceneReady}
+        sessionKey={`p2s-${activeChamber.id}`}
         title="Portal 2: Source"
         progress={loadProgress}
         statusText={loadStatus}

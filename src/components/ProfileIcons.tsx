@@ -107,14 +107,7 @@ export const ProfileAvatarFrame: React.FC<{
           background: `linear-gradient(135deg, #ffffffcc 0%, ${rankTier.accentTo} 45%, ${rankTier.accentFrom} 100%)`,
         }}
       >
-        <div className="px-2.5 py-[2px] rounded-[6.5px] bg-[#0a0910] flex items-center gap-1 whitespace-nowrap">
-          <span
-            className="w-1.5 h-1.5 rounded-full shrink-0"
-            style={{
-              backgroundColor: rankTier.accentTo,
-              boxShadow: `0 0 6px ${rankTier.accentTo}`,
-            }}
-          />
+        <div className="px-2.5 py-[2px] rounded-[6.5px] bg-[#0a0910] flex items-center justify-center whitespace-nowrap">
           <span className="font-mono-num text-[10px] font-black tracking-[0.06em] text-white">
             LVL {level}
           </span>

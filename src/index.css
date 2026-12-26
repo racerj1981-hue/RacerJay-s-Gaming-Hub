@@ -505,8 +505,8 @@ img {
 /* Cinematic Spotlight Content Swap */
 @keyframes hubSpotlightSwap {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.75;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -515,7 +515,7 @@ img {
 }
 
 .hub-spotlight-swap {
-  animation: hubSpotlightSwap 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hubSpotlightSwap 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Subtle Ken Burns Slow Drift on Hero Art */
@@ -658,11 +658,11 @@ img {
   will-change: transform, opacity;
 }
 
-/* Crisp Popover & Modal Entrance */
+/* Crisp Popover & Modal Entrance (never hidden at opacity:0 on slow GPUs) */
 @keyframes hubPopEnter {
   from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.975);
+    opacity: 0.92;
+    transform: translateY(-4px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -671,7 +671,7 @@ img {
 }
 
 .hub-pop-enter {
-  animation: hubPopEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hubPopEnter 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Gaming Toast Slide-Up Entrance */

@@ -2,7 +2,7 @@ import { GameLevelProgress, Saved2048State } from '../types';
 
 export interface GameComponentProps {
   bestScore: number;
-  onScoreChange: (score: number) => void;
+  onScoreChange: (score: number, options?: { isResume?: boolean }) => void;
   onRunEnd: (finalScore: number, completed?: boolean) => void;
   autostart?: boolean;
   isPausedExternally?: boolean;

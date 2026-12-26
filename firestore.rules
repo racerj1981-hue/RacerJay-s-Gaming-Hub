@@ -20,6 +20,31 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function isValidGameId(gameId) {
+      return gameId is string
+        && gameId.size() >= 1
+        && gameId.size() <= 32
+        && gameId in [
+          'scritchy-scratchy',
+          'shiesty',
+          'drive-mad-original',
+          'drive-mad',
+          'geometry-dash',
+          'slope',
+          'ovo',
+          'portal-2',
+          'portal-2-source',
+          'nitro-drift',
+          'rocket-bounce',
+          'joker-deck',
+          'pulse-orbit',
+          'meteor-defense',
+          'apex-breaker',
+          'turbo-snake',
+          'nitro-2048'
+        ];
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -105,7 +130,7 @@ service cloud.firestore {
               && data.dailyActivity[0].sessions <= 10000)));
     }
 
-    // Pillar 2: Standalone Validation Blueprint (Anti-Update-Gap)
+    // Pillar 2: Standalone Validation Blueprint for /hubSaves/{userId}
     function isValidHubSave(data, userId) {
       return data.keys().hasAll([
           'ownerId',
@@ -216,17 +241,180 @@ service cloud.firestore {
         ]);
     }
 
+    // Pillar 2: Standalone Validation Blueprint for /leaderboards/{gameId}/entries/{userId}
+    function isValidOptionalLevelBadge(data) {
+      return !('levelBadge' in data)
+        || data.levelBadge == null
+        || (data.levelBadge is string && data.levelBadge.size() <= 24);
+    }
+
+    function isValidLeaderboardEntry(data, gameId, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'gameId',
+          'username',
+          'score',
+          'playSeconds',
+          'playerLevel',
+          'rankTierId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'gameId',
+          'username',
+          'score',
+          'playSeconds',
+          'playerLevel',
+          'rankTierId',
+          'levelBadge',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && isValidGameId(data.gameId)
+        && data.gameId == gameId
+        && data.username is string
+        && data.username.size() >= 1
+        && data.username.size() <= 24
+        && data.score is number
+        && data.score >= 0
+        && data.score <= 100000000
+        && data.playSeconds is number
+        && data.playSeconds >= 0
+        && data.playSeconds <= 36000000
+        && (data.score > 0 || data.playSeconds > 0)
+        && data.playerLevel is number
+        && data.playerLevel >= 1
+        && data.playerLevel <= 999
+        && data.rankTierId is string
+        && data.rankTierId.size() >= 1
+        && data.rankTierId.size() <= 24
+        && data.rankTierId.matches('^[a-z0-9_\\-]+$')
+        && isValidOptionalLevelBadge(data)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isLeaderboardScoreSyncUpdate() {
+      return incoming().userId == existing().userId
+        && incoming().gameId == existing().gameId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().score >= existing().score
+        && incoming().playSeconds >= existing().playSeconds
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username',
+          'score',
+          'playSeconds',
+          'playerLevel',
+          'rankTierId',
+          'levelBadge',
+          'updatedAt'
+        ]);
+    }
+
+    // Pillar 2: Standalone Validation Blueprint for /leaderboardProfiles/{userId}
+    function isValidOptionalBestScoreGameId(data) {
+      return !('bestScoreGameId' in data)
+        || data.bestScoreGameId == null
+        || isValidGameId(data.bestScoreGameId);
+    }
+
+    function isValidLeaderboardProfile(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'username',
+          'xp',
+          'playerLevel',
+          'rankTierId',
+          'totalPlaySeconds',
+          'totalGamesPlayed',
+          'scoredGamesCount',
+          'bestScore',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'username',
+          'xp',
+          'playerLevel',
+          'rankTierId',
+          'totalPlaySeconds',
+          'totalGamesPlayed',
+          'scoredGamesCount',
+          'bestScore',
+          'bestScoreGameId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.username is string
+        && data.username.size() >= 1
+        && data.username.size() <= 24
+        && data.xp is number
+        && data.xp > 0
+        && data.xp <= 100000000
+        && data.playerLevel is number
+        && data.playerLevel >= 1
+        && data.playerLevel <= 999
+        && data.rankTierId is string
+        && data.rankTierId.size() >= 1
+        && data.rankTierId.size() <= 24
+        && data.rankTierId.matches('^[a-z0-9_\\-]+$')
+        && data.totalPlaySeconds is number
+        && data.totalPlaySeconds >= 0
+        && data.totalPlaySeconds <= 36000000
+        && data.totalGamesPlayed is number
+        && data.totalGamesPlayed >= 0
+        && data.totalGamesPlayed <= 1000000
+        && data.scoredGamesCount is number
+        && data.scoredGamesCount >= 0
+        && data.scoredGamesCount <= 17
+        && data.bestScore is number
+        && data.bestScore >= 0
+        && data.bestScore <= 100000000
+        && isValidOptionalBestScoreGameId(data)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isLeaderboardProfileSyncUpdate() {
+      return incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().xp >= existing().xp
+        && incoming().totalPlaySeconds >= existing().totalPlaySeconds
+        && incoming().bestScore >= existing().bestScore
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username',
+          'xp',
+          'playerLevel',
+          'rankTierId',
+          'totalPlaySeconds',
+          'totalGamesPlayed',
+          'scoredGamesCount',
+          'bestScore',
+          'bestScoreGameId',
+          'updatedAt'
+        ]);
+    }
+
+    // Collection 1: Private owner-only cloud saves
     match /hubSaves/{userId} {
-      // Owner-only single-document get (allows checking non-existent own save doc on first sign-in)
       allow get: if isSignedIn()
         && isValidId(userId)
         && request.auth.uid == userId
         && (resource == null || existing().ownerId == request.auth.uid);
 
-      // Pillar 6 & 8: Never allow listing user saves
       allow list: if false;
 
-      // Pillar 2, 3, 13: Verified owner create with strict schema & server timestamps
       allow create: if isVerified()
         && isValidId(userId)
         && isValidHubSave(incoming(), userId)
@@ -234,7 +422,6 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
-      // Pillar 2, 4, 10, 12, 13: Static validation blueprint first + owner check + action-based affectedKeys allowlist
       allow update: if isVerified()
         && isValidId(userId)
         && isValidHubSave(incoming(), userId)
@@ -242,11 +429,72 @@ service cloud.firestore {
         && existing().ownerId == request.auth.uid
         && isOwnerSyncUpdate();
 
-      // Verified owner can delete their own cloud save
       allow delete: if isVerified()
         && isValidId(userId)
         && request.auth.uid == userId
         && existing().ownerId == request.auth.uid;
+    }
+
+    // Collection 2: Public zero-PII per-game global leaderboards
+    match /leaderboards/{gameId}/entries/{userId} {
+      // Single-doc get for valid game & player IDs (allows checking own non-existent entry or viewing public entry)
+      allow get: if isValidGameId(gameId)
+        && isValidId(userId)
+        && (resource == null || existing().score > 0 || existing().playSeconds > 0);
+
+      // Pillar 8: Rule enforces resource.data invariant directly (zero client delegation)
+      allow list: if isValidGameId(gameId)
+        && (resource.data.score > 0 || resource.data.playSeconds > 0);
+
+      allow create: if isVerified()
+        && isValidGameId(gameId)
+        && isValidId(userId)
+        && isValidLeaderboardEntry(incoming(), gameId, userId)
+        && request.auth.uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidGameId(gameId)
+        && isValidId(userId)
+        && isValidLeaderboardEntry(incoming(), gameId, userId)
+        && request.auth.uid == userId
+        && existing().userId == request.auth.uid
+        && isLeaderboardScoreSyncUpdate();
+
+      allow delete: if isVerified()
+        && isValidGameId(gameId)
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().userId == request.auth.uid;
+    }
+
+    // Collection 3: Public zero-PII Overall Hall of Fame profiles (ranked by Hub XP)
+    match /leaderboardProfiles/{userId} {
+      allow get: if isValidId(userId)
+        && (resource == null || existing().xp > 0);
+
+      // Pillar 8: Rule enforces resource.data.xp > 0 directly
+      allow list: if resource.data.xp > 0;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidLeaderboardProfile(incoming(), userId)
+        && request.auth.uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidLeaderboardProfile(incoming(), userId)
+        && request.auth.uid == userId
+        && existing().userId == request.auth.uid
+        && isLeaderboardProfileSyncUpdate();
+
+      allow delete: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().userId == request.auth.uid;
     }
   }
 }

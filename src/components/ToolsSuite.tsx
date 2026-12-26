@@ -1,18 +1,26 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Calculator,
   Check,
   Copy,
   Dices,
+  Download,
   EyeOff,
   FileText,
   Gauge,
+  RotateCcw,
   Shield,
   Trash2,
 } from 'lucide-react';
 import { ToolId } from '../types';
 import { StudyCalculator } from './StudyCalculator';
 import { soundFx } from '../utils/sound';
+import {
+  computeReflexSessionStats,
+  getReflexTier,
+  MAX_REFLEX_HISTORY,
+  recordReflexRun,
+} from '../utils/reflexStats';
 
 interface ToolsSuiteProps {
   initialTool?: ToolId;
@@ -39,6 +47,8 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
   const [lightState, setLightState] = useState<'idle' | 'counting' | 'go' | 'result' | 'false-start'>('idle');
   const [litLights, setLitLights] = useState(0);
   const [lastMs, setLastMs] = useState<number | null>(null);
+  const [sessionRuns, setSessionRuns] = useState<number[]>([]);
+  const [lastWasNewPb, setLastWasNewPb] = useState(false);
   const [copiedNotes, setCopiedNotes] = useState(false);
 
   useEffect(() => {
@@ -107,9 +117,13 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
       soundFx.hit();
     } else if (lightState === 'go') {
       const elapsed = Math.max(1, Math.round(performance.now() - goTimeRef.current));
+      const beatPb = bestReactionMs === null || elapsed < bestReactionMs;
       setLastMs(elapsed);
+      setLastWasNewPb(beatPb);
+      setSessionRuns((prev) => recordReflexRun(prev, elapsed, MAX_REFLEX_HISTORY));
       setLightState('result');
-      soundFx.score();
+      if (beatPb) soundFx.newBest();
+      else soundFx.score();
       onRecordReaction(elapsed);
     }
   };
@@ -130,16 +144,11 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeTool]);
 
-  const reflexTier =
-    lastMs === null
-      ? null
-      : lastMs < 200
-      ? 'F1 Apex Pro'
-      : lastMs < 260
-      ? 'Podium Reflex'
-      : lastMs < 350
-      ? 'Track Ready'
-      : 'Warmup Lap';
+  const reflexTier = getReflexTier(lastMs);
+  const reflexStats = useMemo(
+    () => computeReflexSessionStats(sessionRuns, bestReactionMs),
+    [sessionRuns, bestReactionMs]
+  );
 
   const workspaceTabs: Array<{
     id: ToolId;
@@ -179,6 +188,18 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
       window.clearTimeout(copyTimerRef.current);
     }
     copyTimerRef.current = window.setTimeout(() => setCopiedNotes(false), 1800);
+  };
+
+  const handleDownloadNotes = () => {
+    if (!notesText.trim()) return;
+    soundFx.uiCopy();
+    const blob = new Blob([notesText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'racerjay-studio-notes.txt';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -327,6 +348,15 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                     </button>
                     <button
                       type="button"
+                      onClick={handleDownloadNotes}
+                      aria-label="Export notes as text file"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                      Export .txt
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => {
                         soundFx.uiReset();
                         onNotesChange('');
@@ -373,6 +403,13 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                   <div className="text-[11px] text-zinc-500">Last Run</div>
                   <div className="text-sm font-bold text-white">
                     {lastMs !== null ? `${lastMs} ms` : '—'}
+                  </div>
+                </div>
+                <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
+                <div className="text-right">
+                  <div className="text-[11px] text-zinc-500">Session Avg</div>
+                  <div className="text-sm font-bold text-zinc-200">
+                    {reflexStats.averageMs !== null ? `${reflexStats.averageMs} ms` : '—'}
                   </div>
                 </div>
                 <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
@@ -463,11 +500,79 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                       {lastMs} ms
                     </span>
                     <span className="text-xs font-sans font-semibold text-[var(--hub-accent-bright)]">
+                      {lastWasNewPb ? 'New Personal Best · ' : ''}
                       {reflexTier} · Click or press Space to run again
                     </span>
                   </span>
                 )}
               </button>
+
+              {/* Rolling 5-Run Session Telemetry */}
+              {reflexStats.count > 0 && (
+                <div className="max-w-xl mx-auto rounded-2xl bg-white/[0.025] border border-white/[0.08] px-4 py-3 text-left space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-3 font-mono-num text-zinc-300">
+                      <span className="text-zinc-500 uppercase tracking-wider text-[10px] font-bold">
+                        Last {reflexStats.count} {reflexStats.count === 1 ? 'Run' : 'Runs'}
+                      </span>
+                      {reflexStats.spreadMs !== null && (
+                        <span>Spread ±{Math.round(reflexStats.spreadMs / 2)}ms</span>
+                      )}
+                      {reflexStats.latestDeltaVsPb !== null && (
+                        <span
+                          className={
+                            reflexStats.latestDeltaVsPb <= 0
+                              ? 'text-emerald-400 font-semibold'
+                              : 'text-zinc-400'
+                          }
+                        >
+                          {reflexStats.latestDeltaVsPb <= 0
+                            ? 'Matched PB'
+                            : `+${reflexStats.latestDeltaVsPb}ms vs PB`}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundFx.uiReset();
+                        setSessionRuns([]);
+                        setLastMs(null);
+                        setLastWasNewPb(false);
+                        setLightState('idle');
+                      }}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      Reset Session
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-5 gap-2">
+                    {Array.from({ length: MAX_REFLEX_HISTORY }).map((_, idx) => {
+                      const val = sessionRuns[idx];
+                      const isSessionBest =
+                        val !== undefined && reflexStats.bestMs !== null && val === reflexStats.bestMs;
+                      return (
+                        <div
+                          key={idx}
+                          className={`rounded-xl px-2 py-1.5 text-center font-mono-num border ${
+                            val === undefined
+                              ? 'bg-black/30 border-white/[0.05] text-zinc-600'
+                              : isSessionBest
+                              ? 'bg-emerald-500/12 border-emerald-400/35 text-emerald-200'
+                              : 'bg-white/[0.04] border-white/[0.08] text-zinc-200'
+                          }`}
+                        >
+                          <div className="text-[10px] text-zinc-500">#{idx + 1}</div>
+                          <div className="text-xs font-bold tabular-nums">
+                            {val !== undefined ? `${val}ms` : '—'}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {/* Clean Benchmark Scale (Zero Pills) */}
               <div className="max-w-xl mx-auto pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-zinc-400 font-mono-num">

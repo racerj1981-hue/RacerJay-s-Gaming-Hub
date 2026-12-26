@@ -163,6 +163,9 @@ export const DriveMadGame: React.FC<DriveMadGameProps> = ({
   const startStageFromTitle = useCallback(
     (idx: number) => {
       soundFx.click();
+      if (scoreRef.current > 0) {
+        callbacksRef.current.onRunEnd(scoreRef.current);
+      }
       scoreRef.current = 0;
       stagesClearedRef.current = 0;
       callbacksRef.current.onScoreChange(0);

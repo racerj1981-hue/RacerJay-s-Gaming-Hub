@@ -56,7 +56,7 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
 
   useEffect(() => {
     if (hasValidResume && saved2048 && saved2048.score > 0) {
-      onScoreChange(saved2048.score);
+      onScoreChange(saved2048.score, { isResume: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
