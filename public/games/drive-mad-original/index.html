@@ -2,8 +2,6 @@
 <html lang="en-us">
 
 <head>
-  <script src="./index.wasm.js"></script>
-  <script src="./index.data.js"></script>
   <title>Drive Mad - By Arham</title>
 <script>
 (function() {
@@ -1064,7 +1062,8 @@
     }
   </script>
   <script type="text/javascript">
-    var Module = typeof Module != "undefined" ? Module : {};
+    window.__dmBootEngine = function() {
+    var Module = typeof window.Module != "undefined" ? window.Module : (window.Module = {});
     if (!Module.expectedDataFileDownloads) {
       Module.expectedDataFileDownloads = 0
     }
@@ -10897,5 +10896,148 @@
     var shouldRunNow = true;
     if (Module["noInitialRun"]) shouldRunNow = false;
     run();
+    };
+  </script>
+  <script type="text/javascript">
+    (function bootDriveMadSchoolSafe() {
+      var DM_CACHE = 'hub-dm-chunks-v1';
+      var SLICE_SIZE = 1536 * 1024;
+
+      function openCacheSafe() {
+        try {
+          if (!window.caches || typeof window.caches.open !== 'function') return Promise.resolve(null);
+          return Promise.race([
+            window.caches.open(DM_CACHE).catch(function () { return null; }),
+            new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+          ]);
+        } catch (e) {
+          return Promise.resolve(null);
+        }
+      }
+
+      function fetchSlice(fileIndex, start, end, cache) {
+        var expectedLen = end - start + 1;
+        var url = 'b/' + fileIndex + '/' + start + '/' + end + '.webp';
+        var cacheKey = 'https://dm.local/v1/' + fileIndex + '/' + start + '-' + end;
+        var fromCache = cache
+          ? cache.match(cacheKey).then(function (hit) {
+              if (!hit) return null;
+              return hit.arrayBuffer().then(function (ab) {
+                return ab.byteLength === expectedLen ? new Uint8Array(ab) : null;
+              });
+            }).catch(function () { return null; })
+          : Promise.resolve(null);
+        return fromCache.then(function (cached) {
+          if (cached) return cached;
+          var attempt = 0;
+          function runTry() {
+            attempt++;
+            return fetch(url, { credentials: 'same-origin' })
+              .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                var ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (ct.indexOf('text/html') !== -1) throw new Error('Blocked HTML response');
+                return res.arrayBuffer();
+              })
+              .then(function (ab) {
+                if (ab.byteLength !== expectedLen) throw new Error('Short slice');
+                var bytes = new Uint8Array(ab);
+                if (cache) {
+                  cache.put(cacheKey, new Response(bytes, { status: 200, headers: { 'Content-Type': 'application/octet-stream' } })).catch(function () {});
+                }
+                return bytes;
+              })
+              .catch(function (err) {
+                if (attempt < 3) {
+                  return new Promise(function (r) { setTimeout(r, 300 * attempt); }).then(runTry);
+                }
+                throw err;
+              });
+          }
+          return runTry();
+        });
+      }
+
+      function loadScriptFallback(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = function () { reject(new Error('Could not load ' + src)); };
+          document.head.appendChild(s);
+        });
+      }
+
+      function bootViaStaticScripts() {
+        return loadScriptFallback('./index.wasm.js')
+          .then(function () { return loadScriptFallback('./index.data.js'); })
+          .then(function () { window.__dmBootEngine(); });
+      }
+
+      if (window.__hubNotifyProgress) window.__hubNotifyProgress(0.08, 'Preparing Drive Mad…');
+
+      fetch('ping.json?t=' + Date.now(), { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('No slicer');
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (ct.indexOf('application/json') === -1) throw new Error('Non-JSON');
+          return res.json();
+        })
+        .then(function (ping) {
+          if (!ping || !ping.ok || ping.mode !== 'sliced-webp' || !Array.isArray(ping.files)) {
+            throw new Error('Fallback static');
+          }
+          var totalBytes = 0;
+          var jobs = [];
+          ping.files.forEach(function (f) {
+            totalBytes += f.size;
+            for (var s = 0; s < f.size; s += SLICE_SIZE) {
+              var e = Math.min(f.size - 1, s + SLICE_SIZE - 1);
+              jobs.push({ fileIndex: f.index, start: s, end: e });
+            }
+          });
+          var downloaded = 0;
+          var byFile = {};
+          return openCacheSafe().then(function (cache) {
+            var nextJob = 0;
+            function worker() {
+              if (nextJob >= jobs.length) return Promise.resolve();
+              var job = jobs[nextJob++];
+              return fetchSlice(job.fileIndex, job.start, job.end, cache).then(function (bytes) {
+                if (!byFile[job.fileIndex]) byFile[job.fileIndex] = [];
+                byFile[job.fileIndex].push({ start: job.start, bytes: bytes });
+                downloaded += bytes.byteLength;
+                if (window.__hubNotifyProgress) {
+                  window.__hubNotifyProgress(0.1 + 0.5 * (downloaded / Math.max(1, totalBytes)), 'Streaming game chunks…');
+                }
+                return worker();
+              });
+            }
+            return Promise.all([worker(), worker()]).then(function () {
+              var decoder = new TextDecoder('utf-8');
+              ping.files.forEach(function (f) {
+                var list = (byFile[f.index] || []).sort(function (a, b) { return a.start - b.start; });
+                var combined = new Uint8Array(f.size);
+                var offset = 0;
+                for (var i = 0; i < list.length; i++) {
+                  combined.set(list[i].bytes, offset);
+                  offset += list[i].bytes.length;
+                }
+                var scriptText = decoder.decode(combined);
+                (new Function(scriptText))();
+              });
+              if (window.__hubNotifyProgress) window.__hubNotifyProgress(0.68, 'Starting Drive Mad engine…');
+              window.__dmBootEngine();
+            });
+          });
+        })
+        .catch(function () {
+          bootViaStaticScripts().catch(function (err) {
+            if (window.__hubNotifyError) {
+              window.__hubNotifyError(err && err.message ? err.message : 'Failed to start Drive Mad.');
+            }
+          });
+        });
+    })();
   </script>
 </body></html>

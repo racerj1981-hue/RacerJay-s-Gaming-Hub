@@ -447,3 +447,18 @@ export function claimDailySweepChest(
     xpReward: DAILY_SWEEP_XP_REWARD,
   };
 }
+
+/**
+ * Formats the remaining time until the user's next local midnight reset (e.g. "14h 12m", "42m", "<1m").
+ */
+export function formatTimeUntilLocalMidnight(now: Date = new Date()): string {
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  const diffMs = Math.max(0, nextMidnight.getTime() - now.getTime());
+  const totalMinutes = Math.floor(diffMs / 60_000);
+  if (totalMinutes < 1) return '<1m';
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours <= 0) return `${minutes}m`;
+  return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+}
+

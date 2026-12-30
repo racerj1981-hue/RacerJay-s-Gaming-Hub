@@ -17,6 +17,100 @@
         } catch (e) {
           document.documentElement.classList.add('is-embedded');
         }
+
+        // School-network guard: neutralize third-party Y8 / ID.net / Unity telemetry & autologin calls
+        // so zero blocked external gaming domains leave the browser on school Chromebooks.
+        var BLOCKED_HOST_RE = /(?:^|\.)(?:id\.net|y8\.com|unity3d\.com|playtomic\.com|google-analytics\.com|doubleclick\.net)$/i;
+        function isBlockedExternal(raw) {
+          try {
+            var u = new URL(String(raw || ''), window.location.href);
+            if (u.origin === window.location.origin) return false;
+            return BLOCKED_HOST_RE.test(u.hostname);
+          } catch (e) {
+            return false;
+          }
+        }
+
+        if (typeof window.fetch === 'function') {
+          var origFetch = window.fetch.bind(window);
+          window.fetch = function (input, init) {
+            var url = typeof input === 'string' ? input : input && input.url ? input.url : '';
+            if (isBlockedExternal(url)) {
+              return Promise.resolve(
+                new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } })
+              );
+            }
+            return origFetch(input, init);
+          };
+        }
+
+        if (window.XMLHttpRequest && window.XMLHttpRequest.prototype) {
+          var origOpen = window.XMLHttpRequest.prototype.open;
+          var origSend = window.XMLHttpRequest.prototype.send;
+          var origSetHeader = window.XMLHttpRequest.prototype.setRequestHeader;
+          window.XMLHttpRequest.prototype.open = function (method, url) {
+            this.__rjBlocked = isBlockedExternal(url);
+            if (this.__rjBlocked) return;
+            return origOpen.apply(this, arguments);
+          };
+          if (typeof origSetHeader === 'function') {
+            window.XMLHttpRequest.prototype.setRequestHeader = function () {
+              if (this.__rjBlocked) return;
+              return origSetHeader.apply(this, arguments);
+            };
+          }
+          window.XMLHttpRequest.prototype.send = function () {
+            if (this.__rjBlocked) {
+              var xhr = this;
+              setTimeout(function () {
+                try {
+                  Object.defineProperty(xhr, 'readyState', { value: 4, configurable: true });
+                  Object.defineProperty(xhr, 'status', { value: 200, configurable: true });
+                  Object.defineProperty(xhr, 'responseText', { value: '{}', configurable: true });
+                  Object.defineProperty(xhr, 'response', { value: '{}', configurable: true });
+                  if (typeof xhr.onreadystatechange === 'function') xhr.onreadystatechange();
+                  if (typeof xhr.onload === 'function') xhr.onload();
+                } catch (e) {}
+              }, 0);
+              return;
+            }
+            return origSend.apply(this, arguments);
+          };
+        }
+
+        if (navigator && typeof navigator.sendBeacon === 'function') {
+          var origBeacon = navigator.sendBeacon.bind(navigator);
+          navigator.sendBeacon = function (url, data) {
+            if (isBlockedExternal(url)) return true;
+            return origBeacon(url, data);
+          };
+        }
+
+        var origAppend = Node.prototype.appendChild;
+        Node.prototype.appendChild = function (node) {
+          if (node && (node.tagName === 'SCRIPT' || node.tagName === 'IMG') && isBlockedExternal(node.src)) {
+            setTimeout(function () {
+              try {
+                if (typeof node.onload === 'function') node.onload();
+              } catch (e) {}
+            }, 0);
+            return node;
+          }
+          return origAppend.call(this, node);
+        };
+
+        var origInsertBefore = Node.prototype.insertBefore;
+        Node.prototype.insertBefore = function (node, ref) {
+          if (node && (node.tagName === 'SCRIPT' || node.tagName === 'IMG') && isBlockedExternal(node.src)) {
+            setTimeout(function () {
+              try {
+                if (typeof node.onload === 'function') node.onload();
+              } catch (e) {}
+            }, 0);
+            return node;
+          }
+          return origInsertBefore.call(this, node, ref);
+        };
       })();
     </script>
     <style>
@@ -285,12 +379,30 @@
       }
     </script>
 
-    <script src="TemplateData/unityloader41.js"></script>
     <script>
       (function bootSlopeSchoolSafe() {
         var SLOPE_BUILD_VER = 'slope-webp-v1';
         var SLOPE_CACHE = 'hub-slope-chunks-' + SLOPE_BUILD_VER;
         var SLICE_SIZE = 2 * 1024 * 1024;
+        var loaderScriptPromise = null;
+
+        function ensureUnityLoaderScript() {
+          if (typeof window.UnityLoader !== 'undefined') return Promise.resolve();
+          if (loaderScriptPromise) return loaderScriptPromise;
+          function loadTag(src) {
+            return new Promise(function (resolve, reject) {
+              var s = document.createElement('script');
+              s.src = src;
+              s.onload = resolve;
+              s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+              document.head.appendChild(s);
+            });
+          }
+          loaderScriptPromise = loadTag('boot.js').catch(function () {
+            return loadTag('TemplateData/unityloader41.js');
+          });
+          return loaderScriptPromise;
+        }
 
         function hasWebGLSupport() {
           try {
@@ -388,31 +500,37 @@
         }
 
         function launchUnityWithManifest(manifestUrl, blobUrlsToRevoke) {
-          try {
-            window.gameInstance = UnityLoader.instantiate('gameContainer', manifestUrl, {
-              onProgress: function (inst, progress) {
-                if (progress === 'complete' || progress >= 1) {
-                  hideSlopeLoader();
-                  return;
-                }
-                var mapped = 62 + Math.round(progress * 36);
-                HubSlopeProgress(inst, Math.min(0.99, mapped / 100));
-              },
-              Module: {
-                onRuntimeInitialized: function () {
-                  hideSlopeLoader();
-                  setTimeout(function () {
-                    for (var i = 0; i < blobUrlsToRevoke.length; i++) {
-                      try { URL.revokeObjectURL(blobUrlsToRevoke[i]); } catch (e) {}
+          ensureUnityLoaderScript()
+            .then(function () {
+              try {
+                window.gameInstance = UnityLoader.instantiate('gameContainer', manifestUrl, {
+                  onProgress: function (inst, progress) {
+                    if (progress === 'complete' || progress >= 1) {
+                      hideSlopeLoader();
+                      return;
                     }
-                  }, 5000);
-                  try { window.focus(); } catch (e) {}
-                },
-              },
+                    var mapped = 62 + Math.round(progress * 36);
+                    HubSlopeProgress(inst, Math.min(0.99, mapped / 100));
+                  },
+                  Module: {
+                    onRuntimeInitialized: function () {
+                      hideSlopeLoader();
+                      setTimeout(function () {
+                        for (var i = 0; i < blobUrlsToRevoke.length; i++) {
+                          try { URL.revokeObjectURL(blobUrlsToRevoke[i]); } catch (e) {}
+                        }
+                      }, 5000);
+                      try { window.focus(); } catch (e) {}
+                    },
+                  },
+                });
+              } catch (err) {
+                reportWebGLError(err && err.message ? err.message : 'Unity WebGL failed to boot');
+              }
+            })
+            .catch(function (err) {
+              reportWebGLError(err && err.message ? err.message : 'Could not load WebGL runtime');
             });
-          } catch (err) {
-            reportWebGLError(err && err.message ? err.message : 'Unity WebGL failed to boot');
-          }
         }
 
         // Probe same-origin 2 MB .webp slicer so ZERO .unityweb or >2 MB files cross school filters

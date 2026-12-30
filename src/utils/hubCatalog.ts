@@ -1,4 +1,4 @@
-import { GameMeta, HubSaveData, SkillBounty } from '../types';
+import { GameMeta, HubAccentId, HubSaveData, SkillBounty } from '../types';
 import { SKILL_BOUNTIES } from './progression';
 
 export type GameSortMode = 'featured' | 'most-played' | 'top-score' | 'alphabetical';
@@ -281,6 +281,139 @@ export function filterGamesByPlayStatus(
   const wantPlayed = status === 'played';
   return games.filter((g) => hasPlayedGame(g.id, save) === wantPlayed);
 }
+
+/**
+ * Counts total, played, and unplayed games for the current game list.
+ */
+export function getPlayStatusCounts(
+  games: GameMeta[],
+  save: Pick<HubSaveData, 'highScores' | 'gamePlaySeconds' | 'recentPlays' | 'gameLevels'>
+): { all: number; played: number; unplayed: number } {
+  let played = 0;
+  for (const g of games) {
+    if (hasPlayedGame(g.id, save)) {
+      played += 1;
+    }
+  }
+  return {
+    all: games.length,
+    played,
+    unplayed: Math.max(0, games.length - played),
+  };
+}
+
+/**
+ * Formats a past timestamp as a concise human-readable recency label (e.g. "Just now", "5m ago", "2h ago").
+ */
+export function formatRelativePlayedTime(lastPlayedAt: number, now: number = Date.now()): string {
+  if (!Number.isFinite(lastPlayedAt) || lastPlayedAt <= 0) return '';
+  const diffSec = Math.max(0, Math.floor((now - lastPlayedAt) / 1000));
+  if (diffSec < 60) return 'Just now';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDays = Math.floor(diffHr / 24);
+  if (diffDays < 30) return `${diffDays}d ago`;
+  return `${Math.floor(diffDays / 30)}mo ago`;
+}
+
+/**
+ * Ranks catalog games for search across title, category, tagline, controls, and id.
+ * Title prefix matches rank first, then title substring, then metadata matches, breaking ties by recent plays.
+ */
+export function searchCatalogGames(
+  catalog: GameMeta[],
+  rawQuery: string,
+  recentPlays: HubSaveData['recentPlays'] = []
+): GameMeta[] {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return [...catalog];
+
+  const recentTimestamp = new Map<string, number>();
+  for (const entry of recentPlays) {
+    if (!entry) continue;
+    const prev = recentTimestamp.get(entry.gameId) ?? 0;
+    if ((entry.lastPlayedAt || 0) > prev) {
+      recentTimestamp.set(entry.gameId, entry.lastPlayedAt || 0);
+    }
+  }
+
+  const scored: Array<{ game: GameMeta; rank: number; recent: number; index: number }> = [];
+  catalog.forEach((game, index) => {
+    const title = game.title.toLowerCase();
+    const category = game.category.toLowerCase();
+    const tagline = game.tagline.toLowerCase();
+    const controls = game.controls.toLowerCase();
+    const id = game.id.toLowerCase();
+
+    let rank = 0;
+    if (title.startsWith(q)) {
+      rank = 4;
+    } else if (title.includes(q)) {
+      rank = 3;
+    } else if (category.includes(q) || id.includes(q)) {
+      rank = 2;
+    } else if (tagline.includes(q) || controls.includes(q)) {
+      rank = 1;
+    }
+
+    if (rank > 0) {
+      scored.push({
+        game,
+        rank,
+        recent: recentTimestamp.get(game.id) ?? 0,
+        index,
+      });
+    }
+  });
+
+  scored.sort((a, b) => {
+    if (a.rank !== b.rank) return b.rank - a.rank;
+    if (a.recent !== b.recent) return b.recent - a.recent;
+    return a.index - b.index;
+  });
+
+  return scored.map((entry) => entry.game);
+}
+
+export const HUB_ACCENT_ORDER: HubAccentId[] = ['ember', 'gold', 'cobalt', 'emerald', 'crimson'];
+
+export const HUB_ACCENT_LABELS: Record<HubAccentId, string> = {
+  ember: 'Ember',
+  gold: 'Gold',
+  cobalt: 'Cobalt',
+  emerald: 'Emerald',
+  crimson: 'Crimson',
+};
+
+/**
+ * Cycles cleanly to the next hub accent preset.
+ */
+export function getNextAccentId(current: HubAccentId): HubAccentId {
+  const idx = HUB_ACCENT_ORDER.indexOf(current);
+  if (idx < 0) return HUB_ACCENT_ORDER[0];
+  return HUB_ACCENT_ORDER[(idx + 1) % HUB_ACCENT_ORDER.length];
+}
+
+/**
+ * Recommends up to `count` next games to jump into from Game Theater Pit-Stop:
+ * prioritizes same-category titles first, then featured titles, then remaining catalog entries,
+ * always excluding the currently active game.
+ */
+export function getSimilarGames(
+  currentGame: GameMeta,
+  catalog: GameMeta[],
+  count = 3
+): GameMeta[] {
+  if (!Array.isArray(catalog) || count <= 0) return [];
+  const others = catalog.filter((g) => g.id !== currentGame.id);
+  const sameCategory = others.filter((g) => g.category === currentGame.category);
+  const featuredRest = others.filter((g) => g.category !== currentGame.category && g.featured);
+  const remaining = others.filter((g) => g.category !== currentGame.category && !g.featured);
+  return [...sameCategory, ...featuredRest, ...remaining].slice(0, count);
+}
+
 
 
 

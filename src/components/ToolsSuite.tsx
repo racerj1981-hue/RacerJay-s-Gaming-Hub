@@ -8,12 +8,16 @@ import {
   EyeOff,
   FileText,
   Gauge,
+  Radio,
   RotateCcw,
   Shield,
   Trash2,
 } from 'lucide-react';
 import { ToolId } from '../types';
 import { StudyCalculator } from './StudyCalculator';
+import { SynthRadioPanel } from './SynthRadioPanel';
+import { CpsTesterPanel } from './CpsTesterPanel';
+import { ambientSynth, SYNTH_CHANNELS } from '../utils/ambientSynth';
 import { soundFx } from '../utils/sound';
 import {
   computeReflexSessionStats,
@@ -26,8 +30,12 @@ interface ToolsSuiteProps {
   initialTool?: ToolId;
   notesText: string;
   bestReactionMs: number | null;
+  bestCps?: number | null;
+  soundEnabled?: boolean;
+  onEnableSound?: () => void;
   onNotesChange: (text: string) => void;
   onRecordReaction: (ms: number) => void;
+  onRecordCps?: (cps: number, xpReward: number) => void;
   onOpenStealth: () => void;
   onActivateStealth: () => void;
   onLaunchRandom: () => void;
@@ -37,19 +45,27 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
   initialTool = 'calculator',
   notesText,
   bestReactionMs,
+  bestCps = null,
+  soundEnabled = true,
+  onEnableSound,
   onNotesChange,
   onRecordReaction,
+  onRecordCps,
   onOpenStealth,
   onActivateStealth,
   onLaunchRandom,
 }) => {
   const [activeTool, setActiveTool] = useState<ToolId>(initialTool);
+  const [arenaMode, setArenaMode] = useState<'reflex' | 'cps'>('reflex');
   const [lightState, setLightState] = useState<'idle' | 'counting' | 'go' | 'result' | 'false-start'>('idle');
   const [litLights, setLitLights] = useState(0);
   const [lastMs, setLastMs] = useState<number | null>(null);
   const [sessionRuns, setSessionRuns] = useState<number[]>([]);
   const [lastWasNewPb, setLastWasNewPb] = useState(false);
   const [copiedNotes, setCopiedNotes] = useState(false);
+  const [radioSnap, setRadioSnap] = useState(() => ambientSynth.getSnapshot());
+
+  useEffect(() => ambientSynth.subscribe(setRadioSnap), []);
 
   useEffect(() => {
     setActiveTool(initialTool);
@@ -132,7 +148,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
   handleF1PressRef.current = handleF1Press;
 
   useEffect(() => {
-    if (activeTool !== 'reaction') return;
+    if (activeTool !== 'reaction' || arenaMode !== 'reflex') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code !== 'Space' || e.repeat) return;
       const target = e.target as HTMLElement | null;
@@ -142,7 +158,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTool]);
+  }, [activeTool, arenaMode]);
 
   const reflexTier = getReflexTier(lastMs);
   const reflexStats = useMemo(
@@ -150,34 +166,53 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
     [sessionRuns, bestReactionMs]
   );
 
+  const wordCount = notesText.trim() ? notesText.trim().split(/\s+/).length : 0;
+  const lineCount = notesText ? notesText.split('\n').length : 0;
+  const activeRadioChannel =
+    SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Night Drive';
+  const radioLive = radioSnap.playing && soundEnabled;
+  const reflexDetail =
+    bestReactionMs !== null && bestCps !== null
+      ? `${bestReactionMs}ms · ${bestCps.toFixed(1)} CPS`
+      : bestReactionMs !== null
+      ? `Best ${bestReactionMs}ms · CPS arena`
+      : bestCps !== null
+      ? `Best ${bestCps.toFixed(1)} CPS · F1 lights`
+      : 'F1 starts & click speed';
+
   const workspaceTabs: Array<{
     id: ToolId;
     label: string;
     detail: string;
+    liveHighlight?: boolean;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
     {
       id: 'calculator',
-      label: 'Scientific Calculator',
+      label: 'Calculator',
       detail: 'Offline math & tape',
       icon: Calculator,
     },
     {
       id: 'reaction',
-      label: 'F1 Reflex Gantry',
-      detail: 'Earn XP under 350ms',
+      label: 'Reflex & CPS',
+      detail: reflexDetail,
       icon: Gauge,
     },
     {
+      id: 'radio',
+      label: 'Synth Radio',
+      detail: radioLive ? `On Air · ${activeRadioChannel}` : 'Offline focus beats',
+      liveHighlight: radioLive,
+      icon: Radio,
+    },
+    {
       id: 'notes',
-      label: 'Studio Scratchpad',
-      detail: 'Auto-saved locally',
+      label: 'Scratchpad',
+      detail: wordCount > 0 ? `${wordCount} ${wordCount === 1 ? 'word' : 'words'} saved` : 'Auto-saved locally',
       icon: FileText,
     },
   ];
-
-  const wordCount = notesText.trim() ? notesText.trim().split(/\s+/).length : 0;
-  const lineCount = notesText ? notesText.split('\n').length : 0;
 
   const handleCopyNotes = () => {
     if (!notesText.trim()) return;
@@ -211,7 +246,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
             Console Tools
           </h1>
           <p className="text-sm text-zinc-400">
-            Offline scientific calculator, F1 reflex timer, scratchpad, and instant privacy triggers.
+            Offline calculator, F1 reflex &amp; CPS arena, procedural synth radio, and scratchpad.
           </p>
         </div>
 
@@ -246,11 +281,11 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
         </div>
       </div>
 
-      {/* Cohesive 3-Module Architectural Workspace Selector */}
+      {/* Cohesive 4-Module Architectural Workspace Selector */}
       <div
         role="tablist"
         aria-label="Select console tool"
-        className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
       >
         {workspaceTabs.map((tab) => {
           const Icon = tab.icon;
@@ -286,7 +321,15 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                 <div className="font-display text-sm sm:text-base font-bold text-white truncate">
                   {tab.label}
                 </div>
-                <div className="text-xs text-zinc-400 truncate mt-0.5">{tab.detail}</div>
+                <div
+                  className={`text-xs truncate mt-0.5 ${
+                    tab.liveHighlight
+                      ? 'text-[var(--hub-accent-bright)] font-semibold'
+                      : 'text-zinc-400'
+                  }`}
+                >
+                  {tab.detail}
+                </div>
               </div>
               {active && (
                 <span
@@ -305,6 +348,9 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
       {/* Active Tool Workspace */}
       <div key={activeTool} className="hub-view-enter">
         {activeTool === 'calculator' && <StudyCalculator />}
+        {activeTool === 'radio' && (
+          <SynthRadioPanel soundEnabled={soundEnabled} onEnableSound={onEnableSound} />
+        )}
 
         {activeTool === 'notes' && (
           <div className="rounded-3xl hub-card-glass overflow-hidden">
@@ -387,42 +433,95 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
 
         {activeTool === 'reaction' && (
           <div className="rounded-3xl hub-card-glass overflow-hidden">
-            {/* Telemetry Header */}
+            {/* Telemetry Header with F1 Reflex / CPS Mode Switcher */}
             <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h2 className="font-display text-lg font-bold text-white">
-                  F1 Start Lights Reflex Gantry
-                </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Wait for all 5 red pods to ignite, then launch the instant they go dark. Beat 350ms to earn Skill XP.
-                </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <div
+                  role="tablist"
+                  aria-label="Select skill benchmark mode"
+                  className="inline-flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={arenaMode === 'reflex'}
+                    onClick={() => {
+                      soundFx.uiNav();
+                      setArenaMode('reflex');
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      arenaMode === 'reflex'
+                        ? 'hub-segment-active text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    F1 Start Lights
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={arenaMode === 'cps'}
+                    onClick={() => {
+                      soundFx.uiNav();
+                      clearTimers();
+                      setLightState('idle');
+                      setLitLights(0);
+                      setArenaMode('cps');
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      arenaMode === 'cps'
+                        ? 'hub-segment-active text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    CPS Turbo Test
+                  </button>
+                </div>
+
+                <div>
+                  <h2 className="font-display text-lg font-bold text-white leading-tight">
+                    {arenaMode === 'reflex' ? 'F1 Start Lights Reflex Gantry' : 'CPS Click-Speed Turbo Test'}
+                  </h2>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    {arenaMode === 'reflex'
+                      ? 'Wait for all 5 red pods to ignite, then launch the instant they go dark. Beat 350ms to earn Skill XP.'
+                      : 'Click as fast as possible for 5 or 10 seconds to test your peak clicks-per-second and earn Skill XP.'}
+                  </p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-5 font-mono-num text-xs">
-                <div className="text-right">
-                  <div className="text-[11px] text-zinc-500">Last Run</div>
-                  <div className="text-sm font-bold text-white">
-                    {lastMs !== null ? `${lastMs} ms` : '—'}
+              {arenaMode === 'reflex' && (
+                <div className="flex items-center gap-5 font-mono-num text-xs">
+                  <div className="text-right">
+                    <div className="text-[11px] text-zinc-500">Last Run</div>
+                    <div className="text-sm font-bold text-white">
+                      {lastMs !== null ? `${lastMs} ms` : '—'}
+                    </div>
+                  </div>
+                  <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
+                  <div className="text-right">
+                    <div className="text-[11px] text-zinc-500">Session Avg</div>
+                    <div className="text-sm font-bold text-zinc-200">
+                      {reflexStats.averageMs !== null ? `${reflexStats.averageMs} ms` : '—'}
+                    </div>
+                  </div>
+                  <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
+                  <div className="text-right">
+                    <div className="text-[11px] text-zinc-500">Personal Best</div>
+                    <div className="text-sm font-bold text-[var(--hub-accent-bright)]">
+                      {bestReactionMs !== null ? `${bestReactionMs} ms` : '—'}
+                    </div>
                   </div>
                 </div>
-                <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
-                <div className="text-right">
-                  <div className="text-[11px] text-zinc-500">Session Avg</div>
-                  <div className="text-sm font-bold text-zinc-200">
-                    {reflexStats.averageMs !== null ? `${reflexStats.averageMs} ms` : '—'}
-                  </div>
-                </div>
-                <div className="h-7 w-px bg-white/[0.08]" aria-hidden="true" />
-                <div className="text-right">
-                  <div className="text-[11px] text-zinc-500">Personal Best</div>
-                  <div className="text-sm font-bold text-[var(--hub-accent-bright)]">
-                    {bestReactionMs !== null ? `${bestReactionMs} ms` : '—'}
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
 
-            {/* Pit-Wall Light Gantry + Launch Pad */}
+            {arenaMode === 'cps' ? (
+              <CpsTesterPanel
+                bestCps={bestCps}
+                onCompleteCps={(cps, xpReward) => onRecordCps?.(cps, xpReward)}
+              />
+            ) : (
             <div className="p-6 sm:p-10 space-y-8 text-center">
               <div className="relative max-w-2xl mx-auto pt-3">
                 {/* Brushed Carbon Truss Bar */}
@@ -583,6 +682,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                 <span>&lt;350ms Track Ready (+10 XP)</span>
               </div>
             </div>
+            )}
           </div>
         )}
       </div>

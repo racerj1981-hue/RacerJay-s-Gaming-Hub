@@ -42,14 +42,14 @@ export const GenreTabs: React.FC<GenreTabsProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative inline-flex items-center gap-0.5 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-md overflow-x-auto no-scrollbar max-w-full"
+      className="relative inline-flex items-center gap-0.5 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.55)] backdrop-blur-md overflow-x-auto no-scrollbar max-w-full"
       role="tablist"
       aria-label="Filter games by genre"
     >
       {/* Smooth Gliding Active Tab */}
       <div
         aria-hidden="true"
-        className="hub-pill-glider pointer-events-none absolute top-1 bottom-1 left-0 rounded-md hub-segment-active"
+        className="hub-pill-glider pointer-events-none absolute top-1 bottom-1 left-0 rounded-lg hub-segment-active"
         style={{
           opacity: pill.ready ? 1 : 0,
           width: `${pill.width}px`,

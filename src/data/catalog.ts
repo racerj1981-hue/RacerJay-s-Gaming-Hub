@@ -2,6 +2,21 @@ import { AchievementDef, CloakPreset, GameMeta } from '../types';
 
 export const GAMES_CATALOG: GameMeta[] = [
   {
+    id: 'dirtillion',
+    title: 'Dirtillion',
+    tagline: 'One world, one trillion dirt — live official shared world, guilds, trading & 228+ items',
+    description:
+      'Dig together in the real official one-trillion-block shared Dirtillion world—sign in with your account, open tool, outfit, and pet packs, level up gear with set bonuses, join guilds, trade, voice chat, and watch live replays.',
+    category: 'Action',
+    controls: 'WASD / Arrows Move · Click / Hold Dig · E Bag · M Map · Enter Chat',
+    heroImage: './m/dt1/assets/og.jpg',
+    coverImage: './m/dt1/assets/og.jpg',
+    accentColor: '#eab308',
+    featured: true,
+    xpPerRun: 50,
+    estimatedSession: '5-30 min',
+  },
+  {
     id: 'scritchy-scratchy',
     title: 'Scritchy Scratchy',
     tagline: 'Scratch tickets, unlock upgrades & chase jackpots — full WebGL v1.2.98d',
@@ -24,8 +39,8 @@ export const GAMES_CATALOG: GameMeta[] = [
       'Rob shops, drive cars, outrun the cops, and explore the city in your browser with keyboard and mouse—powered by the official Shiesty Open Source WebGL build.',
     category: 'Action',
     controls: 'WASD Move · Mouse Aim/Fire · E Drive Car · G Gun · Tab Menu',
-    heroImage: './games/shiesty/shiesty-key-art.jpg',
-    coverImage: './games/shiesty/shiesty-key-art.jpg',
+    heroImage: './m/s1/shiesty-key-art.jpg',
+    coverImage: './m/s1/shiesty-key-art.jpg',
     accentColor: '#ff5714',
     featured: true,
     xpPerRun: 50,

@@ -1,8 +1,8 @@
 import React from 'react';
-import { ChevronRight, Clock, Play, Trophy } from 'lucide-react';
+import { ChevronRight, Clock, Trophy } from 'lucide-react';
 import { GameId, GameLevelProgress, GameMeta, HubSaveData } from '../types';
 import { formatPlaytimeClear } from '../utils/activityStats';
-import { getRecentlyPlayedGames } from '../utils/hubCatalog';
+import { formatRelativePlayedTime, getRecentlyPlayedGames } from '../utils/hubCatalog';
 import { formatGameLevelBadge } from '../utils/storage';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
@@ -45,6 +45,7 @@ export const ContinuePlayingStrip: React.FC<ContinuePlayingStripProps> = ({
           const savedBadge = formatGameLevelBadge(game.id, gameLevels[game.id]);
           const bestForCard = Math.max(highScores[game.id] ?? 0, entry.bestScore || 0);
           const playedSecs = gamePlaySeconds[game.id] ?? 0;
+          const relativeTime = formatRelativePlayedTime(entry.lastPlayedAt);
 
           return (
             <button
@@ -66,17 +67,18 @@ export const ContinuePlayingStrip: React.FC<ContinuePlayingStripProps> = ({
                 ) : (
                   <BrandEmblem size={52} className="rounded-xl" />
                 )}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-                >
-                  <Play className="w-4 h-4 text-white fill-current drop-shadow" />
-                </span>
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="font-display text-[15px] font-extrabold tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate leading-tight">
-                  {game.title}
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="font-display text-[15px] font-extrabold tracking-[-0.015em] text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate leading-tight">
+                    {game.title}
+                  </div>
+                  {relativeTime && (
+                    <span className="text-[10px] font-mono-num text-zinc-500 shrink-0 whitespace-nowrap">
+                      {relativeTime}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] font-mono-num text-zinc-400 mt-0.5 truncate">
                   {savedBadge ? (

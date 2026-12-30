@@ -218,7 +218,11 @@ export const ProfileStatsChart: React.FC<ProfileStatsChartProps> = ({
       {/* Subtle Top Gradient Accent Hairline */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-[#ff3b24] via-[#ff7a18] to-[#facc15]/60"
+        className="h-[2px] w-full"
+        style={{
+          background:
+            'linear-gradient(90deg, var(--hub-red), var(--hub-accent), var(--hub-accent-bright), transparent)',
+        }}
       />
 
       {/* Ambient Atmospheric Glow */}

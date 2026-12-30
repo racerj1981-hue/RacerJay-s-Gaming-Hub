@@ -946,7 +946,9 @@
           postProgress(3, "Connecting to Shiesty server…", "", true);
           Promise.all([
             getData(),
-            loadScript(LOCAL_BUILD + NAME + ".loader.js?v=" + BUILD)
+            loadScript("./Build/boot.js?v=" + BUILD).catch(function () {
+              return loadScript(LOCAL_BUILD + NAME + ".loader.js?v=" + BUILD);
+            })
           ]).then(function (r) {
             var urls = r[0];
             status.textContent = "Starting WebGL engine…";

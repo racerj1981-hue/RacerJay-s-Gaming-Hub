@@ -3,16 +3,24 @@ import {
   ArrowLeft,
   Check,
   ChevronDown,
+  ChevronRight,
   Clock,
+  Eye,
   EyeOff,
+  FileText,
   Gamepad2,
   Gift,
   Info,
   Maximize2,
   Minimize2,
+  Palette,
+  Play,
+  Radio,
   RotateCcw,
   Search,
+  Shuffle,
   Sparkles,
+  Square,
   Star,
   Target,
   Trophy,
@@ -26,6 +34,7 @@ import {
   GameId,
   GameLevelProgress,
   GameMeta,
+  HubAccentId,
   RecentPlayEntry,
   Saved2048State,
 } from '../types';
@@ -38,6 +47,7 @@ import { OvoGame } from '../games/OvoGame';
 import { Portal2Game } from '../games/Portal2Game';
 import { Portal2SourceGame } from '../games/Portal2SourceGame';
 import { ScritchyScratchyGame } from '../games/ScritchyScratchyGame';
+import { DirtillionGame } from '../games/DirtillionGame';
 import { NitroDriftGame } from '../games/NitroDriftGame';
 import { RocketBounceGame } from '../games/RocketBounceGame';
 import { JokerDeckGame } from '../games/JokerDeckGame';
@@ -49,7 +59,7 @@ import { Game2048Nitro } from '../games/Game2048Nitro';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
 import { formatDurationExact, formatSessionClock } from '../utils/activityStats';
 import { evaluateDailyQuests } from '../utils/dailyQuests';
-import { filterAndOrderTheaterGames } from '../utils/hubCatalog';
+import { filterAndOrderTheaterGames, getSimilarGames } from '../utils/hubCatalog';
 import {
   ACTIVE_PLAY_INTERVAL_SECONDS,
   GAME_SCORE_RULES,
@@ -60,6 +70,10 @@ import {
   supportsActivePlayXp,
 } from '../utils/progression';
 import { getRankTier, LevelUpEvent } from '../utils/rankCelebration';
+import { pickNextRandomGame } from '../utils/profileSummary';
+import { ambientSynth, SYNTH_CHANNELS, SynthMoodId } from '../utils/ambientSynth';
+import { HUB_ACCENT_PRESETS } from '../utils/preferences';
+import { formatPanicKeyBadge } from '../utils/timerUtils';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
 import { RankBadge } from './RankBadge';
@@ -103,6 +117,10 @@ interface GameTheaterProps {
     sync?: boolean
   ) => void;
   onRecordPlayTime?: (deltaSeconds: number, gameId: GameId, options?: { sync?: boolean }) => void;
+  gameNote?: string;
+  onChangeGameNote?: (gameId: GameId, note: string) => void;
+  currentAccent?: HubAccentId;
+  onChangeAccent?: (accent: HubAccentId) => void;
   onClose: () => void;
 }
 
@@ -139,6 +157,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   onSaveOvoSnapshot,
   onSessionComplete,
   onRecordPlayTime,
+  gameNote = '',
+  onChangeGameNote,
+  currentAccent = 'ember',
+  onChangeAccent,
   onClose,
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -154,6 +176,17 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
   const [forceAutostart, setForceAutostart] = useState(autostart);
   const [isNewBest, setIsNewBest] = useState(false);
   const [sessionSeconds, setSessionSeconds] = useState(0);
+
+  // Live Synth Radio Sync + Cinema Dim Focus Mode + Up Next Recommendations
+  const [radioSnap, setRadioSnap] = useState(() => ambientSynth.getSnapshot());
+  const [cinemaDim, setCinemaDim] = useState(false);
+
+  useEffect(() => ambientSynth.subscribe(setRadioSnap), []);
+
+  const upNextGames = useMemo(
+    () => getSimilarGames(game, allGames, 3),
+    [game, allGames]
+  );
 
   // Skill-based live XP & score milestone state + Universal Active Play XP across all 17 games
   const [sessionXpEarned, setSessionXpEarned] = useState(0);
@@ -865,6 +898,21 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             onLevelProgress={handleCurrentGameLevelProgress}
           />
         );
+      case 'dirtillion':
+        return (
+          <DirtillionGame
+            key={`${game.id}-${runKey}`}
+            bestScore={Math.max(bestScore, liveScore)}
+            onScoreChange={handleScoreChange}
+            onRunEnd={handleRunEnd}
+            isPausedExternally={stealthActive || switcherOpen || pitStopOpen}
+            soundEnabled={soundEnabled}
+            isFullscreen={isFullscreen}
+            cornerDockAutoHide={cornerDockAutoHide}
+            levelProgress={gameLevels['dirtillion']}
+            onLevelProgress={handleCurrentGameLevelProgress}
+          />
+        );
       case 'nitro-drift':
         return <NitroDriftGame key={`${game.id}-${runKey}`} {...sharedProps} />;
       case 'rocket-bounce':
@@ -902,7 +950,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     >
       {/* Frosted Obsidian Game Theater Control Bar (hidden in fullscreen for true edge-to-edge gameplay) */}
       {!isFullscreen && (
-      <div className="h-14 px-3 sm:px-5 hub-console-topbar flex items-center justify-between gap-2 sm:gap-3 shrink-0 relative z-30">
+      <div
+        data-cinema-dim={cinemaDim ? 'true' : 'false'}
+        className={`h-14 px-3 sm:px-5 hub-console-topbar flex items-center justify-between gap-2 sm:gap-3 shrink-0 relative z-30 transition-opacity duration-300 ${
+          cinemaDim && !pitStopOpen && !switcherOpen
+            ? 'opacity-30 hover:opacity-100 focus-within:opacity-100'
+            : 'opacity-100'
+        }`}
+      >
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <button
             type="button"
@@ -1151,6 +1206,22 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </div>
           )}
 
+          {radioSnap.playing && soundEnabled && (
+            <button
+              type="button"
+              onClick={() => {
+                soundFx.uiOpen();
+                setSwitcherOpen(false);
+                setPitStopOpen(true);
+              }}
+              title="Synth Radio playing — open Pit-Stop audio controls"
+              className="hidden lg:flex items-center gap-1.5 text-[11px] font-bold text-[var(--hub-accent-bright)] hover:text-white px-2.5 py-1.5 rounded-xl bg-[rgba(var(--hub-accent-glow),0.14)] border border-[var(--hub-accent-border)] cursor-pointer transition-all whitespace-nowrap"
+            >
+              <Radio className="w-3.5 h-3.5 animate-pulse shrink-0" />
+              <span>{SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Radio'}</span>
+            </button>
+          )}
+
           <div
             className="flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]"
             title={`Active session playtime for ${game.title} (auto-saved)`}
@@ -1307,8 +1378,12 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[var(--hub-accent-bright)]">
-                    Pit-Stop Telemetry
+                  <div className="flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[var(--hub-accent-bright)]">
+                    <span>Pit-Stop Telemetry</span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="font-mono-num text-zinc-300 tracking-normal normal-case tabular-nums">
+                      Session {formatSessionClock(sessionSeconds)}
+                    </span>
                   </div>
                   <h3 className="font-display text-xl font-black text-white truncate">
                     {game.title}
@@ -1371,6 +1446,35 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                 </div>
               </div>
 
+              {/* Live Rank XP Progress Strip */}
+              {!quietLeveling && (
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-2.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <RankBadge tier={rankTier} level={levelInfo.level} size="xs" />
+                      <span className="font-display font-bold text-white truncate">
+                        LVL {levelInfo.level} · {rankTier.title}
+                      </span>
+                    </div>
+                    <span className="font-mono-num text-[10.5px] text-zinc-400 shrink-0 tabular-nums">
+                      {levelInfo.currentLevelXp}/{levelInfo.nextLevelXp} XP
+                      {sessionXpEarned > 0 && (
+                        <strong className="text-emerald-300 ml-1.5">+{sessionXpEarned}</strong>
+                      )}
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-black/75 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500 ease-out"
+                      style={{
+                        width: `${Math.max(levelInfo.progressPercent > 0 ? 6 : 0, levelInfo.progressPercent)}%`,
+                        background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+
               {/* Quick Theater Controls (especially helpful on mobile & touchscreens) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
@@ -1427,6 +1531,255 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                 </button>
               </div>
 
+              {/* Quick Shuffle & Cinema Dim Focus Controls */}
+              <div className={`grid gap-2 ${allGames.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {allGames.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = pickNextRandomGame(allGames, game.id);
+                      if (!next) return;
+                      soundFx.uiNav();
+                      setPitStopOpen(false);
+                      flushPendingPlayTime(game.id);
+                      onSwitchGame(next);
+                    }}
+                    className="py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-[var(--hub-accent-border)] text-xs font-bold text-zinc-100 hover:text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+                  >
+                    <Shuffle className="w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" />
+                    <span>Random Game</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.uiClick();
+                    setCinemaDim((prev) => !prev);
+                  }}
+                  aria-pressed={cinemaDim}
+                  title="Dim the top bar during play for zero-distraction focus (reappears on hover)"
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
+                    cinemaDim
+                      ? 'bg-[rgba(var(--hub-accent-glow),0.16)] border-[var(--hub-accent-border)] text-white'
+                      : 'bg-white/[0.04] hover:bg-white/[0.09] border-white/[0.09] text-zinc-200 hover:text-white'
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" />
+                  <span>{cinemaDim ? 'Cinema Dim: On' : 'Cinema Dim'}</span>
+                </button>
+              </div>
+
+              {/* Instant Hub Accent Switcher */}
+              {onChangeAccent && (
+                <div
+                  data-theater-accent-switcher="true"
+                  className="rounded-xl bg-white/[0.03] border border-white/[0.08] px-3.5 py-2.5 flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">
+                    <Palette className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                    <span>Accent</span>
+                  </div>
+                  <div className="flex items-center gap-2" role="group" aria-label="Switch Hub accent color">
+                    {HUB_ACCENT_PRESETS.map((preset) => {
+                      const active = currentAccent === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => {
+                            soundFx.uiClick();
+                            onChangeAccent(preset.id);
+                          }}
+                          title={preset.label}
+                          aria-label={`Set Hub accent to ${preset.label}`}
+                          aria-pressed={active}
+                          className={`w-6 h-6 rounded-lg transition-all cursor-pointer ${
+                            active
+                              ? 'ring-2 ring-white scale-110 shadow-[0_0_12px_rgba(255,255,255,0.4)]'
+                              : 'ring-1 ring-white/20 opacity-75 hover:opacity-100 hover:scale-105'
+                          }`}
+                          style={{
+                            background: `linear-gradient(135deg, ${preset.swatchFrom}, ${preset.swatchTo})`,
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Up Next · Similar Games Quick Switcher */}
+              {upNextGames.length > 0 && (
+                <div
+                  data-theater-up-next="true"
+                  className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                      <Gamepad2 className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                      <span>Up Next · Quick Switch</span>
+                    </div>
+                    <span className="text-[10px] font-mono-num text-zinc-500">
+                      {game.category} Picks
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {upNextGames.map((rec) => {
+                      const recBest = highScores[rec.id] ?? 0;
+                      return (
+                        <button
+                          key={rec.id}
+                          type="button"
+                          onClick={() => {
+                            soundFx.uiNav();
+                            setPitStopOpen(false);
+                            flushPendingPlayTime(game.id);
+                            onSwitchGame(rec);
+                          }}
+                          className="group w-full p-2 rounded-lg bg-black/35 hover:bg-white/[0.07] border border-white/[0.06] hover:border-[var(--hub-accent-border)] flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {rec.coverImage ? (
+                              <img
+                                src={rec.coverImage}
+                                alt={rec.title}
+                                referrerPolicy="no-referrer"
+                                className="w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+                              />
+                            ) : (
+                              <span className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0">
+                                <Gamepad2 className="w-4 h-4 text-[var(--hub-accent-bright)]" />
+                              </span>
+                            )}
+                            <div className="min-w-0">
+                              <div className="font-display text-xs font-bold text-white group-hover:text-[var(--hub-accent-bright)] transition-colors truncate">
+                                {rec.title}
+                              </div>
+                              <div className="text-[10.5px] text-zinc-400 truncate">
+                                {rec.category} · {recBest > 0 ? `Best ${recBest.toLocaleString()}` : rec.estimatedSession}
+                              </div>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* In-Game Synth Radio Mini-Deck */}
+              <div
+                data-theater-synth-radio="true"
+                className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5 space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    <Radio className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                    <span>Synth Radio</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFx.uiClick();
+                      ambientSynth.toggle();
+                    }}
+                    disabled={!soundEnabled}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
+                      radioSnap.playing && soundEnabled
+                        ? 'bg-rose-500/18 border border-rose-400/45 text-rose-200 hover:bg-rose-500/28'
+                        : 'hub-crimson-cta text-white'
+                    }`}
+                  >
+                    {radioSnap.playing && soundEnabled ? (
+                      <>
+                        <Square className="w-2.5 h-2.5 fill-current" />
+                        Stop
+                      </>
+                    ) : (
+                      <>
+                        <Play className="w-2.5 h-2.5 fill-current" />
+                        Play Beats
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-3 gap-1.5">
+                  {SYNTH_CHANNELS.map((ch) => {
+                    const active = radioSnap.mood === ch.id;
+                    const shortLabel =
+                      ch.id === 'obsidian-lofi'
+                        ? 'Lo-Fi'
+                        : ch.id === 'turbo-arcade'
+                        ? 'Turbo'
+                        : 'Night Drive';
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => {
+                          soundFx.uiNav();
+                          ambientSynth.setMood(ch.id as SynthMoodId);
+                          if (!radioSnap.playing && soundEnabled) {
+                            ambientSynth.start();
+                          }
+                        }}
+                        className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold truncate cursor-pointer transition-all ${
+                          active
+                            ? 'border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.16)] text-white'
+                            : 'border-white/[0.08] bg-black/40 text-zinc-400 hover:text-white hover:border-white/20'
+                        }`}
+                      >
+                        {shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2.5 pt-0.5">
+                  <Volume2 className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={Math.round(radioSnap.volume * 100)}
+                    aria-label="In-game Synth Radio volume"
+                    onChange={(e) => ambientSynth.setVolume(Number(e.target.value) / 100)}
+                    className="flex-1 h-1.5 accent-[var(--hub-accent)] cursor-pointer"
+                  />
+                  <span className="font-mono-num text-[10.5px] text-zinc-400 w-8 text-right tabular-nums">
+                    {Math.round(radioSnap.volume * 100)}%
+                  </span>
+                </div>
+              </div>
+
+              {/* Per-Game Strategy Notes (Auto-Saved Locally) */}
+              {onChangeGameNote && (
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor={`game-note-${game.id}`}
+                      className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                      <span>{game.title} Notes</span>
+                    </label>
+                    <span className="text-[10px] font-mono-num text-zinc-500">Auto-saved</span>
+                  </div>
+                  <textarea
+                    id={`game-note-${game.id}`}
+                    data-game-note-input="true"
+                    value={gameNote}
+                    onChange={(e) => onChangeGameNote(game.id, e.target.value)}
+                    rows={2}
+                    maxLength={1200}
+                    placeholder={`Jot down tips, strats, or level goals for ${game.title}...`}
+                    className="w-full rounded-lg bg-[#07070c] border border-white/[0.09] focus:border-[var(--hub-accent-border)] focus:outline-none px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 resize-y"
+                  />
+                </div>
+              )}
+
               {/* Compact Live Daily Quests Tracker */}
               <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
                 <div className="flex items-center justify-between gap-2">
@@ -1477,11 +1830,17 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                       <div className="h-1 rounded-full bg-black/75 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
-                            item.completed || item.claimed
-                              ? 'bg-emerald-400'
-                              : 'bg-gradient-to-r from-[#ff2229] to-[#ff8a2b]'
+                            item.completed || item.claimed ? 'bg-emerald-400' : ''
                           }`}
-                          style={{ width: `${item.progressPercent}%` }}
+                          style={{
+                            width: `${item.progressPercent}%`,
+                            ...(item.completed || item.claimed
+                              ? {}
+                              : {
+                                  background:
+                                    'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright))',
+                                }),
+                          }}
                         />
                       </div>
                     </div>
@@ -1503,7 +1862,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
               {/* Shortcuts Footer */}
               <div className="pt-2 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
                 <span>Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200">?</kbd> to resume</span>
-                <span>Stealth Panic: <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200">{panicKey}</kbd></span>
+                <span>Stealth Panic: <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono-num text-zinc-200">{formatPanicKeyBadge(panicKey)}</kbd></span>
               </div>
             </aside>
           </div>

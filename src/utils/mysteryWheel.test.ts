@@ -4,10 +4,11 @@ import { GAMES_CATALOG } from '../data/catalog';
 import {
   buildSpinReelSequence,
   getEligibleWheelGames,
+  getWheelFilterCount,
   pickMysteryWheelGame,
 } from './mysteryWheel';
 
-test('getEligibleWheelGames includes all catalog games and falls back gracefully on empty filters', () => {
+test('getEligibleWheelGames includes all catalog games, Unplayed pool, and falls back gracefully on empty filters', () => {
   const allGames = getEligibleWheelGames(GAMES_CATALOG, [], 'All');
   assert.equal(allGames.length, GAMES_CATALOG.length);
 
@@ -18,6 +19,7 @@ test('getEligibleWheelGames includes all catalog games and falls back gracefully
   // Empty favorites safely falls back to the full catalog instead of returning []
   const emptyFavFallback = getEligibleWheelGames(GAMES_CATALOG, [], 'Favorites');
   assert.equal(emptyFavFallback.length, GAMES_CATALOG.length);
+  assert.equal(getWheelFilterCount(GAMES_CATALOG, [], 'Favorites'), 0);
 
   // Populated favorites filters strictly to favorited games
   const favPool = getEligibleWheelGames(GAMES_CATALOG, ['drive-mad', 'slope'], 'Favorites');
@@ -25,6 +27,12 @@ test('getEligibleWheelGames includes all catalog games and falls back gracefully
     favPool.map((g) => g.id).sort(),
     ['drive-mad', 'slope']
   );
+
+  // Unplayed pool excludes played games and reports exact count
+  const unplayedPool = getEligibleWheelGames(GAMES_CATALOG, [], 'Unplayed', ['drive-mad', 'slope']);
+  assert.equal(unplayedPool.length, GAMES_CATALOG.length - 2);
+  assert.equal(unplayedPool.some((g) => g.id === 'drive-mad'), false);
+  assert.equal(getWheelFilterCount(GAMES_CATALOG, [], 'Unplayed', ['drive-mad', 'slope']), GAMES_CATALOG.length - 2);
 });
 
 test('pickMysteryWheelGame avoids repeating the previous pick when 2+ games exist', () => {

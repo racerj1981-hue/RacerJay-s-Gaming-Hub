@@ -16,9 +16,9 @@ test('buildScritchySliceManifest covers exact Scritchy Scratchy data and wasm to
   const dataBytes = slices.filter((s) => s.kind === 'data').reduce((sum, s) => sum + s.len, 0);
   const wasmBytes = slices.filter((s) => s.kind === 'wasm').reduce((sum, s) => sum + s.len, 0);
 
-  assert.equal(SCRITCHY_BUILD_REV, '36');
-  assert.equal(SCRITCHY_FILE_LIST[0].size, 64930365);
-  assert.equal(SCRITCHY_FILE_LIST[1].size, 144322784);
+  assert.equal(SCRITCHY_BUILD_REV, '45');
+  assert.equal(SCRITCHY_FILE_LIST[0].size, 64916758);
+  assert.equal(SCRITCHY_FILE_LIST[1].size, 144122935);
   assert.equal(dataBytes, SCRITCHY_FILE_LIST[0].size);
   assert.equal(wasmBytes, SCRITCHY_FILE_LIST[1].size);
   assert.ok(slices.every((s) => s.len > 0 && s.len <= SCRITCHY_DEFAULT_SLICE_BYTES));

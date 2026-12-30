@@ -317,7 +317,7 @@
       'use strict';
 
       var VERSION = '1.2.98d';
-      var BUILD_REV = '36';
+      var BUILD_REV = '45';
       var CACHE_DB_NAME = 'rj_scritchy_scratchy_cache_v1';
       var CACHE_STORE = 'files';
       var CACHE_TAG = 'v1.2.98d-r' + BUILD_REV;
@@ -332,7 +332,7 @@
           key: 'data:' + CACHE_TAG,
           kind: 'data',
           encodedName: 'Scritchy%20Scratchy.data',
-          size: 64930365,
+          size: 64916758,
           mime: 'application/octet-stream',
         },
         {
@@ -340,7 +340,7 @@
           key: 'wasm:' + CACHE_TAG,
           kind: 'wasm',
           encodedName: 'Scritchy%20Scratchy.wasm',
-          size: 144322784,
+          size: 144122935,
           mime: 'application/wasm',
         },
       ];
@@ -753,6 +753,7 @@
             }
           },
           devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          autoSyncPersistentDataPath: true,
         };
 
         // Keep progress feedback alive while Unity compiles the 144 MB WASM module

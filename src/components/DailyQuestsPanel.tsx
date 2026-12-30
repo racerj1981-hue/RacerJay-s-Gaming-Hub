@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Clock,
@@ -11,7 +11,11 @@ import {
   X,
 } from 'lucide-react';
 import { DailyQuestProgressState } from '../types';
-import { DailyQuestMetric, evaluateDailyQuests } from '../utils/dailyQuests';
+import {
+  DailyQuestMetric,
+  evaluateDailyQuests,
+  formatTimeUntilLocalMidnight,
+} from '../utils/dailyQuests';
 import { soundFx } from '../utils/sound';
 
 interface DailyQuestsPanelProps {
@@ -40,6 +44,15 @@ export const DailyQuestsPanel: React.FC<DailyQuestsPanelProps> = ({
   onClaimSweep,
 }) => {
   const evaluated = useMemo(() => evaluateDailyQuests(dailyQuests), [dailyQuests]);
+  const [resetLabel, setResetLabel] = useState(() => formatTimeUntilLocalMidnight());
+
+  useEffect(() => {
+    setResetLabel(formatTimeUntilLocalMidnight());
+    const id = window.setInterval(() => {
+      setResetLabel(formatTimeUntilLocalMidnight());
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     if (variant !== 'modal' || !open || !onClose) return;
@@ -61,7 +74,7 @@ export const DailyQuestsPanel: React.FC<DailyQuestsPanelProps> = ({
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2229]/25 to-[#ff8a2b]/20 border border-[#ff7a18]/45 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-[var(--hub-accent-border)] flex items-center justify-center shrink-0">
             <Target className="w-4.5 h-4.5 text-[var(--hub-accent-bright)]" />
           </div>
           <div className="min-w-0">
@@ -69,7 +82,8 @@ export const DailyQuestsPanel: React.FC<DailyQuestsPanelProps> = ({
               Daily Quests
             </h2>
             <p className="text-xs text-zinc-400">
-              3 fresh missions every day · Earn bonus XP automatically as you play.
+              3 fresh missions every day · Resets in{' '}
+              <span className="font-mono-num text-zinc-200 font-semibold">{resetLabel}</span>
             </p>
           </div>
         </div>
@@ -168,12 +182,14 @@ export const DailyQuestsPanel: React.FC<DailyQuestsPanelProps> = ({
 
                   <div className="h-1.5 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.08]">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${
-                        claimed || completed
-                          ? 'bg-emerald-400'
-                          : 'bg-gradient-to-r from-[#ff2229] to-[#ff8a2b]'
-                      }`}
-                      style={{ width: `${progressPercent}%` }}
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${progressPercent}%`,
+                        background:
+                          claimed || completed
+                            ? '#34d399'
+                            : 'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright))',
+                      }}
                     />
                   </div>
 

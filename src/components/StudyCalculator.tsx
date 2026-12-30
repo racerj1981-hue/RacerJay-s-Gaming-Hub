@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Delete, RotateCcw } from 'lucide-react';
 import { soundFx } from '../utils/sound';
+import { formatPanicKeyBadge } from '../utils/timerUtils';
 
 interface StudyCalculatorProps {
   disguiseMode?: boolean;
@@ -199,7 +200,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
               onClick={onExitDisguise}
               className="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer"
             >
-              Return ({panicKey})
+              Return ({formatPanicKeyBadge(panicKey)})
             </button>
           )}
         </header>

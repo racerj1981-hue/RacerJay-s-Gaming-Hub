@@ -5,6 +5,7 @@ import { formatDurationExact } from '../utils/activityStats';
 import {
   buildSpinReelSequence,
   getEligibleWheelGames,
+  getWheelFilterCount,
   MysteryWheelFilter,
   pickMysteryWheelGame,
 } from '../utils/mysteryWheel';
@@ -14,15 +15,18 @@ interface MysteryWheelModalProps {
   open: boolean;
   catalog: GameMeta[];
   favorites: GameId[];
+  playedGameIds?: GameId[];
   highScores: Partial<Record<GameId, number>>;
   gamePlaySeconds?: Partial<Record<GameId, number>>;
   reducedMotion?: boolean;
   onClose: () => void;
   onLaunchGame: (game: GameMeta) => void;
+  onToggleFavorite?: (gameId: GameId) => void;
 }
 
 const WHEEL_FILTERS: MysteryWheelFilter[] = [
   'All',
+  'Unplayed',
   'Favorites',
   'Racing',
   'Arcade',
@@ -35,11 +39,13 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
   open,
   catalog,
   favorites,
+  playedGameIds = [],
   highScores,
   gamePlaySeconds = {},
   reducedMotion = false,
   onClose,
   onLaunchGame,
+  onToggleFavorite,
 }) => {
   const [filter, setFilter] = useState<MysteryWheelFilter>('All');
   const [spinning, setSpinning] = useState(false);
@@ -49,8 +55,8 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
   const timersRef = useRef<number[]>([]);
 
   const eligibleGames = useMemo(
-    () => getEligibleWheelGames(catalog, favorites, filter),
-    [catalog, favorites, filter]
+    () => getEligibleWheelGames(catalog, favorites, filter, playedGameIds),
+    [catalog, favorites, filter, playedGameIds]
   );
 
   const clearTimers = useCallback(() => {
@@ -109,7 +115,7 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
       setSpinning(false);
       return;
     }
-    const initialPool = getEligibleWheelGames(catalog, favorites, filter);
+    const initialPool = getEligibleWheelGames(catalog, favorites, filter, playedGameIds);
     runSpin(initialPool);
     return () => clearTimers();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -167,7 +173,11 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
         {/* Top Accent Rule */}
         <div
           aria-hidden="true"
-          className="h-[3px] w-full bg-gradient-to-r from-[#ff2229] via-[#ff8a2b] to-amber-300"
+          className="h-[3px] w-full"
+          style={{
+            background:
+              'linear-gradient(90deg, var(--hub-red), var(--hub-accent), var(--hub-accent-bright))',
+          }}
         />
 
         <div className="p-5 sm:p-6 space-y-5">
@@ -208,26 +218,32 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
           >
             {WHEEL_FILTERS.map((item) => {
               const active = filter === item;
+              const poolCount = getWheelFilterCount(catalog, favorites, item, playedGameIds);
+              const emptyCustomPool = (item === 'Favorites' || item === 'Unplayed') && poolCount === 0;
               return (
                 <button
                   key={item}
                   type="button"
                   role="radio"
                   aria-checked={active}
+                  disabled={emptyCustomPool}
                   onClick={() => {
                     soundFx.uiClick();
                     setFilter(item);
-                    const nextPool = getEligibleWheelGames(catalog, favorites, item);
+                    const nextPool = getEligibleWheelGames(catalog, favorites, item, playedGameIds);
                     runSpin(nextPool);
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
-                    active
-                      ? 'hub-segment-active text-white'
-                      : 'bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-400 hover:text-white'
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${
+                    emptyCustomPool
+                      ? 'bg-white/[0.02] border border-white/[0.05] text-zinc-600 cursor-not-allowed'
+                      : active
+                      ? 'hub-segment-active text-white cursor-pointer'
+                      : 'bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-400 hover:text-white cursor-pointer'
                   }`}
                 >
                   {item === 'Favorites' && <Star className="w-3 h-3 text-amber-300" />}
                   <span>{item}</span>
+                  <span className="font-mono-num text-[10px] opacity-70">{poolCount}</span>
                 </button>
               );
             })}
@@ -240,7 +256,7 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
               data-wheel-winner={winner?.id ?? ''}
               className={`relative rounded-2xl overflow-hidden border transition-all duration-200 ${
                 winner && !spinning
-                  ? 'border-amber-400/70 shadow-[0_18px_45px_-16px_rgba(251,191,36,0.45)]'
+                  ? 'border-[var(--hub-accent-border)] shadow-[0_18px_45px_-16px_rgba(var(--hub-accent-glow),0.45)]'
                   : 'border-white/12'
               }`}
             >
@@ -258,10 +274,33 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08080e] via-[#08080e]/45 to-transparent" />
 
                 {/* Top Center Wheel Marker */}
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-lg bg-black/75 border border-white/15 backdrop-blur-md flex items-center gap-1.5 text-[11px] font-display font-extrabold uppercase tracking-[0.14em] text-amber-300 whitespace-nowrap">
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-lg bg-black/75 border border-white/15 backdrop-blur-md flex items-center gap-1.5 text-[11px] font-display font-extrabold uppercase tracking-[0.14em] text-[var(--hub-accent-bright)] whitespace-nowrap">
                   <Sparkles className={`w-3.5 h-3.5 ${spinning ? 'animate-spin' : ''}`} />
                   <span>{spinning ? 'Spinning Grid…' : 'Selected Pick'}</span>
                 </div>
+
+                {/* Inline Favorite Toggle once landed */}
+                {!spinning && onToggleFavorite && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleFavorite(activeCard.id)}
+                    aria-label={
+                      favorites.includes(activeCard.id)
+                        ? `Remove ${activeCard.title} from Favorites`
+                        : `Add ${activeCard.title} to Favorites`
+                    }
+                    aria-pressed={favorites.includes(activeCard.id)}
+                    className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md transition-all cursor-pointer ${
+                      favorites.includes(activeCard.id)
+                        ? 'bg-black/75 text-[#fde047] ring-1 ring-[#facc15]/80'
+                        : 'bg-black/60 text-zinc-200 hover:bg-[var(--hub-accent)] hover:text-white ring-1 ring-white/20'
+                    }`}
+                  >
+                    <Star
+                      className={`w-3.5 h-3.5 ${favorites.includes(activeCard.id) ? 'fill-current' : ''}`}
+                    />
+                  </button>
+                )}
 
                 {/* Selected Game Metadata Overlay */}
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">

@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+import http from 'node:http';
+import https from 'node:https';
+import tls from 'node:tls';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
@@ -32,6 +35,28 @@ import {
   resolveScritchyFileByIndex,
   validateScritchySliceRange,
 } from './src/utils/scritchySlices.ts';
+import {
+  DRIVE_MAD_FILE_LIST,
+  DRIVE_MAD_MAX_SLICE_BYTES,
+  resolveDriveMadFileByIndex,
+  validateDriveMadSliceRange,
+} from './src/utils/driveMadSlices.ts';
+import {
+  buildDirtillionUpstreamHeaders,
+  DIRTILLION_CONNECT_TIMEOUT_MS,
+  DIRTILLION_LIVE_ASSET_TIMEOUT_MS,
+  DIRTILLION_NEUTRAL_API_PREFIX,
+  DIRTILLION_NEUTRAL_PREFIX,
+  DIRTILLION_OFFICIAL_HOST,
+  DIRTILLION_OFFICIAL_ORIGIN,
+  DIRTILLION_STRIPPED_RESPONSE_HEADERS,
+  injectDirtillionHtmlBridge,
+  isDirtillionStaticPath,
+  resolveDirtillionHttpTarget,
+  resolveDirtillionWsTarget,
+  rewriteDirtillionCss,
+  rewriteDirtillionJs,
+} from './src/utils/dirtillionBridge.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -58,6 +83,11 @@ const STATIC_MIME_TYPES: Record<string, string> = {
   '.bin': 'application/octet-stream',
   '.bundle': 'application/octet-stream',
   '.unityweb': 'application/octet-stream',
+  '.ttf': 'font/ttf',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 function sendConfinedStaticFile(
@@ -536,7 +566,9 @@ async function startServer() {
       '/m/o1/index.html',
       '/m/p1/index.html',
       '/m/g1/index.html',
+      '/m/d1/index.html',
       '/m/sc1/index.html',
+      '/m/dt1/index.html',
     ],
     (_req: Request, res: Response, next) => {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
@@ -585,14 +617,27 @@ async function startServer() {
   };
   app.get(['/games/slope/b/:fileIndex/:start/:end.webp', '/m/p1/b/:fileIndex/:start/:end.webp'], slopeSliceHandler);
 
-  // Neutral /m/p1/ static handler for Slope (no "games", "slope", or ".unityweb" in URLs)
+  // Neutral school-safe JS alias for Slope Unity loader (avoids "unityloader" URL keyword filters)
+  app.get(['/games/slope/boot.js', '/m/p1/boot.js'], (_req: Request, res: Response) => {
+    const rootDir = resolveGameStaticDir('slope');
+    if (
+      sendConfinedStaticFile(res, rootDir, 'TemplateData/unityloader41.js', {
+        contentTypeOverride: 'application/javascript; charset=utf-8',
+      })
+    ) {
+      return;
+    }
+    res.status(404).type('text/plain').send('Loader not found');
+  });
+
+  // Neutral /m/p1/ static handler for Slope (no "games", "slope", "unity", or ".unityweb" in URLs)
   app.use('/m/p1', (req: Request, res: Response, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       next();
       return;
     }
     const rel = req.path.replace(/^\/+/, '') || 'index.html';
-    if (rel === 'ping.json' || rel.startsWith('b/')) {
+    if (rel === 'ping.json' || rel === 'boot.js' || rel.startsWith('b/')) {
       next();
       return;
     }
@@ -607,10 +652,10 @@ async function startServer() {
     res.json({ ok: true, version: 'ovo-1.4.4' });
   });
 
-  // Disable third-party ad config requests in OvO cleanly (prevents 502 & speeds up boot)
+  // Disable third-party ad config requests in OvO cleanly (prevents 502, TypeError & speeds up boot)
   app.get(['/games/ovo/adconfig.json', '/m/o1/adconfig.json'], (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'public, max-age=604800');
-    res.json({ enabled: false, ads: [] });
+    res.json({ enabled: false, name: '', debug: false, ads: [] });
   });
 
   // Same-origin proxy for OvO 1.4.4 runtime & media assets (serves local index.html from public/games/ovo/)
@@ -832,7 +877,19 @@ async function startServer() {
     }
   );
 
-  // School-safe neutral JS alias for Shiesty Unity framework (avoids .unityweb extension blocks)
+  // School-safe neutral JS aliases for Shiesty Unity loader & framework (avoids "ShiestyVR" and ".unityweb" blocks)
+  app.get(['/games/shiesty/Build/boot.js', '/m/s1/Build/boot.js'], (_req: Request, res: Response) => {
+    const shiestyRoot = resolveGameStaticDir('shiesty');
+    if (
+      sendConfinedStaticFile(res, shiestyRoot, 'Build/ShiestyVR-Browser.loader.js', {
+        contentTypeOverride: 'application/javascript; charset=utf-8',
+      })
+    ) {
+      return;
+    }
+    res.status(404).type('text/plain').send('Loader bundle not found');
+  });
+
   app.get(['/games/shiesty/Build/runtime.js', '/m/s1/Build/runtime.js'], (_req: Request, res: Response) => {
     const shiestyRoot = resolveGameStaticDir('shiesty');
     if (
@@ -892,7 +949,12 @@ async function startServer() {
       return;
     }
     const rel = req.path.replace(/^\/+/, '') || 'index.html';
-    if (rel.startsWith('Build/c/') || rel === 'Build/ping.json' || rel === 'Build/runtime.js') {
+    if (
+      rel.startsWith('Build/c/') ||
+      rel === 'Build/ping.json' ||
+      rel === 'Build/boot.js' ||
+      rel === 'Build/runtime.js'
+    ) {
       next();
       return;
     }
@@ -901,11 +963,47 @@ async function startServer() {
     res.status(404).type('text/plain').send('Module asset not found');
   });
 
-  // Neutral /m/d1/ ping + static handler for Drive Mad Original (school-network friendly)
-  app.get('/m/d1/ping.json', (_req: Request, res: Response) => {
-    res.setHeader('Cache-Control', 'no-store');
-    res.json({ ok: true, module: 'd1' });
+  // Neutral /m/d1/ ping + 1.5 MB WebP slicer + static handler for Drive Mad Original (zero .wasm/.data URLs)
+  app.get(['/m/d1/ping.json', '/games/drive-mad-original/ping.json'], (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.json({
+      ok: true,
+      module: 'd1',
+      mode: 'sliced-webp',
+      maxSliceBytes: DRIVE_MAD_MAX_SLICE_BYTES,
+      files: DRIVE_MAD_FILE_LIST.map((f) => ({ index: f.index, kind: f.kind, size: f.size })),
+    });
   });
+
+  app.get(
+    ['/m/d1/b/:fileIndex/:start/:end.webp', '/games/drive-mad-original/b/:fileIndex/:start/:end.webp'],
+    (req: Request, res: Response) => {
+      const file = resolveDriveMadFileByIndex(req.params.fileIndex);
+      const dmRoot = resolveGameStaticDir('drive-mad-original');
+      const targetPath = file ? path.resolve(dmRoot, file.name) : null;
+      if (!file || !targetPath || !targetPath.startsWith(dmRoot + path.sep) || !fs.existsSync(targetPath)) {
+        res.status(404).json({ error: 'Package file not found' });
+        return;
+      }
+      const stat = fs.statSync(targetPath);
+      const validation = validateDriveMadSliceRange(file, req.params.start, req.params.end, stat.size);
+      if (!validation.ok) {
+        res.status(validation.status).json({ error: validation.error });
+        return;
+      }
+      try {
+        const buf = readLocalFileSlice(targetPath, validation.start, validation.sliceLen);
+        res.status(200);
+        res.setHeader('Content-Type', 'image/webp');
+        res.setHeader('Content-Length', String(buf.byteLength));
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.send(buf);
+      } catch {
+        res.status(500).json({ error: 'Failed to read package slice' });
+      }
+    }
+  );
 
   app.use('/m/d1', (req: Request, res: Response, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -913,7 +1011,7 @@ async function startServer() {
       return;
     }
     const rel = req.path.replace(/^\/+/, '') || 'index.html';
-    if (rel === 'ping.json') {
+    if (rel === 'ping.json' || rel.startsWith('b/')) {
       next();
       return;
     }
@@ -1023,8 +1121,19 @@ async function startServer() {
       next();
       return;
     }
+    const relLower = rel.toLowerCase();
+    const isCatalogFile =
+      relLower === 'streamingassets/aa/catalog.bin' ||
+      relLower === 'streamingassets/aa/catalog.hash' ||
+      relLower === 'streamingassets/aa/settings.json';
     const rootDir = resolveGameStaticDir('scritchy-scratchy');
-    if (sendConfinedStaticFile(res, rootDir, rel, { noStore: rel === 'index.html' })) return;
+    if (
+      sendConfinedStaticFile(res, rootDir, rel, {
+        noStore: rel === 'index.html' || isCatalogFile,
+      })
+    ) {
+      return;
+    }
     res.status(404).type('text/plain').send('Module asset not found');
   });
 
@@ -1040,6 +1149,266 @@ async function startServer() {
     const file = ALLOWED_SHIESTY_FILES.get(req.params.file);
     const validation = validateSliceRange(file, req.query.start, req.query.end);
     await handleSliceRequest(res, validation, 'application/octet-stream');
+  });
+
+  // =========================================================================
+  // DIRTILLION — School-Safe Neutral /m/dt1/ Live-First Proxy + TLS WebSocket
+  // =========================================================================
+  async function fetchDirtillionLiveText(upstreamPath: string): Promise<string | null> {
+    try {
+      const upstream = await fetch(`${DIRTILLION_OFFICIAL_ORIGIN}${upstreamPath}`, {
+        headers: {
+          'User-Agent': 'RacerJaysGamingHub/1.0',
+          Origin: DIRTILLION_OFFICIAL_ORIGIN,
+          Referer: `${DIRTILLION_OFFICIAL_ORIGIN}/`,
+        },
+        signal: AbortSignal.timeout(DIRTILLION_LIVE_ASSET_TIMEOUT_MS),
+      });
+      if (!upstream.ok) return null;
+      return await upstream.text();
+    } catch {
+      return null;
+    }
+  }
+
+  app.get([`${DIRTILLION_NEUTRAL_PREFIX}/ping.json`, '/api/dirtillion/status'], async (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const upstream = await fetch(`${DIRTILLION_OFFICIAL_ORIGIN}/room`, {
+        headers: {
+          'User-Agent': 'RacerJaysGamingHub/1.0',
+          Origin: DIRTILLION_OFFICIAL_ORIGIN,
+          Referer: `${DIRTILLION_OFFICIAL_ORIGIN}/`,
+        },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!upstream.ok) {
+        res.json({ ok: true, online: false, status: upstream.status });
+        return;
+      }
+      const room = (await upstream.json()) as Record<string, unknown>;
+      res.json({ ok: true, online: true, room });
+    } catch {
+      res.json({ ok: true, online: false });
+    }
+  });
+
+  const serveDirtillionPage = async (_req: Request, res: Response) => {
+    const rootDir = resolveGameStaticDir('dirtillion');
+    const htmlPath = path.join(rootDir, 'index.html');
+    try {
+      let rawHtml = await fetchDirtillionLiveText('/');
+      if (!rawHtml) {
+        if (!fs.existsSync(htmlPath)) {
+          res.status(404).type('text/plain').send('Module files not found');
+          return;
+        }
+        rawHtml = fs.readFileSync(htmlPath, 'utf8');
+      }
+      const bridged = injectDirtillionHtmlBridge(
+        rawHtml,
+        DIRTILLION_NEUTRAL_PREFIX,
+        DIRTILLION_NEUTRAL_API_PREFIX
+      );
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.send(bridged);
+    } catch {
+      res.status(500).type('text/plain').send('Failed to prepare page');
+    }
+  };
+
+  app.get(
+    [
+      DIRTILLION_NEUTRAL_PREFIX,
+      `${DIRTILLION_NEUTRAL_PREFIX}/`,
+      `${DIRTILLION_NEUTRAL_PREFIX}/index.html`,
+      '/games/dirtillion',
+      '/games/dirtillion/',
+      '/games/dirtillion/index.html',
+    ],
+    serveDirtillionPage
+  );
+
+  app.all(
+    [
+      `${DIRTILLION_NEUTRAL_API_PREFIX}/room`,
+      `${DIRTILLION_NEUTRAL_API_PREFIX}/ping`,
+      `${DIRTILLION_NEUTRAL_API_PREFIX}/api/*`,
+      `${DIRTILLION_NEUTRAL_API_PREFIX}/replay/*`,
+      '/api/dirtillion/room',
+      '/api/dirtillion/ping',
+      '/api/dirtillion/api/*',
+      '/api/dirtillion/replay/*',
+    ],
+    (req: Request, res: Response) => {
+      const resolved = resolveDirtillionHttpTarget(req.originalUrl);
+      if (!resolved.ok) {
+        res.status(resolved.status).type('text/plain').send(resolved.error);
+        return;
+      }
+
+      const headers = buildDirtillionUpstreamHeaders(req.headers);
+      const upstreamReq = https.request(
+        {
+          hostname: DIRTILLION_OFFICIAL_HOST,
+          port: 443,
+          servername: DIRTILLION_OFFICIAL_HOST,
+          method: req.method,
+          path: resolved.upstreamPath,
+          headers,
+        },
+        (upstreamRes) => {
+          res.writeHead(upstreamRes.statusCode || 502, upstreamRes.headers);
+          upstreamRes.pipe(res);
+          upstreamRes.on('error', () => {
+            if (!res.destroyed) res.destroy();
+          });
+        }
+      );
+
+      upstreamReq.setTimeout(DIRTILLION_CONNECT_TIMEOUT_MS, () => {
+        upstreamReq.destroy(new Error('Dirtillion upstream timeout'));
+      });
+
+      upstreamReq.on('error', (error) => {
+        if (res.destroyed) return;
+        console.error(`[dirtillion-proxy] ${req.method} ${resolved.upstreamPath}: ${error.message}`);
+        if (res.headersSent) {
+          res.destroy();
+        } else {
+          res.status(502).type('text/plain').send('The live server is not reachable.');
+        }
+      });
+
+      res.on('close', () => {
+        if (!res.writableEnded) upstreamReq.destroy();
+      });
+      req.on('aborted', () => upstreamReq.destroy());
+      req.pipe(upstreamReq);
+    }
+  );
+
+  // Neutral /m/dt1/ static asset handler: live-first from official dirtillion.com with local mirror fallback
+  app.use(DIRTILLION_NEUTRAL_PREFIX, async (req: Request, res: Response, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    let decodedPath = req.path;
+    try {
+      decodedPath = decodeURIComponent(req.path);
+    } catch {
+      res.status(400).type('text/plain').send('Bad request');
+      return;
+    }
+    const rel = decodedPath.replace(/^\/+/, '');
+    if (!rel || rel === 'index.html' || rel === 'ping.json' || rel.startsWith('x/')) {
+      next();
+      return;
+    }
+    if (!isDirtillionStaticPath(rel)) {
+      res.status(404).type('text/plain').send('Module asset not found');
+      return;
+    }
+
+    const rootDir = resolveGameStaticDir('dirtillion');
+    const qsIdx = req.originalUrl.indexOf('?');
+    const search = qsIdx >= 0 ? req.originalUrl.slice(qsIdx) : '';
+    const upstreamPath = `/${rel === 'about/index.html' ? 'about' : rel}${search}`;
+
+    // Rewrite CSS/JS assets so root-relative /assets/, /flags/, /spritework.js, /voice.js stay inside /m/dt1/
+    if (rel === 'style.css' || rel === 'main.js' || rel === 'spritework.js' || rel === 'voice.js') {
+      const liveText = await fetchDirtillionLiveText(upstreamPath);
+      let text = liveText;
+      if (text === null) {
+        const localFile = path.resolve(rootDir, rel);
+        if (!localFile.startsWith(rootDir + path.sep) || !fs.existsSync(localFile)) {
+          res.status(404).type('text/plain').send('Module asset not found');
+          return;
+        }
+        text = fs.readFileSync(localFile, 'utf8');
+      }
+      const transformed =
+        rel === 'style.css'
+          ? rewriteDirtillionCss(text, DIRTILLION_NEUTRAL_PREFIX)
+          : rewriteDirtillionJs(text, DIRTILLION_NEUTRAL_PREFIX);
+      res.setHeader(
+        'Content-Type',
+        rel === 'style.css' ? 'text/css; charset=utf-8' : 'application/javascript; charset=utf-8'
+      );
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      if (req.method === 'HEAD') {
+        res.end();
+      } else {
+        res.send(transformed);
+      }
+      return;
+    }
+
+    // Stream binary/media/flag/manifest assets live-first with instant fallback to local mirror
+    const headers = buildDirtillionUpstreamHeaders(req.headers);
+    let settled = false;
+    const fallbackLocal = () => {
+      if (settled || res.headersSent || res.destroyed) return;
+      settled = true;
+      const localRel = rel === 'about' ? 'about/index.html' : rel;
+      if (sendConfinedStaticFile(res, rootDir, localRel)) return;
+      res.status(404).type('text/plain').send('Module asset not found');
+    };
+
+    const upstreamReq = https.request(
+      {
+        hostname: DIRTILLION_OFFICIAL_HOST,
+        port: 443,
+        servername: DIRTILLION_OFFICIAL_HOST,
+        method: req.method,
+        path: upstreamPath,
+        headers,
+      },
+      (upstreamRes) => {
+        if (!upstreamRes.statusCode || upstreamRes.statusCode >= 500) {
+          upstreamRes.resume();
+          fallbackLocal();
+          return;
+        }
+        if (settled || res.destroyed) {
+          upstreamRes.resume();
+          return;
+        }
+        settled = true;
+        const outHeaders: Record<string, string | string[]> = {};
+        for (const [k, v] of Object.entries(upstreamRes.headers)) {
+          if (v === undefined) continue;
+          if (DIRTILLION_STRIPPED_RESPONSE_HEADERS.has(k.toLowerCase())) continue;
+          outHeaders[k] = v;
+        }
+        outHeaders['x-content-type-options'] = 'nosniff';
+        res.writeHead(upstreamRes.statusCode, outHeaders);
+        if (req.method === 'HEAD') {
+          upstreamRes.resume();
+          res.end();
+          return;
+        }
+        upstreamRes.pipe(res);
+        upstreamRes.on('error', () => {
+          if (!res.destroyed) res.destroy();
+        });
+      }
+    );
+
+    upstreamReq.setTimeout(DIRTILLION_LIVE_ASSET_TIMEOUT_MS, () => {
+      upstreamReq.destroy(new Error('Live asset timeout'));
+    });
+    upstreamReq.on('error', () => {
+      fallbackLocal();
+    });
+    res.on('close', () => {
+      if (!res.writableEnded) upstreamReq.destroy();
+    });
+    upstreamReq.end();
   });
 
   if (process.env.NODE_ENV !== 'production') {
@@ -1061,7 +1430,187 @@ async function startServer() {
     });
   }
 
-  app.listen(port, '0.0.0.0', () => {
+  const httpServer = http.createServer(app);
+
+  httpServer.on('upgrade', (req, socket, head) => {
+    if (
+      !req.url ||
+      (!req.url.startsWith(`${DIRTILLION_NEUTRAL_API_PREFIX}/ws`) &&
+        !req.url.startsWith('/api/dirtillion/ws'))
+    ) {
+      return;
+    }
+
+    const writeRawResponse = (status: number, statusText: string, message: string) => {
+      if (socket.destroyed) return;
+      const payload = Buffer.from(message, 'utf8');
+      socket.end(
+        `HTTP/1.1 ${status} ${statusText}\r\n` +
+          'Connection: close\r\n' +
+          'Content-Type: text/plain; charset=utf-8\r\n' +
+          `Content-Length: ${payload.length}\r\n\r\n` +
+          payload.toString('utf8')
+      );
+    };
+
+    if (req.method !== 'GET') {
+      writeRawResponse(405, 'Method Not Allowed', 'Method not allowed');
+      return;
+    }
+
+    const resolved = resolveDirtillionWsTarget(req.url);
+    if (!resolved.ok) {
+      writeRawResponse(resolved.status, 'Not Found', resolved.error);
+      return;
+    }
+
+    const wsKey = req.headers['sec-websocket-key'];
+    if (typeof wsKey !== 'string' || !wsKey) {
+      writeRawResponse(400, 'Bad Request', 'WebSocket key required');
+      return;
+    }
+
+    let upstream: tls.TLSSocket;
+    try {
+      upstream = tls.connect({
+        host: resolved.host,
+        port: resolved.port,
+        servername: resolved.host,
+        ALPNProtocols: ['http/1.1'],
+      });
+    } catch (error) {
+      console.error(`[dirtillion-ws] ${resolved.targetPath}:`, error);
+      writeRawResponse(502, 'Bad Gateway', 'The Dirtillion server is not reachable.');
+      return;
+    }
+
+    let handshakeDone = false;
+    let failed = false;
+    let tunneling = false;
+    let handshakeBuffer: Buffer = Buffer.alloc(0);
+
+    const failHandshake = (status: number, statusText: string, message: string) => {
+      if (handshakeDone || failed) return;
+      failed = true;
+      handshakeDone = true;
+      clearTimeout(timer);
+      upstream.removeAllListeners();
+      upstream.on('error', () => {});
+      upstream.destroy();
+      writeRawResponse(status, statusText, message);
+    };
+
+    const closeBoth = () => {
+      clearTimeout(timer);
+      if (!socket.destroyed) socket.destroy();
+      if (!upstream.destroyed) upstream.destroy();
+    };
+
+    const clientGone = () => {
+      if (failed) return;
+      failed = true;
+      handshakeDone = true;
+      clearTimeout(timer);
+      upstream.removeAllListeners();
+      upstream.on('error', () => {});
+      upstream.destroy();
+    };
+
+    socket.on('error', clientGone);
+    socket.on('close', clientGone);
+
+    upstream.on('error', (error) => {
+      if (handshakeDone) {
+        closeBoth();
+      } else {
+        console.error(`[dirtillion-ws] ${resolved.targetPath}: ${error.message}`);
+        failHandshake(502, 'Bad Gateway', 'The Dirtillion server is not reachable.');
+      }
+    });
+
+    upstream.on('close', () => {
+      if (tunneling) {
+        if (!socket.destroyed) socket.destroy();
+      } else if (!handshakeDone) {
+        failHandshake(502, 'Bad Gateway', 'The Dirtillion server closed the connection.');
+      }
+    });
+
+    const timer = setTimeout(() => {
+      failHandshake(504, 'Gateway Timeout', 'The Dirtillion server did not answer.');
+    }, DIRTILLION_CONNECT_TIMEOUT_MS);
+
+    upstream.once('secureConnect', () => {
+      if (handshakeDone) return;
+      const lines: string[] = [
+        `GET ${resolved.targetPath} HTTP/1.1`,
+        `Host: ${resolved.host}`,
+        'Upgrade: websocket',
+        'Connection: Upgrade',
+        `Sec-WebSocket-Key: ${wsKey}`,
+        `Sec-WebSocket-Version: ${typeof req.headers['sec-websocket-version'] === 'string' ? req.headers['sec-websocket-version'] : '13'}`,
+      ];
+      if (typeof req.headers['sec-websocket-extensions'] === 'string' && req.headers['sec-websocket-extensions']) {
+        lines.push(`Sec-WebSocket-Extensions: ${req.headers['sec-websocket-extensions']}`);
+      }
+      if (typeof req.headers['sec-websocket-protocol'] === 'string' && req.headers['sec-websocket-protocol']) {
+        lines.push(`Sec-WebSocket-Protocol: ${req.headers['sec-websocket-protocol']}`);
+      }
+      if (typeof req.headers['accept-language'] === 'string' && req.headers['accept-language']) {
+        lines.push(`Accept-Language: ${req.headers['accept-language']}`);
+      }
+      lines.push(`Origin: ${DIRTILLION_OFFICIAL_ORIGIN}`);
+      lines.push(
+        `User-Agent: ${typeof req.headers['user-agent'] === 'string' && req.headers['user-agent'] ? req.headers['user-agent'] : 'RacerJaysGamingHub/1.0'}`
+      );
+      lines.push('', '');
+      upstream.write(lines.join('\r\n'));
+    });
+
+    const onUpstreamData = (chunk: Buffer) => {
+      handshakeBuffer = Buffer.concat([handshakeBuffer, chunk]);
+      const headerEnd = handshakeBuffer.indexOf('\r\n\r\n');
+      if (headerEnd === -1) {
+        if (handshakeBuffer.length > 65536) {
+          failHandshake(502, 'Bad Gateway', 'Invalid WebSocket response from the Dirtillion server.');
+        }
+        return;
+      }
+
+      const responseHead = handshakeBuffer.subarray(0, headerEnd).toString('latin1');
+      const statusLine = responseHead.split('\r\n')[0] || '';
+      const upgraded = /^HTTP\/1\.[01] 101(?:\s|$)/.test(statusLine);
+
+      handshakeDone = true;
+      clearTimeout(timer);
+      upstream.pause();
+      upstream.removeListener('data', onUpstreamData);
+      upstream.setNoDelay(true);
+      if ('setNoDelay' in socket && typeof socket.setNoDelay === 'function') {
+        socket.setNoDelay(true);
+      }
+
+      if (!upgraded) {
+        socket.write(handshakeBuffer);
+        upstream.pipe(socket);
+        upstream.resume();
+        return;
+      }
+
+      tunneling = true;
+      socket.write(handshakeBuffer);
+      if (head && head.length > 0) {
+        upstream.write(head);
+      }
+      upstream.pipe(socket);
+      socket.pipe(upstream);
+      upstream.resume();
+    };
+
+    upstream.on('data', onUpstreamData);
+  });
+
+  httpServer.listen(port, '0.0.0.0', () => {
     console.log(`RacerJay's Gaming Hub listening on http://0.0.0.0:${port}`);
   });
 }

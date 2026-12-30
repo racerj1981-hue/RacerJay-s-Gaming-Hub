@@ -35,6 +35,7 @@ import {
 } from './dailyQuests';
 import { saveHubToIndexedDb } from './saveCode';
 import { broadcastSaveUpdate } from './localAutoSave';
+import { mergeCollections, validateCollections } from './collections';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
 export const MAX_RECENT_PLAYS = 24;
@@ -59,6 +60,9 @@ export function createDefaultSave(): HubSaveData {
     completedBounties: [],
     notesText: 'Physics Formulas:\nF = m * a\nv = d / t\nKE = 1/2 m v^2\n',
     bestReactionMs: null,
+    bestCps: null,
+    collections: [],
+    gameNotes: {},
     saved2048: null,
     ovoSaveSnapshot: null,
     dailyStreak: createDefaultDailyStreak(),
@@ -669,6 +673,19 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
       ? Math.max(primary.lastSavedAt, secondary.lastSavedAt)
       : primary.lastSavedAt ?? secondary.lastSavedAt ?? null;
 
+  const bestCps =
+    typeof primary.bestCps === 'number' && typeof secondary.bestCps === 'number'
+      ? Math.max(primary.bestCps, secondary.bestCps)
+      : primary.bestCps ?? secondary.bestCps ?? null;
+
+  const gameNotes: Partial<Record<GameId, string>> = { ...(secondary.gameNotes ?? {}) };
+  for (const [gid, note] of Object.entries(primary.gameNotes ?? {}) as [GameId, string][]) {
+    if (typeof note === 'string') {
+      const prev = gameNotes[gid] ?? '';
+      gameNotes[gid] = note.length >= prev.length ? note : prev;
+    }
+  }
+
   return {
     ...primary,
     username: useSecondaryUsername ? secondary.username : primary.username,
@@ -683,6 +700,9 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     unlockedAchievements,
     completedBounties,
     bestReactionMs,
+    bestCps,
+    collections: mergeCollections(primary.collections, secondary.collections),
+    gameNotes,
     notesText: primary.notesText.length >= secondary.notesText.length ? primary.notesText : secondary.notesText,
     saved2048,
     ovoSaveSnapshot,
@@ -1015,6 +1035,19 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     typeof obj.bestReactionMs === 'number' && Number.isFinite(obj.bestReactionMs) && obj.bestReactionMs > 0
       ? Math.round(obj.bestReactionMs)
       : null;
+  const bestCps =
+    typeof obj.bestCps === 'number' && Number.isFinite(obj.bestCps) && obj.bestCps > 0 && obj.bestCps <= 50
+      ? Math.round(obj.bestCps * 10) / 10
+      : null;
+  const collections = validateCollections(obj.collections, VALID_GAME_IDS);
+  const gameNotes: Partial<Record<GameId, string>> = {};
+  if (obj.gameNotes && typeof obj.gameNotes === 'object' && !Array.isArray(obj.gameNotes)) {
+    for (const [k, v] of Object.entries(obj.gameNotes as Record<string, unknown>)) {
+      if (VALID_GAME_IDS.has(k) && typeof v === 'string' && v.trim().length > 0) {
+        gameNotes[k as GameId] = v.slice(0, 1200);
+      }
+    }
+  }
 
   const gamePlaySeconds: Partial<Record<GameId, number>> = {};
   if (obj.gamePlaySeconds && typeof obj.gamePlaySeconds === 'object') {
@@ -1067,6 +1100,9 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     completedBounties,
     notesText,
     bestReactionMs,
+    bestCps,
+    collections,
+    gameNotes,
     saved2048,
     ovoSaveSnapshot,
     dailyStreak,

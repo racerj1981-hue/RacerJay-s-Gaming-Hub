@@ -37,6 +37,7 @@ import { HUB_ACCENT_PRESETS } from '../utils/preferences';
 import { encodeSaveCode } from '../utils/saveCode';
 import { soundFx } from '../utils/sound';
 import { computeLevelFromXp } from '../utils/storage';
+import { formatPanicKeyBadge, validatePanicKeyCandidate } from '../utils/timerUtils';
 
 export type SettingsTab = 'all' | 'appearance' | 'gameplay' | 'audio' | 'data';
 
@@ -66,7 +67,6 @@ const PANIC_KEY_OPTIONS: Array<{ key: string; label: string }> = [
   { key: '`', label: 'Backtick (`)' },
   { key: 'F2', label: 'F2' },
   { key: '\\', label: 'Backslash (\\)' },
-  { key: 'Escape', label: 'Escape' },
 ];
 
 interface ToggleRowProps {
@@ -146,10 +146,40 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   const [saveCodeInput, setSaveCodeInput] = useState('');
   const [codeCopied, setCodeCopied] = useState(false);
   const [codeFeedback, setCodeFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const [recordingPanicKey, setRecordingPanicKey] = useState(false);
+  const [panicKeyError, setPanicKeyError] = useState<string | null>(null);
+
+  const isPresetPanicKey = PANIC_KEY_OPTIONS.some((opt) => opt.key === save.panicKey);
 
   useEffect(() => {
     setActiveTab(initialTab);
   }, [initialTab]);
+
+  useEffect(() => {
+    if (!recordingPanicKey) return;
+    const onCapture = (e: KeyboardEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === 'Escape') {
+        soundFx.uiClose();
+        setRecordingPanicKey(false);
+        setPanicKeyError(null);
+        return;
+      }
+      const res = validatePanicKeyCandidate(e.key);
+      if (!res.valid) {
+        soundFx.hit();
+        setPanicKeyError(res.reason ?? 'Choose another key for stealth panic.');
+        return;
+      }
+      soundFx.uiCopy();
+      onChangePanicKey(res.key);
+      setRecordingPanicKey(false);
+      setPanicKeyError(null);
+    };
+    window.addEventListener('keydown', onCapture, true);
+    return () => window.removeEventListener('keydown', onCapture, true);
+  }, [recordingPanicKey, onChangePanicKey]);
 
   const prefs = save.preferences;
   const lvl = computeLevelFromXp(save.xp);
@@ -236,7 +266,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
           <div
             role="tablist"
             aria-label="Filter settings categories"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] max-w-full"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] max-w-full"
           >
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
@@ -406,17 +436,28 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                         soundFx.uiClick();
                         onUpdatePreferences({ accent: preset.id as HubAccentId });
                       }}
-                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`group flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         selected
-                          ? 'border-white/35 bg-white/[0.08] text-white'
-                          : 'border-white/[0.08] bg-black/40 text-zinc-300 hover:border-white/20 hover:text-white'
+                          ? 'bg-white/[0.085] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
+                          : 'border-white/[0.08] bg-black/45 text-zinc-300 hover:border-white/20 hover:bg-white/[0.04] hover:text-white'
                       }`}
+                      style={
+                        selected
+                          ? {
+                              borderColor: `${preset.swatchTo}aa`,
+                              boxShadow: `inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 24px -12px ${preset.swatchFrom}99`,
+                            }
+                          : undefined
+                      }
                     >
                       <span
                         aria-hidden="true"
-                        className="w-5 h-5 rounded-full shrink-0 ring-1 ring-white/25"
+                        className="w-5 h-5 rounded-full shrink-0 ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-110"
                         style={{
                           background: `linear-gradient(135deg, ${preset.swatchFrom}, ${preset.swatchTo})`,
+                          boxShadow: selected
+                            ? `0 0 14px ${preset.swatchFrom}cc`
+                            : `0 0 8px ${preset.swatchFrom}55`,
                         }}
                       />
                       <span className="text-xs font-semibold truncate">{preset.label}</span>
@@ -764,7 +805,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 <span className="block text-xs font-semibold text-zinc-300">Instant Panic Key</span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Panic hotkey">
                   {PANIC_KEY_OPTIONS.map((opt) => {
-                    const active = save.panicKey === opt.key;
+                    const active = !recordingPanicKey && save.panicKey === opt.key;
                     return (
                       <button
                         key={opt.key}
@@ -773,6 +814,8 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                         aria-checked={active}
                         onClick={() => {
                           soundFx.uiClick();
+                          setRecordingPanicKey(false);
+                          setPanicKeyError(null);
                           onChangePanicKey(opt.key);
                         }}
                         className={`px-2.5 py-2 rounded-xl border text-xs font-mono-num font-bold transition-all cursor-pointer whitespace-nowrap ${
@@ -785,7 +828,36 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                       </button>
                     );
                   })}
+                  <button
+                    type="button"
+                    role="radio"
+                    data-settings-custom-panic="true"
+                    aria-checked={recordingPanicKey || !isPresetPanicKey}
+                    onClick={() => {
+                      soundFx.uiClick();
+                      setPanicKeyError(null);
+                      setRecordingPanicKey((prev) => !prev);
+                    }}
+                    className={`px-2.5 py-2 rounded-xl border text-xs font-mono-num font-bold transition-all cursor-pointer whitespace-nowrap truncate ${
+                      recordingPanicKey
+                        ? 'border-[var(--hub-accent-bright)] bg-[var(--hub-accent)]/20 text-white'
+                        : !isPresetPanicKey
+                        ? 'border-[var(--hub-accent)] bg-white/[0.08] text-white'
+                        : 'border-white/[0.08] bg-black/40 text-zinc-400 hover:border-white/20 hover:text-white'
+                    }`}
+                  >
+                    {recordingPanicKey
+                      ? 'Press key…'
+                      : !isPresetPanicKey
+                      ? `Custom (${formatPanicKeyBadge(save.panicKey)})`
+                      : 'Custom…'}
+                  </button>
                 </div>
+                {panicKeyError && (
+                  <p role="alert" className="text-[11px] text-rose-300 font-medium">
+                    {panicKeyError}
+                  </p>
+                )}
               </div>
             </div>
           </section>

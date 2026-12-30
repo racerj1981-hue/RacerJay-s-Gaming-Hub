@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Flame, Gift, Play, Sparkles, Target, Timer } from 'lucide-react';
+import { ChevronRight, Flame, Gift, Sparkles, Target, Timer } from 'lucide-react';
 import { GAMES_CATALOG } from '../data/catalog';
 import { GameMeta, HubSaveData } from '../types';
 import { evaluateDailyQuests } from '../utils/dailyQuests';
@@ -42,8 +42,12 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
   return (
     <section
       aria-label="Driver progress and active challenge"
-      className="rounded-2xl hub-card-glass overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.07]"
+      className="relative rounded-2xl hub-card-glass overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.07]"
     >
+      <div
+        aria-hidden="true"
+        className="hub-specular-line pointer-events-none absolute inset-x-12 top-0 h-[1px] opacity-65"
+      />
       {/* Segment 1: Live Driver Rank & XP Telemetry */}
       <button
         type="button"
@@ -54,10 +58,11 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
         className="group flex items-center gap-3.5 px-5 py-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
       >
         <div
-          className="relative w-[52px] h-[52px] rounded-xl flex items-center justify-center shrink-0 border shadow-inner transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2"
+          className="relative w-[52px] h-[52px] rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2"
           style={{
-            borderColor: `${rankTier.accentTo}40`,
-            background: `radial-gradient(circle at 38% 30%, ${rankTier.accentTo}2e 0%, ${rankTier.accentFrom}14 58%, rgba(8,8,13,0.92) 100%)`,
+            borderColor: `${rankTier.accentTo}48`,
+            background: `radial-gradient(circle at 38% 30%, ${rankTier.accentTo}35 0%, ${rankTier.accentFrom}18 58%, rgba(8,8,13,0.94) 100%)`,
+            boxShadow: `inset 0 1px 0 rgba(255,255,255,0.16), 0 8px 20px -8px ${rankTier.accentFrom}66`,
           }}
         >
           <RankBadge tier={rankTier} level={levelInfo.level} size="md" className="scale-[0.94]" />
@@ -180,8 +185,8 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
             }
             className="px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
           >
-            <Play className="w-3 h-3 fill-current text-[var(--hub-accent-bright)]" />
             Go
+            <ChevronRight className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
           </button>
         )}
       </div>
@@ -219,7 +224,7 @@ export const RacerCommandStrip: React.FC<RacerCommandStripProps> = ({
               onClick={onClaimDailyBonus}
               title={`Claim Day ${streakStatus.nextClaimStreak} Daily Streak (+${streakStatus.todayRewardXp} XP)`}
               aria-label={`Claim Day ${streakStatus.nextClaimStreak} daily login bonus for +${streakStatus.todayRewardXp} XP`}
-              className="px-3 py-2 rounded-xl bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-100 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all"
+              className="px-3 py-2 rounded-xl bg-gradient-to-b from-amber-400/24 to-amber-500/12 hover:from-amber-400/32 hover:to-amber-500/20 border border-amber-300/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_-6px_rgba(245,158,11,0.45)] text-amber-100 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all"
             >
               <Gift className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span className="font-mono-num">

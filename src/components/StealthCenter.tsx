@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, EyeOff, Keyboard, Plus, ShieldCheck, Volume2, X } from 'lucide-react';
 import { CLOAK_PRESETS, GAMES_CATALOG } from '../data/catalog';
 import { soundFx } from '../utils/sound';
+import { formatPanicKeyBadge, validatePanicKeyCandidate } from '../utils/timerUtils';
 import { BrandEmblem } from './BrandEmblem';
 
 interface StealthCenterProps {
@@ -26,6 +27,36 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
   onActivateStealth,
 }) => {
   const activePreset = CLOAK_PRESETS.find((p) => p.id === activePresetId) ?? CLOAK_PRESETS[0];
+  const [recordingCustomKey, setRecordingCustomKey] = useState(false);
+  const [keyFeedback, setKeyFeedback] = useState<string | null>(null);
+
+  const isPresetPanicKey = PANIC_OPTIONS.some((opt) => opt.key === panicKey);
+
+  useEffect(() => {
+    if (!recordingCustomKey) return;
+    const onCaptureKey = (e: KeyboardEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === 'Escape') {
+        soundFx.uiClose();
+        setRecordingCustomKey(false);
+        setKeyFeedback(null);
+        return;
+      }
+      const res = validatePanicKeyCandidate(e.key);
+      if (!res.valid) {
+        soundFx.hit();
+        setKeyFeedback(res.reason ?? 'Choose another key for stealth panic.');
+        return;
+      }
+      soundFx.uiCopy();
+      onChangePanicKey(res.key);
+      setRecordingCustomKey(false);
+      setKeyFeedback(null);
+    };
+    window.addEventListener('keydown', onCaptureKey, true);
+    return () => window.removeEventListener('keydown', onCaptureKey, true);
+  }, [recordingCustomKey, onChangePanicKey]);
 
   return (
     <div className="space-y-6">
@@ -165,15 +196,17 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
           {PANIC_OPTIONS.map((opt) => {
-            const selected = panicKey === opt.key;
+            const selected = !recordingCustomKey && panicKey === opt.key;
             return (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => {
                   soundFx.uiClick();
+                  setRecordingCustomKey(false);
+                  setKeyFeedback(null);
                   onChangePanicKey(opt.key);
                 }}
                 aria-pressed={selected}
@@ -201,7 +234,55 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
               </button>
             );
           })}
+
+          {/* 4th Card: Custom Panic Key Binder */}
+          <button
+            type="button"
+            data-custom-panic-card="true"
+            data-panic-key={panicKey}
+            onClick={() => {
+              soundFx.uiClick();
+              setKeyFeedback(null);
+              setRecordingCustomKey((prev) => !prev);
+            }}
+            aria-pressed={recordingCustomKey || !isPresetPanicKey}
+            className={`p-4 rounded-2xl border text-left flex items-center gap-4 transition-all cursor-pointer ${
+              recordingCustomKey
+                ? 'border-[var(--hub-accent-bright)] bg-[var(--hub-accent)]/15 shadow-[0_0_26px_-8px_rgba(var(--hub-accent-glow),0.75)]'
+                : !isPresetPanicKey
+                ? 'border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]'
+                : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+            }`}
+          >
+            <span
+              className={`min-w-11 h-11 px-2 rounded-xl font-mono-num text-xs font-bold flex items-center justify-center shrink-0 ${
+                recordingCustomKey || !isPresetPanicKey
+                  ? 'hub-crimson-cta text-white'
+                  : 'hub-keycap text-[var(--hub-accent-bright)]'
+              }`}
+            >
+              {recordingCustomKey ? '…' : !isPresetPanicKey ? formatPanicKeyBadge(panicKey) : 'Key'}
+            </span>
+            <div className="min-w-0">
+              <div className="font-display text-sm font-bold text-white truncate">
+                {recordingCustomKey ? 'Listening…' : 'Custom Key'}
+              </div>
+              <div className="text-xs text-zinc-400 truncate mt-0.5">
+                {recordingCustomKey
+                  ? 'Press any key (Esc cancels)'
+                  : !isPresetPanicKey
+                  ? `Bound to ${formatPanicKeyBadge(panicKey)}`
+                  : 'Bind F1–F12 or any key'}
+              </div>
+            </div>
+          </button>
         </div>
+
+        {keyFeedback && (
+          <p role="alert" className="text-xs text-rose-300 font-medium pt-0.5">
+            {keyFeedback}
+          </p>
+        )}
       </section>
 
       {/* Hairline-Divided Local Architecture Summary */}

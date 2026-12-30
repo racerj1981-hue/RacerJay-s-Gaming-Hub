@@ -57,6 +57,67 @@
     </div>
 
     <script>
+      // School-network guard: neutralize external tips/ad/analytics requests so OvO stays 100% same-origin
+      (function () {
+        function isExternalUrl(raw) {
+          try {
+            var u = new URL(String(raw || ''), window.location.href);
+            return (u.protocol === 'http:' || u.protocol === 'https:') && u.origin !== window.location.origin;
+          } catch (e) {
+            return false;
+          }
+        }
+        if (typeof window.fetch === 'function') {
+          var origFetch = window.fetch.bind(window);
+          window.fetch = function (input, init) {
+            var url = typeof input === 'string' ? input : input && input.url ? input.url : '';
+            if (isExternalUrl(url)) {
+              if (String(url).indexOf('output=tsv') !== -1) {
+                return new Promise(function () {});
+              }
+              return Promise.resolve(
+                new Response('', { status: 200, headers: { 'Content-Type': 'text/plain' } })
+              );
+            }
+            return origFetch(input, init);
+          };
+        }
+        if (window.XMLHttpRequest && window.XMLHttpRequest.prototype) {
+          var origOpen = window.XMLHttpRequest.prototype.open;
+          var origSend = window.XMLHttpRequest.prototype.send;
+          var origSetHeader = window.XMLHttpRequest.prototype.setRequestHeader;
+          window.XMLHttpRequest.prototype.open = function (method, url) {
+            this.__rjExt = isExternalUrl(url);
+            this.__rjExtUrl = url;
+            if (this.__rjExt) return;
+            return origOpen.apply(this, arguments);
+          };
+          if (typeof origSetHeader === 'function') {
+            window.XMLHttpRequest.prototype.setRequestHeader = function () {
+              if (this.__rjExt) return;
+              return origSetHeader.apply(this, arguments);
+            };
+          }
+          window.XMLHttpRequest.prototype.send = function () {
+            if (this.__rjExt) {
+              if (String(this.__rjExtUrl || '').indexOf('output=tsv') !== -1) return;
+              var xhr = this;
+              setTimeout(function () {
+                try {
+                  Object.defineProperty(xhr, 'readyState', { value: 4, configurable: true });
+                  Object.defineProperty(xhr, 'status', { value: 200, configurable: true });
+                  Object.defineProperty(xhr, 'responseText', { value: '', configurable: true });
+                  Object.defineProperty(xhr, 'response', { value: '', configurable: true });
+                  if (typeof xhr.onreadystatechange === 'function') xhr.onreadystatechange();
+                  if (typeof xhr.onload === 'function') xhr.onload();
+                } catch (e) {}
+              }, 0);
+              return;
+            }
+            return origSend.apply(this, arguments);
+          };
+        }
+      })();
       // RacerJay's Gaming Hub Master Mute Interceptor (WebAudio + Howler + HTML5 Audio)
       (function () {
         var isMuted = false;

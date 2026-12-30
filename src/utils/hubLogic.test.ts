@@ -27,10 +27,14 @@ import { canMoveAny, moveGrid, slideLineLeft } from './game2048Logic';
 import {
   filterAndOrderTheaterGames,
   filterGamesByPlayStatus,
+  formatRelativePlayedTime,
+  getNextAccentId,
   getNextActiveBounty,
+  getPlayStatusCounts,
   getRecentlyPlayedGames,
   hasPlayedGame,
   matchesCommandQuery,
+  searchCatalogGames,
   sortGames,
 } from './hubCatalog';
 import {
@@ -485,6 +489,46 @@ test('filterGamesByPlayStatus partitions played and unplayed games across scores
   assert.equal(played.some((g) => g.id === 'slope'), false);
   assert.equal(unplayed.some((g) => g.id === 'nitro-2048'), false);
 });
+
+test('getPlayStatusCounts tallies played and unplayed counts accurately', () => {
+  const save = createDefaultSave();
+  save.highScores = { 'nitro-2048': 2048, slope: 42 };
+  const counts = getPlayStatusCounts(GAMES_CATALOG, save);
+  assert.equal(counts.all, GAMES_CATALOG.length);
+  assert.equal(counts.played, 2);
+  assert.equal(counts.unplayed, GAMES_CATALOG.length - 2);
+});
+
+test('formatRelativePlayedTime formats recent timestamps cleanly', () => {
+  const now = 1_700_000_000_000;
+  assert.equal(formatRelativePlayedTime(now - 25_000, now), 'Just now');
+  assert.equal(formatRelativePlayedTime(now - 5 * 60_000, now), '5m ago');
+  assert.equal(formatRelativePlayedTime(now - 3 * 3600_000, now), '3h ago');
+  assert.equal(formatRelativePlayedTime(now - 2 * 86400_000, now), '2d ago');
+  assert.equal(formatRelativePlayedTime(0, now), '');
+});
+
+test('searchCatalogGames ranks prefix title matches first and searches taglines/controls', () => {
+  const portalResults = searchCatalogGames(GAMES_CATALOG, 'portal');
+  assert.ok(portalResults.length >= 2);
+  assert.equal(portalResults[0].title.toLowerCase().startsWith('portal'), true);
+
+  const ticketResults = searchCatalogGames(GAMES_CATALOG, 'scratch');
+  assert.ok(ticketResults.some((g) => g.id === 'scritchy-scratchy'));
+
+  const recents = [{ gameId: 'drive-mad' as const, lastPlayedAt: 9999, playCount: 3, bestScore: 0 }];
+  const driveResults = searchCatalogGames(GAMES_CATALOG, 'drive', recents);
+  assert.equal(driveResults[0].id, 'drive-mad');
+});
+
+test('getNextAccentId cycles through all 5 hub accents cleanly', () => {
+  assert.equal(getNextAccentId('ember'), 'gold');
+  assert.equal(getNextAccentId('gold'), 'cobalt');
+  assert.equal(getNextAccentId('cobalt'), 'emerald');
+  assert.equal(getNextAccentId('emerald'), 'crimson');
+  assert.equal(getNextAccentId('crimson'), 'ember');
+});
+
 
 
 

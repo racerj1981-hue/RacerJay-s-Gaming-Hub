@@ -77,8 +77,8 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
         ref={visualRef}
         className={`game-poster-visual relative rounded-2xl overflow-hidden bg-[#0b0b11] transition-[box-shadow,border-color,transform] duration-200 ${
           isSelected
-            ? 'ring-2 ring-[#fde047] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.95),0_0_24px_-6px_rgba(250,204,21,0.52)]'
-            : 'ring-1 ring-white/[0.1] group-hover:ring-2 group-hover:ring-[#fde047] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)] group-hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.96),0_0_28px_-4px_rgba(253,224,71,0.58)]'
+            ? 'ring-2 ring-[var(--hub-accent-bright)] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.95),0_0_24px_-6px_rgba(var(--hub-accent-glow),0.55)]'
+            : 'ring-1 ring-white/[0.1] group-hover:ring-2 group-hover:ring-[var(--hub-accent-bright)] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)]'
         }`}
       >
         <button
@@ -86,7 +86,7 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           onClick={() => onPlay(game)}
           onFocus={() => onHoverGame?.(game)}
           aria-label={`Play ${game.title}`}
-          className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde047]"
+          className="relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)]"
         >
           {/* Edge-to-Edge 1:1 Full-Bleed Artwork */}
           <div className="absolute inset-0 bg-[#08070c]">
@@ -116,67 +116,73 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
             className="poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
           />
 
-          {/* Crisp Inner Specular Bevel */}
+          {/* Crisp Inner Specular Bevel + Top Glass Edge */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
+            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.15] group-hover:ring-[var(--hub-accent-border)] rounded-2xl transition-colors duration-200"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent opacity-80"
           />
 
-          {/* Measured Bottom Contrast Scrim */}
+          {/* Measured Velvet Bottom Contrast Scrim */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
               isSquareIcon
-                ? 'from-[#050509]/92 via-[#07060c]/26 via-26% to-transparent'
-                : 'from-[#050509]/96 via-[#07060c]/38 via-34% to-transparent'
+                ? 'from-[#040408]/95 via-[#07060c]/42 via-32% to-transparent'
+                : 'from-[#040408]/97 via-[#07060c]/48 via-36% to-transparent'
             }`}
           />
 
           {/* Overlaid Title & Clean Unboxed Metadata */}
           <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none">
-            <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[#fde047] transition-colors duration-200">
-              {game.title}
-            </h3>
-            <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
-              <span className="shrink-0">{game.category}</span>
-              {bestScore !== undefined && bestScore > 0 && (
-                <>
-                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] shrink-0">
-                    <Trophy className="w-3 h-3 shrink-0" />
-                    {bestScore.toLocaleString()}
-                  </span>
-                </>
-              )}
-              {levelBadge ? (
-                <>
-                  <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                  <span className="font-mono-num font-bold text-emerald-300 truncate">
-                    {levelBadge}
-                  </span>
-                </>
-              ) : !(bestScore !== undefined && bestScore > 0) ? (
-                playSeconds !== undefined && playSeconds > 0 ? (
+            <div className="min-w-0">
+              <h3 className="font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[var(--hub-accent-bright)] transition-colors duration-200">
+                {game.title}
+              </h3>
+              <div className="flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden">
+                <span className="shrink-0">{game.category}</span>
+                {bestScore !== undefined && bestScore > 0 && (
                   <>
                     <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                    <span className="inline-flex items-center gap-1 font-mono-num font-semibold text-zinc-200 truncate">
-                      <Clock className="w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" />
-                      {formatPlaytimeClear(playSeconds)}
+                    <span className="inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] shrink-0">
+                      <Trophy className="w-3 h-3 shrink-0" />
+                      {bestScore.toLocaleString()}
                     </span>
                   </>
-                ) : (
+                )}
+                {levelBadge ? (
                   <>
                     <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
-                    <span className="font-mono-num text-zinc-400 truncate">
-                      {game.estimatedSession}
+                    <span className="font-mono-num font-bold text-emerald-300 truncate">
+                      {levelBadge}
                     </span>
                   </>
-                )
-              ) : null}
+                ) : !(bestScore !== undefined && bestScore > 0) ? (
+                  playSeconds !== undefined && playSeconds > 0 ? (
+                    <>
+                      <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                      <span className="inline-flex items-center gap-1 font-mono-num font-semibold text-zinc-200 truncate">
+                        <Clock className="w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" />
+                        {formatPlaytimeClear(playSeconds)}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span aria-hidden="true" className="text-zinc-500 shrink-0">·</span>
+                      <span className="font-mono-num text-zinc-400 truncate">
+                        {game.estimatedSession}
+                      </span>
+                    </>
+                  )
+                ) : null}
+              </div>
             </div>
           </div>
 
-          {/* Subtle Non-Hover Gliding Yellow Highlight Beam When This Card Is Spotlighted */}
+          {/* Subtle Non-Hover Gliding Highlight Beam When This Card Is Spotlighted */}
           {isSelected && (
             <div
               aria-hidden="true"
@@ -185,23 +191,23 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
               <span
                 className="hub-selected-beam block h-full w-1/2 rounded-full"
                 style={{
-                  background: 'linear-gradient(90deg, transparent, #facc15, #fef9c3, #facc15, transparent)',
+                  background: 'linear-gradient(90deg, transparent, var(--hub-accent), var(--hub-accent-bright), var(--hub-accent), transparent)',
                 }}
               />
             </div>
           )}
 
-          {/* Tapered Yellow Bottom Edge Highlight on Hover */}
+          {/* Tapered Accent Bottom Edge Highlight on Hover */}
           <div
             aria-hidden="true"
             className="absolute inset-x-4 bottom-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
             style={{
-              background: 'linear-gradient(90deg, transparent, #fde047, transparent)',
+              background: 'linear-gradient(90deg, transparent, var(--hub-accent-bright), transparent)',
             }}
           />
         </button>
 
-        {/* Subtle Corner Favorite Star */}
+        {/* Sculpted Frosted-Glass Corner Favorite Jewel (Always reachable on touchscreens) */}
         <button
           type="button"
           onClick={(e) => {
@@ -210,10 +216,10 @@ export const GamePosterCard: React.FC<GamePosterCardProps> = ({
           }}
           aria-label={isFavorite ? `Remove ${game.title} from Favorites` : `Add ${game.title} to Favorites`}
           aria-pressed={isFavorite}
-          className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-md ${
+          className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-xl ${
             isFavorite
-              ? 'bg-black/70 text-[#fde047] opacity-95 hover:bg-[#ff1e2d] hover:text-white ring-1 ring-[#facc15]/80 shadow-lg'
-              : 'bg-black/55 text-zinc-200 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[#facc15] hover:text-[#09080d] ring-1 ring-white/20'
+              ? 'bg-black/65 text-[#fde047] opacity-95 hover:bg-rose-600/90 hover:text-white ring-1 ring-[#facc15]/60 shadow-[0_6px_18px_-4px_rgba(0,0,0,0.9),0_0_14px_-3px_rgba(250,204,21,0.45)]'
+              : 'bg-black/50 text-zinc-200 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[var(--hub-accent)] hover:text-white ring-1 ring-white/20 shadow-[0_6px_16px_-4px_rgba(0,0,0,0.85)]'
           }`}
         >
           <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />

@@ -1,16 +1,39 @@
 import { GameCategory, GameId, GameMeta } from '../types';
 
-export type MysteryWheelFilter = GameCategory | 'Favorites';
+export type MysteryWheelFilter = GameCategory | 'Favorites' | 'Unplayed';
+
+/**
+ * Returns the exact matching count for a Mystery Wheel filter before fallback.
+ */
+export function getWheelFilterCount(
+  catalog: GameMeta[],
+  favorites: GameId[],
+  filter: MysteryWheelFilter,
+  playedGameIds: Iterable<GameId> = []
+): number {
+  if (catalog.length === 0) return 0;
+  if (filter === 'All') return catalog.length;
+  if (filter === 'Favorites') {
+    const favSet = new Set(favorites);
+    return catalog.filter((g) => favSet.has(g.id)).length;
+  }
+  if (filter === 'Unplayed') {
+    const playedSet = new Set(playedGameIds);
+    return catalog.filter((g) => !playedSet.has(g.id)).length;
+  }
+  return catalog.filter((g) => g.category === filter).length;
+}
 
 /**
  * Returns the pool of games eligible for a Mystery Wheel spin under the
  * requested filter. Automatically falls back to the full catalog if a filter
- * (like Favorites) has no matching entries.
+ * (like Favorites or Unplayed) has no matching entries.
  */
 export function getEligibleWheelGames(
   catalog: GameMeta[],
   favorites: GameId[],
-  filter: MysteryWheelFilter = 'All'
+  filter: MysteryWheelFilter = 'All',
+  playedGameIds: Iterable<GameId> = []
 ): GameMeta[] {
   if (catalog.length === 0) return [];
 
@@ -19,6 +42,11 @@ export function getEligibleWheelGames(
     const favSet = new Set(favorites);
     const favPool = catalog.filter((g) => favSet.has(g.id));
     return favPool.length > 0 ? favPool : catalog;
+  }
+  if (filter === 'Unplayed') {
+    const playedSet = new Set(playedGameIds);
+    const unplayedPool = catalog.filter((g) => !playedSet.has(g.id));
+    return unplayedPool.length > 0 ? unplayedPool : catalog;
   }
 
   const categoryPool = catalog.filter((g) => g.category === filter);

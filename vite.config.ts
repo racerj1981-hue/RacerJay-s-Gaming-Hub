@@ -21,8 +21,7 @@ export default defineConfig(({command}) => {
         },
       },
       // Copies src/assets into dist/ so paths like "./src/assets/images/..."
-      // still resolve in production builds, and mirrors dist/ into docs/ for
-      // GitHub Pages branch deployments.
+      // still resolve in production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -38,9 +37,6 @@ export default defineConfig(({command}) => {
           }
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
-            const docsDir = path.resolve(__dirname, 'docs');
-            fs.rmSync(docsDir, {recursive: true, force: true});
-            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
           }
         },
       },

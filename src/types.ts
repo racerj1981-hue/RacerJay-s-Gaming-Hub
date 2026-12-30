@@ -8,6 +8,7 @@ export type GameId =
   | 'portal-2'
   | 'portal-2-source'
   | 'scritchy-scratchy'
+  | 'dirtillion'
   | 'nitro-drift'
   | 'rocket-bounce'
   | 'joker-deck'
@@ -51,7 +52,14 @@ export type NavSection =
   | 'profile'
   | 'settings';
 
-export type ToolId = 'calculator' | 'notes' | 'reaction';
+export type ToolId = 'calculator' | 'notes' | 'reaction' | 'radio';
+
+export interface GameCollection {
+  id: string;
+  name: string;
+  gameIds: GameId[];
+  createdAt: number;
+}
 
 export interface GameMeta {
   id: GameId;
@@ -178,6 +186,9 @@ export interface HubSaveData {
   completedBounties: string[];
   notesText: string;
   bestReactionMs: number | null;
+  bestCps?: number | null;
+  collections?: GameCollection[];
+  gameNotes?: Partial<Record<GameId, string>>;
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
   dailyStreak: DailyLoginStreak;

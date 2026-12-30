@@ -41,6 +41,7 @@ import {
 } from '../utils/activityStats';
 import { formatLastSavedLabel } from '../utils/localAutoSave';
 import { GAME_SCORE_RULES, SKILL_BOUNTIES, supportsActivePlayXp } from '../utils/progression';
+import { buildDriverCardSummary, computeCatalogMastery } from '../utils/profileSummary';
 import { getNextRankTier, getRankTier, HUB_RANK_TIERS } from '../utils/rankCelebration';
 import { soundFx } from '../utils/sound';
 import { BrandEmblem } from './BrandEmblem';
@@ -148,10 +149,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(save.username);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [copiedCard, setCopiedCard] = useState(false);
   const [sectionTab, setSectionTab] = useState<ProfileSectionTab>('all');
   const [recordSort, setRecordSort] = useState<GameRecordSortMode>('score');
   const [showUnplayed, setShowUnplayed] = useState(false);
   const noticeTimerRef = useRef<number | null>(null);
+  const copyCardTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!editingName) {
@@ -164,8 +167,24 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       if (noticeTimerRef.current !== null) {
         window.clearTimeout(noticeTimerRef.current);
       }
+      if (copyCardTimerRef.current !== null) {
+        window.clearTimeout(copyCardTimerRef.current);
+      }
     };
   }, []);
+
+  const mastery = useMemo(() => computeCatalogMastery(save, GAMES_CATALOG), [save]);
+
+  const handleCopyDriverCard = () => {
+    const summary = buildDriverCardSummary(save, GAMES_CATALOG);
+    navigator.clipboard?.writeText(summary).catch(() => {});
+    soundFx.uiCopy();
+    setCopiedCard(true);
+    if (copyCardTimerRef.current !== null) {
+      window.clearTimeout(copyCardTimerRef.current);
+    }
+    copyCardTimerRef.current = window.setTimeout(() => setCopiedCard(false), 2000);
+  };
 
   const lvl = computeLevelFromXp(save.xp);
   const rankTier = getRankTier(lvl.level);
@@ -289,7 +308,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <div
           role="tablist"
           aria-label="Filter profile sections"
-          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] max-w-full"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] max-w-full"
         >
           {profileTabs.map((tab) => {
             const active = sectionTab === tab.id;
@@ -378,10 +397,32 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       setEditingName(true);
                     }}
                     aria-label="Edit driver handle"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.1] text-[11px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.1] text-[11px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <Pencil className="w-3 h-3 text-[#ff8a2b]" />
+                    <Pencil className="w-3 h-3 text-[var(--hub-accent-bright)]" />
                     Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyDriverCard}
+                    aria-label="Copy driver profile summary"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      copiedCard
+                        ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300'
+                        : 'bg-white/[0.05] hover:bg-white/[0.11] border-white/[0.1] text-zinc-300 hover:text-white'
+                    }`}
+                  >
+                    {copiedCard ? (
+                      <>
+                        <Check className="w-3 h-3" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3 text-[var(--hub-accent-bright)]" />
+                        Copy Card
+                      </>
+                    )}
                   </button>
                 </div>
               ) : (
@@ -396,7 +437,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     autoFocus
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
-                    className="flex-1 min-w-0 rounded-xl bg-black/70 border border-[#ff6a00]/65 focus:border-[#ff8a2b] focus:ring-2 focus:ring-[#ff5a00]/25 focus:outline-none px-3 py-2 text-sm font-semibold text-white transition-all"
+                    className="flex-1 min-w-0 rounded-xl bg-black/70 border border-[var(--hub-accent-border)] focus:border-[var(--hub-accent-bright)] focus:ring-2 focus:ring-[var(--hub-accent)]/25 focus:outline-none px-3 py-2 text-sm font-semibold text-white transition-all"
                   />
                   <button
                     type="submit"
@@ -563,53 +604,53 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
 
         {/* Hairline-Divided 4-Column Stat Strip (High Contrast & Easy to Read) */}
-        <div className="relative z-10 border-t border-white/[0.08] bg-black/40 grid grid-cols-2 sm:grid-cols-4">
-          <div className="px-4 sm:px-6 py-4 border-b sm:border-b-0 border-r border-white/[0.08]">
-            <div className="text-xs font-semibold text-zinc-300">
+        <div className="relative z-10 border-t border-white/[0.08] bg-gradient-to-b from-black/45 to-black/60 grid grid-cols-2 sm:grid-cols-4">
+          <div className="px-4 sm:px-6 py-4.5 border-b sm:border-b-0 border-r border-white/[0.07] hover:bg-white/[0.025] transition-colors">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
               Total Gameplay Time
             </div>
-            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-white mt-1 tabular-nums whitespace-nowrap">
+            <div className="font-mono-num text-xl sm:text-2xl font-extrabold text-white mt-1.5 tabular-nums whitespace-nowrap">
               {save.totalPlaySeconds > 0 ? formatPlaytimeClear(save.totalPlaySeconds) : '0 min'}
             </div>
-            <div className="text-[11px] text-zinc-400 mt-0.5">
+            <div className="text-[11px] text-zinc-400 mt-1">
               {save.xp.toLocaleString()} total XP earned
             </div>
           </div>
-          <div className="px-4 sm:px-6 py-4 border-b sm:border-b-0 sm:border-r border-white/[0.08]">
-            <div className="text-xs font-semibold text-zinc-300">
+          <div className="px-4 sm:px-6 py-4.5 border-b sm:border-b-0 sm:border-r border-white/[0.07] hover:bg-white/[0.025] transition-colors">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
               Best High Score
             </div>
-            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-amber-300 mt-1 tabular-nums whitespace-nowrap">
+            <div className="font-mono-num text-xl sm:text-2xl font-extrabold text-amber-300 mt-1.5 tabular-nums whitespace-nowrap">
               {bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : 'No score'}
             </div>
-            <div className="text-[11px] text-zinc-400 mt-0.5">
+            <div className="text-[11px] text-zinc-400 mt-1">
               {scoredGameCount} {scoredGameCount === 1 ? 'game' : 'games'} with scores
             </div>
           </div>
-          <div className="px-4 sm:px-6 py-4 border-r border-white/[0.08]">
-            <div className="text-xs font-semibold text-zinc-300">
+          <div className="px-4 sm:px-6 py-4.5 border-r border-white/[0.07] hover:bg-white/[0.025] transition-colors">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
               Games Played
             </div>
-            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-white mt-1 tabular-nums whitespace-nowrap">
+            <div className="font-mono-num text-xl sm:text-2xl font-extrabold text-white mt-1.5 tabular-nums whitespace-nowrap">
               {totalSessionRuns.toLocaleString()} {totalSessionRuns === 1 ? 'run' : 'runs'}
             </div>
-            <div className="text-[11px] text-zinc-400 mt-0.5">
-              {activeRows.length} of {GAMES_CATALOG.length} titles played
+            <div className="text-[11px] text-zinc-400 mt-1">
+              {mastery.exploredCount} of {mastery.totalGames} titles ({mastery.exploredPercent}% explored)
             </div>
           </div>
-          <div className="px-4 sm:px-6 py-4">
-            <div className="text-xs font-semibold text-zinc-300">
+          <div className="px-4 sm:px-6 py-4.5 hover:bg-white/[0.025] transition-colors">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
               Trophies &amp; Bounties
             </div>
-            <div className="font-mono-num text-lg sm:text-2xl font-extrabold text-[#ff8a2b] mt-1 tabular-nums whitespace-nowrap">
+            <div className="font-mono-num text-xl sm:text-2xl font-extrabold text-[var(--hub-accent-bright)] mt-1.5 tabular-nums whitespace-nowrap">
               {save.unlockedAchievements.length + save.completedBounties.length}
               <span className="text-sm text-zinc-400 font-semibold">
                 {' '}
                 / {ACHIEVEMENTS.length + SKILL_BOUNTIES.length}
               </span>
             </div>
-            <div className="text-[11px] text-zinc-400 mt-0.5">
-              Tier {activeTierIndex + 1} of {HUB_RANK_TIERS.length}
+            <div className="text-[11px] text-zinc-400 mt-1">
+              Tier {activeTierIndex + 1} of {HUB_RANK_TIERS.length} · {mastery.overallMasteryPercent}% hub mastery
             </div>
           </div>
         </div>
@@ -619,8 +660,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {sectionTab === 'all' && (
         <section
           aria-label="Daily Login Streak Bonus"
-          className="rounded-3xl hub-card-glass overflow-hidden"
+          className="relative rounded-3xl hub-card-glass overflow-hidden"
         >
+          <div
+            aria-hidden="true"
+            className="hub-specular-line pointer-events-none absolute inset-x-12 top-0 h-[1px] opacity-65"
+          />
           <div className="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07]">
             <div className="flex items-center gap-3.5 min-w-0">
               <span
@@ -855,7 +900,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <Crosshair className="w-4 h-4 text-[#ff7a1a]" />
+              <Crosshair className="w-4 h-4 text-[var(--hub-accent-bright)]" />
               <h2 className="font-display text-xl text-white">Skill Bounties</h2>
             </div>
             <span className="text-xs font-mono-num text-zinc-400">
@@ -916,7 +961,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   key={bounty.id}
                   className={`relative rounded-2xl overflow-hidden flex flex-col justify-between transition-all ${
                     completed
-                      ? 'bg-gradient-to-br from-[#ff2229]/15 via-[#15141d] to-[#ff6a00]/10 border border-[#ff6a00]/55 shadow-[0_14px_30px_-16px_rgba(255,60,24,0.55)]'
+                      ? 'bg-[rgba(var(--hub-accent-glow),0.1)] border border-[var(--hub-accent-border)] shadow-[0_14px_30px_-16px_rgba(var(--hub-accent-glow),0.55)]'
                       : 'hub-card-glass hover:border-white/18'
                   }`}
                 >
@@ -952,7 +997,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                                 </>
                               )}
                             </div>
-                            <span className="font-mono-num text-xs font-bold text-[#ff8a2b] shrink-0">
+                            <span className="font-mono-num text-xs font-bold text-[var(--hub-accent-bright)] shrink-0">
                               +{bounty.xpReward} XP
                             </span>
                           </div>
@@ -975,7 +1020,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onPlayGame(targetGame)}
-                            className="inline-flex items-center gap-1 text-[#ff8a2b] hover:text-white font-sans font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[var(--hub-accent-bright)] hover:text-white font-sans font-bold transition-colors cursor-pointer"
                           >
                             <Play className="w-3 h-3 fill-current" />
                             Play
@@ -984,7 +1029,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                           <button
                             type="button"
                             onClick={onOpenReflexTool}
-                            className="inline-flex items-center gap-1 text-[#ff8a2b] hover:text-white font-sans font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[var(--hub-accent-bright)] hover:text-white font-sans font-bold transition-colors cursor-pointer"
                           >
                             <Zap className="w-3 h-3" />
                             Test
@@ -994,11 +1039,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       <div className="h-1.5 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.08]">
                         <div
                           className={`relative h-full rounded-full overflow-hidden transition-all duration-300 ${
-                            completed
-                              ? 'bg-emerald-400'
-                              : 'bg-gradient-to-r from-[#ff2229] to-[#ff7a18]'
+                            completed ? 'bg-emerald-400' : ''
                           }`}
-                          style={{ width: `${progressPercent}%` }}
+                          style={{
+                            width: `${progressPercent}%`,
+                            ...(completed
+                              ? {}
+                              : {
+                                  background:
+                                    'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright))',
+                                }),
+                          }}
                         >
                           {progressPercent > 0 && !completed && (
                             <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
@@ -1019,7 +1070,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <section className="space-y-4">
           <div className="flex items-baseline justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <Award className="w-4 h-4 text-[#ff7a1a]" />
+              <Award className="w-4 h-4 text-[var(--hub-accent-bright)]" />
               <h2 className="font-display text-xl text-white">Trophy Showcase</h2>
             </div>
             <span className="text-xs font-mono-num text-zinc-400">
@@ -1037,17 +1088,18 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   key={ach.id}
                   className={`relative rounded-2xl overflow-hidden transition-all ${
                     unlocked
-                      ? 'bg-gradient-to-br from-[#ff2229]/16 via-[#16151f] to-[#ff6a00]/12 border border-[#ff6a00]/55 shadow-[0_14px_30px_-16px_rgba(255,50,30,0.6)]'
+                      ? 'bg-[rgba(var(--hub-accent-glow),0.1)] border border-[var(--hub-accent-border)] shadow-[0_14px_30px_-16px_rgba(var(--hub-accent-glow),0.55)]'
                       : 'hub-card-glass'
                   }`}
                 >
                   <div
                     aria-hidden="true"
-                    className={`h-[2px] w-full bg-gradient-to-r ${
-                      unlocked
-                        ? 'from-[#ff2229] via-[#ff8a2b] to-amber-300'
-                        : 'from-white/15 to-transparent'
-                    }`}
+                    className="h-[2px] w-full"
+                    style={{
+                      background: unlocked
+                        ? 'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright), #fde047)'
+                        : 'linear-gradient(90deg, rgba(255,255,255,0.15), transparent)',
+                    }}
                   />
                   <div className="p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -1068,7 +1120,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                           </div>
                         </div>
                       </div>
-                      <span className="font-mono-num text-xs font-bold text-[#ff8a2b] shrink-0">
+                      <span className="font-mono-num text-xs font-bold text-[var(--hub-accent-bright)] shrink-0">
                         +{ach.xpReward} XP
                       </span>
                     </div>
@@ -1078,11 +1130,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     <div className="h-1 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.06]">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
-                          unlocked
-                            ? 'bg-gradient-to-r from-emerald-400 to-amber-300'
-                            : 'bg-gradient-to-r from-[#ff2229]/80 to-[#ff7a18]/80'
+                          unlocked ? 'bg-gradient-to-r from-emerald-400 to-amber-300' : ''
                         }`}
-                        style={{ width: `${progress.percent}%` }}
+                        style={{
+                          width: `${progress.percent}%`,
+                          ...(unlocked
+                            ? {}
+                            : {
+                                background:
+                                  'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright))',
+                              }),
+                        }}
                       />
                     </div>
                   </div>
@@ -1343,8 +1401,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                             width: `${barPercent}%`,
                             background:
                               recordSort === 'playtime'
-                                ? 'linear-gradient(90deg, #ff4500, #ff9d3b)'
-                                : 'linear-gradient(90deg, #ff7a18, #facc15)',
+                                ? 'linear-gradient(90deg, var(--hub-red), var(--hub-accent-bright))'
+                                : 'linear-gradient(90deg, var(--hub-accent), #facc15)',
                           }}
                         />
                       )}
@@ -1354,7 +1412,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     <div className="flex items-center gap-4 sm:gap-6 shrink-0">
                     <div className="hidden sm:block text-right min-w-[96px]">
                       <div className="text-[11px] font-semibold text-zinc-300 flex items-center justify-end gap-1">
-                        <Clock className="w-3 h-3 text-[#ff9d3b]" />
+                        <Clock className="w-3 h-3 text-[var(--hub-accent-bright)]" />
                         <span>Playtime</span>
                       </div>
                       <div

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" class="mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#151a33">
+<title>Dirtillion</title>
+<meta name="description" content="One world. One trillion dirt. Dig with everyone.">
+<meta property="og:title" content="Dirtillion">
+<meta property="og:description" content="One world. One trillion dirt. Dig with everyone.">
+<meta property="og:url" content="https://dirtillion.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dirtillion.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dirtillion">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css?v=6766008423">
+</head>
+<body>
+<canvas id="game"></canvas>
+<canvas id="over"></canvas>
+
+<!-- top centre: the three packs -->
+<div id="packs"></div>
+
+<!-- top right: your dirt -->
+<div id="top-right">
+  <div id="money" class="panel">
+    <div id="dirt-row"><canvas id="dirt-icon" class="px" width="16" height="16"></canvas><b id="dirt">0</b></div>
+  </div>
+</div>
+<!-- click your dirt: the real dirt broken, by you and your pets, with what, and the whole world -->
+<div id="brk" class="panel">
+  <div id="brk-top"><b id="brk-total">0</b><small>dirt broken</small></div>
+  <div class="brk-two"><div><b id="brk-you">0</b><small>you</small></div><div><b id="brk-pets">0</b><small>pets</small></div></div>
+  <ul id="brk-by"></ul>
+  <div id="brk-world"><div><b id="brk-w">0</b> / <span id="brk-of">1,000,000,000,000</span><em id="brk-pct"></em></div><i><s></s></i></div>
+</div>
+
+<!-- top left: your profile, the leaderboard -->
+<div id="top-left">
+  <button id="btn-profile" class="btn big" title="Profile"><canvas id="prof-icon" class="px"></canvas><i id="prof-dot"></i></button>
+  <button id="btn-board" class="btn big" title="Leaderboard"><canvas id="board-icon" class="px"></canvas><b id="board-on"><i></i><span id="board-n"></span></b></button>
+  <button id="btn-items" class="btn big" title="Items [I]" data-kt="Items" data-ka="items"><canvas id="items-icon" class="px"></canvas></button>
+  <!-- round 43: the Shop (only while it is open for you) -->
+  <span id="shop-w"><button id="btn-shop" class="btn big" title="Shop" hidden><canvas id="shop-icon" class="px"></canvas></button><b id="shop-new" class="tag-new" hidden>NEW</b></span>
+</div>
+
+<!-- bottom left: global chat -->
+<div id="chat">
+  <div id="chat-log"></div>
+  <div id="chat-bar"><div id="chat-sug"></div><div id="chat-ch"><button type="button" class="btn tab" data-ch="0">Global</button><button type="button" class="btn tab" data-ch="1">Guild</button><button type="button" class="btn tab" data-ch="2">Friends</button></div><div id="chat-in"><input id="chat-input" maxlength="140" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Say something… ( / commands, : emojis )"><button type="button" id="btn-emo" class="btn icon" title="Emojis"></button></div></div>
+  <button id="btn-chat" class="btn icon" title="Chat [Enter]" data-kt="Chat" data-ka="chat"><i class="dots"></i></button>
+</div>
+
+<!-- bottom centre: the hotbar (what you hold and wear); E, B, a tap or a drag up opens the inventory sheet -->
+<button id="map-back" title="Back to you [M]" data-kt="Back to you" data-ka="map"><span class="kc">M</span><span class="kt">Back to you</span></button>
+<div id="drawer">
+  <div id="drawer-body" class="panel">
+    <div id="inv-head">
+      <i class="sheet-grip"></i>
+      <b class="inv-title">Inventory</b>
+      <div id="tabs"><button data-tab="all" class="btn tab on">All<small></small></button><button data-tab="tool" class="btn tab">Tools<small></small></button><button data-tab="cloth" class="btn tab">Clothes<small></small></button><button data-tab="pet" class="btn tab">Pets<small></small></button><button data-tab="set" class="btn tab">Sets<small></small></button></div>
+      <!-- round 56: layouts: a click puts one on, an empty one keeps what you have on now -->
+      <div id="lays"><button id="lay-save" class="btn">Save</button><span>Layouts</span><div id="lay-l"></div></div>
+      <button id="inv-x" class="btn icon x" title="Close [E]" data-kt="Close" data-ka="bag">✕</button>
+    </div>
+    <div id="inv-main">
+      <section id="inv-doll">
+        <div id="doll" class="well"><div id="doll-stage"><canvas id="doll-fig" class="px"></canvas></div></div>
+        <div id="doll-stats" class="well"></div>
+      </section>
+      <section id="inv-items" class="well"><div id="inv-filter"></div><div id="grid"></div><button id="many-open" class="btn" hidden>Scrap many</button></section>
+      <section id="card" class="detail"></section>
+    </div>
+  </div>
+  <div id="drawer-handle" class="panel"><div id="grip"></div><div id="quick"></div></div>
+</div>
+
+<!-- bottom right: pets -->
+<div id="petbar" class="panel">
+  <div id="pet-mini" title="Pets [P]" data-kt="Pets" data-ka="pets"></div>
+  <button id="btn-summon" title="Summon your pets [Q]" data-kt="Summon your pets" data-ka="summon">
+    <svg id="summon-ring" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28" /><circle class="fg" cx="32" cy="32" r="28" /></svg>
+    <canvas id="sack-icon" class="px" width="16" height="16"></canvas>
+    <b id="summon-n">0</b>
+    <small id="summon-lbl">SUMMON</small>
+  </button>
+</div>
+
+<!-- a player you clicked -->
+<div id="pcard" class="panel">
+  <div id="pc-name"></div>
+  <button id="pc-guild" class="btn quiet" hidden></button>
+  <div id="pc-btns"><button id="pc-trade" class="btn gold">Trade</button><button id="pc-tp" class="btn" title="Teleport to them">TP</button><button id="pc-info" class="btn">Info</button><button id="pc-friend" class="btn">Add friend</button></div>
+  <button id="pc-chess" class="btn violet" title="A friendly game: 3 minutes a side, no dirt at stake">Play chess</button>
+  <button id="pc-ginv" class="btn green" hidden>Invite to guild</button>
+</div>
+
+<!-- a question with no on the left, yes on the right -->
+<div id="ask" class="panel"><button id="ask-no" class="btn red">✗</button><span id="ask-text"></span><button id="ask-yes" class="btn green">✓</button></div>
+
+<div id="toasts"></div>
+<div id="news"></div>
+
+<!-- round 42: an event on (Dr. Destructor, a Golden Dirt): who, hits left, time left, GO -->
+<div id="evbar" class="panel">
+  <canvas id="ev-ic" class="px" width="40" height="40"></canvas>
+  <div id="ev-mid">
+    <div id="ev-top"><span id="ev-title"></span><span id="ev-time"></span></div>
+    <div id="ev-hp"><i></i><span></span></div>
+    <div id="ev-sub"></div>
+  </div>
+  <button id="ev-go" class="btn gold" title="Teleport there">GO</button>
+</div>
+<!-- round 42: your boxes for hitting it -->
+<div id="reward" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span id="rw-title"></span><small id="rw-sub"></small><button class="btn icon x" data-close title="Close">✕</button></div>
+    <p id="rw-msg" hidden></p>
+    <div id="rw-grid"></div>
+    <div id="rw-foot"><button id="rw-wear" class="btn" hidden>Wear the hat</button><button id="rw-ok" class="btn gold">Nice!</button></div>
+  </div>
+</div>
+
+<!-- pets: the bag, what every pet out is doing right now, all your pets (P, or click the pet bar) -->
+<div id="pets" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span>Pets</span><small id="pets-rate"></small><button class="btn icon x" data-close title="Close [P]" data-kt="Close" data-ka="pets">✕</button></div>
+    <div id="pet-bag" class="well">
+      <canvas id="bag-icon" class="px" width="16" height="16"></canvas>
+      <div id="bag-mid">
+        <div id="bag-nums"><b id="bag-n">0</b><span id="bag-cap"></span><span id="bag-eta"></span></div>
+        <div id="bag-bar"><i id="pet-bag-fill"></i></div>
+        <p id="bag-help"></p>
+      </div>
+      <button id="pets-summon" class="btn gold" title="Summon [Q]" data-kt="Summon" data-ka="summon"><b>Summon</b><small id="pets-summon-n"></small></button>
+    </div>
+    <div id="pets-cols">
+      <div id="pets-left">
+        <h4 class="sec"><span>Out digging</span><small id="pets-out-n"></small></h4>
+        <div id="pets-swap"></div>
+        <div id="pet-slots"></div>
+        <h4 class="sec"><span>Your pets</span><small id="pets-own-n"></small></h4>
+        <div id="pet-grid"></div>
+      </div>
+      <section id="pet-card" class="detail"></section>
+    </div>
+  </div>
+</div>
+<!-- Find: points at one of your pets for a few seconds -->
+<div id="pet-ping"><i class="pp-ring"></i><i class="pp-arrow"></i><span></span></div>
+
+<!-- trading -->
+<div id="trade" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span>Trade</span><small id="tr-with"></small></div>
+    <div id="tr-cols">
+      <div class="tr-side" id="tr-mine"><h4>YOU GIVE</h4><div class="tr-items"></div><div id="tr-amt"></div><div class="tr-flag"></div></div>
+      <div class="tr-side" id="tr-theirs"><h4>THEY GIVE</h4><div class="tr-items"></div><div class="tr-flag"></div></div>
+    </div>
+    <div id="tr-chat"><div id="tr-log"></div><form id="tr-say"><input id="tr-in" type="text" maxlength="140" autocomplete="off" enterkeyhint="send"><button class="btn">Send</button></form></div>
+    <div id="tr-inv"></div>
+    <div class="row"><button id="tr-cancel" class="btn red">✗ Cancel</button><button id="tr-ok" class="btn green">✓ Ready</button></div>
+  </div>
+</div>
+
+<!-- your profile: numbers, friends, account, sound -->
+<div id="reset" class="modal">
+  <div class="box panel">
+    <div class="mhead">New password<button class="btn icon x" data-close title="Close">✕</button></div>
+    <form id="f-reset"><input name="pass" type="password" placeholder="New password" minlength="6" maxlength="128" autocomplete="new-password" required><input name="pass2" type="password" placeholder="The same again" maxlength="128" autocomplete="new-password" required><button class="btn gold">Save and sign in</button></form>
+  </div>
+</div>
+<div id="profile" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span id="pf-name"></span><span id="pf-title">Settings</span><button id="pf-back" class="btn icon" title="Back"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M4 0h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/></svg></button><button id="btn-set" class="btn icon" title="Settings"></button><button id="btn-sound" class="btn icon" title="Sound"></button><button id="btn-full" class="btn icon" title="Full screen"></button><button class="btn icon x" data-close title="Close">✕</button></div>
+    <div id="pf-stats"></div>
+    <div id="acct-guest">
+      <div id="acct-tabs"><button data-a="up" class="btn tab on">Create account</button><button data-a="in" class="btn tab">Sign in</button></div>
+      <form id="f-secure"><input name="name" placeholder="Name" maxlength="16" autocomplete="username" required><input name="email" type="email" placeholder="E-mail" maxlength="254" autocomplete="email" required><input name="pass" type="password" placeholder="Password" minlength="6" maxlength="128" autocomplete="new-password" required><button class="btn gold">Create account</button></form>
+      <form id="f-login" hidden><input name="name" placeholder="Name or e-mail" maxlength="254" autocomplete="username" required><input name="pass" type="password" placeholder="Password" maxlength="128" autocomplete="current-password" required><button class="btn gold">Sign in</button><a href="#" id="to-forgot" class="lnk">Forgot password?</a></form>
+      <form id="f-forgot" hidden><input name="who" placeholder="Name or e-mail" maxlength="254" autocomplete="username" required><button class="btn gold">Send me a link</button><a href="#" id="to-login" class="lnk">Back</a></form>
+    </div>
+    <div id="acct-in">
+      <a href="#" id="acct-mail" class="lnk">Add an e-mail, in case you forget your password</a>
+      <form id="f-email" hidden><input name="email" type="email" placeholder="E-mail" maxlength="254" autocomplete="email" required><input name="pass" type="password" placeholder="Your password" maxlength="128" autocomplete="current-password" required><button class="btn gold">Save e-mail</button></form>
+      <!-- round 48: your own name, once a week -->
+      <form id="f-name" hidden><input name="name" placeholder="New name" maxlength="16" autocomplete="off" spellcheck="false" required><button class="btn gold">Change name</button><p class="note">Once a week. From then on you sign in with the new name (or your e-mail).</p></form>
+    </div>
+    <!-- round 33: your guild, the content creator page -->
+    <div id="pf-gc"><button id="pf-guild" class="btn gc-btn"></button><button id="pf-cc" class="btn gc-btn"></button><button id="pf-sup" class="btn gc-btn" hidden></button><button id="pf-buy" class="btn gc-btn" hidden></button></div>
+    <!-- round 91: the game elsewhere -->
+    <div id="pf-soc"><a class="btn" href="https://discord.gg/dirtillion" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M3 2h2v1h-2zM11 2h2v1h-2zM2 3h12v1h-12zM1 4h14v1h-14zM1 5h14v1h-14zM0 6h4v1h-4zM6 6h4v1h-4zM12 6h4v1h-4zM0 7h3v1h-3zM7 7h2v1h-2zM13 7h3v1h-3zM0 8h3v1h-3zM7 8h2v1h-2zM13 8h3v1h-3zM0 9h4v1h-4zM6 9h4v1h-4zM12 9h4v1h-4zM0 10h16v1h-16zM0 11h16v1h-16zM1 12h3v1h-3zM5 12h6v1h-6zM12 12h3v1h-3zM2 13h2v1h-2zM12 13h2v1h-2z" fill="#5865f2"/><path d="M4 6h2v1h-2zM10 6h2v1h-2zM3 7h4v1h-4zM9 7h4v1h-4zM3 8h4v1h-4zM9 8h4v1h-4zM4 9h2v1h-2zM10 9h2v1h-2z" fill="#ffffff"/></svg><span>Discord</span></a><a class="btn" href="https://www.youtube.com/@dirtillion" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M2 2h12v1h-12zM1 3h14v1h-14zM0 4h16v1h-16zM0 5h6v1h-6zM8 5h8v1h-8zM0 6h6v1h-6zM10 6h6v1h-6zM0 7h6v1h-6zM12 7h4v1h-4zM0 8h6v1h-6zM12 8h4v1h-4zM0 9h6v1h-6zM10 9h6v1h-6zM0 10h6v1h-6zM8 10h8v1h-8zM0 11h16v1h-16zM1 12h14v1h-14zM2 13h12v1h-12z" fill="#ff3b3b"/><path d="M6 5h2v1h-2zM6 6h4v1h-4zM6 7h6v1h-6zM6 8h6v1h-6zM6 9h4v1h-4zM6 10h2v1h-2z" fill="#ffffff"/></svg><span>YouTube</span></a><a class="btn" href="https://www.tiktok.com/@dirtilliongame" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM1 10h1v1h-1zM7 10h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM2 13h1v1h-1zM3 14h1v1h-1z" fill="#25f4ee"/><path d="M8 1h2v1h-2zM8 2h2v1h-2zM8 3h3v1h-3zM8 4h5v1h-5zM8 5h5v1h-5zM8 6h2v1h-2zM11 6h2v1h-2zM4 7h3v1h-3zM8 7h2v1h-2zM3 8h4v1h-4zM8 8h2v1h-2zM2 9h3v1h-3zM8 9h2v1h-2zM2 10h2v1h-2zM8 10h2v1h-2zM2 11h2v1h-2zM8 11h2v1h-2zM2 12h3v1h-3zM7 12h3v1h-3zM3 13h6v1h-6zM4 14h4v1h-4z" fill="#ffffff"/><path d="M10 1h1v1h-1zM10 2h1v1h-1zM11 3h1v1h-1zM13 4h1v1h-1zM13 5h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM10 10h1v1h-1zM4 11h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM9 13h1v1h-1zM8 14h1v1h-1z" fill="#fe2c55"/></svg><span>TikTok</span></a><a class="btn" href="https://www.instagram.com/dirtillion/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M2 1h6v1h-6zM1 2h6v1h-6zM1 3h2v1h-2zM1 4h2v1h-2zM1 5h2v1h-2z" fill="#a24bdc"/><path d="M8 1h6v1h-6zM7 2h8v1h-8zM13 3h2v1h-2zM10 4h2v1h-2zM13 4h2v1h-2zM10 5h2v1h-2zM13 5h2v1h-2z" fill="#7a5cf0"/><path d="M5 5h4v1h-4zM1 6h2v1h-2zM4 6h6v1h-6zM13 6h2v1h-2zM1 7h2v1h-2zM4 7h2v1h-2zM8 7h2v1h-2zM13 7h2v1h-2zM1 8h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM13 8h2v1h-2zM1 9h2v1h-2zM4 9h6v1h-6zM13 9h2v1h-2zM5 10h4v1h-4zM13 10h2v1h-2zM13 11h2v1h-2zM13 12h2v1h-2zM9 13h6v1h-6zM9 14h5v1h-5z" fill="#ee3f7f"/><path d="M1 10h2v1h-2zM1 11h2v1h-2zM1 12h2v1h-2zM1 13h8v1h-8zM2 14h7v1h-7z" fill="#ffa83d"/></svg><span>Instagram</span></a></div>
+    <!-- round 43: Profile > Purchases (your Special Concepts: steps, Add info) -->
+    <div id="pf-buys"></div>
+    <!-- round 87: Profile > Supporter (your colours, star, frame) -->
+    <div id="pf-sups"></div>
+    <div id="pf-fr">
+      <h4 class="sec"><span>Friends</span><small id="pf-fn"></small><button id="pf-add" class="btn icon" title="Add a friend by name">+</button></h4>
+      <div id="pf-req"></div>
+      <form id="f-friend" hidden><input name="name" placeholder="Their name" maxlength="16" autocomplete="off"><button class="btn">Add</button></form>
+      <div id="pf-friends"></div>
+    </div>
+    <div id="pf-set">
+      <!-- round 32: three pages (the items window's tabs) -->
+      <div class="seg" id="set-tabs"><button class="btn tab" data-p="game">Game</button><button class="btn tab" data-p="sound">Sound</button><button class="btn tab" data-p="keys">Keys</button></div>
+      <div class="set-pg" data-p="game">
+        <h4 class="sec"><span>Graphics</span></h4>
+        <div class="seg" data-ui="gfx"><button class="btn tab" data-v="0">Auto</button><button class="btn tab" data-v="1">High</button><button class="btn tab" data-v="2">Low</button></div>
+        <h4 class="sec"><span>Chat</span></h4>
+        <div class="seg" data-ui="chat"><button class="btn tab" data-v="0">Small</button><button class="btn tab" data-v="1">Medium</button><button class="btn tab" data-v="2">Large</button></div>
+        <h4 class="sec"><span>Bubbles</span></h4>
+        <div class="seg" data-ui="bub"><button class="btn tab" data-v="0">Small</button><button class="btn tab" data-v="1">Medium</button><button class="btn tab" data-v="2">Large</button></div>
+        <h4 class="sec"><span>Rare drop banner</span></h4>
+        <div class="seg" data-ui="news"><button class="btn tab" data-v="0">On</button><button class="btn tab" data-v="1">Off</button></div>
+        <!-- round 58: only for who has both stars -->
+        <div id="set-purple" hidden>
+          <h4 class="sec"><span>Hollow Purple scene</span></h4>
+          <div class="seg" data-ui="purple"><button class="btn tab" data-v="0">On</button><button class="btn tab" data-v="1">Off</button></div>
+        </div>
+        <!-- round 42: kept on the server (your account), not this browser -->
+        <h4 class="sec"><span>Teleports to me</span></h4>
+        <div class="seg" id="set-tp"><button class="btn tab" data-v="0">On</button><button class="btn tab" data-v="1">Off</button></div>
+        <h4 class="sec"><span>Trade requests</span></h4>
+        <div class="seg" id="set-trade"><button class="btn tab" data-v="0">On</button><button class="btn tab" data-v="1">Off</button></div>
+      </div>
+      <div class="set-pg" data-p="sound" hidden>
+        <h4 class="sec"><span>Music</span></h4>
+        <div id="pf-music" class="vols"></div>
+        <h4 class="sec"><span>Sound effects</span></h4>
+        <div id="pf-vol" class="vols"></div>
+      </div>
+      <div class="set-pg" data-p="keys" hidden>
+        <div id="pf-keys"></div>
+        <p id="keys-line">Click a key, then press the new one. Backspace takes it off. <a href="#" id="keys-reset">Reset all keys</a></p>
+      </div>
+    </div>
+    <div id="pf-foot"><a href="#" id="btn-logout">Sign out</a><a href="#" id="to-name">Name</a><a href="#" id="to-email">E-mail</a><a id="pf-rules" href="/about" target="_blank" rel="noopener">Rules and privacy</a></div>
+  </div>
+</div>
+
+<!-- the owner's numbers (admins: /panel): visitors, where they came from, players, rates -->
+<div id="apanel" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span>Panel</span><small id="ap-sub"></small><button class="btn icon x" data-close title="Close">✕</button></div>
+    <div id="ap-tabs"><button class="btn tab on" data-r="1">Today</button><button class="btn tab" data-r="7">7 days</button><button class="btn tab" data-r="30">30 days</button><button class="btn tab" data-r="0">Chat</button></div>
+    <div id="ap-body"></div>
+    <div id="ap-chat" hidden><form class="sc-do"><input name="q" placeholder="player or words" autocomplete="off" maxlength="60"><button class="btn gold">Search</button></form>
+      <div class="cl-kinds"><button class="btn tab on" data-k="all">All</button><button class="btn tab" data-k="pm">Private</button><button class="btn tab" data-k="bad">Insults</button><button class="btn tab" data-k="bug">Bugs, cheaters</button></div><div id="cl-list"></div></div>
+  </div>
+</div>
+
+<!-- the leaderboard: the top 10 first, more on request; dirt broken or time played -->
+<div id="lboard" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span>Leaderboard</span><small id="lb-world"></small><button class="btn icon x" data-close title="Close">✕</button></div>
+    <div id="lb-tabs"><button class="btn tab on" data-k="b">Dirt broken</button><button class="btn tab" data-k="p">Time played</button><button class="btn tab" data-k="c">Countries</button><button class="btn tab" data-k="g">Guilds</button></div>
+    <div id="lb-cc" hidden><button id="lb-back" class="btn">‹ Countries</button><span id="lb-ccname"></span></div>
+    <ol id="lb-list" class="well"></ol>
+    <button id="lb-more" class="btn">Show more</button>
+    <div id="lb-me"></div>
+  </div>
+</div>
+
+<!-- the Items guide (round 22): every item by rarity, what it does, which packs drop it and how many have dropped -->
+<div id="items" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span>Items</span><small id="it-sub"></small><button class="btn icon x" data-close title="Close [I]" data-kt="Close" data-ka="items">✕</button></div>
+    <div id="it-tabs"><button class="btn tab on" data-c="tool">Tools</button><button class="btn tab" data-c="cloth">Clothes</button><button class="btn tab" data-c="pet">Pets</button><button class="btn tab" data-c="set">Sets</button></div>
+    <div id="it-cols">
+      <div id="it-list"></div>
+      <section id="it-card" class="detail"></section>
+    </div>
+  </div>
+</div>
+
+<!-- someone else's profile -->
+<!-- round 56: achievements, yours or a player's -->
+<div id="achs" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span id="ac-t"></span><small id="ac-n"></small><button class="btn icon x" data-close title="Close">✕</button></div>
+    <div id="ac-list"></div>
+  </div>
+</div>
+<div id="pinfo" class="modal">
+  <div class="box panel">
+    <div class="mhead"><span id="pi-name"></span><button class="btn icon x" data-close title="Close">✕</button></div>
+    <button id="pi-guild" class="btn quiet" hidden></button>
+    <div id="pi-stats" class="stats"></div>
+    <div class="row" id="pi-btns"><button id="pi-msg" class="btn">Message</button><button id="pi-tp" class="btn">Teleport</button><button id="pi-trade" class="btn gold">Trade</button><button id="pi-friend" class="btn">Add friend</button></div>
+    <div class="row" id="pi-rep"><button id="pi-report" class="btn quiet">Report</button><span id="pi-why"><button class="btn" data-why="chat">Bad chat</button><button class="btn" data-why="name">Bad name</button><button class="btn" data-why="cheating">Cheating</button><button class="btn" data-why="other">Other</button></span></div>
+  </div>
+</div>
+
+<!-- pack opening (client/opener.ts): the wheel and the cut-scenes on the canvas, the card under the item -->
+<div id="opener">
+  <canvas id="op-canvas"></canvas>
+  <div id="op-card">
+    <div id="op-new">NEW!</div>
+    <div id="op-copy" style="display:none"></div>
+    <div id="op-name"></div>
+    <div id="op-rarity"></div>
+    <div id="op-odds"></div>
+    <div id="op-desc"></div>
+    <div id="op-btns"><button id="op-again" class="btn"></button><button id="op-scrap" class="btn"></button><button id="op-use" class="btn gold"></button><button id="op-close" class="btn">Close</button></div>
+    <div id="op-hint">SPACE again · X scrap &amp; again · ESC close</div>
+  </div>
+  <!-- round 58: a scene of its own, no pack (Opener.scene) -->
+  <button id="op-solo" class="btn" role="checkbox" aria-checked="false"><i></i>Don't show again</button>
+  <!-- round 38: a look inside a pack before buying it (Opener.peek) -->
+  <div id="op-peek"><div id="op-pk-name"></div><div id="op-pk-luck"></div></div>
+  <!-- round 59: spare copies up to a rarity turn into dirt as they come out -->
+  <div id="op-auto"></div>
+  <div id="op-pk-btns"><button id="op-pk-close" class="btn">Close</button><button id="op-pk-open" class="btn gold"></button></div>
+</div>
+
+<!-- phones: the stick (it goes where the thumb lands in the zone), jump, dash, teleport -->
+<div id="touch">
+  <div id="stick-zone"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <button id="t-jump" class="btn">▲</button>
+  <button id="t-dash" class="btn" title="Dash"><svg viewBox="0 0 12 10" width="26" height="22" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h2v1h1v1h1v1h1v2H4v1H3v1H2v1H0V8h1V7h1V6h1V4H2V3H1V2H0zM6 1h2v1h1v1h1v1h1v2h-1v1H9v1H8v1H6V8h1V7h1V6h1V4H8V3H7V2H6z"/></svg></button>
+  <button id="t-blink" class="btn" title="Teleport: tap here, then where to">✦</button>
+</div>
+
+<div id="loading"><b>Dirtillion</b></div>
+<!-- kicked, banned, or the world was reset -->
+<div id="stopped"><div class="box panel"><b>Dirtillion</b><p></p><button id="stop-again" class="btn gold">Play again</button></div></div>
+<script type="module" src="/main.js?v=623f77a602"></script>
+</body>
+</html>

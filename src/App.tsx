@@ -9,6 +9,7 @@ import {
   Gamepad2,
   HardDrive,
   Menu,
+  Radio,
   Search,
   Settings,
   Shield,
@@ -90,12 +91,17 @@ import { StudyCalculator } from './components/StudyCalculator';
 import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
 import { CommandPalette } from './components/CommandPalette';
+import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { RankBadge } from './components/RankBadge';
 import { ProfileView } from './components/ProfileAndSettings';
 import { SettingsSection, SettingsTab } from './components/SettingsSection';
 import {
   filterGamesByPlayStatus,
   GameSortMode,
+  getNextAccentId,
+  getPlayStatusCounts,
+  hasPlayedGame,
+  HUB_ACCENT_LABELS,
   LibraryPlayStatusFilter,
   sortGames,
 } from './utils/hubCatalog';
@@ -104,6 +110,15 @@ import {
   getLibraryGridClasses,
   getLibraryGridColumnCount,
 } from './utils/preferences';
+import { FavoritesCollectionsView } from './components/FavoritesCollectionsView';
+import { pickNextRandomGame } from './utils/profileSummary';
+import {
+  createCollection,
+  deleteCollection,
+  toggleGameInCollection,
+} from './utils/collections';
+import { ambientSynth, AmbientSynthSnapshot, SYNTH_CHANNELS } from './utils/ambientSynth';
+import { formatPanicKeyBadge } from './utils/timerUtils';
 import consoleBackdropUrl from './assets/images/console_arcade_backdrop_1797474630443.jpg';
 
 const CATEGORIES: GameCategory[] = ['All', 'Racing', 'Arcade', 'Action', 'Strategy', 'Puzzle'];
@@ -121,6 +136,7 @@ export default function App() {
   const [autoStartGame, setAutoStartGame] = useState(false);
   const [stealthActive, setStealthActive] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
   const [questsModalOpen, setQuestsModalOpen] = useState(false);
   const [wheelModalOpen, setWheelModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -130,7 +146,16 @@ export default function App() {
   const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTab>('all');
   const [storagePersisted, setStoragePersisted] = useState(false);
   const [backupFileHandle, setBackupFileHandle] = useState<ComputerBackupFileHandle | null>(null);
+  const [radioSnap, setRadioSnap] = useState<AmbientSynthSnapshot>(() => ambientSynth.getSnapshot());
   const fileBackupSupported = useMemo(() => isComputerFileBackupSupported(), []);
+
+  useEffect(() => {
+    return ambientSynth.subscribe(setRadioSnap);
+  }, []);
+
+  useEffect(() => {
+    ambientSynth.setMuted(!save.soundEnabled || stealthActive);
+  }, [save.soundEnabled, stealthActive]);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const librarySearchInputRef = useRef<HTMLInputElement | null>(null);
@@ -467,6 +492,7 @@ export default function App() {
         !stealthActiveRef.current &&
         !activeGame &&
         !paletteOpen &&
+        !shortcutsModalOpen &&
         !questsModalOpen &&
         !wheelModalOpen &&
         !mobileMenuOpen
@@ -482,9 +508,97 @@ export default function App() {
         return;
       }
 
-      if (e.key === save.panicKey) {
+      if (
+        e.key === '?' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !stealthActiveRef.current &&
+        !activeGame &&
+        !paletteOpen &&
+        !questsModalOpen &&
+        !wheelModalOpen &&
+        !mobileMenuOpen
+      ) {
+        e.preventDefault();
+        setShortcutsModalOpen((prev) => {
+          const next = !prev;
+          if (next) soundFx.uiOpen();
+          else soundFx.uiClose();
+          return next;
+        });
+        return;
+      }
+
+      if (
+        e.shiftKey &&
+        e.key.toLowerCase() === 'r' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !stealthActiveRef.current &&
+        !activeGame &&
+        !paletteOpen &&
+        !shortcutsModalOpen &&
+        !questsModalOpen &&
+        !wheelModalOpen &&
+        !mobileMenuOpen
+      ) {
+        e.preventDefault();
+        if (!saveRef.current.soundEnabled) {
+          soundFx.uiClick();
+          showToast('Unmute hub sound to play Synth Radio');
+        } else {
+          ambientSynth.toggle();
+          const snap = ambientSynth.getSnapshot();
+          const chTitle =
+            SYNTH_CHANNELS.find((c) => c.id === snap.mood)?.title ?? 'Synth Radio';
+          showToast(snap.playing ? `Synth Radio · ${chTitle} ON` : 'Synth Radio paused');
+        }
+        return;
+      }
+
+      if (
+        (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !stealthActiveRef.current &&
+        !activeGame &&
+        !paletteOpen &&
+        !shortcutsModalOpen &&
+        !questsModalOpen &&
+        !wheelModalOpen &&
+        !mobileMenuOpen &&
+        activeNav === 'games' &&
+        save.theme !== 'midnight' &&
+        !searchQuery &&
+        category === 'All' &&
+        save.preferences.showSpotlight
+      ) {
+        const featured = GAMES_CATALOG.slice(0, 5);
+        if (featured.length > 1) {
+          e.preventDefault();
+          soundFx.uiNav();
+          setSpotlightGameId((prev) => {
+            const idx = Math.max(
+              0,
+              featured.findIndex((g) => g.id === prev)
+            );
+            const delta = e.key === 'ArrowRight' ? 1 : -1;
+            return featured[(idx + delta + featured.length) % featured.length].id;
+          });
+        }
+        return;
+      }
+
+      const matchesPanic =
+        e.key === save.panicKey ||
+        (save.panicKey.length === 1 && e.key.toLowerCase() === save.panicKey.toLowerCase());
+      if (matchesPanic && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setPaletteOpen(false);
+        setShortcutsModalOpen(false);
         setQuestsModalOpen(false);
         setWheelModalOpen(false);
         setMobileMenuOpen(false);
@@ -498,7 +612,20 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [save.panicKey, activeGame, questsModalOpen, wheelModalOpen, paletteOpen, mobileMenuOpen]);
+  }, [
+    save.panicKey,
+    save.theme,
+    save.preferences.showSpotlight,
+    activeGame,
+    activeNav,
+    category,
+    searchQuery,
+    questsModalOpen,
+    wheelModalOpen,
+    paletteOpen,
+    shortcutsModalOpen,
+    mobileMenuOpen,
+  ]);
 
   const levelInfo = useMemo(() => computeLevelFromXp(save.xp), [save.xp]);
   const rankTier = useMemo(() => getRankTier(levelInfo.level), [levelInfo.level]);
@@ -507,25 +634,38 @@ export default function App() {
     []
   );
 
+  const baseFilteredGames = useMemo(
+    () =>
+      filterGames(
+        GAMES_CATALOG,
+        searchQuery,
+        category,
+        activeNav === 'favorites',
+        save.favorites
+      ),
+    [searchQuery, category, activeNav, save.favorites]
+  );
+
+  const playStatusCounts = useMemo(
+    () => getPlayStatusCounts(baseFilteredGames, save),
+    [baseFilteredGames, save.recentPlays, save.highScores, save.gamePlaySeconds, save.gameLevels]
+  );
+
+  const playedGameIds = useMemo(
+    () => GAMES_CATALOG.filter((g) => hasPlayedGame(g.id, save)).map((g) => g.id),
+    [save.recentPlays, save.highScores, save.gamePlaySeconds, save.gameLevels]
+  );
+
   const filteredGames = useMemo(() => {
-    const baseFiltered = filterGames(
-      GAMES_CATALOG,
-      searchQuery,
-      category,
-      activeNav === 'favorites',
-      save.favorites
-    );
     const statusFiltered =
       activeNav === 'games'
-        ? filterGamesByPlayStatus(baseFiltered, playStatusFilter, save)
-        : baseFiltered;
+        ? filterGamesByPlayStatus(baseFilteredGames, playStatusFilter, save)
+        : baseFilteredGames;
     return sortGames(statusFiltered, sortMode, save);
   }, [
-    searchQuery,
-    category,
+    baseFilteredGames,
     playStatusFilter,
     activeNav,
-    save.favorites,
     sortMode,
     save.recentPlays,
     save.highScores,
@@ -537,6 +677,24 @@ export default function App() {
     soundFx.uiOpen();
     setPaletteOpen(true);
   }, []);
+
+  const openShortcutsModal = useCallback(() => {
+    soundFx.uiOpen();
+    setShortcutsModalOpen(true);
+  }, []);
+
+  const handleCycleAccent = useCallback(() => {
+    const nextAccent = getNextAccentId(saveRef.current.preferences.accent);
+    soundFx.uiNav();
+    updateSave((prev) => ({
+      ...prev,
+      preferences: {
+        ...prev.preferences,
+        accent: nextAccent,
+      },
+    }));
+    showToast(`Hub accent switched to ${HUB_ACCENT_LABELS[nextAccent]}`);
+  }, [showToast, updateSave]);
 
   const openMobileMenu = useCallback(() => {
     soundFx.uiOpen();
@@ -847,6 +1005,90 @@ export default function App() {
     [updateSave]
   );
 
+  const handleRecordCps = useCallback(
+    (cps: number, xpReward: number) => {
+      if (!Number.isFinite(cps) || cps <= 0) return;
+      const rounded = Math.round(cps * 10) / 10;
+      const prevBest = saveRef.current.bestCps ?? null;
+      const isNewBest = prevBest === null || rounded > prevBest;
+      updateSave((prev) => {
+        const nextBest = prev.bestCps ? Math.max(prev.bestCps, rounded) : rounded;
+        if (xpReward > 0) {
+          const { updated } = awardLiveXp(prev, xpReward);
+          triggerRankUpIfReached(prev.xp, updated.xp, 'CPS Turbo Test');
+          return { ...updated, bestCps: nextBest };
+        }
+        return { ...prev, bestCps: nextBest };
+      });
+      if (isNewBest && xpReward > 0) {
+        showToast(`New CPS Record: ${rounded.toFixed(1)} CPS · +${xpReward} XP`);
+      } else if (isNewBest) {
+        showToast(`New CPS Record: ${rounded.toFixed(1)} CPS`);
+      } else if (xpReward > 0) {
+        showToast(`${rounded.toFixed(1)} CPS · +${xpReward} XP`);
+      }
+    },
+    [showToast, triggerRankUpIfReached, updateSave]
+  );
+
+  const handleCreateCollection = useCallback(
+    (name: string): { ok: boolean; id?: string; error?: string } => {
+      const now = Date.now();
+      const current = saveRef.current.collections ?? [];
+      const res = createCollection(current, name, [], now);
+      if (!res.created) {
+        return { ok: false, error: res.error };
+      }
+      const createdId = res.created.id;
+      updateSave((prev) => ({
+        ...prev,
+        collections: createCollection(prev.collections ?? [], name, [], now).collections,
+      }));
+      showToast(`Created playlist "${res.created.name}"`);
+      return { ok: true, id: createdId };
+    },
+    [showToast, updateSave]
+  );
+
+  const handleToggleGameInCollection = useCallback(
+    (collectionId: string, gameId: GameId) => {
+      updateSave((prev) => ({
+        ...prev,
+        collections: toggleGameInCollection(prev.collections ?? [], collectionId, gameId),
+      }));
+    },
+    [updateSave]
+  );
+
+  const handleDeleteCollection = useCallback(
+    (collectionId: string) => {
+      const target = (saveRef.current.collections ?? []).find((c) => c.id === collectionId);
+      updateSave((prev) => ({
+        ...prev,
+        collections: deleteCollection(prev.collections ?? [], collectionId),
+      }));
+      if (target) {
+        showToast(`Deleted playlist "${target.name}"`);
+      }
+    },
+    [showToast, updateSave]
+  );
+
+  const handleChangeGameNote = useCallback(
+    (gameId: GameId, note: string) => {
+      updateSave((prev) => {
+        const nextNotes = { ...(prev.gameNotes ?? {}) };
+        if (note.trim().length === 0) {
+          delete nextNotes[gameId];
+        } else {
+          nextNotes[gameId] = note.slice(0, 1200);
+        }
+        return { ...prev, gameNotes: nextNotes };
+      });
+    },
+    [updateSave]
+  );
+
   const openDataSettings = useCallback(() => {
     soundFx.uiNav();
     setSettingsInitialTab('data');
@@ -957,7 +1199,7 @@ export default function App() {
   const handleChangePanicKey = useCallback(
     (key: string) => {
       updateSave((prev) => ({ ...prev, panicKey: key }));
-      showToast(`Panic key set to ${key}`);
+      showToast(`Panic key set to ${formatPanicKeyBadge(key)}`);
     },
     [showToast, updateSave]
   );
@@ -1075,71 +1317,34 @@ export default function App() {
   const renderSecondaryViews = () => (
     <>
       {activeNav === 'favorites' && (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-baseline gap-3">
-                <h1 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]">
-                  Favorites
-                </h1>
-                <span className="text-xs font-mono-num font-semibold text-zinc-400">
-                  {filteredGames.length} pinned
-                </span>
-              </div>
-              <p className="text-sm text-zinc-400">
-                Your starred games ready for instant one-click launch.
-              </p>
-            </div>
-            {renderGenreTabs()}
-          </div>
-
-          {filteredGames.length === 0 ? (
-            <div className="rounded-3xl hub-card-glass p-12 text-center space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff2229]/20 to-[#ff6a00]/20 border border-[#ff6a00]/35 flex items-center justify-center mx-auto">
-                <Star className="w-7 h-7 text-[#ff8a2b]" />
-              </div>
-              <div className="space-y-1">
-                <p className="font-display text-2xl text-white">No favorite games yet</p>
-                <p className="text-sm text-zinc-400 max-w-md mx-auto">
-                  Hover over any game cover and click the star icon in the top-right corner to pin it here.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  soundFx.uiNav();
-                  setSearchQuery('');
-                  setCategory('All');
-                  setActiveNav('games');
-                }}
-                className="px-6 py-2.5 rounded-xl hub-crimson-cta font-bold text-sm cursor-pointer"
-              >
-                Browse All Games
-              </button>
-            </div>
-          ) : (
-            <div className={getLibraryGridClasses(save.preferences.gridDensity, 'console')}>
-              {filteredGames.map((game, idx) => (
-                <div
-                  key={`fav-${category}-${game.id}`}
-                  className="hub-grid-slot"
-                  style={{ animationDelay: `${Math.min(idx, 11) * 35}ms` }}
-                >
-                  <GamePosterCard
-                    game={game}
-                    entranceIndex={idx}
-                    isFavorite={save.favorites.includes(game.id)}
-                    bestScore={save.highScores[game.id]}
-                    playSeconds={save.gamePlaySeconds[game.id]}
-                    levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
-                    onPlay={launchGame}
-                    onToggleFavorite={toggleFavorite}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <FavoritesCollectionsView
+          allGames={GAMES_CATALOG}
+          filteredFavorites={filteredGames}
+          favoriteIds={save.favorites}
+          collections={save.collections ?? []}
+          highScores={save.highScores}
+          gamePlaySeconds={save.gamePlaySeconds}
+          gameLevels={save.gameLevels}
+          gridDensity={save.preferences.gridDensity}
+          genreTabsNode={renderGenreTabs()}
+          onPlayGame={launchGame}
+          onShuffleGames={(pool) => {
+            const pick = pickNextRandomGame(pool, lastRandomGameIdRef.current);
+            if (!pick) return;
+            lastRandomGameIdRef.current = pick.id;
+            launchGame(pick, false);
+          }}
+          onToggleFavorite={toggleFavorite}
+          onBrowseAll={() => {
+            soundFx.uiNav();
+            setSearchQuery('');
+            setCategory('All');
+            setActiveNav('games');
+          }}
+          onCreateCollection={handleCreateCollection}
+          onToggleGameInCollection={handleToggleGameInCollection}
+          onDeleteCollection={handleDeleteCollection}
+        />
       )}
 
       {activeNav === 'stealth' && (
@@ -1157,8 +1362,14 @@ export default function App() {
           initialTool={selectedTool}
           notesText={save.notesText}
           bestReactionMs={save.bestReactionMs}
+          bestCps={save.bestCps ?? null}
+          soundEnabled={save.soundEnabled}
+          onEnableSound={() => {
+            if (!save.soundEnabled) toggleSound();
+          }}
           onNotesChange={(text) => updateSave((prev) => ({ ...prev, notesText: text }))}
           onRecordReaction={handleRecordReaction}
+          onRecordCps={handleRecordCps}
           onOpenStealth={() => setActiveNav('stealth')}
           onActivateStealth={activateStealth}
           onLaunchRandom={launchRandomGame}
@@ -1354,7 +1565,7 @@ export default function App() {
                 onClick={toggleSound}
                 className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-zinc-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
-                {save.soundEnabled ? <Volume2 className="w-4 h-4 text-[#ff8a2b]" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
+                {save.soundEnabled ? <Volume2 className="w-4 h-4 text-[var(--hub-accent-bright)]" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
                 {save.soundEnabled ? 'Sound: On' : 'Sound: Muted'}
               </button>
               <button
@@ -1368,7 +1579,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={activateStealth}
-                className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-[#ff1e2d]/25 border border-white/10 text-[#ff8c1a] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-[rgba(var(--hub-accent-glow),0.2)] border border-white/10 text-[var(--hub-accent-bright)] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <EyeOff className="w-4 h-4" />
                 Stealth Mode
@@ -1412,6 +1623,10 @@ export default function App() {
           onLevelProgress={handleLevelProgress}
           onSave2048={handleSave2048}
           onSaveOvoSnapshot={handleSaveOvoSnapshot}
+          gameNote={save.gameNotes?.[activeGame.id] ?? ''}
+          onChangeGameNote={handleChangeGameNote}
+          currentAccent={save.preferences.accent}
+          onChangeAccent={(accent) => handleUpdatePreferences({ accent })}
           onClose={() => {
             setActiveGame(null);
             setAutoStartGame(false);
@@ -1432,21 +1647,45 @@ export default function App() {
         open={wheelModalOpen}
         catalog={GAMES_CATALOG}
         favorites={save.favorites}
+        playedGameIds={playedGameIds}
         highScores={save.highScores}
         gamePlaySeconds={save.gamePlaySeconds}
         reducedMotion={save.preferences.reducedMotion}
         onClose={() => setWheelModalOpen(false)}
         onLaunchGame={(game) => launchGame(game, false)}
+        onToggleFavorite={toggleFavorite}
       />
 
       <CommandPalette
         open={paletteOpen}
         highScores={save.highScores}
         gamePlaySeconds={save.gamePlaySeconds}
+        recentPlays={save.recentPlays}
+        currentAccent={save.preferences.accent}
+        soundEnabled={save.soundEnabled}
+        radioPlaying={radioSnap.playing}
+        radioChannelTitle={SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Night Drive'}
         onClose={() => setPaletteOpen(false)}
         onLaunchGame={(game) => launchGame(game)}
         onLaunchRandom={launchRandomGame}
         onOpenCalculator={() => openTool('calculator')}
+        onOpenRadio={() => openTool('radio')}
+        onToggleRadio={() => {
+          if (!saveRef.current.soundEnabled) {
+            showToast('Unmute hub sound to play Synth Radio');
+            return;
+          }
+          ambientSynth.toggle();
+          const snap = ambientSynth.getSnapshot();
+          const chTitle =
+            SYNTH_CHANNELS.find((c) => c.id === snap.mood)?.title ?? 'Synth Radio';
+          showToast(snap.playing ? `Synth Radio · ${chTitle} ON` : 'Synth Radio paused');
+        }}
+        onOpenReflexCps={() => openTool('reaction')}
+        onOpenFavorites={() => {
+          soundFx.uiNav();
+          setActiveNav('favorites');
+        }}
         onOpenProfile={() => {
           soundFx.uiNav();
           setActiveNav('profile');
@@ -1457,7 +1696,16 @@ export default function App() {
           soundFx.uiNav();
           setActiveNav('settings');
         }}
+        onOpenShortcuts={openShortcutsModal}
+        onCycleAccent={handleCycleAccent}
+        onToggleSound={toggleSound}
         onActivateStealth={activateStealth}
+      />
+
+      <KeyboardShortcutsModal
+        open={shortcutsModalOpen}
+        panicKey={save.panicKey}
+        onClose={() => setShortcutsModalOpen(false)}
       />
 
       {stealthActive && (
@@ -1660,7 +1908,62 @@ export default function App() {
                           {filteredGames.length} playable
                         </span>
                       </div>
-                      {renderGenreTabs()}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {renderGenreTabs()}
+                        <div
+                          role="group"
+                          aria-label="Filter by play status"
+                          className="inline-flex items-center h-9 p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0"
+                        >
+                          {(
+                            [
+                              { id: 'all', label: 'All', count: playStatusCounts.all },
+                              { id: 'played', label: 'Played', count: playStatusCounts.played },
+                              { id: 'unplayed', label: 'Unplayed', count: playStatusCounts.unplayed },
+                            ] as const
+                          ).map((opt) => {
+                            const active = playStatusFilter === opt.id;
+                            return (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => {
+                                  if (!active) soundFx.uiNav();
+                                  setPlayStatusFilter(opt.id);
+                                }}
+                                className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                                  active
+                                    ? 'hub-segment-active text-white'
+                                    : 'text-zinc-400 hover:text-white'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                {playStatusCounts.played > 0 && opt.id !== 'all' && (
+                                  <span className="font-mono-num text-[10px] opacity-75">
+                                    {opt.count}
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {(category !== 'All' || playStatusFilter !== 'all' || searchQuery.trim() !== '') && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              soundFx.uiClick();
+                              setCategory('All');
+                              setPlayStatusFilter('all');
+                              setSearchQuery('');
+                            }}
+                            className="h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                            <span>Reset</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <div className={getLibraryGridClasses(save.preferences.gridDensity, 'deck')}>
                       {filteredGames.map((game, idx) => (
@@ -1834,7 +2137,7 @@ export default function App() {
                   setActiveNav('profile');
                 }}
                 aria-label="Open Achievements and Trophies"
-                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[#ff6a00]/65 text-zinc-300 hover:text-[#ff8524] flex items-center justify-center transition-all cursor-pointer"
+                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
               >
                 <Trophy className="w-4 h-4" />
               </button>
@@ -1842,7 +2145,7 @@ export default function App() {
                 type="button"
                 onClick={toggleSound}
                 aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[#ff6a00]/65 text-zinc-300 hover:text-[#ff8524] flex items-center justify-center transition-all cursor-pointer"
+                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
               >
                 {save.soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
               </button>
@@ -1850,9 +2153,9 @@ export default function App() {
             <button
               type="button"
               onClick={activateStealth}
-              className="px-3 py-2 rounded-lg hub-card-glass border-[#ff6a00]/45 hover:border-[#ff6a00] text-[#ff8524] hover:text-white text-xs font-mono-num font-bold transition-all cursor-pointer"
+              className="px-3 py-2 rounded-lg hub-card-glass border-[var(--hub-accent-border)] hover:border-[var(--hub-accent-bright)] text-[var(--hub-accent-bright)] hover:text-white text-xs font-mono-num font-bold transition-all cursor-pointer"
             >
-              PANIC [{save.panicKey}]
+              PANIC [{formatPanicKeyBadge(save.panicKey)}]
             </button>
           </div>
         </aside>
@@ -1963,17 +2266,29 @@ export default function App() {
             className="relative hidden md:flex items-center justify-center gap-5 h-full justify-self-center"
           >
             {navGlider.ready && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{
-                  width: `${navGlider.width}px`,
-                  transform: `translateX(${navGlider.left}px)`,
-                  background:
-                    'linear-gradient(90deg, var(--hub-red), var(--hub-accent), var(--hub-accent-bright))',
-                  boxShadow: '0 0 12px rgba(var(--hub-accent-glow), 0.85)',
-                }}
-              />
+              <>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 h-8 transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-55"
+                  style={{
+                    width: `${navGlider.width + 16}px`,
+                    transform: `translateX(${navGlider.left - 8}px)`,
+                    background:
+                      'radial-gradient(ellipse 65% 85% at 50% 100%, rgba(var(--hub-accent-glow), 0.34), transparent 72%)',
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    width: `${navGlider.width}px`,
+                    transform: `translateX(${navGlider.left}px)`,
+                    background:
+                      'linear-gradient(90deg, var(--hub-red), var(--hub-accent), var(--hub-accent-bright))',
+                    boxShadow: '0 0 14px rgba(var(--hub-accent-glow), 0.9)',
+                  }}
+                />
+              </>
             )}
             {topNavLinks.map((item) => {
               const active = activeNav === item.id;
@@ -2078,6 +2393,21 @@ export default function App() {
             </div>
             )}
 
+            {radioSnap.playing && save.soundEnabled && (
+              <button
+                type="button"
+                onClick={() => openTool('radio')}
+                title={`Synth Radio: ${SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Live'} — click to open controls`}
+                aria-label="Open Synth Radio controls"
+                className="hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.14)] text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <Radio className="w-3.5 h-3.5 animate-pulse shrink-0" />
+                <span className="hidden lg:inline">
+                  {SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Radio'}
+                </span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={toggleSound}
@@ -2106,7 +2436,7 @@ export default function App() {
             <button
               type="button"
               onClick={activateStealth}
-              title={`Instant Stealth (${save.panicKey})`}
+              title={`Instant Stealth (${formatPanicKeyBadge(save.panicKey)})`}
               aria-label="Activate Stealth Mode"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
             >
@@ -2163,29 +2493,35 @@ export default function App() {
               )}
 
               {/* Library Filter Bar + Balanced 4-Column Collector Grid */}
-              <section className="space-y-5 pt-4 border-t border-white/[0.06]">
+              <section className="space-y-5 pt-5 relative">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
+                />
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 flex-wrap">
-                    <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white pr-1">
-                      Game Library
-                    </h2>
+                    <div className="flex items-baseline gap-2.5 pr-1">
+                      <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white">
+                        Game Library
+                      </h2>
+                      <span className="text-xs font-mono-num text-zinc-500 hidden sm:inline">
+                        {filteredGames.length}
+                      </span>
+                    </div>
                     {renderGenreTabs()}
-                    <span className="text-xs font-mono-num text-zinc-400 hidden sm:inline">
-                      {filteredGames.length} {filteredGames.length === 1 ? 'game' : 'games'}
-                    </span>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <div
                       role="group"
                       aria-label="Filter by play status"
-                      className="inline-flex items-center h-9 p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0"
+                      className="inline-flex items-center h-9 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] shrink-0"
                     >
                       {(
                         [
-                          { id: 'all', label: 'All' },
-                          { id: 'played', label: 'Played' },
-                          { id: 'unplayed', label: 'Unplayed' },
+                          { id: 'all', label: 'All', count: playStatusCounts.all },
+                          { id: 'played', label: 'Played', count: playStatusCounts.played },
+                          { id: 'unplayed', label: 'Unplayed', count: playStatusCounts.unplayed },
                         ] as const
                       ).map((opt) => {
                         const active = playStatusFilter === opt.id;
@@ -2198,13 +2534,18 @@ export default function App() {
                               if (!active) soundFx.uiNav();
                               setPlayStatusFilter(opt.id);
                             }}
-                            className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                            className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
                               active
                                 ? 'hub-segment-active text-white'
                                 : 'text-zinc-400 hover:text-white'
                             }`}
                           >
-                            {opt.label}
+                            <span>{opt.label}</span>
+                            {playStatusCounts.played > 0 && opt.id !== 'all' && (
+                              <span className="font-mono-num text-[10px] opacity-75">
+                                {opt.count}
+                              </span>
+                            )}
                           </button>
                         );
                       })}
@@ -2219,7 +2560,7 @@ export default function App() {
                           setSortMode(e.target.value as GameSortMode);
                         }}
                         aria-label="Sort games"
-                        className="appearance-none h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.09] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
+                        className="appearance-none h-9 rounded-xl bg-black/45 hover:bg-black/60 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
                       >
                         <option value="featured" className="bg-[#0e0e14] text-white">Featured</option>
                         <option value="most-played" className="bg-[#0e0e14] text-white">Most Played</option>
@@ -2238,7 +2579,7 @@ export default function App() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Filter library... (/)"
                         aria-label="Search games"
-                        className="w-full h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+                        className="w-full h-9 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                         {searchQuery ? (
@@ -2297,7 +2638,7 @@ export default function App() {
                     </p>
                     <p className="text-sm text-zinc-400">
                       {searchQuery.trim()
-                        ? 'Try searching for Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, Nitro, or 2048.'
+                        ? 'Try searching for Dirtillion, Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, or 2048.'
                         : 'Reset your filters to browse the full catalog.'}
                     </p>
                     <button
@@ -2371,9 +2712,9 @@ export default function App() {
               <span className="text-zinc-400 font-bold text-xs tracking-[0.14em]">GAMING HUB</span>
             </span>
             <span aria-hidden="true" className="text-zinc-700">·</span>
-            <span>{GAMES_CATALOG.length} locally playable games</span>
+            <span>{GAMES_CATALOG.length} playable games</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={openPalette}
@@ -2383,13 +2724,20 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={openShortcutsModal}
+              className="hover:text-zinc-200 transition-colors cursor-pointer"
+            >
+              Shortcuts (?)
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 soundFx.uiNav();
                 setActiveNav('stealth');
               }}
               className="hover:text-zinc-200 transition-colors cursor-pointer"
             >
-              Panic Key ({save.panicKey})
+              Panic Key ({formatPanicKeyBadge(save.panicKey)})
             </button>
             <button
               type="button"

@@ -60,6 +60,11 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'GAMEPAD', action: 'Supported' },
     { key: 'ESC', action: 'Pause' },
   ],
+  dirtillion: [
+    { key: 'WASD', action: 'Move & Jump' },
+    { key: 'CLICK', action: 'Dig Dirt' },
+    { key: 'E / M', action: 'Bag & Map' },
+  ],
   'nitro-drift': [
     { key: 'A / D', action: 'Steer' },
     { key: 'SPACE', action: 'Nitro' },
@@ -289,13 +294,6 @@ export const HeroGameSpotlight: React.FC<HeroGameSpotlightProps> = ({
                 className="poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/10" />
-
-              {/* Hover Center Play Trigger */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 scale-90 group-hover:scale-100">
-                <span className="w-11 h-11 rounded-full flex items-center justify-center hub-crimson-cta ring-2 ring-white/30">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </span>
-              </div>
 
               <div className="relative z-10 h-full flex flex-col justify-end p-3.5">
                 {score !== undefined && score > 0 && (
