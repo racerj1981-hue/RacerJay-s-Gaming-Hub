@@ -21,8 +21,8 @@ export default defineConfig(({command}) => {
         },
       },
       // Copies src/assets into dist/ so paths like "./src/assets/images/..."
-      // still resolve in production builds, copies neutral /m/ cover art for
-      // static hosting, and mirrors dist/ into docs/ for GitHub Pages branch deploys.
+      // still resolve in production builds, and mirrors dist/ into docs/ for
+      // GitHub Pages branch deployments.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -37,18 +37,6 @@ export default defineConfig(({command}) => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
           if (fs.existsSync(distDir)) {
-            const neutralArtCopies: Array<[string, string]> = [
-              ['public/games/dirtillion/assets/og.jpg', 'm/dt1/assets/og.jpg'],
-              ['public/games/shiesty/shiesty-key-art.jpg', 'm/s1/shiesty-key-art.jpg'],
-            ];
-            for (const [srcRel, dstRel] of neutralArtCopies) {
-              const srcPath = path.resolve(__dirname, srcRel);
-              const dstPath = path.resolve(distDir, dstRel);
-              if (fs.existsSync(srcPath)) {
-                fs.mkdirSync(path.dirname(dstPath), {recursive: true});
-                fs.copyFileSync(srcPath, dstPath);
-              }
-            }
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
             const docsDir = path.resolve(__dirname, 'docs');
             fs.rmSync(docsDir, {recursive: true, force: true});

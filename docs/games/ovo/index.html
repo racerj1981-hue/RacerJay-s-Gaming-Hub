@@ -67,16 +67,16 @@
             return false;
           }
         }
-        function stubBodyFor(raw) {
-          return String(raw || '').indexOf('output=tsv') !== -1 ? '1\t\t\t\n\t\t\t\n\t\t\t\n' : '';
-        }
         if (typeof window.fetch === 'function') {
           var origFetch = window.fetch.bind(window);
           window.fetch = function (input, init) {
             var url = typeof input === 'string' ? input : input && input.url ? input.url : '';
             if (isExternalUrl(url)) {
+              if (String(url).indexOf('output=tsv') !== -1) {
+                return new Promise(function () {});
+              }
               return Promise.resolve(
-                new Response(stubBodyFor(url), { status: 200, headers: { 'Content-Type': 'text/plain' } })
+                new Response('', { status: 200, headers: { 'Content-Type': 'text/plain' } })
               );
             }
             return origFetch(input, init);
@@ -100,14 +100,14 @@
           }
           window.XMLHttpRequest.prototype.send = function () {
             if (this.__rjExt) {
+              if (String(this.__rjExtUrl || '').indexOf('output=tsv') !== -1) return;
               var xhr = this;
-              var body = stubBodyFor(xhr.__rjExtUrl);
               setTimeout(function () {
                 try {
                   Object.defineProperty(xhr, 'readyState', { value: 4, configurable: true });
                   Object.defineProperty(xhr, 'status', { value: 200, configurable: true });
-                  Object.defineProperty(xhr, 'responseText', { value: body, configurable: true });
-                  Object.defineProperty(xhr, 'response', { value: body, configurable: true });
+                  Object.defineProperty(xhr, 'responseText', { value: '', configurable: true });
+                  Object.defineProperty(xhr, 'response', { value: '', configurable: true });
                   if (typeof xhr.onreadystatechange === 'function') xhr.onreadystatechange();
                   if (typeof xhr.onload === 'function') xhr.onload();
                 } catch (e) {}
