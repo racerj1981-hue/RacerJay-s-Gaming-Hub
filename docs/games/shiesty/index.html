@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shiesty — Browser Edition</title>
+  <script>
+    (function () {
+      var isMuted = false;
+      var isEmbedded = false;
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        isMuted = qs.get('muted') === '1';
+        isEmbedded = qs.get('embedded') === '1' || window.self !== window.top;
+      } catch (e) {
+        isEmbedded = true;
+      }
+      if (isEmbedded) {
+        document.documentElement.classList.add('is-embedded');
+      }
+      window.__rjIsEmbedded = isEmbedded;
+
+      var masterGains = [];
+      var ctxGainMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+      var origConnect = window.AudioNode && window.AudioNode.prototype && window.AudioNode.prototype.connect;
+
+      function getMasterGain(ctx) {
+        if (!ctx) return null;
+        if (ctxGainMap && ctxGainMap.has(ctx)) return ctxGainMap.get(ctx);
+        if (ctx.__rjMasterGain) return ctx.__rjMasterGain;
+        try {
+          var g = ctx.createGain();
+          g.gain.value = isMuted ? 0 : 1;
+          origConnect.call(g, ctx.destination);
+          ctx.__rjMasterGain = g;
+          if (ctxGainMap) ctxGainMap.set(ctx, g);
+          masterGains.push(g);
+          return g;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      if (origConnect) {
+        window.AudioNode.prototype.connect = function (dest) {
+          try {
+            if (dest && dest.context && dest === dest.context.destination && this !== dest.context.__rjMasterGain) {
+              var mg = getMasterGain(dest.context);
+              if (mg) {
+                var args = Array.prototype.slice.call(arguments);
+                args[0] = mg;
+                return origConnect.apply(this, args);
+              }
+            }
+          } catch (e) {}
+          return origConnect.apply(this, arguments);
+        };
+      }
+
+      function applyMediaMute() {
+        try {
+          document.querySelectorAll('audio, video').forEach(function (el) {
+            el.muted = isMuted;
+          });
+        } catch (e) {}
+      }
+
+      function setHubMuted(muted) {
+        isMuted = !!muted;
+        for (var i = 0; i < masterGains.length; i++) {
+          try {
+            var g = masterGains[i];
+            if (g && g.gain) g.gain.value = isMuted ? 0 : 1;
+          } catch (e) {}
+        }
+        applyMediaMute();
+      }
+
+      if (window.HTMLMediaElement && window.HTMLMediaElement.prototype) {
+        var origPlay = window.HTMLMediaElement.prototype.play;
+        window.HTMLMediaElement.prototype.play = function () {
+          try { this.muted = isMuted; } catch (e) {}
+          return origPlay.apply(this, arguments);
+        };
+      }
+
+      window.addEventListener('message', function (ev) {
+        var d = ev && ev.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'hub:set-muted') {
+          setHubMuted(d.muted);
+        }
+      });
+      window.__rjSetMuted = setHubMuted;
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #08080b;
+      --surface: #111116;
+      --line: rgba(255, 255, 255, 0.09);
+      --ink: #ffffff;
+      --muted: #b4b4c0;
+      --dim: #7f7f8d;
+      --accent: #ff5714;
+      --accent-red: #e0281f;
+      --display: "Archivo", system-ui, sans-serif;
+      --body: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      font-family: var(--body);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #unity-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+      outline: none;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #0b0b0f;
+    }
+    #overlay.hidden { display: none; }
+    /* When embedded inside Hub Theater, parent GameLoadingScreen owns the loading UI (no double overlay) */
+    html.is-embedded #overlay {
+      display: none !important;
+    }
+    .card {
+      width: min(360px, 100%);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #ffffff;
+      animation: shiestySpin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+    .spinner.done { display: none; }
+    @keyframes shiestySpin {
+      to { transform: rotate(360deg); }
+    }
+    h1 {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin: 0 0 16px;
+      text-align: center;
+    }
+    .bar {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.2s ease-out;
+    }
+    #status {
+      width: 100%;
+      margin: 10px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a1a1aa;
+      min-height: 18px;
+      text-align: center;
+    }
+    #status.err {
+      color: #fca5a5;
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .actions {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 22px;
+      cursor: pointer;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0b0b0f;
+      transition: opacity 150ms ease, transform 120ms ease;
+    }
+    button:hover:not(:disabled) { opacity: 0.9; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled {
+      display: none;
+    }
+    #retry {
+      display: none;
+      width: auto;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    #entervr {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: none;
+    }
+    body.vr-ok #entervr:not(:disabled) { display: inline-block; }
+    #vrfloat {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 5;
+      width: auto;
+      padding: 10px 16px;
+      font-size: 14px;
+      display: none;
+    }
+    body.vr-ok.playing #vrfloat { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <button id="vrfloat" type="button">Enter VR</button>
+  <div id="overlay">
+    <div class="card">
+      <div id="loaderSpin" class="spinner" aria-hidden="true"></div>
+      <h1>Shiesty</h1>
+      <div class="bar"><i id="fill"></i></div>
+      <div id="status">Loading…</div>
+      <div class="actions">
+        <button id="play" type="button" disabled>Play</button>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <button id="entervr" type="button" disabled>Enter VR</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var NAME = "ShiestyVR-Browser";
+      var BUILD = "2026-12-23a";
+      var SLICE_SIZE = 2 * 1024 * 1024; // 2 MB slices for same-origin Cloud Run + Linewize proxy
+      var LOCAL_BUILD = "./Build/";
+      var DATA_FILES = [
+        { index: 0, name: NAME + ".data.part00", size: 47185920 },
+        { index: 1, name: NAME + ".data.part01", size: 47185920 },
+        { index: 2, name: NAME + ".data.part02", size: 47185920 },
+        { index: 3, name: NAME + ".data.part03", size: 47185920 },
+        { index: 4, name: NAME + ".data.part04", size: 47185920 },
+        { index: 5, name: NAME + ".data.part05", size: 47185920 },
+        { index: 6, name: NAME + ".data.part06", size: 24170329 }
+      ];
+      var WASM_FILE = { index: 7, name: NAME + ".wasm.unityweb", size: 13910963 };
+      var DATA_BYTES = 307285849;
+      var TOTAL_PACK_BYTES = DATA_BYTES + WASM_FILE.size;
+
+      var overlay = document.getElementById("overlay");
+      var fill = document.getElementById("fill");
+      var status = document.getElementById("status");
+      var play = document.getElementById("play");
+      var retry = document.getElementById("retry");
+      var enterVr = document.getElementById("entervr");
+      var vrFloat = document.getElementById("vrfloat");
+      var canvas = document.getElementById("unity-canvas");
+      var failed = false;
+
+      function notifyParent(eventStatus, extra) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              Object.assign({ type: "shiesty:status", status: eventStatus }, extra || {}),
+              "*"
+            );
+          }
+        } catch (e) {}
+      }
+
+      var lastPostedPct = -1;
+      var lastPostedStatus = "";
+      var lastPostedAt = 0;
+      function postProgress(pct, label, detail, force) {
+        var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        if (clamped < lastPostedPct) clamped = lastPostedPct;
+        var nextStatus = label || "Loading Shiesty…";
+        var now = typeof performance !== "undefined" ? performance.now() : Date.now();
+        if (
+          !force &&
+          clamped < 100 &&
+          nextStatus === lastPostedStatus &&
+          now - lastPostedAt < 180
+        ) {
+          return;
+        }
+        lastPostedPct = clamped;
+        lastPostedStatus = nextStatus;
+        lastPostedAt = now;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              {
+                type: "shiesty:progress",
+                progress: clamped,
+                status: nextStatus,
+                detail: typeof detail === "string" ? detail : ""
+              },
+              "*"
+            );
+          }
+        } catch (e) {}
+      }
+
+      var loaderSpin = document.getElementById("loaderSpin");
+
+      function fail(msg) {
+        failed = true;
+        if (loaderSpin) loaderSpin.classList.add("done");
+        status.className = "err";
+        status.textContent = msg;
+        play.textContent = "Could not start";
+        play.disabled = true;
+        retry.style.display = "inline-block";
+        notifyParent("error", { message: String(msg || "Failed to load Shiesty.") });
+      }
+
+      window.addEventListener("error", function (ev) {
+        if (!failed && ev && ev.message) {
+          fail("Runtime error: " + ev.message);
+        }
+      });
+      window.addEventListener("unhandledrejection", function (ev) {
+        if (!failed && ev && ev.reason) {
+          var r = ev.reason;
+          fail("Load error: " + (r && r.message ? r.message : String(r)));
+        }
+      });
+
+      function setBar(f, label, detail, force) {
+        var clampedFrac = Math.max(0, Math.min(1, f));
+        fill.style.width = (clampedFrac * 100).toFixed(1) + "%";
+        postProgress(
+          clampedFrac * 100,
+          label || status.textContent || "Loading Shiesty…",
+          detail,
+          force
+        );
+      }
+
+      function formatMb(n) {
+        var val = n / 1048576;
+        if (val > 0 && val < 10) return val.toFixed(1);
+        return String(Math.round(val));
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      function withTimeout(promise, ms, fallbackValue, onTimeout) {
+        return new Promise(function (resolve) {
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              if (onTimeout) onTimeout();
+              resolve(fallbackValue);
+            }
+          }, ms);
+          promise.then(function (val) {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              resolve(val);
+            }
+          }).catch(function () {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              resolve(fallbackValue);
+            }
+          });
+        });
+      }
+
+      if (!window.WebAssembly) {
+        fail("This browser does not support WebAssembly.");
+        return;
+      }
+      if (!document.createElement("canvas").getContext("webgl2")) {
+        fail("This browser or graphics driver does not support WebGL 2.");
+        return;
+      }
+
+      // Swallow rejected pointer lock requests before first user click
+      var nativeLock = canvas.requestPointerLock;
+      if (nativeLock) {
+        canvas.requestPointerLock = function () {
+          try {
+            var p = nativeLock.apply(canvas, arguments);
+            if (p && typeof p.catch === "function") p.catch(function () {});
+            return p;
+          } catch (e) {
+            return undefined;
+          }
+        };
+      }
+
+      // Safe Cache Storage wrapper (never throws SecurityError in restricted third-party iframes)
+      function getCacheStorage() {
+        try {
+          return window.caches || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function openCache(cacheName) {
+        var cs = getCacheStorage();
+        if (!cs) return Promise.resolve(null);
+        try {
+          return withTimeout(
+            cs.open(cacheName).then(function (c) {
+              try {
+                cs.keys().then(function (keys) {
+                  keys.forEach(function (k) {
+                    if (
+                      (k.indexOf("shiesty-play-") === 0 || k.indexOf("shiesty-slices-") === 0 || k.indexOf("shiesty-parts-") === 0) &&
+                      k !== cacheName
+                    ) {
+                      cs.delete(k).catch(function () {});
+                    }
+                  });
+                }).catch(function () {});
+              } catch (e) {}
+              return c;
+            }),
+            1500,
+            null
+          );
+        } catch (e) {
+          return Promise.resolve(null);
+        }
+      }
+
+      function fetchWithTimeout(url, options, timeoutMs) {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var opts = Object.assign({}, options || {});
+        if (controller) opts.signal = controller.signal;
+        var timer = setTimeout(function () {
+          if (controller) controller.abort();
+        }, timeoutMs);
+
+        return fetch(url, opts).then(function (res) {
+          clearTimeout(timer);
+          return { res: res, controller: controller };
+        }, function (err) {
+          clearTimeout(timer);
+          if (err && err.name === "AbortError") {
+            throw new Error("Timed out after " + Math.round(timeoutMs / 1000) + "s");
+          }
+          throw err;
+        });
+      }
+
+      function readAllWithStallTimeout(res, controller, stallMs, onChunk) {
+        if (!res.body || !res.body.getReader) {
+          var abTimer = setTimeout(function () {
+            if (controller) controller.abort();
+          }, stallMs * 3);
+          return res.arrayBuffer().then(function (b) {
+            clearTimeout(abTimer);
+            if (onChunk) onChunk(b.byteLength);
+            return new Blob([b]);
+          }, function (err) {
+            clearTimeout(abTimer);
+            throw err;
+          });
+        }
+
+        var reader = res.body.getReader();
+        var chunks = [];
+        var n = 0;
+
+        function pump() {
+          var timedOut = false;
+          var stallTimer = setTimeout(function () {
+            timedOut = true;
+            try { reader.cancel(); } catch (e) {}
+            if (controller) controller.abort();
+          }, stallMs);
+
+          return reader.read().then(function (r) {
+            clearTimeout(stallTimer);
+            if (r.done) return new Blob(chunks);
+            chunks.push(r.value);
+            n += r.value.byteLength;
+            if (onChunk) onChunk(n);
+            return pump();
+          }, function (err) {
+            clearTimeout(stallTimer);
+            if (timedOut) {
+              throw new Error("Stalled for " + Math.round(stallMs / 1000) + "s");
+            }
+            throw err;
+          });
+        }
+        return pump();
+      }
+
+      function probeServer() {
+        return fetchWithTimeout("./Build/ping.json", {
+          credentials: "same-origin",
+          cache: "no-store"
+        }, 5000).then(function (out) {
+          var res = out.res;
+          if (!res.ok) return { ok: false, reason: "HTTP " + res.status };
+          var ct = (res.headers.get("content-type") || "").toLowerCase();
+          if (ct.indexOf("application/json") === -1) {
+            return { ok: false, reason: "Non-JSON (" + (ct || "unknown") + ")" };
+          }
+          return res.json().then(function (data) {
+            return data && data.ok
+              ? { ok: true, slicedWasm: !!data.slicedWasm, reason: "" }
+              : { ok: false, slicedWasm: false, reason: "Invalid ping" };
+          });
+        }).catch(function (err) {
+          return { ok: false, slicedWasm: false, reason: err && err.message ? err.message : "Unreachable" };
+        });
+      }
+
+      var maxDownloadedBytes = 0;
+      var lastDomProgressAt = 0;
+      function updateProgress(loadedArr, downloadStart, totalBytes, fromCache) {
+        var denom = totalBytes || DATA_BYTES;
+        var sum = 0;
+        for (var i = 0; i < loadedArr.length; i++) sum += loadedArr[i];
+        if (sum > maxDownloadedBytes) {
+          maxDownloadedBytes = sum;
+        }
+        var shownBytes = Math.min(denom, maxDownloadedBytes);
+        var now = typeof performance !== "undefined" ? performance.now() : Date.now();
+        var isComplete = shownBytes >= denom;
+        if (!isComplete && now - lastDomProgressAt < 180) {
+          return;
+        }
+        lastDomProgressAt = now;
+
+        var barFrac = (0.88 * shownBytes) / denom;
+        var displayPct = Math.min(88, Math.round(barFrac * 100));
+        var detail = "";
+        var label = fromCache ? "Loading cached files…" : "Downloading Shiesty…";
+        if (!failed && shownBytes > 0) {
+          var elapsedSec = Math.max(0.1, (now - downloadStart) / 1000);
+          var mbPerSec = shownBytes / 1048576 / elapsedSec;
+          if (!fromCache && elapsedSec >= 0.8 && mbPerSec < 250) {
+            detail = formatMb(shownBytes) + " / " + formatMb(denom) + " MB · " + mbPerSec.toFixed(1) + " MB/s";
+          } else {
+            detail = formatMb(shownBytes) + " / " + formatMb(denom) + " MB";
+          }
+          status.textContent = label + " " + detail + " (" + displayPct + "%)";
+        }
+        setBar(barFrac, label, detail, isComplete);
+      }
+
+      // PATH A: Same-origin 2 MB WebP-typed chunks for BOTH data (0..6) AND wasm (7) — zero .unityweb/.wasm URLs!
+      function downloadViaServerChunks(useSlicedWasm) {
+        var dataSlices = [];
+        DATA_FILES.forEach(function (file) {
+          for (var start = 0; start < file.size; start += SLICE_SIZE) {
+            var end = Math.min(file.size - 1, start + SLICE_SIZE - 1);
+            dataSlices.push({
+              fileIndex: file.index,
+              name: file.name,
+              start: start,
+              end: end,
+              len: end - start + 1,
+              kind: "data"
+            });
+          }
+        });
+        var wasmSlices = [];
+        if (useSlicedWasm) {
+          for (var ws = 0; ws < WASM_FILE.size; ws += SLICE_SIZE) {
+            var we = Math.min(WASM_FILE.size - 1, ws + SLICE_SIZE - 1);
+            wasmSlices.push({
+              fileIndex: WASM_FILE.index,
+              name: WASM_FILE.name,
+              start: ws,
+              end: we,
+              len: we - ws + 1,
+              kind: "wasm"
+            });
+          }
+        }
+        var slices = dataSlices.concat(wasmSlices);
+        var totalExpectedBytes = useSlicedWasm ? TOTAL_PACK_BYTES : DATA_BYTES;
+
+        var cacheName = "shiesty-slices-" + BUILD;
+        var loaded = new Array(slices.length).fill(0);
+        var downloadStart = performance.now();
+
+        return openCache(cacheName).then(function (cache) {
+          if (!failed) {
+            status.textContent = "Downloading game… 0 / " + formatMb(totalExpectedBytes) + " MB (0%)";
+          }
+
+          function fetchChunk(slice, idx) {
+            var cacheKey = "https://shiesty.local/" + BUILD + "/" + slice.fileIndex + "/" + slice.start + "-" + slice.end;
+            var hit = cache
+              ? withTimeout(cache.match(cacheKey), 1200, null, function () { cache = null; })
+              : Promise.resolve(null);
+
+            return hit.then(function (cached) {
+              if (cached) {
+                return cached.blob().then(function (b) {
+                  if (b.size === slice.len) {
+                    loaded[idx] = b.size;
+                    updateProgress(loaded, downloadStart, totalExpectedBytes, true);
+                    return b;
+                  }
+                  return fetchLive();
+                }).catch(fetchLive);
+              }
+              return fetchLive();
+            });
+
+            function fetchLive() {
+              var url = "./Build/c/" + slice.fileIndex + "/" + slice.start + "/" + slice.end + ".webp";
+              var attempt = 0;
+              function run() {
+                attempt++;
+                loaded[idx] = 0;
+                return fetchWithTimeout(url, { credentials: "same-origin" }, attempt === 1 ? 22000 : 28000)
+                  .then(function (out) {
+                    var res = out.res;
+                    if (!res.ok) throw new Error("Server HTTP " + res.status);
+                    var ct = (res.headers.get("content-type") || "").toLowerCase();
+                    if (ct.indexOf("text/html") !== -1) throw new Error("HTML response (blocked/redirected)");
+                    return readAllWithStallTimeout(res, out.controller, 22000, function (n) {
+                      loaded[idx] = n;
+                      updateProgress(loaded, downloadStart, totalExpectedBytes);
+                    });
+                  })
+                  .then(function (blob) {
+                    if (blob.size !== slice.len) {
+                      throw new Error("Incomplete chunk (" + blob.size + "/" + slice.len + ")");
+                    }
+                    if (cache) {
+                      cache.put(cacheKey, new Response(blob, {
+                        status: 200,
+                        headers: { "Content-Type": "application/octet-stream" }
+                      })).catch(function () {});
+                    }
+                    return blob;
+                  })
+                  .catch(function (err) {
+                    if (attempt < 4) {
+                      return sleep(450 * attempt).then(run);
+                    }
+                    throw err;
+                  });
+              }
+              return run();
+            }
+          }
+
+          // Verify chunk 0 first so if same-origin chunks are blocked, we switch to direct CDN immediately
+          return fetchChunk(slices[0], 0).then(function (firstBlob) {
+            var results = new Array(slices.length);
+            results[0] = firstBlob;
+            var next = 1;
+            function worker() {
+              if (next >= slices.length || failed) return Promise.resolve();
+              var idx = next++;
+              return fetchChunk(slices[idx], idx).then(function (blob) {
+                results[idx] = blob;
+                return worker();
+              });
+            }
+            return Promise.all([worker(), worker(), worker()]).then(function () {
+              var dataCount = dataSlices.length;
+              var dataBlob = new Blob(results.slice(0, dataCount), { type: "application/octet-stream" });
+              var wasmBlob = useSlicedWasm
+                ? new Blob(results.slice(dataCount), { type: "application/octet-stream" })
+                : null;
+              results.length = 0;
+              return {
+                dataBlob: dataBlob,
+                wasmBlob: wasmBlob,
+                codeUrl: wasmBlob ? URL.createObjectURL(wasmBlob) : LOCAL_BUILD + NAME + ".wasm.unityweb?v=" + BUILD,
+                frameworkUrl: useSlicedWasm
+                  ? LOCAL_BUILD + "runtime.js?v=" + BUILD
+                  : LOCAL_BUILD + NAME + ".framework.js.unityweb?v=" + BUILD,
+                revokeCodeUrl: !!wasmBlob,
+                cacheName: cacheName
+              };
+            });
+          });
+        });
+      }
+
+      // PATH B: Direct simple-CORS whole-part downloads (NO Range header => ZERO OPTIONS preflight!)
+      function downloadViaDirectMirrors(fallbackReason) {
+        var cacheName = "shiesty-parts-" + BUILD;
+        var loaded = new Array(DATA_FILES.length).fill(0);
+        var downloadStart = performance.now();
+        var winningBase = "https://shiestyvr.com/play/Build/";
+
+        return openCache(cacheName).then(function (cache) {
+          if (!failed) {
+            status.textContent = "Connecting to direct game mirror…";
+          }
+
+          function fetchWholePart(file, idx) {
+            var cacheKey = "https://shiesty.local/direct/" + BUILD + "/" + file.name;
+            var hit = cache
+              ? withTimeout(cache.match(cacheKey), 1200, null, function () { cache = null; })
+              : Promise.resolve(null);
+
+            return hit.then(function (cached) {
+              if (cached) {
+                return cached.blob().then(function (b) {
+                  if (b.size === file.size) {
+                    loaded[idx] = b.size;
+                    updateProgress(loaded, downloadStart, DATA_BYTES, true);
+                    return b;
+                  }
+                  return fetchLivePart();
+                }).catch(fetchLivePart);
+              }
+              return fetchLivePart();
+            });
+
+            function fetchLivePart() {
+              var mirrorUrls = [
+                { label: "ShiestyVR", base: "https://shiestyvr.com/play/Build/" },
+                { label: "GitHub", base: "https://raw.githubusercontent.com/stripesvr/Shiesty-Open-Source/main/play/Build/" }
+              ];
+
+              var mIdx = 0;
+              var errs = [];
+              function tryMirror() {
+                if (mIdx >= mirrorUrls.length) {
+                  var prefix = fallbackReason ? "Server: " + fallbackReason + "; " : "";
+                  return Promise.reject(new Error("Could not download " + file.name + " (" + prefix + errs.join("; ") + ")"));
+                }
+                var m = mirrorUrls[mIdx++];
+                loaded[idx] = 0;
+                return fetchWithTimeout(m.base + file.name, { mode: "cors", credentials: "omit" }, 18000)
+                  .then(function (out) {
+                    var res = out.res;
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return readAllWithStallTimeout(res, out.controller, 20000, function (n) {
+                      loaded[idx] = n;
+                      updateProgress(loaded, downloadStart);
+                    });
+                  })
+                  .then(function (blob) {
+                    if (blob.size !== file.size) {
+                      throw new Error("Incomplete (" + blob.size + "/" + file.size + ")");
+                    }
+                    winningBase = m.base;
+                    if (cache) {
+                      cache.put(cacheKey, new Response(blob, {
+                        status: 200,
+                        headers: { "Content-Type": "application/octet-stream" }
+                      })).catch(function () {});
+                    }
+                    return blob;
+                  })
+                  .catch(function (err) {
+                    errs.push(m.label + ": " + (err && err.message ? err.message : String(err)));
+                    return sleep(300).then(tryMirror);
+                  });
+              }
+              return tryMirror();
+            }
+          }
+
+          var results = new Array(DATA_FILES.length);
+          var next = 0;
+          function worker() {
+            if (next >= DATA_FILES.length || failed) return Promise.resolve();
+            var idx = next++;
+            return fetchWholePart(DATA_FILES[idx], idx).then(function (blob) {
+              results[idx] = blob;
+              return worker();
+            });
+          }
+          return Promise.all([worker(), worker(), worker()]).then(function () {
+            var dataBlob = new Blob(results, { type: "application/octet-stream" });
+            results.length = 0;
+            return {
+              dataBlob: dataBlob,
+              codeUrl: winningBase + NAME + ".wasm.unityweb?v=" + BUILD,
+              cacheName: cacheName
+            };
+          });
+        });
+      }
+
+      function inflate(blob, label) {
+        if (typeof DecompressionStream === "undefined" || !blob.stream) return Promise.resolve(blob);
+        if (!failed && label) status.textContent = label;
+        try {
+          return new Response(blob.stream().pipeThrough(new DecompressionStream("gzip")))
+            .blob()
+            .then(function (b) { return b.size > blob.size ? b : blob; })
+            .catch(function () { return blob; });
+        } catch (e) {
+          return Promise.resolve(blob);
+        }
+      }
+
+      function getData() {
+        return probeServer().then(function (probe) {
+          var downloadPromise = probe.ok
+            ? downloadViaServerChunks(!!probe.slicedWasm).catch(function (err) {
+                var reason = err && err.message ? err.message : String(err);
+                return downloadViaDirectMirrors(reason);
+              })
+            : downloadViaDirectMirrors(probe.reason);
+
+          return downloadPromise.then(function (pkg) {
+            if (pkg.dataBlob.size !== DATA_BYTES) {
+              var cs = getCacheStorage();
+              if (cs && pkg.cacheName) cs.delete(pkg.cacheName).catch(function () {});
+              throw new Error("Game download size mismatch. Click Retry to try again.");
+            }
+            status.textContent = "Unpacking game files…";
+            setBar(0.90, "Unpacking game files…", "Decompressing game data…", true);
+            var dataBlob = pkg.dataBlob;
+            pkg.dataBlob = null;
+            return inflate(dataBlob, "Unpacking game files…").then(function (unpackedData) {
+              dataBlob = null;
+              return {
+                dataUrl: URL.createObjectURL(unpackedData),
+                codeUrl: pkg.codeUrl,
+                frameworkUrl: pkg.frameworkUrl || (LOCAL_BUILD + NAME + ".framework.js.unityweb?v=" + BUILD),
+                revokeCodeUrl: !!pkg.revokeCodeUrl
+              };
+            });
+          });
+        });
+      }
+
+      function loadScript(src) {
+        return new Promise(function (ok, bad) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.onload = ok;
+          s.onerror = function () { bad(new Error("Could not load " + src)); };
+          document.body.appendChild(s);
+        });
+      }
+
+      document.addEventListener("onVRSupportedCheck", function (e) {
+        var ok = !!(e.detail && e.detail.supported);
+        document.body.classList.toggle("vr-ok", ok);
+        var vrh = document.getElementById("vrhead");
+        if (vrh) vrh.hidden = !ok;
+      });
+
+      function startVr() {
+        var u = window.unityInstance;
+        if (!u || !u.Module || !u.Module.WebXR || !u.Module.WebXR.toggleVR) return;
+        overlay.className = "hidden";
+        document.body.classList.add("playing");
+        notifyParent("playing");
+        u.Module.WebXR.toggleVR();
+      }
+
+      enterVr.addEventListener("click", startVr);
+      vrFloat.addEventListener("click", startVr);
+      retry.addEventListener("click", function () {
+        location.reload();
+      });
+
+      var lastHubInputPing = 0;
+      function pingHubInput() {
+        var now = Date.now();
+        if (now - lastHubInputPing < 1200) return;
+        lastHubInputPing = now;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "hub:active-input", gameId: "shiesty", timestamp: now }, "*");
+          }
+        } catch (err) {}
+      }
+
+      window.addEventListener("pointerdown", pingHubInput, { passive: true, capture: true });
+      window.addEventListener("keydown", function (e) {
+        pingHubInput();
+        if (e.key === "Escape" && !document.pointerLockElement) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "shiesty:exit-fullscreen" }, "*");
+            }
+          } catch (err) {}
+        }
+      });
+
+      function boot() {
+        try {
+          status.textContent = "Connecting to Shiesty server…";
+          postProgress(3, "Connecting to Shiesty server…", "", true);
+          Promise.all([
+            getData(),
+            loadScript("./Build/boot.js?v=" + BUILD).catch(function () {
+              return loadScript(LOCAL_BUILD + NAME + ".loader.js?v=" + BUILD);
+            })
+          ]).then(function (r) {
+            var urls = r[0];
+            status.textContent = "Starting WebGL engine…";
+            setBar(0.92, "Starting WebGL engine…", "Preparing city world…", true);
+            return createUnityInstance(canvas, {
+              dataUrl: urls.dataUrl,
+              frameworkUrl: urls.frameworkUrl,
+              codeUrl: urls.codeUrl,
+              streamingAssetsUrl: "StreamingAssets",
+              companyName: "VirtualStripes",
+              productName: "Shiesty VR Browser",
+              productVersion: "1.0",
+              matchWebGLToCanvasSize: true,
+              devicePixelRatio: 1,
+              cacheControl: function () { return "no-store"; },
+              showBanner: function (msg, type) {
+                if (type === "error") fail(msg);
+                else console.warn(msg);
+              }
+            }, function (p) {
+              setBar(0.92 + 0.08 * p, "Starting Shiesty…", "Almost ready…");
+            }).then(function (instance) {
+              URL.revokeObjectURL(urls.dataUrl);
+              if (urls.revokeCodeUrl) URL.revokeObjectURL(urls.codeUrl);
+              window.unityInstance = instance;
+              if (loaderSpin) loaderSpin.classList.add("done");
+              setBar(1, "Ready", "", true);
+              status.textContent = "Ready";
+              document.body.classList.add("ready");
+              play.disabled = false;
+              enterVr.disabled = false;
+              play.textContent = "Play";
+              if (window.__rjIsEmbedded) {
+                overlay.className = "hidden";
+                document.body.classList.add("playing");
+                canvas.focus();
+                canvas.addEventListener("pointerdown", function () {
+                  canvas.focus();
+                }, { passive: true });
+                notifyParent("ready");
+                return;
+              }
+              play.focus();
+              notifyParent("ready");
+              play.addEventListener("click", function () {
+                overlay.className = "hidden";
+                document.body.classList.add("playing");
+                notifyParent("playing");
+                canvas.focus();
+                if (canvas.requestPointerLock) canvas.requestPointerLock();
+              });
+            });
+          }).catch(function (e) {
+            fail(String(e && e.message ? e.message : e));
+          });
+        } catch (syncErr) {
+          fail(String(syncErr && syncErr.message ? syncErr.message : syncErr));
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

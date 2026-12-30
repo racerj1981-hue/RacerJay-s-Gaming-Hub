@@ -1,0 +1,860 @@
+{
+  "version": 1,
+  "notes": "Mono 44.1 kHz ~96 kbps MP3s cut from CC0 / CC-BY sound libraries (see LICENSES.md); no synthesized audio. Each file starts at its transient. Variants inside one event are level-matched: pick one at random and apply the event gain. chime_note is a glockenspiel sounding G5 (MIDI 79): playbackRate = 2^((midi-79)/12). mix_loop is a seamless 3.000 s loop (gapless MP3, LAME header): source.loop=true, loopStart=0, loopEnd=3.0. break_lava is the lava version of break_liquid. footstep is optional. Fighting: swing_light/heavy, hit_light/heavy, ko, dash, dodge, airjump, slam, equip/unequip; backpack: inv_open/inv_close; wrench. Dirtillion (tools/sfx/build-dirtillion.py): pack_shake per shake, pack_tick is a claves hit sounding D7 (MIDI 98): playbackRate = 2^(steps/12) per rarity step; pack_open on burst; reveal_1..5 by tier (the opener's revealSound picks one by rarity; round 6 rebuilt them, see Epic); unlock = new pack tier; coins/jackpot = dirt income; explode, zap, laser (repeat while held), drill (repeat while drilling), meteor, worm, vortex = tools; pet_summon, pet_pop, tp, scrap. Wheel (tools/sfx/build-wheel.py): cymbal/gong/timpani/bass_drum/thunder/wind for the landings and cut-scenes, at their recorded pitch. Epic (tools/sfx/build-epic.py): braam/boom/hit/riser/swoosh/choir/choir_hit/shimmer/sub_drop/drums/taiko/magic/sparkle/fire/wings/crack/glitch/roar/horn for the pack wheel and the item cut-scenes, wheel_tick, reveal_1..5 by tier, jackpot; CC0 cinematic recordings at their own pitch. Chess (tools/sfx/build-chess.py): chess_move, chess_take, chess_army for the Grand Master's Piece; CC0 recordings of real chess pieces at their own pitch. Duel (tools/sfx/build-duel.py): duel_start, duel_end, duel_check, duel_castle, duel_tick for the chess duel; CC0 recordings of a chess clock, chess pieces and a desk bell at their own pitch. Swords (tools/sfx/build-swords.py): sword_draw when a charge starts, sword_charge under it (about 1.7 s, stop or fade it on release), sword_ring when the charge is full, sword_slash on release, sword_heavy for the Buster Slab and the top swords; saber_on and saber_swing for the plasma saber; CC0 recordings of real blades, swings and high voltage at their own pitch. Hollow music (tools/sfx/build-hollow.py): hollow_blue, hollow_red, hollow_purple; written for the game, played with VSCO 2 CE (CC0) samples. Harp (round 64): harp_hi sounds C5, harp_top G5, harp_low C3 with its octave below, for Unobtainable Hope; play them with jitter 0, rate = 2^(steps/12).",
+  "events": {
+    "pick": {
+      "files": [
+        "pick_1.mp3",
+        "pick_2.mp3"
+      ],
+      "gain": 0.33
+    },
+    "drop": {
+      "files": [
+        "drop_1.mp3",
+        "drop_2.mp3",
+        "drop_3.mp3"
+      ],
+      "gain": 0.68
+    },
+    "reject": {
+      "files": [
+        "reject_1.mp3",
+        "reject_2.mp3"
+      ],
+      "gain": 0.34
+    },
+    "stow": {
+      "files": [
+        "stow_1.mp3",
+        "stow_2.mp3"
+      ],
+      "gain": 0.39
+    },
+    "collect": {
+      "files": [
+        "collect_1.mp3",
+        "collect_2.mp3",
+        "collect_3.mp3"
+      ],
+      "gain": 0.5
+    },
+    "click": {
+      "files": [
+        "click_1.mp3",
+        "click_2.mp3"
+      ],
+      "gain": 0.25
+    },
+    "chat": {
+      "files": [
+        "chat_1.mp3",
+        "chat_2.mp3"
+      ],
+      "gain": 0.48
+    },
+    "mix_loop": {
+      "files": [
+        "mix_loop.mp3"
+      ],
+      "gain": 0.32,
+      "loop": true,
+      "loopStart": 0.0,
+      "loopEnd": 3.0
+    },
+    "mix_pop": {
+      "files": [
+        "mix_pop_1.mp3",
+        "mix_pop_2.mp3",
+        "mix_pop_3.mp3"
+      ],
+      "gain": 0.82
+    },
+    "discover": {
+      "files": [
+        "discover_1.mp3"
+      ],
+      "gain": 0.43
+    },
+    "hit_earth": {
+      "files": [
+        "hit_earth_1.mp3",
+        "hit_earth_2.mp3",
+        "hit_earth_3.mp3"
+      ],
+      "gain": 0.75
+    },
+    "break_earth": {
+      "files": [
+        "break_earth_1.mp3"
+      ],
+      "gain": 0.5
+    },
+    "hit_plant": {
+      "files": [
+        "hit_plant_1.mp3",
+        "hit_plant_2.mp3",
+        "hit_plant_3.mp3"
+      ],
+      "gain": 0.93
+    },
+    "break_plant": {
+      "files": [
+        "break_plant_1.mp3",
+        "break_plant_2.mp3"
+      ],
+      "gain": 0.66
+    },
+    "hit_stone": {
+      "files": [
+        "hit_stone_1.mp3",
+        "hit_stone_2.mp3",
+        "hit_stone_3.mp3"
+      ],
+      "gain": 0.48
+    },
+    "break_stone": {
+      "files": [
+        "break_stone_1.mp3",
+        "break_stone_2.mp3"
+      ],
+      "gain": 0.74
+    },
+    "hit_sand": {
+      "files": [
+        "hit_sand_1.mp3",
+        "hit_sand_2.mp3",
+        "hit_sand_3.mp3"
+      ],
+      "gain": 0.64
+    },
+    "break_sand": {
+      "files": [
+        "break_sand_1.mp3",
+        "break_sand_2.mp3"
+      ],
+      "gain": 0.57
+    },
+    "hit_glass": {
+      "files": [
+        "hit_glass_1.mp3",
+        "hit_glass_2.mp3",
+        "hit_glass_3.mp3"
+      ],
+      "gain": 0.43
+    },
+    "break_glass": {
+      "files": [
+        "break_glass_1.mp3",
+        "break_glass_2.mp3"
+      ],
+      "gain": 0.65
+    },
+    "hit_liquid": {
+      "files": [
+        "hit_liquid_1.mp3",
+        "hit_liquid_2.mp3",
+        "hit_liquid_3.mp3"
+      ],
+      "gain": 0.79
+    },
+    "break_liquid": {
+      "files": [
+        "break_liquid_1.mp3",
+        "break_liquid_2.mp3"
+      ],
+      "gain": 1.0
+    },
+    "break_lava": {
+      "files": [
+        "break_lava_1.mp3"
+      ],
+      "gain": 0.24
+    },
+    "hit_goo": {
+      "files": [
+        "hit_goo_1.mp3",
+        "hit_goo_2.mp3",
+        "hit_goo_3.mp3"
+      ],
+      "gain": 0.68
+    },
+    "break_goo": {
+      "files": [
+        "break_goo_1.mp3",
+        "break_goo_2.mp3"
+      ],
+      "gain": 0.77
+    },
+    "hit_cloud": {
+      "files": [
+        "hit_cloud_1.mp3",
+        "hit_cloud_2.mp3"
+      ],
+      "gain": 0.46
+    },
+    "break_cloud": {
+      "files": [
+        "break_cloud_1.mp3",
+        "break_cloud_2.mp3"
+      ],
+      "gain": 0.74
+    },
+    "hit_metal": {
+      "files": [
+        "hit_metal_1.mp3",
+        "hit_metal_2.mp3",
+        "hit_metal_3.mp3"
+      ],
+      "gain": 0.39
+    },
+    "break_metal": {
+      "files": [
+        "break_metal_1.mp3"
+      ],
+      "gain": 0.28
+    },
+    "jump": {
+      "files": [
+        "jump_1.mp3",
+        "jump_2.mp3"
+      ],
+      "gain": 0.3
+    },
+    "walljump": {
+      "files": [
+        "walljump_1.mp3"
+      ],
+      "gain": 0.4
+    },
+    "land": {
+      "files": [
+        "land_1.mp3",
+        "land_2.mp3"
+      ],
+      "gain": 0.48
+    },
+    "footstep": {
+      "files": [
+        "footstep_1.mp3",
+        "footstep_2.mp3",
+        "footstep_3.mp3"
+      ],
+      "gain": 0.48
+    },
+    "swim": {
+      "files": [
+        "swim_1.mp3",
+        "swim_2.mp3"
+      ],
+      "gain": 0.52
+    },
+    "splash": {
+      "files": [
+        "splash_1.mp3",
+        "splash_2.mp3"
+      ],
+      "gain": 0.69
+    },
+    "burn": {
+      "files": [
+        "burn_1.mp3"
+      ],
+      "gain": 0.25
+    },
+    "die": {
+      "files": [
+        "die_1.mp3"
+      ],
+      "gain": 0.15
+    },
+    "spawn": {
+      "files": [
+        "spawn_1.mp3"
+      ],
+      "gain": 0.22
+    },
+    "bounce": {
+      "files": [
+        "bounce_1.mp3",
+        "bounce_2.mp3"
+      ],
+      "gain": 0.58
+    },
+    "crumble": {
+      "files": [
+        "crumble_1.mp3",
+        "crumble_2.mp3"
+      ],
+      "gain": 0.77
+    },
+    "gate": {
+      "files": [
+        "gate_1.mp3"
+      ],
+      "gain": 0.49
+    },
+    "checkpoint": {
+      "files": [
+        "checkpoint_1.mp3"
+      ],
+      "gain": 0.27
+    },
+    "whoosh": {
+      "files": [
+        "whoosh_1.mp3",
+        "whoosh_2.mp3"
+      ],
+      "gain": 0.29
+    },
+    "chime_note": {
+      "files": [
+        "chime_note.mp3"
+      ],
+      "gain": 0.27,
+      "baseNote": "G5",
+      "baseMidi": 79,
+      "baseHz": 783.99
+    },
+    "swing_light": {
+      "files": [
+        "swing_light_1.mp3",
+        "swing_light_2.mp3",
+        "swing_light_3.mp3"
+      ],
+      "gain": 0.27
+    },
+    "swing_heavy": {
+      "files": [
+        "swing_heavy_1.mp3",
+        "swing_heavy_2.mp3"
+      ],
+      "gain": 0.35
+    },
+    "hit_light": {
+      "files": [
+        "hit_light_1.mp3",
+        "hit_light_2.mp3",
+        "hit_light_3.mp3"
+      ],
+      "gain": 0.56
+    },
+    "hit_heavy": {
+      "files": [
+        "hit_heavy_1.mp3",
+        "hit_heavy_2.mp3"
+      ],
+      "gain": 0.81
+    },
+    "ko": {
+      "files": [
+        "ko_1.mp3"
+      ],
+      "gain": 0.49
+    },
+    "dash": {
+      "files": [
+        "dash_1.mp3",
+        "dash_2.mp3"
+      ],
+      "gain": 0.23
+    },
+    "dodge": {
+      "files": [
+        "dodge_1.mp3"
+      ],
+      "gain": 0.38
+    },
+    "airjump": {
+      "files": [
+        "airjump_1.mp3"
+      ],
+      "gain": 0.3
+    },
+    "slam": {
+      "files": [
+        "slam_1.mp3"
+      ],
+      "gain": 0.45
+    },
+    "equip": {
+      "files": [
+        "equip_1.mp3"
+      ],
+      "gain": 0.32
+    },
+    "unequip": {
+      "files": [
+        "unequip_1.mp3"
+      ],
+      "gain": 0.62
+    },
+    "inv_open": {
+      "files": [
+        "inv_open_1.mp3"
+      ],
+      "gain": 0.71
+    },
+    "inv_close": {
+      "files": [
+        "inv_close_1.mp3"
+      ],
+      "gain": 0.54
+    },
+    "wrench": {
+      "files": [
+        "wrench_1.mp3"
+      ],
+      "gain": 0.97
+    },
+    "pack_shake": {
+      "files": [
+        "pack_shake_1.mp3",
+        "pack_shake_2.mp3",
+        "pack_shake_3.mp3"
+      ],
+      "gain": 0.48
+    },
+    "pack_tick": {
+      "files": [
+        "pack_tick.mp3"
+      ],
+      "gain": 0.37,
+      "baseNote": "D7",
+      "baseMidi": 98,
+      "baseHz": 2349.3
+    },
+    "pack_open": {
+      "files": [
+        "pack_open_1.mp3",
+        "pack_open_2.mp3"
+      ],
+      "gain": 0.66
+    },
+    "reveal_1": {
+      "files": [
+        "reveal_1.mp3"
+      ],
+      "gain": 0.22
+    },
+    "reveal_2": {
+      "files": [
+        "reveal_2.mp3"
+      ],
+      "gain": 0.49
+    },
+    "reveal_3": {
+      "files": [
+        "reveal_3.mp3"
+      ],
+      "gain": 0.46
+    },
+    "reveal_4": {
+      "files": [
+        "reveal_4.mp3"
+      ],
+      "gain": 0.47
+    },
+    "reveal_5": {
+      "files": [
+        "reveal_5.mp3"
+      ],
+      "gain": 0.56
+    },
+    "unlock": {
+      "files": [
+        "unlock.mp3"
+      ],
+      "gain": 0.3
+    },
+    "coins": {
+      "files": [
+        "coins_1.mp3",
+        "coins_2.mp3"
+      ],
+      "gain": 0.61
+    },
+    "jackpot": {
+      "files": [
+        "jackpot.mp3"
+      ],
+      "gain": 0.51
+    },
+    "explode": {
+      "files": [
+        "explode_1.mp3",
+        "explode_2.mp3",
+        "explode_3.mp3"
+      ],
+      "gain": 0.7
+    },
+    "zap": {
+      "files": [
+        "zap_1.mp3",
+        "zap_2.mp3"
+      ],
+      "gain": 1.0
+    },
+    "laser": {
+      "files": [
+        "laser_1.mp3",
+        "laser_2.mp3"
+      ],
+      "gain": 0.25
+    },
+    "drill": {
+      "files": [
+        "drill_1.mp3",
+        "drill_2.mp3"
+      ],
+      "gain": 0.23
+    },
+    "meteor": {
+      "files": [
+        "meteor.mp3"
+      ],
+      "gain": 0.67
+    },
+    "worm": {
+      "files": [
+        "worm.mp3"
+      ],
+      "gain": 0.85
+    },
+    "vortex": {
+      "files": [
+        "vortex.mp3"
+      ],
+      "gain": 0.43
+    },
+    "pet_summon": {
+      "files": [
+        "pet_summon.mp3"
+      ],
+      "gain": 0.22
+    },
+    "pet_pop": {
+      "files": [
+        "pet_pop_1.mp3",
+        "pet_pop_2.mp3"
+      ],
+      "gain": 0.55
+    },
+    "tp": {
+      "files": [
+        "tp.mp3"
+      ],
+      "gain": 0.3
+    },
+    "scrap": {
+      "files": [
+        "scrap.mp3"
+      ],
+      "gain": 0.51
+    },
+    "wheel_tick": {
+      "files": [
+        "wheel_tick_1.mp3",
+        "wheel_tick_2.mp3",
+        "wheel_tick_3.mp3"
+      ],
+      "gain": 0.49
+    },
+    "cymbal": {
+      "files": [
+        "cymbal.mp3"
+      ],
+      "gain": 0.47
+    },
+    "gong": {
+      "files": [
+        "gong.mp3"
+      ],
+      "gain": 0.38
+    },
+    "timpani": {
+      "files": [
+        "timpani.mp3"
+      ],
+      "gain": 0.33
+    },
+    "bass_drum": {
+      "files": [
+        "bass_drum.mp3"
+      ],
+      "gain": 0.76
+    },
+    "thunder": {
+      "files": [
+        "thunder_1.mp3",
+        "thunder_2.mp3"
+      ],
+      "gain": 1.0
+    },
+    "wind": {
+      "files": [
+        "wind.mp3"
+      ],
+      "gain": 0.23
+    },
+    "braam": {
+      "files": [
+        "braam_1.mp3",
+        "braam_2.mp3"
+      ],
+      "gain": 0.47
+    },
+    "boom": {
+      "files": [
+        "boom_1.mp3",
+        "boom_2.mp3"
+      ],
+      "gain": 0.47
+    },
+    "hit": {
+      "files": [
+        "hit_1.mp3",
+        "hit_2.mp3"
+      ],
+      "gain": 0.43
+    },
+    "riser": {
+      "files": [
+        "riser.mp3"
+      ],
+      "gain": 0.57
+    },
+    "swoosh": {
+      "files": [
+        "swoosh.mp3"
+      ],
+      "gain": 0.33
+    },
+    "choir": {
+      "files": [
+        "choir.mp3"
+      ],
+      "gain": 0.33
+    },
+    "choir_hit": {
+      "files": [
+        "choir_hit.mp3"
+      ],
+      "gain": 0.28
+    },
+    "shimmer": {
+      "files": [
+        "shimmer.mp3"
+      ],
+      "gain": 0.21
+    },
+    "sub_drop": {
+      "files": [
+        "sub_drop.mp3"
+      ],
+      "gain": 0.22
+    },
+    "drums": {
+      "files": [
+        "drums.mp3"
+      ],
+      "gain": 0.61
+    },
+    "taiko": {
+      "files": [
+        "taiko.mp3"
+      ],
+      "gain": 0.67
+    },
+    "magic": {
+      "files": [
+        "magic.mp3"
+      ],
+      "gain": 0.49
+    },
+    "sparkle": {
+      "files": [
+        "sparkle.mp3"
+      ],
+      "gain": 0.22
+    },
+    "fire": {
+      "files": [
+        "fire.mp3"
+      ],
+      "gain": 0.32
+    },
+    "wings": {
+      "files": [
+        "wings.mp3"
+      ],
+      "gain": 1.0
+    },
+    "crack": {
+      "files": [
+        "crack.mp3"
+      ],
+      "gain": 0.27
+    },
+    "glitch": {
+      "files": [
+        "glitch.mp3"
+      ],
+      "gain": 0.76
+    },
+    "roar": {
+      "files": [
+        "roar.mp3"
+      ],
+      "gain": 0.63
+    },
+    "horn": {
+      "files": [
+        "horn.mp3"
+      ],
+      "gain": 0.47
+    },
+    "chess_move": {
+      "files": [
+        "chess_move_1.mp3",
+        "chess_move_2.mp3",
+        "chess_move_3.mp3",
+        "chess_move_4.mp3"
+      ],
+      "gain": 1.0
+    },
+    "chess_take": {
+      "files": [
+        "chess_take_1.mp3",
+        "chess_take_2.mp3",
+        "chess_take_3.mp3"
+      ],
+      "gain": 1.0
+    },
+    "chess_army": {
+      "files": [
+        "chess_army.mp3"
+      ],
+      "gain": 0.52
+    },
+    "duel_start": {
+      "files": [
+        "duel_start.mp3"
+      ],
+      "gain": 0.43
+    },
+    "duel_end": {
+      "files": [
+        "duel_end.mp3"
+      ],
+      "gain": 0.26
+    },
+    "duel_check": {
+      "files": [
+        "duel_check.mp3"
+      ],
+      "gain": 0.69
+    },
+    "duel_castle": {
+      "files": [
+        "duel_castle.mp3"
+      ],
+      "gain": 0.79
+    },
+    "duel_tick": {
+      "files": [
+        "duel_tick.mp3"
+      ],
+      "gain": 0.22
+    },
+    "sword_draw": {
+      "files": [
+        "sword_draw_1.mp3",
+        "sword_draw_2.mp3",
+        "sword_draw_3.mp3"
+      ],
+      "gain": 0.34
+    },
+    "sword_ring": {
+      "files": [
+        "sword_ring_1.mp3",
+        "sword_ring_2.mp3",
+        "sword_ring_3.mp3"
+      ],
+      "gain": 0.39
+    },
+    "sword_slash": {
+      "files": [
+        "sword_slash_1.mp3",
+        "sword_slash_2.mp3",
+        "sword_slash_3.mp3"
+      ],
+      "gain": 0.68
+    },
+    "sword_heavy": {
+      "files": [
+        "sword_heavy_1.mp3",
+        "sword_heavy_2.mp3"
+      ],
+      "gain": 0.76
+    },
+    "sword_charge": {
+      "files": [
+        "sword_charge_1.mp3",
+        "sword_charge_2.mp3"
+      ],
+      "gain": 0.27
+    },
+    "saber_on": {
+      "files": [
+        "saber_on_1.mp3",
+        "saber_on_2.mp3"
+      ],
+      "gain": 0.78
+    },
+    "saber_swing": {
+      "files": [
+        "saber_swing_1.mp3",
+        "saber_swing_2.mp3",
+        "saber_swing_3.mp3"
+      ],
+      "gain": 0.82
+    },
+    "hollow_blue": {
+      "files": [
+        "hollow_blue.mp3"
+      ],
+      "gain": 0.31
+    },
+    "hollow_red": {
+      "files": [
+        "hollow_red.mp3"
+      ],
+      "gain": 0.3
+    },
+    "hollow_purple": {
+      "files": [
+        "hollow_purple.mp3"
+      ],
+      "gain": 0.33
+    },
+    "harp_hi": {
+      "files": [
+        "harp_hi.mp3"
+      ],
+      "gain": 0.5
+    },
+    "harp_top": {
+      "files": [
+        "harp_top.mp3"
+      ],
+      "gain": 0.42
+    },
+    "harp_low": {
+      "files": [
+        "harp_low.mp3"
+      ],
+      "gain": 0.6
+    }
+  }
+}

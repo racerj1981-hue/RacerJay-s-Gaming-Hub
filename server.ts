@@ -1411,6 +1411,10 @@ async function startServer() {
     upstreamReq.end();
   });
 
+  app.get(['/docs', '/docs/*'], (_req: Request, res: Response) => {
+    res.redirect(302, '/');
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
