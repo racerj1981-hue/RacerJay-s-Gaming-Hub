@@ -8,6 +8,7 @@ import coverNitro2048 from '../assets/images/cover_nitro_2048_1797100916580.jpg'
 import coverOvoParkour from '../assets/images/cover_ovo_parkour_1797958300962.jpg';
 import coverPulseOrbit from '../assets/images/cover_pulse_orbit_1796994816188.jpg';
 import coverRocketBounce from '../assets/images/cover_rocket_bounce_1796994814729.jpg';
+import coverStackGame from '../assets/images/cover_stack_game_1798839238522.jpg';
 import coverStackRush from '../assets/images/cover_stack_rush_1798810904055.jpg';
 import coverTurboSnake from '../assets/images/cover_turbo_snake_1797100916312.jpg';
 import dirtillionCover from '../assets/images/dirtillion_cover.jpg';
@@ -22,6 +23,7 @@ import slopeCover from '../assets/images/slope_neon_cover_1798036188623.jpg';
 import { GameId } from '../types';
 
 export const BUNDLED_GAME_COVERS: Record<GameId, string> = {
+  'stack-game': coverStackGame,
   'block-blast': coverBlockBlast,
   'apex-survivor': coverApexSurvivor,
   'stack-rush': coverStackRush,

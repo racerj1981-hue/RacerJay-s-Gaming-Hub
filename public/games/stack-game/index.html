@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Stack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8">
+  <!-- Based on GoudronViande24/stack-game (original by 16Yongjin/html-games), bug-fixed & enhanced for RacerJay's Gaming Hub -->
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #14161f;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 25%, #232738 0%, #14161f 70%, #0d0f16 100%);
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 1000 / 800));
+      height: min(100vh, calc(100vw * 800 / 1000));
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1000 / 800;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #canvas {
+      background: linear-gradient(180deg, #1b1e2b 0%, #262938 60%, #1f2230 100%);
+    }
+
+    #ui {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+      <canvas id="ui"></canvas>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Math & Vector Utilities (fixed mag() bug: y * y instead of y + y)
+     */
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * clamp(t, 0, 1);
+    }
+
+    class Vector {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+      }
+
+      add(v, scale = 1) {
+        this.x += v.x * scale;
+        this.y += v.y * scale;
+      }
+
+      sub(v) {
+        this.x -= v.x;
+        this.y -= v.y;
+      }
+
+      mult(n) {
+        this.x *= n;
+        this.y *= n;
+      }
+
+      mag() {
+        return Math.sqrt(this.x * this.x + this.y * this.y);
+      }
+
+      get() {
+        return new Vector(this.x, this.y);
+      }
+    }
+
+    /**
+     * Web Audio Synth (synced with Hub mute toggle)
+     */
+    const audio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureContext() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = "sine", gainPeak = 0.14, endFreq = null) {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        setMuted(nextMuted) {
+          muted = Boolean(nextMuted);
+        },
+        isMuted() {
+          return muted;
+        },
+        playPlace(streak) {
+          // Pentatonic climb on placement
+          const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
+          const base = notes[Math.min(streak, notes.length - 1)];
+          playTone(base, 0.14, "triangle", 0.13);
+        },
+        playPerfect(streak) {
+          const semitone = Math.min(streak, 12);
+          const freq = 440 * Math.pow(2, semitone / 12);
+          playTone(freq, 0.22, "sine", 0.16);
+          setTimeout(() => playTone(freq * 1.5, 0.2, "triangle", 0.09), 45);
+        },
+        playGameOver() {
+          playTone(220, 0.35, "sawtooth", 0.12, 85);
+        },
+      };
+    })();
+
+    /**
+     * Canvas Setup
+     */
+    const canvas = document.getElementById("canvas");
+    const context = canvas.getContext("2d");
+
+    const uiCanvas = document.getElementById("ui");
+    const uiContext = uiCanvas.getContext("2d");
+
+    const WIDTH = 1000;
+    const HEIGHT = 800;
+
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+    uiCanvas.width = WIDTH;
+    uiCanvas.height = HEIGHT;
+
+    function drawBeveledBlock(x, y, w, h, hue, alpha = 1) {
+      if (w <= 0 || h <= 0) return;
+      context.save();
+      context.globalAlpha = alpha;
+
+      // Main vibrant body
+      const grad = context.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, `hsl(${hue}, 88%, 58%)`);
+      grad.addColorStop(1, `hsl(${hue}, 85%, 44%)`);
+      context.fillStyle = grad;
+      context.fillRect(x, y, w, h - 1);
+
+      // Subtle top rim highlight
+      context.fillStyle = "rgba(255, 255, 255, 0.24)";
+      context.fillRect(x, y, w, Math.min(5, h * 0.15));
+
+      // Subtle bottom shade line
+      context.fillStyle = "rgba(0, 0, 0, 0.22)";
+      context.fillRect(x, y + h - 4, w, 3);
+
+      context.restore();
+    }
+
+    function drawCenteredText(text, x, y, fontSize, color = "#ffffff", weight = "700", shadow = true) {
+      uiContext.save();
+      uiContext.font = `${weight} ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+      uiContext.textAlign = "center";
+      uiContext.textBaseline = "middle";
+      if (shadow) {
+        uiContext.shadowColor = "rgba(0, 0, 0, 0.55)";
+        uiContext.shadowBlur = 12;
+        uiContext.shadowOffsetY = 3;
+      }
+      uiContext.fillStyle = color;
+      uiContext.fillText(String(text), x, y);
+      uiContext.restore();
+    }
+
+    /**
+     * Game Constants & Persistent Best Score (safe storage + Hub sync)
+     */
+    const BLOCK_START_WIDTH = 300;
+    const BLOCK_HEIGHT = 48;
+    const SLIDE_START_LEVEL = 9;
+    const PERFECT_TOLERANCE_PERCENT = 0.025;
+    const PERFECT_TOLERANCE_MIN_PX = 5;
+    const MIN_VALID_OVERLAP_PX = 1.5;
+    const GAME_OVER_REPLAY_LOCK_MS = 450;
+    const BEST_SCORE_KEY = "stackBestScoreV2";
+    const LEGACY_BEST_KEY = "stackBestLevel";
+
+    let externalBestScore = 0;
+
+    function readLocalBest() {
+      try {
+        const v2 = parseInt(localStorage.getItem(BEST_SCORE_KEY) || "0", 10);
+        const legacyRaw = parseInt(localStorage.getItem(LEGACY_BEST_KEY) || "0", 10);
+        // Legacy bug stored level (score + 1), capped cleanly at >= 0
+        const legacyScore = legacyRaw > 1 ? legacyRaw - 1 : 0;
+        const safeV2 = Number.isFinite(v2) && v2 > 0 ? v2 : 0;
+        return Math.max(safeV2, legacyScore, externalBestScore);
+      } catch {
+        return externalBestScore;
+      }
+    }
+
+    function writeLocalBest(score) {
+      const next = Math.max(readLocalBest(), Math.floor(score));
+      externalBestScore = next;
+      try {
+        localStorage.setItem(BEST_SCORE_KEY, String(next));
+      } catch {
+        // Ignore private browsing storage errors
+      }
+      return next;
+    }
+
+    /**
+     * Hub PostMessage Bridge
+     */
+    function postToHub(payload) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ gameId: "stack-game", ...payload }, "*");
+        } catch {
+          // Ignore postMessage failures
+        }
+      }
+    }
+
+    // Apply initial query params (?muted=1&best=12)
+    (function applyInitialQueryParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("muted") === "1") {
+          audio.setMuted(true);
+        }
+        const bestParam = parseInt(params.get("best") || "0", 10);
+        if (Number.isFinite(bestParam) && bestParam > 0) {
+          externalBestScore = Math.max(externalBestScore, bestParam);
+        }
+      } catch {
+        // Ignore invalid URL query
+      }
+    })();
+
+    window.addEventListener("message", (event) => {
+      const data = event && event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "hub:set-muted") {
+        audio.setMuted(Boolean(data.muted));
+      } else if (data.type === "hub:sync-best") {
+        const incoming = Number(data.bestScore);
+        if (Number.isFinite(incoming) && incoming > externalBestScore) {
+          externalBestScore = Math.floor(incoming);
+        }
+      }
+    });
+
+    /**
+     * Entities: Block, Offcut Debris, Perfect Ring FX
+     */
+    class Block {
+      constructor(x, width, level, baseHue, direction = 1) {
+        const speed = Math.min(14, 5.2 + Math.floor(level / 8) * 0.85 + level * 0.08);
+        this.velocity = new Vector(speed * direction, 0);
+        this.height = BLOCK_HEIGHT;
+        this.level = level;
+        this.width = width;
+        this.baseHue = baseHue;
+        this.moving = true;
+        this.falling = false;
+        this.position = new Vector(x, this.targetY);
+      }
+
+      get targetY() {
+        return HEIGHT - (this.level + 1) * this.height;
+      }
+
+      get hue() {
+        return (this.baseHue + this.level * 11) % 360;
+      }
+
+      stop() {
+        this.velocity = new Vector(0, 0);
+        this.moving = false;
+      }
+
+      dropMissed() {
+        this.moving = false;
+        this.falling = true;
+        this.velocity = new Vector(this.velocity.x * 0.15, 2);
+      }
+
+      update(dt) {
+        if (this.falling) {
+          this.velocity.y += 1.35 * dt;
+          this.position.add(this.velocity, dt);
+          return;
+        }
+        if (!this.moving) return;
+
+        this.position.add(this.velocity, dt);
+
+        if (this.position.x + this.width > WIDTH) {
+          this.position.x = WIDTH - this.width;
+          this.velocity.x = -Math.abs(this.velocity.x);
+        } else if (this.position.x < 0) {
+          this.position.x = 0;
+          this.velocity.x = Math.abs(this.velocity.x);
+        }
+      }
+
+      draw() {
+        drawBeveledBlock(this.position.x, this.position.y, this.width, this.height, this.hue, 1);
+      }
+    }
+
+    class DebrisPiece {
+      constructor(x, y, width, height, hue, sideDir) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.hue = hue;
+        this.vx = sideDir * (1.8 + Math.random() * 1.4);
+        this.vy = -1.5;
+        this.angle = 0;
+        this.vAngle = sideDir * (0.045 + Math.random() * 0.03);
+        this.alpha = 1;
+      }
+
+      update(dt) {
+        this.vy += 1.25 * dt;
+        this.x += this.vx * dt;
+        this.y += this.vy * dt;
+        this.angle += this.vAngle * dt;
+        this.alpha = Math.max(0, this.alpha - 0.018 * dt);
+      }
+
+      draw() {
+        if (this.alpha <= 0.01) return;
+        context.save();
+        context.translate(this.x + this.width / 2, this.y + this.height / 2);
+        context.rotate(this.angle);
+        drawBeveledBlock(-this.width / 2, -this.height / 2, this.width, this.height, this.hue, this.alpha);
+        context.restore();
+      }
+    }
+
+    class PerfectPulse {
+      constructor(x, y, width, height, hue) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.hue = hue;
+        this.progress = 0;
+      }
+
+      update(dt) {
+        this.progress += 0.055 * dt;
+      }
+
+      draw() {
+        if (this.progress >= 1) return;
+        const expand = this.progress * 26;
+        const alpha = (1 - this.progress) * 0.85;
+        context.save();
+        context.strokeStyle = `hsla(${this.hue}, 100%, 78%, ${alpha})`;
+        context.lineWidth = Math.max(1.5, 5 * (1 - this.progress));
+        context.strokeRect(
+          this.x - expand,
+          this.y - expand * 0.35,
+          this.width + expand * 2,
+          this.height + expand * 0.7
+        );
+        context.restore();
+      }
+    }
+
+    /**
+     * Core State & Smooth Camera (fixes Slider transform leak & Scaler jump)
+     */
+    const state = {
+      started: false,
+      over: false,
+      overAt: 0,
+      score: 0,
+      bestScore: readLocalBest(),
+      perfectStreak: 0,
+      bannerText: "",
+      bannerAlpha: 0,
+      baseHue: Math.floor(Math.random() * 360),
+      stackWidth: BLOCK_START_WIDTH,
+      stackStartX: WIDTH / 2 - BLOCK_START_WIDTH / 2,
+    };
+
+    const camera = {
+      scale: 1,
+      translateX: 0,
+      translateY: 0,
+      targetScale: 1,
+      targetTranslateX: 0,
+      targetTranslateY: 0,
+    };
+
+    let blocks = [];
+    let debris = [];
+    let pulses = [];
+
+    function updateGameplayCameraTarget() {
+      const topLevel = Math.max(0, blocks.length - 1);
+      const slideBlocks = Math.max(0, topLevel - SLIDE_START_LEVEL + 1);
+      camera.targetScale = 1;
+      camera.targetTranslateX = 0;
+      camera.targetTranslateY = slideBlocks * BLOCK_HEIGHT;
+    }
+
+    function setGameOverCameraTarget() {
+      const towerBlocks = Math.max(1, state.score + 1);
+      const totalTowerHeight = towerBlocks * BLOCK_HEIGHT;
+      const topPadding = 160;
+      const bottomPadding = 36;
+      const availableHeight = HEIGHT - topPadding - bottomPadding;
+
+      if (totalTowerHeight > availableHeight) {
+        const scale = clamp(availableHeight / totalTowerHeight, 0.14, 1);
+        const towerCenterX = state.stackStartX + state.stackWidth / 2;
+        // Keep base at y = HEIGHT - bottomPadding after scaling
+        const targetTranslateY = HEIGHT - bottomPadding - HEIGHT * scale;
+        const targetTranslateX = WIDTH / 2 - towerCenterX * scale;
+
+        camera.targetScale = scale;
+        camera.targetTranslateX = targetTranslateX;
+        camera.targetTranslateY = targetTranslateY;
+      } else {
+        camera.targetScale = 1;
+        camera.targetTranslateX = 0;
+        camera.targetTranslateY = 0;
+      }
+    }
+
+    function resetGame(autoStart = false) {
+      state.started = autoStart;
+      state.over = false;
+      state.overAt = 0;
+      state.score = 0;
+      state.bestScore = readLocalBest();
+      state.perfectStreak = 0;
+      state.bannerText = "";
+      state.bannerAlpha = 0;
+      state.baseHue = Math.floor(Math.random() * 360);
+      state.stackWidth = BLOCK_START_WIDTH;
+      state.stackStartX = WIDTH / 2 - BLOCK_START_WIDTH / 2;
+
+      camera.scale = 1;
+      camera.translateX = 0;
+      camera.translateY = 0;
+      camera.targetScale = 1;
+      camera.targetTranslateX = 0;
+      camera.targetTranslateY = 0;
+
+      // Base foundation block (level 0)
+      const baseBlock = new Block(state.stackStartX, BLOCK_START_WIDTH, 0, state.baseHue, 1);
+      baseBlock.stop();
+
+      blocks = [baseBlock];
+      debris = [];
+      pulses = [];
+
+      if (autoStart) {
+        spawnNextMovingBlock();
+      }
+
+      postToHub({ type: "reset", score: 0, bestScore: state.bestScore });
+    }
+
+    function spawnNextMovingBlock() {
+      const nextLevel = state.score + 1;
+      const fromRight = nextLevel % 2 === 0;
+      const spawnX = fromRight ? WIDTH - state.stackWidth : 0;
+      const direction = fromRight ? -1 : 1;
+      blocks.push(new Block(spawnX, state.stackWidth, nextLevel, state.baseHue, direction));
+      updateGameplayCameraTarget();
+    }
+
+    function evaluateAndCommitActiveBlock() {
+      const active = blocks[blocks.length - 1];
+      if (!active || !active.moving) return;
+
+      const stackStartX = state.stackStartX;
+      const stackEndX = state.stackStartX + state.stackWidth;
+      const blockStartX = active.position.x;
+      const blockEndX = active.position.x + active.width;
+
+      const overlapStart = Math.max(stackStartX, blockStartX);
+      const overlapEnd = Math.min(stackEndX, blockEndX);
+      const overlapWidth = overlapEnd - overlapStart;
+
+      // Strict miss check prevents 0-width ghost block bug
+      if (overlapWidth < MIN_VALID_OVERLAP_PX) {
+        active.dropMissed();
+        state.over = true;
+        state.overAt = performance.now();
+        state.perfectStreak = 0;
+        audio.playGameOver();
+        setGameOverCameraTarget();
+        postToHub({
+          type: "gameover",
+          score: state.score,
+          bestScore: state.bestScore,
+        });
+        return;
+      }
+
+      // Check Perfect snap tolerance
+      const tolerance = Math.max(PERFECT_TOLERANCE_MIN_PX, active.width * PERFECT_TOLERANCE_PERCENT);
+      const deltaX = Math.abs(blockStartX - stackStartX);
+      const isPerfect = deltaX <= tolerance;
+
+      active.stop();
+
+      if (isPerfect) {
+        active.position.x = stackStartX;
+        active.width = state.stackWidth;
+        state.perfectStreak += 1;
+        state.bannerText = state.perfectStreak >= 2 ? `PERFECT ×${state.perfectStreak}` : "PERFECT!";
+        state.bannerAlpha = 1;
+        pulses.push(new PerfectPulse(active.position.x, active.position.y, active.width, active.height, active.hue));
+        audio.playPerfect(state.perfectStreak);
+      } else {
+        // Spawn falling sliced offcut shard for the trimmed overhang
+        if (blockStartX < stackStartX) {
+          const cutW = stackStartX - blockStartX;
+          debris.push(new DebrisPiece(blockStartX, active.position.y, cutW, active.height, active.hue, -1));
+        }
+        if (blockEndX > stackEndX) {
+          const cutW = blockEndX - stackEndX;
+          debris.push(new DebrisPiece(stackEndX, active.position.y, cutW, active.height, active.hue, 1));
+        }
+
+        active.position.x = overlapStart;
+        active.width = overlapWidth;
+        state.stackStartX = overlapStart;
+        state.stackWidth = overlapWidth;
+        state.perfectStreak = 0;
+        audio.playPlace(state.score);
+      }
+
+      state.score += 1;
+      if (state.score > state.bestScore) {
+        state.bestScore = writeLocalBest(state.score);
+      }
+
+      postToHub({
+        type: "score",
+        score: state.score,
+        bestScore: state.bestScore,
+        perfectStreak: state.perfectStreak,
+      });
+
+      spawnNextMovingBlock();
+    }
+
+    function handlePrimaryAction() {
+      if (!state.started) {
+        state.started = true;
+        spawnNextMovingBlock();
+        return;
+      }
+
+      if (state.over) {
+        if (performance.now() - state.overAt < GAME_OVER_REPLAY_LOCK_MS) return;
+        resetGame(true);
+        return;
+      }
+
+      evaluateAndCommitActiveBlock();
+    }
+
+    // Zero-latency unified mouse + touch input
+    const stageEl = document.getElementById("stage");
+    stageEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      handlePrimaryAction();
+    });
+
+    // Keyboard support: Space / Enter / ArrowDown
+    window.addEventListener("keydown", (e) => {
+      if (e.repeat) return;
+      if (e.code === "Space" || e.code === "Enter" || e.code === "ArrowDown") {
+        e.preventDefault();
+        handlePrimaryAction();
+      }
+    });
+
+    /**
+     * Render & Update Loop (frame-rate independent dt normalized to 60fps)
+     */
+    function drawBackgroundGuides() {
+      // Subtle vertical alignment guide tracks matching stack width
+      context.save();
+      context.fillStyle = "rgba(255, 255, 255, 0.025)";
+      context.fillRect(state.stackStartX, -50000, state.stackWidth, 60000);
+      context.restore();
+    }
+
+    function drawUI() {
+      uiContext.clearRect(0, 0, WIDTH, HEIGHT);
+
+      if (!state.started) {
+        drawCenteredText("STACK", WIDTH / 2, 170, 82, "#ffffff", "800");
+        drawCenteredText("Click or Press Space to Start", WIDTH / 2, 260, 32, "#e2e8f0", "600");
+        drawCenteredText(`Best Score: ${state.bestScore}`, WIDTH / 2, 330, 28, "#fbbf24", "700");
+        return;
+      }
+
+      // Live score centered cleanly at top
+      drawCenteredText(String(state.score), WIDTH / 2, 108, 76, "#ffffff", "800");
+
+      if (state.bannerAlpha > 0.02 && !state.over) {
+        uiContext.save();
+        uiContext.globalAlpha = state.bannerAlpha;
+        drawCenteredText(state.bannerText, WIDTH / 2, 172, 28, "#fde047", "800");
+        uiContext.restore();
+      }
+
+      if (state.over) {
+        // Subtle scrim behind Game Over copy so zoomed-out tower remains readable
+        uiContext.save();
+        uiContext.fillStyle = "rgba(15, 18, 28, 0.62)";
+        uiContext.beginPath();
+        uiContext.roundRect(WIDTH / 2 - 240, 170, 480, 195, 18);
+        uiContext.fill();
+        uiContext.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        uiContext.lineWidth = 2;
+        uiContext.stroke();
+        uiContext.restore();
+
+        drawCenteredText("GAME OVER", WIDTH / 2, 224, 52, "#f87171", "800");
+        drawCenteredText(`Best Score: ${state.bestScore}`, WIDTH / 2, 280, 28, "#fbbf24", "700");
+        drawCenteredText("Click or Press Space to Play Again", WIDTH / 2, 330, 24, "#e2e8f0", "600");
+      }
+    }
+
+    let lastTimestamp = performance.now();
+
+    function frame(now) {
+      const elapsedMs = Math.min(50, Math.max(0, now - lastTimestamp));
+      lastTimestamp = now;
+      const dt = elapsedMs / 16.6667;
+
+      // Update camera smoothly
+      const camEase = state.over ? 0.075 : 0.14;
+      const easeFactor = 1 - Math.pow(1 - camEase, dt);
+      camera.scale = lerp(camera.scale, camera.targetScale, easeFactor);
+      camera.translateX = lerp(camera.translateX, camera.targetTranslateX, easeFactor);
+      camera.translateY = lerp(camera.translateY, camera.targetTranslateY, easeFactor);
+
+      // Update blocks
+      for (let i = 0; i < blocks.length; i++) {
+        blocks[i].update(dt);
+      }
+
+      // Prune missed falling block once well below viewport
+      const bottomCutoff = HEIGHT + camera.translateY + 400;
+      if (blocks.length > 1 && blocks[blocks.length - 1].falling && blocks[blocks.length - 1].position.y > bottomCutoff) {
+        blocks.pop();
+      }
+
+      // Update debris & pulse effects
+      for (let i = debris.length - 1; i >= 0; i--) {
+        debris[i].update(dt);
+        if (debris[i].alpha <= 0.01) debris.splice(i, 1);
+      }
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        pulses[i].update(dt);
+        if (pulses[i].progress >= 1) pulses.splice(i, 1);
+      }
+
+      if (state.bannerAlpha > 0) {
+        state.bannerAlpha = Math.max(0, state.bannerAlpha - 0.02 * dt);
+      }
+
+      // Reset transform every frame cleanly (eliminates Slider transform leak)
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, WIDTH, HEIGHT);
+
+      // Apply unified camera transform
+      context.setTransform(camera.scale, 0, 0, camera.scale, camera.translateX, camera.translateY);
+
+      drawBackgroundGuides();
+      for (let i = 0; i < blocks.length; i++) {
+        blocks[i].draw();
+      }
+      for (let i = 0; i < debris.length; i++) {
+        debris[i].draw();
+      }
+      for (let i = 0; i < pulses.length; i++) {
+        pulses[i].draw();
+      }
+
+      drawUI();
+
+      // Expose read-only state hook for automated verification without adding any visible UI
+      window.__STACK_GAME_STATE__ = {
+        started: state.started,
+        over: state.over,
+        score: state.score,
+        bestScore: state.bestScore,
+        stackStartX: state.stackStartX,
+        stackWidth: state.stackWidth,
+        perfectStreak: state.perfectStreak,
+        muted: audio.isMuted(),
+        camera: { ...camera },
+        activeBlock: blocks.length > 0 ? {
+          x: blocks[blocks.length - 1].position.x,
+          y: blocks[blocks.length - 1].position.y,
+          width: blocks[blocks.length - 1].width,
+          level: blocks[blocks.length - 1].level,
+          moving: blocks[blocks.length - 1].moving,
+          falling: blocks[blocks.length - 1].falling,
+        } : null,
+      };
+
+      requestAnimationFrame(frame);
+    }
+
+    // Boot cleanly
+    resetGame(false);
+    postToHub({ type: "ready", score: 0, bestScore: state.bestScore });
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

@@ -113,7 +113,12 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
   'block-blast': [
     { key: 'DRAG', action: 'Place Block' },
     { key: 'CLEAR', action: 'Chain Combos' },
-    { key: 'GEAR', action: 'Options & Sound' },
+    { key: 'MENU', action: 'Options & Sound' },
+  ],
+  'stack-game': [
+    { key: 'CLICK / SPACE', action: 'Drop Block' },
+    { key: 'SNAP', action: 'Perfect Streak' },
+    { key: 'SPACE', action: 'Instant Replay' },
   ],
 };
 

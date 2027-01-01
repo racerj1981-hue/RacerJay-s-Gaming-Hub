@@ -282,6 +282,18 @@ export const GAME_PROFILES: Record<GameId, UniqueGameProfile> = {
     suggestedGoalScore: 1500,
     similarIds: ['stack-rush', 'nitro-2048', 'portal-2'],
   },
+  'stack-game': {
+    vibe: 'Precision Timing Stacker',
+    difficulty: 'Balanced',
+    highlights: ['Perfect-snap alignment streaks', 'Sliced overhang debris physics', 'Smooth full-tower zoom-out'],
+    proTips: [
+      'Watch the left and right edges of your top block rather than the center—matching either edge locks in a Perfect snap.',
+      'Chain Perfect snaps early so your platform stays wide when block speed ramps up past Level 16.',
+      'Use Space or Enter for zero-drift rhythm timing when the blocks speed up.',
+    ],
+    suggestedGoalScore: 25,
+    similarIds: ['stack-rush', 'pulse-orbit', 'block-blast'],
+  },
 };
 
 export interface GameMasteryInfo {

@@ -825,6 +825,7 @@ export function evaluateNewAchievements(save: HubSaveData): string[] {
       (save.gameLevels['bastion-td']?.highestLevel ?? 0) >= 5
   );
   check('block-blast-1200', (save.highScores['block-blast'] ?? 0) >= 1200);
+  check('stack-game-20', (save.highScores['stack-game'] ?? 0) >= 20);
 
   return newlyUnlocked;
 }

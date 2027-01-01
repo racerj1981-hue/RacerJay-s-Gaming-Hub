@@ -3356,6 +3356,10 @@
     background-color: oklab(19.0692% .00347222 -.0200093 / .9);
   }
 
+  .bg-\[\#14161f\] {
+    background-color: #14161f;
+  }
+
   .bg-\[\#16080c\]\/95 {
     background-color: oklab(15.8142% .0261421 .000785157 / .95);
   }

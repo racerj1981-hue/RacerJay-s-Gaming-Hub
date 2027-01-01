@@ -2,6 +2,21 @@ import { AchievementDef, CloakPreset, GameMeta } from '../types';
 
 export const GAMES_CATALOG: GameMeta[] = [
   {
+    id: 'stack-game',
+    title: 'Stack',
+    tagline: 'Precision timing tower stacker with rainbow layers, perfect streaks & instant replay',
+    description:
+      'Drop sliding blocks squarely onto your growing neon tower—nail perfect alignments to keep full width, slice off overhangs with physics debris, and watch your entire tower zoom out on Game Over.',
+    category: 'Arcade',
+    controls: 'Click / Tap or Space / Enter / ↓ Drop Block · Instant Replay',
+    heroImage: './src/assets/images/cover_stack_game_1798839238522.jpg',
+    coverImage: './src/assets/images/cover_stack_game_1798839238522.jpg',
+    accentColor: '#f59e0b',
+    featured: true,
+    xpPerRun: 40,
+    estimatedSession: '2-6 min',
+  },
+  {
     id: 'block-blast',
     title: 'Block Blast',
     tagline: 'Classic 8×8 jewel block puzzle with combo streaks, particle blasts & high scores',
@@ -443,6 +458,12 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     id: 'block-blast-1200',
     title: 'Line Blaster',
     description: 'Score 1,200+ points in a single Block Blast run.',
+    xpReward: 55,
+  },
+  {
+    id: 'stack-game-20',
+    title: 'Tower Architect',
+    description: 'Stack 20+ blocks high in a single Stack run.',
     xpReward: 55,
   },
 ];

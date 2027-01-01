@@ -38,6 +38,7 @@ export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   'stack-rush': { step: 350, xpPerStep: 14, maxStepsPerRun: 12, minQualifyingScore: 150 },
   'bastion-td': { step: 250, xpPerStep: 15, maxStepsPerRun: 12, minQualifyingScore: 100 },
   'block-blast': { step: 250, xpPerStep: 14, maxStepsPerRun: 12, minQualifyingScore: 100 },
+  'stack-game': { step: 5, xpPerStep: 12, maxStepsPerRun: 12, minQualifyingScore: 3 },
 };
 
 /**
@@ -317,6 +318,15 @@ export const SKILL_BOUNTIES: SkillBounty[] = [
     gameId: 'block-blast',
     targetScore: 1500,
     xpReward: 70,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-stack-game-25',
+    title: 'Skyscraper Stacker',
+    description: 'Stack 25+ blocks in a single run of Stack.',
+    gameId: 'stack-game',
+    targetScore: 25,
+    xpReward: 65,
     tier: 'Silver',
   },
   {

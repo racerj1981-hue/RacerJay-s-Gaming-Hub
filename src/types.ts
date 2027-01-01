@@ -20,7 +20,8 @@ export type GameId =
   | 'apex-survivor'
   | 'stack-rush'
   | 'bastion-td'
-  | 'block-blast';
+  | 'block-blast'
+  | 'stack-game';
 
 export type GameCategory = 'All' | 'Racing' | 'Arcade' | 'Action' | 'Strategy' | 'Puzzle';
 

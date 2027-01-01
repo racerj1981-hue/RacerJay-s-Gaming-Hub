@@ -60,6 +60,7 @@ import { ApexSurvivorGame } from '../games/ApexSurvivorGame';
 import { StackRushGame } from '../games/StackRushGame';
 import { BastionTdGame } from '../games/BastionTdGame';
 import { BlockBlastGame } from '../games/BlockBlastGame';
+import { StackGame } from '../games/StackGame';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
 import { formatDurationExact, formatSessionClock } from '../utils/activityStats';
 import { evaluateDailyQuests } from '../utils/dailyQuests';
@@ -953,6 +954,8 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
         return <BastionTdGame key={`${game.id}-${runKey}`} {...sharedProps} soundEnabled={soundEnabled} />;
       case 'block-blast':
         return <BlockBlastGame key={`${game.id}-${runKey}`} {...sharedProps} soundEnabled={soundEnabled} />;
+      case 'stack-game':
+        return <StackGame key={`${game.id}-${runKey}`} {...sharedProps} soundEnabled={soundEnabled} />;
     }
   };
 

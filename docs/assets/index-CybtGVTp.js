@@ -13591,6 +13591,20 @@ var Zap = createLucideIcon("zap", [["path", {
 var import_client = require_client();
 var GAMES_CATALOG = [
 	{
+		id: "stack-game",
+		title: "Stack",
+		tagline: "Precision timing tower stacker with rainbow layers, perfect streaks & instant replay",
+		description: "Drop sliding blocks squarely onto your growing neon tower—nail perfect alignments to keep full width, slice off overhangs with physics debris, and watch your entire tower zoom out on Game Over.",
+		category: "Arcade",
+		controls: "Click / Tap or Space / Enter / ↓ Drop Block · Instant Replay",
+		heroImage: "./src/assets/images/cover_stack_game_1798839238522.jpg",
+		coverImage: "./src/assets/images/cover_stack_game_1798839238522.jpg",
+		accentColor: "#f59e0b",
+		featured: true,
+		xpPerRun: 40,
+		estimatedSession: "2-6 min"
+	},
+	{
 		id: "block-blast",
 		title: "Block Blast",
 		tagline: "Classic 8×8 jewel block puzzle with combo streaks, particle blasts & high scores",
@@ -14009,6 +14023,12 @@ var ACHIEVEMENTS = [
 		title: "Line Blaster",
 		description: "Score 1,200+ points in a single Block Blast run.",
 		xpReward: 55
+	},
+	{
+		id: "stack-game-20",
+		title: "Tower Architect",
+		description: "Stack 20+ blocks high in a single Stack run.",
+		xpReward: 55
 	}
 ];
 var GAME_SCORE_RULES = {
@@ -14143,6 +14163,12 @@ var GAME_SCORE_RULES = {
 		xpPerStep: 14,
 		maxStepsPerRun: 12,
 		minQualifyingScore: 100
+	},
+	"stack-game": {
+		step: 5,
+		xpPerStep: 12,
+		maxStepsPerRun: 12,
+		minQualifyingScore: 3
 	}
 };
 /**
@@ -14397,6 +14423,15 @@ var SKILL_BOUNTIES = [
 		gameId: "block-blast",
 		targetScore: 1500,
 		xpReward: 70,
+		tier: "Silver"
+	},
+	{
+		id: "bounty-stack-game-25",
+		title: "Skyscraper Stacker",
+		description: "Stack 25+ blocks in a single run of Stack.",
+		gameId: "stack-game",
+		targetScore: 25,
+		xpReward: 65,
 		tier: "Silver"
 	},
 	{
@@ -16367,6 +16402,7 @@ function evaluateNewAchievements(save) {
 	check("stack-rush-1500", (save.highScores["stack-rush"] ?? 0) >= 1500);
 	check("bastion-wave-5", (save.highScores["bastion-td"] ?? 0) >= 800 || (save.gameLevels["bastion-td"]?.highestLevel ?? 0) >= 5);
 	check("block-blast-1200", (save.highScores["block-blast"] ?? 0) >= 1200);
+	check("stack-game-20", (save.highScores["stack-game"] ?? 0) >= 20);
 	return newlyUnlocked;
 }
 function getAchievementXpReward(achievementId) {
@@ -19426,6 +19462,26 @@ var GAME_PROFILES = {
 			"stack-rush",
 			"nitro-2048",
 			"portal-2"
+		]
+	},
+	"stack-game": {
+		vibe: "Precision Timing Stacker",
+		difficulty: "Balanced",
+		highlights: [
+			"Perfect-snap alignment streaks",
+			"Sliced overhang debris physics",
+			"Smooth full-tower zoom-out"
+		],
+		proTips: [
+			"Watch the left and right edges of your top block rather than the center—matching either edge locks in a Perfect snap.",
+			"Chain Perfect snaps early so your platform stays wide when block speed ramps up past Level 16.",
+			"Use Space or Enter for zero-drift rhythm timing when the blocks speed up."
+		],
+		suggestedGoalScore: 25,
+		similarIds: [
+			"stack-rush",
+			"pulse-orbit",
+			"block-blast"
 		]
 	}
 };
@@ -72970,6 +73026,163 @@ var BlockBlastGame = ({ bestScore, onScoreChange, onRunEnd, soundEnabled = true,
 		})]
 	});
 };
+// src/utils/stackGameBridge.ts
+var STACK_GAME_BRIDGE_VERSION = "gv24-fixed-1";
+function buildStackGameIframeUrl(options) {
+	const params = new URLSearchParams();
+	params.set("v", STACK_GAME_BRIDGE_VERSION);
+	if (!options.soundEnabled) params.set("muted", "1");
+	const safeBest = Number.isFinite(options.bestScore) ? Math.max(0, Math.floor(options.bestScore)) : 0;
+	if (safeBest > 0) params.set("best", String(safeBest));
+	if (options.reloadNonce && options.reloadNonce > 0) params.set("r", String(options.reloadNonce));
+	return `./games/stack-game/index.html?${params.toString()}`;
+}
+function parseStackGameMessage(raw) {
+	if (!raw || typeof raw !== "object") return null;
+	const msg = raw;
+	if (msg.gameId !== "stack-game" || typeof msg.type !== "string") return null;
+	const score = typeof msg.score === "number" && Number.isFinite(msg.score) ? Math.max(0, Math.floor(msg.score)) : 0;
+	const bestScore = typeof msg.bestScore === "number" && Number.isFinite(msg.bestScore) ? Math.max(0, Math.floor(msg.bestScore)) : 0;
+	if (msg.type === "ready") return {
+		type: "ready",
+		score,
+		bestScore
+	};
+	if (msg.type === "score") return {
+		type: "score",
+		score,
+		bestScore,
+		perfectStreak: typeof msg.perfectStreak === "number" && Number.isFinite(msg.perfectStreak) ? Math.max(0, Math.floor(msg.perfectStreak)) : 0
+	};
+	if (msg.type === "gameover") return {
+		type: "gameover",
+		score,
+		bestScore
+	};
+	if (msg.type === "reset") return {
+		type: "reset",
+		score,
+		bestScore
+	};
+	return null;
+}
+// src/games/StackGame.tsx
+var StackGame = ({ bestScore, onScoreChange, onRunEnd, soundEnabled = true, isFullscreen = false }) => {
+	const iframeRef = import_react.useRef(null);
+	const initialSoundRef = import_react.useRef(soundEnabled);
+	const initialBestRef = import_react.useRef(bestScore);
+	const soundEnabledRef = import_react.useRef(soundEnabled);
+	soundEnabledRef.current = soundEnabled;
+	const callbacksRef = import_react.useRef({
+		onScoreChange,
+		onRunEnd
+	});
+	callbacksRef.current = {
+		onScoreChange,
+		onRunEnd
+	};
+	const lastReportedScoreRef = import_react.useRef(0);
+	const runEndedForCurrentGameRef = import_react.useRef(false);
+	const [reloadNonce, setReloadNonce] = import_react.useState(0);
+	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
+	const [isReady, setIsReady] = import_react.useState(false);
+	const iframeSrc = import_react.useMemo(() => buildStackGameIframeUrl({
+		soundEnabled: initialSoundRef.current,
+		bestScore: initialBestRef.current,
+		reloadNonce
+	}), [reloadNonce]);
+	import_react.useEffect(() => {
+		const onMessage = (event) => {
+			if (iframeRef.current && event.source !== iframeRef.current.contentWindow) return;
+			const parsed = parseStackGameMessage(event.data);
+			if (!parsed) return;
+			if (parsed.type === "ready") setIsReady(true);
+			else if (parsed.type === "score") {
+				setIsReady(true);
+				if (parsed.score !== lastReportedScoreRef.current) {
+					lastReportedScoreRef.current = parsed.score;
+					callbacksRef.current.onScoreChange(parsed.score);
+				}
+			} else if (parsed.type === "gameover") {
+				if (!runEndedForCurrentGameRef.current) {
+					runEndedForCurrentGameRef.current = true;
+					lastReportedScoreRef.current = parsed.score;
+					callbacksRef.current.onScoreChange(parsed.score);
+					callbacksRef.current.onRunEnd(parsed.score, false);
+				}
+			} else if (parsed.type === "reset") {
+				runEndedForCurrentGameRef.current = false;
+				lastReportedScoreRef.current = 0;
+				callbacksRef.current.onScoreChange(0);
+			}
+		};
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
+	}, []);
+	import_react.useEffect(() => {
+		const win = iframeRef.current?.contentWindow;
+		if (!win) return;
+		try {
+			win.postMessage({
+				type: "hub:set-muted",
+				muted: !soundEnabled
+			}, "*");
+		} catch {}
+	}, [soundEnabled]);
+	import_react.useEffect(() => {
+		const win = iframeRef.current?.contentWindow;
+		if (!win || bestScore <= 0) return;
+		try {
+			win.postMessage({
+				type: "hub:sync-best",
+				bestScore
+			}, "*");
+		} catch {}
+	}, [bestScore]);
+	import_react.useEffect(() => {
+		if (!iframeLoaded || isReady) return;
+		const timer = window.setTimeout(() => setIsReady(true), 2e3);
+		return () => window.clearTimeout(timer);
+	}, [iframeLoaded, isReady]);
+	const handleReload = () => {
+		setIsReady(false);
+		setIframeLoaded(false);
+		runEndedForCurrentGameRef.current = false;
+		lastReportedScoreRef.current = 0;
+		initialSoundRef.current = soundEnabledRef.current;
+		setReloadNonce((n) => n + 1);
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		"data-testid": "stack-game-stage",
+		className: `relative w-full h-full flex flex-col bg-[#14161f] overflow-hidden ${isFullscreen ? "" : "rounded-xl"}`,
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
+			ref: iframeRef,
+			src: iframeSrc,
+			title: "Stack",
+			allow: "autoplay; fullscreen",
+			onLoad: () => {
+				setIframeLoaded(true);
+				try {
+					iframeRef.current?.contentWindow?.postMessage({
+						type: "hub:set-muted",
+						muted: !soundEnabledRef.current
+					}, "*");
+					iframeRef.current?.focus();
+				} catch {}
+			},
+			className: "w-full h-full flex-1 border-0 bg-[#14161f]"
+		}, `stack-game-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
+			visible: !isReady,
+			sessionKey: `stack-game-${reloadNonce}`,
+			title: "Stack",
+			progress: iframeLoaded ? 85 : 35,
+			statusText: "Loading Stack…",
+			onRetry: handleReload,
+			allowDismissWhenStalled: iframeLoaded,
+			onDismissSlowLoad: () => setIsReady(true)
+		})]
+	});
+};
 // src/utils/profileSummary.ts
 /**
 * Computes real hub exploration and mastery progress purely from saved player stats.
@@ -75248,6 +75461,10 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 				soundEnabled
 			}, `${game.id}-${runKey}`);
 			case "block-blast": return /* @__PURE__ */ import_jsx_runtime.jsx(BlockBlastGame, {
+				...sharedProps,
+				soundEnabled
+			}, `${game.id}-${runKey}`);
+			case "stack-game": return /* @__PURE__ */ import_jsx_runtime.jsx(StackGame, {
 				...sharedProps,
 				soundEnabled
 			}, `${game.id}-${runKey}`);
@@ -119209,6 +119426,8 @@ var cover_ovo_parkour_1797958300962_default = new URL("cover_ovo_parkour_1797958
 var cover_pulse_orbit_1796994816188_default = new URL("cover_pulse_orbit_1796994816188-BEP-DZg6.jpg", import.meta.url).href;
 // src/assets/images/cover_rocket_bounce_1796994814729.jpg
 var cover_rocket_bounce_1796994814729_default = new URL("cover_rocket_bounce_1796994814729-BhrT8Hn-.jpg", import.meta.url).href;
+// src/assets/images/cover_stack_game_1798839238522.jpg
+var cover_stack_game_1798839238522_default = new URL("cover_stack_game_1798839238522-B_ZUnyFb.jpg", import.meta.url).href;
 // src/assets/images/cover_stack_rush_1798810904055.jpg
 var cover_stack_rush_1798810904055_default = new URL("cover_stack_rush_1798810904055-22jEGyh-.jpg", import.meta.url).href;
 // src/assets/images/cover_turbo_snake_1797100916312.jpg
@@ -119227,6 +119446,7 @@ var portal_2_cover_1798033643982_default = new URL("portal_2_cover_1798033643982
 var portal2_source_cover_1798036957740_default = new URL("portal2_source_cover_1798036957740-CkZLgN0O.jpg", import.meta.url).href;
 // src/utils/gameArtwork.ts
 var BUNDLED_GAME_COVERS = {
+	"stack-game": cover_stack_game_1798839238522_default,
 	"block-blast": cover_block_blast_1798813721970_default,
 	"apex-survivor": cover_apex_survivor_1798810902965_default,
 	"stack-rush": cover_stack_rush_1798810904055_default,
