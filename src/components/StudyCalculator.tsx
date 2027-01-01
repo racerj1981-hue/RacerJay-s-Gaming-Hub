@@ -2,6 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Delete, RotateCcw } from 'lucide-react';
 import { soundFx } from '../utils/sound';
 import { formatPanicKeyBadge } from '../utils/timerUtils';
+import {
+  appendCalculatorToken,
+  evaluateCalculatorExpression,
+  formatCalculatorNumber,
+} from '../utils/calculatorLogic';
 
 interface StudyCalculatorProps {
   disguiseMode?: boolean;
@@ -9,26 +14,10 @@ interface StudyCalculatorProps {
   onExitDisguise?: () => void;
 }
 
-function safeEvaluate(expr: string): string {
-  const sanitized = expr
-    .replace(/×/g, '*')
-    .replace(/÷/g, '/')
-    .replace(/π/g, String(Math.PI))
-    .replace(/\s+/g, '');
-
-  if (!/^[0-9+\-*/().^]+$/.test(sanitized)) {
-    return 'Error';
-  }
-  try {
-    const jsExpr = sanitized.replace(/\^/g, '**');
-    const fn = new Function(`"use strict"; return (${jsExpr});`);
-    const result = fn();
-    if (typeof result !== 'number' || !Number.isFinite(result)) return 'Error';
-    return String(Math.round(result * 1e8) / 1e8);
-  } catch {
-    return 'Error';
-  }
-}
+const DISGUISE_SEED_HISTORY = [
+  { expr: '9.81 × 4.5', res: '44.145' },
+  { expr: '(18 + 24) ÷ 6', res: '7' },
+];
 
 export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
   disguiseMode = false,
@@ -37,10 +26,9 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
 }) => {
   const [display, setDisplay] = useState('0');
   const [lastExpr, setLastExpr] = useState<string>('');
-  const [history, setHistory] = useState<Array<{ expr: string; res: string }>>([
-    { expr: '9.81 * 4.5', res: '44.145' },
-    { expr: '(18 + 24) / 6', res: '7' },
-  ]);
+  const [history, setHistory] = useState<Array<{ expr: string; res: string }>>(() =>
+    disguiseMode ? DISGUISE_SEED_HISTORY : []
+  );
   const justEvaluatedRef = useRef(false);
   const displayRef = useRef(display);
   displayRef.current = display;
@@ -49,42 +37,23 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
     if (!disguiseMode) soundFx.uiClick();
   }, [disguiseMode]);
 
-  const append = useCallback((val: string) => {
-    const isOperator = ['+', '-', '×', '÷', '^'].includes(val);
-    playCalcTap();
-    setDisplay((prev) => {
-      const wasEvaluated = justEvaluatedRef.current;
-      justEvaluatedRef.current = false;
-
-      if (prev === 'Error') return val === '.' ? '0.' : val;
-
-      // After pressing '=', typing a number/decimal/pi/( starts a fresh calculation,
-      // while typing an operator continues chaining from the previous result.
-      if (wasEvaluated && !isOperator && val !== ')') {
-        return val === '.' ? '0.' : val;
-      }
-
-      // Guard against multiple decimal points within the current number token
-      if (val === '.') {
-        const currentToken = prev.split(/[+\-×÷^()]/).pop() ?? '';
-        if (currentToken.includes('.')) return prev;
-        if (currentToken === '') return prev + '0.';
-      }
-
-      if (prev === '0') {
-        if (val === '.' || isOperator) {
-          return '0' + val;
-        }
-        return val;
-      }
-      return prev + val;
-    });
-  }, [playCalcTap]);
+  const append = useCallback(
+    (val: string) => {
+      playCalcTap();
+      setDisplay((prev) => {
+        const wasEvaluated = justEvaluatedRef.current;
+        justEvaluatedRef.current = false;
+        return appendCalculatorToken(prev, val, wasEvaluated);
+      });
+    },
+    [playCalcTap]
+  );
 
   const applyUnary = (op: 'sqrt' | 'sq' | 'sin' | 'cos') => {
     playCalcTap();
-    const num = Number(safeEvaluate(display));
-    if (!Number.isFinite(num) || (op === 'sqrt' && num < 0)) {
+    const evaluated = evaluateCalculatorExpression(display);
+    const num = Number(evaluated);
+    if (evaluated === 'Error' || !Number.isFinite(num) || (op === 'sqrt' && num < 0)) {
       justEvaluatedRef.current = false;
       setDisplay('Error');
       return;
@@ -99,7 +68,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
       setDisplay('Error');
       return;
     }
-    const formatted = String(Math.round(out * 1e6) / 1e6);
+    const formatted = formatCalculatorNumber(out);
     const exprLabel = `${op}(${display})`;
     setLastExpr(exprLabel);
     setHistory((h) => [{ expr: exprLabel, res: formatted }, ...h].slice(0, 8));
@@ -110,7 +79,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
   const evaluate = useCallback(() => {
     if (!disguiseMode) soundFx.uiNav();
     const curr = displayRef.current;
-    const res = safeEvaluate(curr);
+    const res = evaluateCalculatorExpression(curr);
     setDisplay(res);
     if (res !== 'Error') {
       setLastExpr(curr);
@@ -138,6 +107,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;
       if (e.key === panicKey || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!disguiseMode && document.querySelector('[role="dialog"]')) return;
       const target = e.target as HTMLElement | null;
       if (
         !disguiseMode &&
@@ -212,18 +182,21 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
         }`}
       >
         <div
-          className={`lg:col-span-7 rounded-3xl p-5 sm:p-6 space-y-4 ${
+          className={`relative overflow-hidden lg:col-span-7 rounded-3xl p-5 sm:p-6 space-y-4 ${
             disguiseMode
               ? 'bg-white border border-slate-200 shadow-sm'
               : 'hub-card-glass'
           }`}
         >
+          {!disguiseMode && (
+            <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
+          )}
           {/* Recessed OLED Output Screen */}
           <div
             className={`rounded-2xl px-5 py-4 text-right font-mono-num overflow-x-auto ${
               disguiseMode
                 ? 'bg-slate-100 text-slate-900 border border-slate-200'
-                : 'bg-[#06060a] text-white border border-white/[0.09] shadow-[inset_0_4px_18px_rgba(0,0,0,0.95)]'
+                : 'hub-recessed-well text-white shadow-[inset_0_4px_20px_rgba(0,0,0,0.96),0_1px_0_rgba(255,255,255,0.05)]'
             }`}
           >
             <div
@@ -256,7 +229,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
                 className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer ${
                   disguiseMode
                     ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors'
-                    : 'hub-calc-key-op text-[#ff9340] hover:text-white'
+                    : 'hub-calc-key-op text-[var(--hub-accent-bright)] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -306,7 +279,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
                       : isOp
                       ? disguiseMode
                         ? 'bg-slate-100 hover:bg-slate-200 text-slate-900 transition-colors'
-                        : 'hub-calc-key-op text-[#ff9340] hover:text-white'
+                        : 'hub-calc-key-op text-[var(--hub-accent-bright)] hover:text-white'
                       : disguiseMode
                       ? 'bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 transition-colors'
                       : 'hub-calc-key text-white'
@@ -321,12 +294,15 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
 
         {/* Calculation Tape */}
         <div
-          className={`lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between ${
+          className={`relative overflow-hidden lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between ${
             disguiseMode
               ? 'bg-white border border-slate-200 shadow-sm'
               : 'hub-card-glass'
           }`}
         >
+          {!disguiseMode && (
+            <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
+          )}
           <div className="space-y-3.5">
             <div
               className={`flex items-center justify-between pb-3 border-b ${
@@ -348,7 +324,7 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
                   setHistory([]);
                 }}
                 className={`inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors ${
-                  disguiseMode ? 'text-slate-500 hover:text-slate-800' : 'text-zinc-400 hover:text-[#ff8524]'
+                  disguiseMode ? 'text-slate-500 hover:text-slate-800' : 'text-zinc-400 hover:text-[var(--hub-accent-bright)]'
                 }`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -372,11 +348,11 @@ export const StudyCalculator: React.FC<StudyCalculatorProps> = ({
                     className={`w-full text-left rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs font-mono-num transition-all cursor-pointer ${
                       disguiseMode
                         ? 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
-                        : 'bg-white/[0.03] hover:bg-white/[0.07] text-zinc-300 border border-white/[0.06] hover:border-[#ff6a00]/45'
+                        : 'bg-white/[0.03] hover:bg-white/[0.07] text-zinc-300 border border-white/[0.06] hover:border-[var(--hub-accent-border)]'
                     }`}
                   >
                     <span className="truncate">{item.expr}</span>
-                    <strong className={disguiseMode ? 'text-emerald-700 shrink-0' : 'text-[#ff8a2b] shrink-0'}>
+                    <strong className={disguiseMode ? 'text-emerald-700 shrink-0' : 'text-[var(--hub-accent-bright)] shrink-0'}>
                       = {item.res}
                     </strong>
                   </button>

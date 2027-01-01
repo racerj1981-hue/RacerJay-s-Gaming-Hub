@@ -2,6 +2,66 @@ import { AchievementDef, CloakPreset, GameMeta } from '../types';
 
 export const GAMES_CATALOG: GameMeta[] = [
   {
+    id: 'block-blast',
+    title: 'Block Blast',
+    tagline: 'Classic 8×8 jewel block puzzle with combo streaks, particle blasts & high scores',
+    description:
+      'Drag colorful jewel blocks onto the 8×8 board, clear full rows and columns for explosive combo multipliers, and chase your all-time high score.',
+    category: 'Puzzle',
+    controls: 'Click & Drag Blocks · Clear Rows & Columns · Menu Icon for Options',
+    heroImage: './src/assets/images/cover_block_blast_1798813721970.jpg',
+    coverImage: './src/assets/images/cover_block_blast_1798813721970.jpg',
+    accentColor: '#ff9500',
+    featured: true,
+    xpPerRun: 45,
+    estimatedSession: '3-12 min',
+  },
+  {
+    id: 'apex-survivor',
+    title: 'Apex Survivor',
+    tagline: 'Bullet-heaven roguelike arena with 3-choice upgrades, bosses & Phase Dash',
+    description:
+      'Survive relentless neon swarm waves, vacuum magnetic XP shards to draft devastating weapon and aura upgrades mid-run, and outmaneuver boss shockwaves with your Phase Dash.',
+    category: 'Action',
+    controls: 'WASD / Arrows Move · Auto-Fire · Space Phase Dash · 1/2/3 Upgrade · P Pause',
+    heroImage: './src/assets/images/cover_apex_survivor_1798810902965.jpg',
+    coverImage: './src/assets/images/cover_apex_survivor_1798810902965.jpg',
+    accentColor: '#ff6a00',
+    featured: true,
+    xpPerRun: 45,
+    estimatedSession: '3-10 min',
+  },
+  {
+    id: 'stack-rush',
+    title: 'Stack Rush',
+    tagline: 'Hyper-speed falling-blocks puzzle with Hold, Ghost piece & Quad Blast combos',
+    description:
+      'Drop faceted neon blocks at blistering velocity with a fair 7-bag randomizer, SRS wall kicks, Hold swap, 3-piece preview queue, and Back-to-Back Quad Blast combo scoring.',
+    category: 'Puzzle',
+    controls: '←/→ Move · ↑/Z Rotate · ↓ Soft Drop · Space Hard Drop · C Hold · P Pause',
+    heroImage: './src/assets/images/cover_stack_rush_1798810904055.jpg',
+    coverImage: './src/assets/images/cover_stack_rush_1798810904055.jpg',
+    accentColor: '#06b6d4',
+    featured: true,
+    xpPerRun: 40,
+    estimatedSession: '3-10 min',
+  },
+  {
+    id: 'bastion-td',
+    title: 'Bastion TD',
+    tagline: 'Neon-obsidian tactical tower defense with 4 upgradable turrets & boss waves',
+    description:
+      'Command Pulse Cannons, Cryo Emitters, Rail Snipers, and Chain-Lightning Tesla Arcs across 15 escalating waves with Lv 1–3 upgrades, 2x speed, and Dreadnought bosses.',
+    category: 'Strategy',
+    controls: 'Click Build/Select · 1-4 Turrets · Space Next Wave · F 2x Speed · U Upgrade',
+    heroImage: './src/assets/images/cover_bastion_td_1798810903618.jpg',
+    coverImage: './src/assets/images/cover_bastion_td_1798810903618.jpg',
+    accentColor: '#38bdf8',
+    featured: true,
+    xpPerRun: 50,
+    estimatedSession: '5-15 min',
+  },
+  {
     id: 'dirtillion',
     title: 'Dirtillion',
     tagline: 'One world, one trillion dirt — live official shared world, guilds, trading & 228+ items',
@@ -308,6 +368,14 @@ export const CLOAK_PRESETS: CloakPreset[] = [
     faviconSymbol: 'W',
     description: 'Clean encyclopedia tab title and muted monochrome badge.',
   },
+  {
+    id: 'canvas',
+    label: 'Canvas LMS',
+    tabTitle: 'Dashboard - Canvas',
+    faviconBg: '#dc2626',
+    faviconSymbol: 'Cv',
+    description: 'Matches standard school Canvas dashboard tab title and crimson badge.',
+  },
 ];
 
 export const ACHIEVEMENTS: AchievementDef[] = [
@@ -352,6 +420,30 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     title: 'Drive Mad Stuntman',
     description: 'Score 300+ points across stunt stages in Drive Mad.',
     xpReward: 50,
+  },
+  {
+    id: 'apex-survivor-500',
+    title: 'Swarm Breaker',
+    description: 'Score 500+ points in Apex Survivor.',
+    xpReward: 55,
+  },
+  {
+    id: 'stack-rush-1500',
+    title: 'Quad Stacker',
+    description: 'Score 1,500+ points in Stack Rush.',
+    xpReward: 55,
+  },
+  {
+    id: 'bastion-wave-5',
+    title: 'Dreadnought Defense',
+    description: 'Reach Wave 5+ or score 800+ points in Bastion TD.',
+    xpReward: 60,
+  },
+  {
+    id: 'block-blast-1200',
+    title: 'Line Blaster',
+    description: 'Score 1,200+ points in a single Block Blast run.',
+    xpReward: 55,
   },
 ];
 

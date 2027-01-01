@@ -95,6 +95,26 @@ const GAME_KEYCAPS: Record<GameId, Array<{ key: string; action: string }>> = {
     { key: 'ARROWS', action: 'Slide' },
     { key: 'Z', action: 'Undo' },
   ],
+  'apex-survivor': [
+    { key: 'WASD', action: 'Move' },
+    { key: 'SPACE', action: 'Phase Dash' },
+    { key: '1-3', action: 'Draft Upgrade' },
+  ],
+  'stack-rush': [
+    { key: '← / →', action: 'Move' },
+    { key: 'SPACE', action: 'Hard Drop' },
+    { key: 'C', action: 'Hold' },
+  ],
+  'bastion-td': [
+    { key: '1-4', action: 'Turrets' },
+    { key: 'CLICK', action: 'Build / Upgrade' },
+    { key: 'SPACE', action: 'Next Wave' },
+  ],
+  'block-blast': [
+    { key: 'DRAG', action: 'Place Block' },
+    { key: 'CLEAR', action: 'Chain Combos' },
+    { key: 'GEAR', action: 'Options & Sound' },
+  ],
 };
 
 export const HeroGameSpotlight: React.FC<HeroGameSpotlightProps> = ({

@@ -110,20 +110,6 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
     }
   };
 
-  const handleTrackKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      const next = Math.min(HUB_RANK_TIERS.length - 1, selectedIdx + 1);
-      setSelectedIdx(next);
-      scrollToTier(next, true);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const prev = Math.max(0, selectedIdx - 1);
-      setSelectedIdx(prev);
-      scrollToTier(prev, true);
-    }
-  };
-
   const inspectedSummary = useMemo(
     () => getTierProgressSummary(selectedIdx, totalXp),
     [selectedIdx, totalXp]
@@ -144,7 +130,7 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
       <div className="px-5 sm:px-6 pt-4 pb-3.5 border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 space-y-0.5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-            <Flame className="w-4 h-4 text-[#ff7a1a] shrink-0" />
+            <Flame className="w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" />
             <h2 className="font-display text-base sm:text-lg font-extrabold text-white">
               Rank Levels &amp; Divisions
             </h2>
@@ -207,7 +193,6 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
           ref={scrollerRef}
           onScroll={updateScrollAffordances}
           onWheel={handleWheel}
-          onKeyDown={handleTrackKeyDown}
           role="region"
           aria-label="Scrollable rank levels track"
           tabIndex={0}
@@ -239,7 +224,7 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
                 }}
                 className={`snap-start shrink-0 w-[124px] sm:w-[132px] rounded-2xl px-2.5 py-3 border text-center flex flex-col items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
                   isCurrent
-                    ? 'bg-gradient-to-b from-white/[0.09] to-white/[0.025] border-[#ff6a00]/65 shadow-[0_10px_24px_-14px_rgba(255,90,0,0.65)]'
+                    ? 'bg-gradient-to-b from-white/[0.09] to-white/[0.025] border-[var(--hub-accent-border)] shadow-[0_10px_24px_-14px_rgba(var(--hub-accent-glow),0.55)]'
                     : isSelected
                     ? 'bg-white/[0.07] border-white/30'
                     : isCleared
@@ -248,7 +233,7 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
                 }`}
               >
                 <div className="w-full flex items-center justify-between text-[10px] font-mono-num font-bold tabular-nums px-0.5">
-                  <span className={isCurrent ? 'text-[#ff9d3b]' : isCleared ? 'text-emerald-300' : 'text-zinc-500'}>
+                  <span className={isCurrent ? 'text-[var(--hub-accent-bright)]' : isCleared ? 'text-emerald-300' : 'text-zinc-500'}>
                     T{String(idx + 1).padStart(2, '0')}
                   </span>
                   {isCleared ? (
@@ -256,7 +241,7 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
                   ) : isLocked ? (
                     <Lock className="w-2.5 h-2.5 text-zinc-500" />
                   ) : (
-                    <span className="text-[9.5px] uppercase tracking-wider text-[#ff9d3b]">Now</span>
+                    <span className="text-[9.5px] uppercase tracking-wider text-[var(--hub-accent-bright)]">Now</span>
                   )}
                 </div>
 
@@ -320,7 +305,7 @@ export const RankTierCarousel: React.FC<RankTierCarouselProps> = ({
 
         <div className="font-mono-num text-[11px] font-semibold tabular-nums shrink-0">
           {inspectedSummary.status === 'active' ? (
-            <span className="text-[#ff9d3b]">Your Current Division</span>
+            <span className="text-[var(--hub-accent-bright)]">Your Current Division</span>
           ) : inspectedSummary.status === 'cleared' ? (
             <span className="text-emerald-300">Unlocked &amp; Cleared</span>
           ) : (

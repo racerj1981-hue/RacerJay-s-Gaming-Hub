@@ -34,6 +34,10 @@ export const GAME_SCORE_RULES: Record<GameId, ScoreMilestoneConfig> = {
   'apex-breaker': { step: 120, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 80 },
   'turbo-snake': { step: 75, xpPerStep: 10, maxStepsPerRun: 10, minQualifyingScore: 40 },
   'nitro-2048': { step: 250, xpPerStep: 12, maxStepsPerRun: 10, minQualifyingScore: 120 },
+  'apex-survivor': { step: 200, xpPerStep: 14, maxStepsPerRun: 12, minQualifyingScore: 100 },
+  'stack-rush': { step: 350, xpPerStep: 14, maxStepsPerRun: 12, minQualifyingScore: 150 },
+  'bastion-td': { step: 250, xpPerStep: 15, maxStepsPerRun: 12, minQualifyingScore: 100 },
+  'block-blast': { step: 250, xpPerStep: 14, maxStepsPerRun: 12, minQualifyingScore: 100 },
 };
 
 /**
@@ -279,6 +283,50 @@ export const SKILL_BOUNTIES: SkillBounty[] = [
     xpReward: 60,
     tier: 'Silver',
   },
+  {
+    id: 'bounty-apex-survivor-800',
+    title: 'Arena Survivor',
+    description: 'Score 800+ points in Apex Survivor.',
+    gameId: 'apex-survivor',
+    targetScore: 800,
+    xpReward: 65,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-stack-rush-2000',
+    title: 'Quad Blast Master',
+    description: 'Score 2,000+ points in Stack Rush.',
+    gameId: 'stack-rush',
+    targetScore: 2000,
+    xpReward: 70,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-bastion-td-1500',
+    title: 'Bastion Commander',
+    description: 'Score 1,500+ points defending the core in Bastion TD.',
+    gameId: 'bastion-td',
+    targetScore: 1500,
+    xpReward: 85,
+    tier: 'Gold',
+  },
+  {
+    id: 'bounty-block-blast-1500',
+    title: 'Block Blaster',
+    description: 'Score 1,500+ points in Block Blast.',
+    gameId: 'block-blast',
+    targetScore: 1500,
+    xpReward: 70,
+    tier: 'Silver',
+  },
+  {
+    id: 'bounty-typing-60wpm',
+    title: 'Nitro Keystroke',
+    description: 'Hit 60+ net WPM in the Typing Sprint tool.',
+    targetWpm: 60,
+    xpReward: 55,
+    tier: 'Silver',
+  },
 ];
 
 /**
@@ -391,6 +439,10 @@ export function evaluateNewBounties(
       }
     } else if (bounty.targetMs !== undefined) {
       if (save.bestReactionMs !== null && save.bestReactionMs < bounty.targetMs) {
+        newlyCompleted.push(bounty);
+      }
+    } else if (bounty.targetWpm !== undefined) {
+      if (typeof save.bestWpm === 'number' && save.bestWpm >= bounty.targetWpm) {
         newlyCompleted.push(bounty);
       }
     }

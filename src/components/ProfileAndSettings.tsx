@@ -308,7 +308,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <div
           role="tablist"
           aria-label="Filter profile sections"
-          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] max-w-full"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl hub-recessed-well max-w-full"
         >
           {profileTabs.map((tab) => {
             const active = sectionTab === tab.id;
@@ -342,7 +342,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {/* Rank-Tinted Top Laser Accent */}
         <div
           aria-hidden="true"
-          className="h-[3px] w-full"
+          className="h-[3px] w-full relative z-10"
           style={{
             background: `linear-gradient(90deg, ${rankTier.accentFrom} 0%, ${rankTier.accentTo} 52%, transparent 100%)`,
           }}
@@ -463,14 +463,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
                 <span>
                   {streakStatus.effectiveStreak > 0
-                    ? `${streakStatus.effectiveStreak}-Day Login Streak`
+                    ? `${streakStatus.effectiveStreak}-Day Streak`
                     : 'Daily Bonus Ready'}
-                </span>
-                <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
-                <span>
-                  {save.bestReactionMs
-                    ? `Best Reflex ${save.bestReactionMs}ms`
-                    : 'No Reflex Time Yet'}
                 </span>
                 <span aria-hidden="true" className="hidden sm:inline text-zinc-600">·</span>
                 <span>
@@ -620,8 +614,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
               Best High Score
             </div>
-            <div className="font-mono-num text-xl sm:text-2xl font-extrabold text-amber-300 mt-1.5 tabular-nums whitespace-nowrap">
-              {bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : 'No score'}
+            <div
+              className={`font-mono-num text-xl sm:text-2xl font-extrabold mt-1.5 tabular-nums whitespace-nowrap ${
+                bestOverallScore > 0 ? 'text-amber-300' : 'text-zinc-500'
+              }`}
+            >
+              {bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : '—'}
             </div>
             <div className="text-[11px] text-zinc-400 mt-1">
               {scoredGameCount} {scoredGameCount === 1 ? 'game' : 'games'} with scores
@@ -997,7 +995,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                                 </>
                               )}
                             </div>
-                            <span className="font-mono-num text-xs font-bold text-[var(--hub-accent-bright)] shrink-0">
+                            <span className="font-mono-num text-xs font-bold shrink-0 text-[var(--hub-accent-bright)]">
                               +{bounty.xpReward} XP
                             </span>
                           </div>
@@ -1294,8 +1292,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       <div className="flex items-baseline gap-5">
                         <div>
                           <div className="text-[11px] font-semibold text-zinc-300">Best Score</div>
-                          <div className="font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight mt-0.5">
-                            {row.bestScore > 0 ? `${row.bestScore.toLocaleString()} pts` : 'No score'}
+                          <div
+                            className={`font-mono-num text-lg font-black tabular-nums leading-tight mt-0.5 ${
+                              row.bestScore > 0 ? 'text-amber-300' : 'text-zinc-500'
+                            }`}
+                          >
+                            {row.bestScore > 0 ? `${row.bestScore.toLocaleString()} pts` : '—'}
                           </div>
                         </div>
                         <div>

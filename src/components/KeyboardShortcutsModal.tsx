@@ -59,6 +59,11 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
       detail: 'Start or pause background beats instantly from the hub',
     },
     {
+      keys: ['Right-Click'],
+      label: 'Game Quick Menu',
+      detail: 'Right-click any game to pin, queue, set goals, edit playlists, or open its Dossier',
+    },
+    {
       keys: ['?'],
       label: 'Keyboard Shortcuts',
       detail: 'Open or close this quick reference sheet',

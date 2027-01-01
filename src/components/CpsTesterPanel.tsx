@@ -68,6 +68,9 @@ export const CpsTesterPanel: React.FC<CpsTesterPanelProps> = ({
     onCompleteCps(cps, xp);
   };
 
+  const finishRunRef = useRef(finishRun);
+  finishRunRef.current = finishRun;
+
   const handlePadClick = () => {
     if (phaseRef.current === 'done') return;
 
@@ -79,7 +82,8 @@ export const CpsTesterPanel: React.FC<CpsTesterPanelProps> = ({
       setFinalCps(null);
       setWasNewPb(false);
       startTimeRef.current = performance.now();
-      const targetMs = durationSec * 1000;
+      const targetDuration = durationSec;
+      const targetMs = targetDuration * 1000;
       setRemainingMs(targetMs);
       soundFx.uiClick();
 
@@ -89,7 +93,7 @@ export const CpsTesterPanel: React.FC<CpsTesterPanelProps> = ({
         const left = Math.max(0, targetMs - elapsed);
         setRemainingMs(left);
         if (left <= 0) {
-          finishRun(durationSec);
+          finishRunRef.current(targetDuration);
         }
       }, 40);
       return;
@@ -100,10 +104,12 @@ export const CpsTesterPanel: React.FC<CpsTesterPanelProps> = ({
     soundFx.uiHover();
   };
 
-  const elapsedSec = Math.max(0.1, (durationSec * 1000 - remainingMs) / 1000);
+  const elapsedSec = (durationSec * 1000 - remainingMs) / 1000;
   const liveCps =
     phase === 'running'
-      ? computeCps(clicks, elapsedSec)
+      ? elapsedSec < 0.25
+        ? 0
+        : computeCps(clicks, elapsedSec)
       : phase === 'done' && finalCps !== null
       ? finalCps
       : 0;
@@ -115,7 +121,7 @@ export const CpsTesterPanel: React.FC<CpsTesterPanelProps> = ({
         <div
           role="group"
           aria-label="Select CPS test duration"
-          className="inline-flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.09]"
+          className="inline-flex items-center p-1 rounded-xl hub-recessed-well"
         >
           {CPS_DURATIONS.map((sec) => {
             const active = durationSec === sec;
@@ -168,12 +174,17 @@ export const CpsTesterPanel: React.FC<CpsTesterPanelProps> = ({
         type="button"
         data-cps-pad="true"
         onClick={handlePadClick}
+        onKeyDown={(e) => {
+          if (e.repeat && (e.key === ' ' || e.key === 'Enter')) {
+            e.preventDefault();
+          }
+        }}
         className={`w-full max-w-xl mx-auto min-h-[210px] py-8 px-6 rounded-2xl font-display transition-all active:scale-[0.985] cursor-pointer flex flex-col items-center justify-center gap-2 select-none ${
           phase === 'running'
             ? 'bg-gradient-to-br from-white/[0.08] via-[#111019] to-[rgba(var(--hub-accent-glow),0.18)] border-2 border-[var(--hub-accent-bright)] shadow-[0_0_40px_-10px_rgba(var(--hub-accent-glow),0.65)]'
             : phase === 'done'
             ? 'bg-white/[0.04] border border-emerald-400/40 cursor-default'
-            : 'bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[var(--hub-accent-border)] shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]'
+            : 'hub-recessed-well hover:bg-[#12111a] hover:border-[var(--hub-accent-border)] shadow-[0_22px_44px_-18px_rgba(0,0,0,0.95),inset_0_2px_12px_rgba(0,0,0,0.7)]'
         }`}
       >
         {phase === 'idle' && (

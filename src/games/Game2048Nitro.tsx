@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GameComponentProps } from './gameProps';
 import {
   canMoveAny,
@@ -53,6 +53,7 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
   const [prevScore, setPrevScore] = useState(0);
   const [score, setScore] = useState(() => (hasValidResume && saved2048 ? saved2048.score : 0));
   const [gameOver, setGameOver] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (hasValidResume && saved2048 && saved2048.score > 0) {
@@ -80,18 +81,18 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
   };
 
   const undo = useCallback(() => {
-    if (!prevGrid || gameOver) return;
+    if (!prevGrid || gameOver || isPausedExternally) return;
     setGrid(prevGrid);
     setScore(prevScore);
     setPrevGrid(null);
     onScoreChange(prevScore);
     onSave2048?.({ score: prevScore, grid: prevGrid });
     soundFx.click();
-  }, [prevGrid, prevScore, gameOver, onScoreChange, onSave2048]);
+  }, [prevGrid, prevScore, gameOver, isPausedExternally, onScoreChange, onSave2048]);
 
   const handleMove = useCallback(
     (dir: Direction2048) => {
-      if (gameOver) return;
+      if (gameOver || isPausedExternally) return;
       const result = moveGrid(grid, dir);
       if (!result.moved) return;
 
@@ -123,7 +124,7 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
         onSave2048?.({ score: nextScore, grid: withSpawn });
       }
     },
-    [grid, score, gameOver, onScoreChange, onRunEnd, onSave2048, onLevelProgress]
+    [grid, score, gameOver, isPausedExternally, onScoreChange, onRunEnd, onSave2048, onLevelProgress]
   );
 
   useEffect(() => {
@@ -166,14 +167,14 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
               </span>
             </h2>
             <p className="text-xs text-zinc-400 mt-1.5">
-              Max Tile: <strong className="text-[#ff8524] font-mono-num">{maxTile}</strong>
+              Max Tile: <strong className="text-[var(--hub-accent-bright)] font-mono-num">{maxTile}</strong>
               {maxTile >= 2048 ? ' · 2048 Unlocked!' : ''}
             </p>
           </div>
           <div className="flex items-center gap-2">
             <div className="hub-card-glass rounded-xl px-3.5 py-1.5 text-center min-w-[74px]">
               <div className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Score</div>
-              <div className="font-mono-num text-base font-bold text-[#ff8524]">{score.toLocaleString()}</div>
+              <div className="font-mono-num text-base font-bold text-[var(--hub-accent-bright)]">{score.toLocaleString()}</div>
             </div>
             <div className="hub-card-glass rounded-xl px-3.5 py-1.5 text-center min-w-[74px]">
               <div className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Best</div>
@@ -182,8 +183,29 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
           </div>
         </div>
 
-        {/* 4x4 Obsidian Cabinet Grid */}
-        <div className="hub-cabinet rounded-2xl p-3 grid grid-cols-4 gap-2.5 aspect-square">
+        {/* 4x4 Obsidian Cabinet Grid (Supports Mobile Swipe) */}
+        <div
+          onTouchStart={(e) => {
+            const touch = e.touches[0];
+            if (!touch) return;
+            touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+          }}
+          onTouchEnd={(e) => {
+            const start = touchStartRef.current;
+            touchStartRef.current = null;
+            const touch = e.changedTouches[0];
+            if (!start || !touch) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+            if (Math.abs(dx) > Math.abs(dy)) {
+              handleMove(dx > 0 ? 'right' : 'left');
+            } else {
+              handleMove(dy > 0 ? 'down' : 'up');
+            }
+          }}
+          className="hub-cabinet rounded-2xl p-3 grid grid-cols-4 gap-2.5 aspect-square touch-none"
+        >
           {grid.flatMap((row, r) =>
             row.map((val, c) => (
               <div
@@ -217,17 +239,17 @@ export const Game2048Nitro: React.FC<GameComponentProps> = ({
               New Board
             </button>
           </div>
-          <span className="text-xs text-zinc-400">WASD / Arrow Keys</span>
+          <span className="text-xs text-zinc-400">WASD / Arrows / Swipe</span>
         </div>
       </div>
 
       {gameOver && (
         <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-6">
           <div className="hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-xs text-center">
-            <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]" />
+            <div aria-hidden="true" className="h-[3px] w-full" style={{ background: 'var(--hub-cta-grad)' }} />
             <div className="p-6 space-y-4">
               <h3 className="font-display text-2xl text-white">No Moves Left</h3>
-              <p className="font-mono-num text-[#ff8524] text-xl font-bold">Score: {score.toLocaleString()}</p>
+              <p className="font-mono-num text-[var(--hub-accent-bright)] text-xl font-bold">Score: {score.toLocaleString()}</p>
               <button
                 type="button"
                 data-start="true"

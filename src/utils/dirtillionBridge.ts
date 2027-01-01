@@ -62,6 +62,16 @@ export function buildDirtillionIframeUrl(opts: DirtillionIframeOptions = {}): st
     : `${DIRTILLION_NEUTRAL_PREFIX}/index.html`;
 }
 
+export function buildDirtillionDirectIframeUrl(opts: DirtillionIframeOptions = {}): string {
+  const params = new URLSearchParams();
+  if (opts.muted) params.set('muted', '1');
+  if (opts.reloadNonce && opts.reloadNonce > 0) {
+    params.set('r', String(opts.reloadNonce));
+  }
+  const qs = params.toString();
+  return qs ? `./games/dirtillion/play.html?${qs}` : './games/dirtillion/play.html';
+}
+
 export function isDirtillionBackendPath(pathname: string): boolean {
   if (!pathname || pathname.includes('..') || pathname.includes('\\') || pathname.includes('\0')) {
     return false;
@@ -347,6 +357,17 @@ export function injectDirtillionHtmlBridge(
     window.Audio.prototype = OrigAudio.prototype;
   }
 
+  const OrigWorker = window.Worker;
+  if (typeof OrigWorker === 'function') {
+    function HubWorker(url, opts) {
+      const next = typeof url === 'string' || url instanceof URL ? rewriteHttpUrl(url) : null;
+      return opts === undefined ? new OrigWorker(next || url) : new OrigWorker(next || url, opts);
+    }
+    HubWorker.prototype = OrigWorker.prototype;
+    Object.setPrototypeOf(HubWorker, OrigWorker);
+    window.Worker = HubWorker;
+  }
+
   const OrigWebSocket = window.WebSocket;
   function HubWebSocket(url, protocols) {
     let target = url;
@@ -467,4 +488,263 @@ export function injectDirtillionHtmlBridge(
     return rewritten.replace('</head>', `${bridgeBlock}\n</head>`);
   }
   return `${bridgeBlock}\n${rewritten}`;
+}
+
+export function isStaticGitHubPagesHost(hostname: string): boolean {
+  const clean = (hostname || '').trim().toLowerCase();
+  return clean === 'github.io' || clean.endsWith('.github.io');
+}
+
+/**
+ * Rewrites Dirtillion's style.css for static hosting (GitHub Pages) so fonts load
+ * from relative ./assets/fonts/* with zero root-path 404s and flags load from dirtillion.com.
+ */
+export function buildDirtillionStaticPlayCss(rawCss: string): string {
+  return rawCss
+    .replace(/url\(\s*(['"]?)\/assets\//g, 'url($1./assets/')
+    .replace(/url\(\s*(['"]?)\/flags\//g, `url($1${DIRTILLION_OFFICIAL_ORIGIN}/flags/`);
+}
+
+/**
+ * Generates a self-contained static-host entry page (public/games/dirtillion/play.html)
+ * for GitHub Pages and other static hosts where no Express proxy is running.
+ * Loads local CSS/JS/font/helper scripts via relative paths and connects the live
+ * multiplayer WebSocket directly to wss://dirtillion.com/ws.
+ */
+export function buildDirtillionStaticPlayHtml(rawHtml: string): string {
+  const rewritten = rawHtml
+    .replace(/href="\/style\.css/g, 'href="./play.css')
+    .replace(/src="\/main\.js/g, 'src="./main.js')
+    .replace(/href="\/assets\//g, 'href="./assets/')
+    .replace(/href="\/manifest\.webmanifest"/g, 'href="./manifest.webmanifest"')
+    .replace(/href="\/about"/g, 'href="./about/index.html"');
+
+  const directBridge = `<script>
+(() => {
+  const OFFICIAL_HTTPS = ${JSON.stringify(DIRTILLION_OFFICIAL_ORIGIN)};
+  const OFFICIAL_WSS = 'wss://' + ${JSON.stringify(DIRTILLION_OFFICIAL_HOST)};
+  const BASE_DIR = new URL('./', location.href).href;
+  const FLAG_HTML_RE = new RegExp('(src=["\\x27])/flags/', 'g');
+
+  function resolveDirectUrl(raw) {
+    try {
+      const s = String(raw || '');
+      if (!s) return null;
+      const u = new URL(s, location.href);
+      if (u.origin !== location.origin) return null;
+      const p = u.pathname;
+      if (p === '/spritework.js' || p === '/voice.js' || p.startsWith('/assets/fonts/')) {
+        return new URL(p.slice(1) + u.search, BASE_DIR).href;
+      }
+      if (p.startsWith('/flags/') || p.startsWith('/assets/music/') || p.startsWith('/assets/sfx/')) {
+        return OFFICIAL_HTTPS + p + u.search;
+      }
+    } catch {}
+    return null;
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const rawUrl = input instanceof Request ? input.url : String(input || '');
+      const u = new URL(rawUrl, location.href);
+      if (u.origin === location.origin) {
+        const p = u.pathname;
+        if (p === '/room') {
+          return Promise.resolve(
+            new Response(JSON.stringify({ room: true, wait: 10 }), {
+              status: 200,
+              headers: { 'Content-Type': 'application/json' },
+            })
+          );
+        }
+        if (p === '/ping') {
+          return Promise.resolve(new Response('ok', { status: 200 }));
+        }
+        if (p === '/api/err') {
+          return Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+        if (p === '/assets/sfx/manifest.json') {
+          return Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+        if (p.startsWith('/assets/sfx/')) {
+          return Promise.resolve(new Response(new ArrayBuffer(0), { status: 200 }));
+        }
+        if (p === '/spritework.js' || p === '/voice.js' || p.startsWith('/assets/fonts/')) {
+          const localUrl = new URL(p.slice(1) + u.search, BASE_DIR).href;
+          return origFetch(input instanceof Request ? new Request(localUrl, input) : localUrl, init);
+        }
+      }
+    } catch {}
+    return origFetch(input, init);
+  };
+
+  const patchSrcProp = (proto) => {
+    try {
+      const desc = proto && Object.getOwnPropertyDescriptor(proto, 'src');
+      if (!desc || !desc.set || !desc.get) return;
+      Object.defineProperty(proto, 'src', {
+        configurable: true,
+        enumerable: desc.enumerable,
+        get() { return desc.get.call(this); },
+        set(val) {
+          const next = typeof val === 'string' ? resolveDirectUrl(val) : null;
+          desc.set.call(this, next || val);
+        },
+      });
+    } catch {}
+  };
+  patchSrcProp(window.HTMLImageElement && window.HTMLImageElement.prototype);
+  patchSrcProp(window.HTMLMediaElement && window.HTMLMediaElement.prototype);
+  patchSrcProp(window.HTMLScriptElement && window.HTMLScriptElement.prototype);
+
+  const origSetAttr = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(name, value) {
+    if (typeof name === 'string' && name.toLowerCase() === 'src' && typeof value === 'string') {
+      const next = resolveDirectUrl(value);
+      if (next) return origSetAttr.call(this, name, next);
+    }
+    return origSetAttr.call(this, name, value);
+  };
+
+  // Rewrite <img src="/flags/..."> written via innerHTML so country flags render crisply
+  try {
+    const htmlDesc = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+    if (htmlDesc && htmlDesc.set && htmlDesc.get) {
+      Object.defineProperty(Element.prototype, 'innerHTML', {
+        configurable: true,
+        enumerable: htmlDesc.enumerable,
+        get() { return htmlDesc.get.call(this); },
+        set(val) {
+          if (typeof val === 'string' && val.includes('/flags/')) {
+            val = val.replace(FLAG_HTML_RE, '$1' + OFFICIAL_HTTPS + '/flags/');
+          }
+          htmlDesc.set.call(this, val);
+        },
+      });
+    }
+  } catch {}
+
+  const OrigAudio = window.Audio;
+  if (typeof OrigAudio === 'function') {
+    window.Audio = function(src) {
+      const next = typeof src === 'string' ? resolveDirectUrl(src) : null;
+      return next ? new OrigAudio(next) : (src === undefined ? new OrigAudio() : new OrigAudio(src));
+    };
+    window.Audio.prototype = OrigAudio.prototype;
+  }
+
+  const OrigWorker = window.Worker;
+  if (typeof OrigWorker === 'function') {
+    function DirectWorker(url, opts) {
+      const next = typeof url === 'string' || url instanceof URL ? resolveDirectUrl(url) : null;
+      return opts === undefined ? new OrigWorker(next || url) : new OrigWorker(next || url, opts);
+    }
+    DirectWorker.prototype = OrigWorker.prototype;
+    Object.setPrototypeOf(DirectWorker, OrigWorker);
+    window.Worker = DirectWorker;
+  }
+
+  // Connect live multiplayer WebSocket directly to official wss://dirtillion.com/ws
+  const OrigWebSocket = window.WebSocket;
+  function DirectWebSocket(url, protocols) {
+    let target = url;
+    try {
+      const u = new URL(String(url), location.href);
+      if (
+        u.host === location.host &&
+        (u.protocol === 'ws:' || u.protocol === 'wss:') &&
+        (u.pathname === '/ws' || u.pathname.startsWith('/ws/'))
+      ) {
+        target = OFFICIAL_WSS + u.pathname + u.search;
+      }
+    } catch {}
+    return protocols === undefined ? new OrigWebSocket(target) : new OrigWebSocket(target, protocols);
+  }
+  DirectWebSocket.prototype = OrigWebSocket.prototype;
+  Object.setPrototypeOf(DirectWebSocket, OrigWebSocket);
+  window.WebSocket = DirectWebSocket;
+
+  // Sync Hub mute state & report active play input
+  let hubMuted = new URLSearchParams(location.search).get('muted') === '1';
+  const trackedAudioContexts = new Set();
+  const OrigAudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (OrigAudioCtx && OrigAudioCtx.prototype && OrigAudioCtx.prototype.createGain) {
+    const origCreateGain = OrigAudioCtx.prototype.createGain;
+    OrigAudioCtx.prototype.createGain = function(...args) {
+      const g = origCreateGain.apply(this, args);
+      if (hubMuted) { try { this.suspend?.(); } catch {} }
+      trackedAudioContexts.add(this);
+      return g;
+    };
+  }
+  function applyMute(muted) {
+    hubMuted = Boolean(muted);
+    try {
+      document.querySelectorAll('audio, video').forEach((el) => { el.muted = hubMuted; });
+      trackedAudioContexts.forEach((ctx) => {
+        if (hubMuted) ctx.suspend?.();
+        else ctx.resume?.();
+      });
+    } catch {}
+  }
+  window.addEventListener('message', (ev) => {
+    if (ev.data && ev.data.type === 'hub:set-muted') applyMute(Boolean(ev.data.muted));
+  });
+
+  let lastActivePing = 0;
+  function notifyHubActive() {
+    const now = Date.now();
+    if (now - lastActivePing < 2000) return;
+    lastActivePing = now;
+    try { window.parent?.postMessage({ type: 'hub:active-input', gameId: 'dirtillion' }, '*'); } catch {}
+  }
+  window.addEventListener('pointerdown', notifyHubActive, { passive: true, capture: true });
+  window.addEventListener('keydown', notifyHubActive, { passive: true, capture: true });
+
+  let sentReady = false;
+  function notifyReady() {
+    if (sentReady) return;
+    sentReady = true;
+    try { window.parent?.postMessage({ type: 'dirtillion:ready' }, '*'); } catch {}
+  }
+  function startReadyWatcher() {
+    applyMute(hubMuted);
+    const check = () => {
+      const loadingEl = document.getElementById('loading');
+      if (!loadingEl) {
+        if (document.querySelector('canvas')) notifyReady();
+        return;
+      }
+      const style = window.getComputedStyle(loadingEl);
+      if (
+        loadingEl.hidden ||
+        loadingEl.classList.contains('out') ||
+        loadingEl.classList.contains('off') ||
+        loadingEl.classList.contains('hide') ||
+        style.display === 'none' ||
+        style.opacity === '0'
+      ) {
+        notifyReady();
+      }
+    };
+    check();
+    const poll = window.setInterval(() => {
+      if (sentReady) { window.clearInterval(poll); return; }
+      check();
+    }, 150);
+    window.setTimeout(() => { window.clearInterval(poll); notifyReady(); }, 1800);
+  }
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', startReadyWatcher, { once: true });
+  } else {
+    startReadyWatcher();
+  }
+})();
+</script>`;
+
+  if (rewritten.includes('</head>')) {
+    return rewritten.replace('</head>', `${directBridge}\n</head>`);
+  }
+  return `${directBridge}\n${rewritten}`;
 }

@@ -379,21 +379,42 @@ export function searchCatalogGames(
 
 export const HUB_ACCENT_ORDER: HubAccentId[] = ['ember', 'gold', 'cobalt', 'emerald', 'crimson'];
 
+export const ALL_HUB_ACCENT_ORDER: HubAccentId[] = [
+  'ember',
+  'gold',
+  'cobalt',
+  'emerald',
+  'crimson',
+  'neon-violet',
+  'arctic-cyan',
+  'toxic-lime',
+  'obsidian-rose',
+];
+
 export const HUB_ACCENT_LABELS: Record<HubAccentId, string> = {
   ember: 'Ember',
   gold: 'Gold',
   cobalt: 'Cobalt',
   emerald: 'Emerald',
   crimson: 'Crimson',
+  'neon-violet': 'Cyber Violet',
+  'arctic-cyan': 'Arctic Ice',
+  'toxic-lime': 'Hyper Lime',
+  'obsidian-rose': 'Midnight Sakura',
 };
 
 /**
- * Cycles cleanly to the next hub accent preset.
+ * Cycles cleanly to the next hub accent preset (defaults to base 5 presets for backwards compatibility,
+ * or accepts an explicit unlocked pool).
  */
-export function getNextAccentId(current: HubAccentId): HubAccentId {
-  const idx = HUB_ACCENT_ORDER.indexOf(current);
-  if (idx < 0) return HUB_ACCENT_ORDER[0];
-  return HUB_ACCENT_ORDER[(idx + 1) % HUB_ACCENT_ORDER.length];
+export function getNextAccentId(
+  current: HubAccentId,
+  pool: readonly HubAccentId[] = HUB_ACCENT_ORDER
+): HubAccentId {
+  const safePool = pool.length > 0 ? pool : HUB_ACCENT_ORDER;
+  const idx = safePool.indexOf(current);
+  if (idx < 0) return safePool[0];
+  return safePool[(idx + 1) % safePool.length];
 }
 
 /**

@@ -338,7 +338,7 @@ export const OvoGame: React.FC<OvoGameProps> = ({
             aria-pressed={source === 'proxy'}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               source === 'proxy'
-                ? 'bg-[#ff5714] text-white'
+                ? 'bg-[var(--hub-accent)] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -351,7 +351,7 @@ export const OvoGame: React.FC<OvoGameProps> = ({
             aria-pressed={source === 'direct'}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               source === 'direct'
-                ? 'bg-[#ff5714] text-white'
+                ? 'bg-[var(--hub-accent)] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >

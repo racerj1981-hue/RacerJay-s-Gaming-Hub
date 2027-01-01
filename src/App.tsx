@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpDown,
-  Calculator,
   ChevronDown,
   Command,
   Dices,
@@ -9,10 +8,12 @@ import {
   Gamepad2,
   HardDrive,
   Menu,
+  Pause,
   Radio,
   Search,
   Settings,
   Shield,
+  SkipForward,
   Sparkles,
   Star,
   Target,
@@ -37,6 +38,8 @@ import {
   ToolId,
 } from './types';
 import {
+  MAX_PINNED_GAMES,
+  MAX_PLAY_QUEUE,
   STORAGE_KEY,
   applyTabCloak,
   awardLiveXp,
@@ -70,7 +73,7 @@ import {
   subscribeToCrossTabSaves,
   writeComputerBackupFile,
 } from './utils/localAutoSave';
-import { computeReactionSkillXp, evaluateNewBounties } from './utils/progression';
+import { computeReactionSkillXp, evaluateNewBounties, SKILL_BOUNTIES } from './utils/progression';
 import {
   detectRankUpEvent,
   getRankTier,
@@ -81,6 +84,8 @@ import { BrandEmblem, BrandWordmark } from './components/BrandEmblem';
 import { ConsoleSpotlight } from './components/ConsoleSpotlight';
 import { ContinuePlayingStrip } from './components/ContinuePlayingStrip';
 import { DailyQuestsPanel } from './components/DailyQuestsPanel';
+import { GameContextMenu, GameContextMenuState } from './components/GameContextMenu';
+import { GameInfoModal } from './components/GameInfoModal';
 import { GamePosterCard } from './components/GamePosterCard';
 import { GameTheater } from './components/GameTheater';
 import { GenreTabs } from './components/GenreTabs';
@@ -90,12 +95,14 @@ import { RacerCommandStrip } from './components/RacerCommandStrip';
 import { StudyCalculator } from './components/StudyCalculator';
 import { ToolsSuite } from './components/ToolsSuite';
 import { StealthCenter } from './components/StealthCenter';
+import { UpNextQueueBar } from './components/UpNextQueueBar';
 import { CommandPalette } from './components/CommandPalette';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { RankBadge } from './components/RankBadge';
 import { ProfileView } from './components/ProfileAndSettings';
 import { SettingsSection, SettingsTab } from './components/SettingsSection';
 import {
+  ALL_HUB_ACCENT_ORDER,
   filterGamesByPlayStatus,
   GameSortMode,
   getNextAccentId,
@@ -117,22 +124,35 @@ import {
   deleteCollection,
   toggleGameInCollection,
 } from './utils/collections';
+import {
+  buildGameStatsClipboardCard,
+  consumeFromPlayQueue,
+  prioritizePinnedGames,
+  promoteQueuedGameToFront,
+  resetSingleGameRecord,
+  togglePinnedGame,
+  togglePlayQueueGame,
+} from './utils/gameContextMenu';
 import { ambientSynth, AmbientSynthSnapshot, SYNTH_CHANNELS } from './utils/ambientSynth';
 import { formatPanicKeyBadge } from './utils/timerUtils';
 import consoleBackdropUrl from './assets/images/console_arcade_backdrop_1797474630443.jpg';
 
-const CATEGORIES: GameCategory[] = ['All', 'Racing', 'Arcade', 'Action', 'Strategy', 'Puzzle'];
+const CATEGORIES: GameCategory[] = ['All', 'Action', 'Racing', 'Arcade', 'Strategy', 'Puzzle'];
 
 export default function App() {
   const [save, setSave] = useState<HubSaveData>(() => loadHubSave());
   const [activeNav, setActiveNav] = useState<NavSection>('games');
   const [selectedTool, setSelectedTool] = useState<ToolId>('calculator');
+  const [toolsArenaMode, setToolsArenaMode] = useState<'reflex' | 'cps' | 'aim'>('reflex');
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<GameCategory>('All');
   const [playStatusFilter, setPlayStatusFilter] = useState<LibraryPlayStatusFilter>('all');
   const [sortMode, setSortMode] = useState<GameSortMode>(() => save.preferences.defaultSortMode);
   const [spotlightGameId, setSpotlightGameId] = useState<GameId>(GAMES_CATALOG[0].id);
   const [activeGame, setActiveGame] = useState<GameMeta | null>(null);
+  const [inspectedGame, setInspectedGame] = useState<GameMeta | null>(null);
+  const [inspectorFocusSection, setInspectorFocusSection] = useState<'notes' | 'goal' | null>(null);
+  const [contextMenu, setContextMenu] = useState<GameContextMenuState | null>(null);
   const [autoStartGame, setAutoStartGame] = useState(false);
   const [stealthActive, setStealthActive] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -143,7 +163,7 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [recentRankUp, setRecentRankUp] = useState<LevelUpEvent | null>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
-  const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTab>('all');
+  const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTab>('appearance');
   const [storagePersisted, setStoragePersisted] = useState(false);
   const [backupFileHandle, setBackupFileHandle] = useState<ComputerBackupFileHandle | null>(null);
   const [radioSnap, setRadioSnap] = useState<AmbientSynthSnapshot>(() => ambientSynth.getSnapshot());
@@ -255,9 +275,9 @@ export default function App() {
     if (res.leveledUp) {
       triggerRankUpIfReached(prevXp, res.updated.xp, `Day ${res.newStreakCount} Login Streak`);
     } else {
-      soundFx.xpTick();
+      soundFx.coinEarned();
     }
-    showToast(`Day ${res.newStreakCount} Streak Bonus: +${res.xpGained} XP!`);
+    showToast(`Day ${res.newStreakCount} Streak: +${res.xpGained} XP!`);
   }, [showToast, triggerRankUpIfReached, updateSave]);
 
   const handleClaimDailyQuest = useCallback(
@@ -270,7 +290,7 @@ export default function App() {
       if (res.leveledUp) {
         triggerRankUpIfReached(prevXp, res.updated.xp, `Daily Quest: ${res.questTitle}`);
       } else {
-        soundFx.achievement();
+        soundFx.coinEarned();
       }
       showToast(`Quest Claimed: ${res.questTitle} (+${res.xpGained} XP)`);
     },
@@ -430,7 +450,8 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') {
-      const starter = GAMES_CATALOG[0];
+      const starter =
+        GAMES_CATALOG.find((g) => g.id === 'nitro-drift') ?? GAMES_CATALOG[0];
       updateSave((prev) => touchRecentPlay(prev, starter.id));
       setActiveGame(starter);
       setAutoStartGame(true);
@@ -441,6 +462,25 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (contextMenu) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setContextMenu(null);
+          return;
+        }
+        if (inspectedGame) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setInspectedGame(null);
+          setInspectorFocusSection(null);
+          return;
+        }
+        if (shortcutsModalOpen) {
+          e.preventDefault();
+          soundFx.uiClose();
+          setShortcutsModalOpen(false);
+          return;
+        }
         if (questsModalOpen) {
           e.preventDefault();
           soundFx.uiClose();
@@ -482,7 +522,8 @@ export default function App() {
       const target = e.target as HTMLElement | null;
       const isTyping =
         target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
-      if (isTyping && e.key !== 'F2') return;
+      const isFunctionPanicKey = /^F([1-9]|1[0-2])$/.test(e.key) && e.key === save.panicKey;
+      if (isTyping && !isFunctionPanicKey) return;
 
       if (
         e.key === '/' &&
@@ -491,6 +532,8 @@ export default function App() {
         !e.altKey &&
         !stealthActiveRef.current &&
         !activeGame &&
+        !contextMenu &&
+        !inspectedGame &&
         !paletteOpen &&
         !shortcutsModalOpen &&
         !questsModalOpen &&
@@ -515,6 +558,8 @@ export default function App() {
         !e.altKey &&
         !stealthActiveRef.current &&
         !activeGame &&
+        !contextMenu &&
+        !inspectedGame &&
         !paletteOpen &&
         !questsModalOpen &&
         !wheelModalOpen &&
@@ -538,6 +583,8 @@ export default function App() {
         !e.altKey &&
         !stealthActiveRef.current &&
         !activeGame &&
+        !contextMenu &&
+        !inspectedGame &&
         !paletteOpen &&
         !shortcutsModalOpen &&
         !questsModalOpen &&
@@ -559,12 +606,15 @@ export default function App() {
       }
 
       if (
+        !e.defaultPrevented &&
         (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
         !e.metaKey &&
         !e.ctrlKey &&
         !e.altKey &&
         !stealthActiveRef.current &&
         !activeGame &&
+        !contextMenu &&
+        !inspectedGame &&
         !paletteOpen &&
         !shortcutsModalOpen &&
         !questsModalOpen &&
@@ -576,7 +626,12 @@ export default function App() {
         category === 'All' &&
         save.preferences.showSpotlight
       ) {
-        const featured = GAMES_CATALOG.slice(0, 5);
+        const defaultFeatured = GAMES_CATALOG.slice(0, 5);
+        const currentSpot = GAMES_CATALOG.find((g) => g.id === spotlightGameId);
+        const featured =
+          currentSpot && !defaultFeatured.some((g) => g.id === currentSpot.id)
+            ? [currentSpot, ...defaultFeatured.slice(0, 4)]
+            : defaultFeatured;
         if (featured.length > 1) {
           e.preventDefault();
           soundFx.uiNav();
@@ -597,6 +652,9 @@ export default function App() {
         (save.panicKey.length === 1 && e.key.toLowerCase() === save.panicKey.toLowerCase());
       if (matchesPanic && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
+        setContextMenu(null);
+        setInspectedGame(null);
+        setInspectorFocusSection(null);
         setPaletteOpen(false);
         setShortcutsModalOpen(false);
         setQuestsModalOpen(false);
@@ -617,6 +675,9 @@ export default function App() {
     save.theme,
     save.preferences.showSpotlight,
     activeGame,
+    contextMenu,
+    inspectedGame,
+    spotlightGameId,
     activeNav,
     category,
     searchQuery,
@@ -625,6 +686,7 @@ export default function App() {
     paletteOpen,
     shortcutsModalOpen,
     mobileMenuOpen,
+    showToast,
   ]);
 
   const levelInfo = useMemo(() => computeLevelFromXp(save.xp), [save.xp]);
@@ -661,12 +723,16 @@ export default function App() {
       activeNav === 'games'
         ? filterGamesByPlayStatus(baseFilteredGames, playStatusFilter, save)
         : baseFilteredGames;
-    return sortGames(statusFiltered, sortMode, save);
+    const sorted = sortGames(statusFiltered, sortMode, save);
+    return activeNav === 'games'
+      ? prioritizePinnedGames(sorted, save.pinnedGames ?? [])
+      : sorted;
   }, [
     baseFilteredGames,
     playStatusFilter,
     activeNav,
     sortMode,
+    save.pinnedGames,
     save.recentPlays,
     save.highScores,
     save.gamePlaySeconds,
@@ -684,7 +750,7 @@ export default function App() {
   }, []);
 
   const handleCycleAccent = useCallback(() => {
-    const nextAccent = getNextAccentId(saveRef.current.preferences.accent);
+    const nextAccent = getNextAccentId(saveRef.current.preferences.accent, ALL_HUB_ACCENT_ORDER);
     soundFx.uiNav();
     updateSave((prev) => ({
       ...prev,
@@ -720,6 +786,9 @@ export default function App() {
 
   const activateStealth = useCallback(() => {
     soundFx.uiStealth();
+    setContextMenu(null);
+    setInspectedGame(null);
+    setInspectorFocusSection(null);
     setPaletteOpen(false);
     setQuestsModalOpen(false);
     setWheelModalOpen(false);
@@ -761,7 +830,14 @@ export default function App() {
   const launchGame = useCallback(
     (game: GameMeta, autostart = false) => {
       soundFx.uiLaunch();
-      updateSave((prev) => touchRecentPlay(prev, game.id));
+      setContextMenu(null);
+      updateSave((prev) => {
+        const touched = touchRecentPlay(prev, game.id);
+        const nextQueue = consumeFromPlayQueue(touched.playQueue ?? [], game.id);
+        return nextQueue.length !== (touched.playQueue ?? []).length
+          ? { ...touched, playQueue: nextQueue }
+          : touched;
+      });
       setAutoStartGame(autostart);
       setActiveGame(game);
       setMobileMenuOpen(false);
@@ -820,6 +896,11 @@ export default function App() {
 
         const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
         const nextXp = withPlayTime.xp + bountyXp;
+        const nextSave: HubSaveData = {
+          ...withPlayTime,
+          xp: nextXp,
+          completedBounties: [...withPlayTime.completedBounties, ...completed.map((b) => b.id)],
+        };
         const rankUp = detectRankUpEvent(withPlayTime.xp, nextXp, completed[0].title);
 
         if (!withPlayTime.quietLeveling && !options?.sync) {
@@ -839,11 +920,7 @@ export default function App() {
           }
         }
 
-        return {
-          ...withPlayTime,
-          xp: nextXp,
-          completedBounties: [...withPlayTime.completedBounties, ...completed.map((b) => b.id)],
-        };
+        return nextSave;
       };
 
       // Synchronous disk flush for pagehide / beforeunload / visibilitychange so pending seconds
@@ -873,15 +950,30 @@ export default function App() {
       if (liveScore <= 0) return;
       updateSave((prev) => {
         const roundedScore = Math.round(liveScore);
+        const prevBest = prev.highScores[gameId] ?? 0;
+        const goal = prev.gameGoals?.[gameId];
+        const smashedGoal = Boolean(goal && prevBest < goal && roundedScore >= goal);
         const withLiveScore = recordLiveHighScore(prev, gameId, roundedScore);
         const completed = evaluateNewBounties(withLiveScore, { gameId, score: roundedScore });
 
         if (completed.length === 0) {
+          if (smashedGoal && goal) {
+            if (!withLiveScore.quietLeveling) {
+              const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Game';
+              soundFx.achievement();
+              showToast(`Personal Goal Smashed in ${gameTitle}: ${goal.toLocaleString()}+ pts!`);
+            }
+          }
           return withLiveScore;
         }
 
         const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
         const nextXp = withLiveScore.xp + bountyXp;
+        const nextSave: HubSaveData = {
+          ...withLiveScore,
+          xp: nextXp,
+          completedBounties: [...withLiveScore.completedBounties, ...completed.map((b) => b.id)],
+        };
         const rankUp = detectRankUpEvent(withLiveScore.xp, nextXp, completed[0].title);
 
         if (!withLiveScore.quietLeveling) {
@@ -901,11 +993,7 @@ export default function App() {
           }
         }
 
-        return {
-          ...withLiveScore,
-          xp: nextXp,
-          completedBounties: [...withLiveScore.completedBounties, ...completed.map((b) => b.id)],
-        };
+        return nextSave;
       });
     },
     [showToast, triggerRankUpIfReached, updateSave]
@@ -946,13 +1034,22 @@ export default function App() {
           countSession ? { countSession: true } : undefined
         );
         const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Arcade Run';
+        const prevBest = prev.highScores[gameId] ?? 0;
+        const personalGoal = prev.gameGoals?.[gameId];
+        const smashedGoal = Boolean(
+          personalGoal && prevBest < personalGoal && Math.round(finalScore) >= personalGoal
+        );
+        const totalXpDelta = Math.max(0, updated.xp - prev.xp);
         const rankUp = detectRankUpEvent(prev.xp, updated.xp, gameTitle);
         if (!prev.quietLeveling) {
           if (rankUp) {
             triggerRankUpIfReached(prev.xp, updated.xp, `${gameTitle} Session`);
           }
 
-          if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
+          if (smashedGoal && personalGoal) {
+            if (!rankUp) soundFx.achievement();
+            showToast(`Personal Goal Smashed in ${gameTitle}: ${personalGoal.toLocaleString()}+ pts!`);
+          } else if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
             if (!rankUp) soundFx.achievement();
             showToast(
               `Unlocked ${newlyUnlocked.length} achievement${newlyUnlocked.length > 1 ? 's' : ''} & ${newlyCompletedBounties.length} bount${newlyCompletedBounties.length > 1 ? 'ies' : 'y'}!`
@@ -965,8 +1062,8 @@ export default function App() {
           } else if (newlyUnlocked.length > 0) {
             if (!rankUp) soundFx.achievement();
             showToast(`Unlocked ${newlyUnlocked.length} new achievement${newlyUnlocked.length > 1 ? 's' : ''}!`);
-          } else if (xpEarned > 0) {
-            showToast(`+${xpEarned} XP saved to ${prev.username}`);
+          } else if (totalXpDelta > 0) {
+            showToast(`+${totalXpDelta} XP saved to ${prev.username}`);
           }
         }
         return updated;
@@ -1026,6 +1123,75 @@ export default function App() {
         showToast(`New CPS Record: ${rounded.toFixed(1)} CPS`);
       } else if (xpReward > 0) {
         showToast(`${rounded.toFixed(1)} CPS · +${xpReward} XP`);
+      } else {
+        showToast(`${rounded.toFixed(1)} CPS`);
+      }
+    },
+    [showToast, triggerRankUpIfReached, updateSave]
+  );
+
+  const handleRecordAim = useCallback(
+    (score: number, xpReward: number) => {
+      if (!Number.isFinite(score) || score <= 0) return;
+      const rounded = Math.round(score);
+      const prevBest = saveRef.current.bestAimScore ?? null;
+      const isNewBest = prevBest === null || rounded > prevBest;
+      updateSave((prev) => {
+        const nextBest = prev.bestAimScore ? Math.max(prev.bestAimScore, rounded) : rounded;
+        if (xpReward > 0) {
+          const { updated } = awardLiveXp(prev, xpReward);
+          triggerRankUpIfReached(prev.xp, updated.xp, 'Apex Aim Trainer');
+          return { ...updated, bestAimScore: nextBest };
+        }
+        return { ...prev, bestAimScore: nextBest };
+      });
+      if (isNewBest && xpReward > 0) {
+        showToast(`New Aim Record: ${rounded.toLocaleString()} pts · +${xpReward} XP`);
+      } else if (isNewBest) {
+        showToast(`New Aim Record: ${rounded.toLocaleString()} pts`);
+      } else if (xpReward > 0) {
+        showToast(`Aim Score: ${rounded.toLocaleString()} pts · +${xpReward} XP`);
+      } else {
+        showToast(`Aim Score: ${rounded.toLocaleString()} pts`);
+      }
+    },
+    [showToast, triggerRankUpIfReached, updateSave]
+  );
+
+  const handleRecordTyping = useCallback(
+    (wpm: number, accuracy: number, reward: { xp: number }) => {
+      if (!Number.isFinite(wpm) || wpm <= 0) return;
+      const rounded = Math.round(wpm);
+      const prevBest = saveRef.current.bestWpm ?? null;
+      const isNewBest = prevBest === null || rounded > prevBest;
+
+      updateSave((prev) => {
+        const nextBest = prev.bestWpm ? Math.max(prev.bestWpm, rounded) : rounded;
+        let next: HubSaveData = { ...prev, bestWpm: nextBest };
+        if (reward.xp > 0) {
+          const { updated } = awardLiveXp(next, reward.xp);
+          triggerRankUpIfReached(prev.xp, updated.xp, 'Typing Sprint');
+          next = updated;
+        }
+        const newBounties = evaluateNewBounties(next);
+        if (newBounties.length > 0) {
+          const bountyXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
+          const { updated } = awardLiveXp(next, bountyXp);
+          triggerRankUpIfReached(next.xp, updated.xp, 'Typing Bounty');
+          next = {
+            ...updated,
+            completedBounties: [...updated.completedBounties, ...newBounties.map((b) => b.id)],
+          };
+        }
+        return next;
+      });
+
+      if (isNewBest && reward.xp > 0) {
+        showToast(`New Typing Record: ${rounded} WPM (${accuracy}%) · +${reward.xp} XP`);
+      } else if (reward.xp > 0) {
+        showToast(`Typing Sprint: ${rounded} WPM (${accuracy}%) · +${reward.xp} XP`);
+      } else if (isNewBest) {
+        showToast(`New Typing Record: ${rounded} WPM (${accuracy}%)`);
       }
     },
     [showToast, triggerRankUpIfReached, updateSave]
@@ -1087,6 +1253,167 @@ export default function App() {
       });
     },
     [updateSave]
+  );
+
+  const handleOpenContextMenu = useCallback((game: GameMeta, x: number, y: number) => {
+    soundFx.uiOpen();
+    setContextMenu({ game, x, y });
+  }, []);
+
+  const handleInspectGame = useCallback((game: GameMeta, focusSection?: 'notes' | 'goal') => {
+    setContextMenu(null);
+    setInspectorFocusSection(focusSection ?? null);
+    setInspectedGame(game);
+  }, []);
+
+  const handleTogglePin = useCallback(
+    (gameId: GameId) => {
+      const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Game';
+      const currentPinned = saveRef.current.pinnedGames ?? [];
+      const res = togglePinnedGame(currentPinned, gameId, MAX_PINNED_GAMES);
+      if (res.action === 'limit') {
+        soundFx.uiReset();
+        showToast(`Max ${MAX_PINNED_GAMES} pinned games — unpin one first`);
+        return;
+      }
+      const isNowPinned = res.action === 'pinned';
+      soundFx.uiFavorite(isNowPinned);
+      updateSave((prev) => ({
+        ...prev,
+        pinnedGames: togglePinnedGame(prev.pinnedGames ?? [], gameId, MAX_PINNED_GAMES).pinned,
+      }));
+      showToast(isNowPinned ? `Pinned "${gameTitle}" to top of library` : `Unpinned "${gameTitle}"`);
+    },
+    [showToast, updateSave]
+  );
+
+  const handleToggleQueue = useCallback(
+    (gameId: GameId) => {
+      const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Game';
+      const currentQueue = saveRef.current.playQueue ?? [];
+      const res = togglePlayQueueGame(currentQueue, gameId, MAX_PLAY_QUEUE);
+      if (res.action === 'limit') {
+        soundFx.uiReset();
+        showToast(`Play Queue is full (${MAX_PLAY_QUEUE} max)`);
+        return;
+      }
+      const isNowQueued = res.action === 'added';
+      soundFx.uiToggle(isNowQueued);
+      updateSave((prev) => ({
+        ...prev,
+        playQueue: togglePlayQueueGame(prev.playQueue ?? [], gameId, MAX_PLAY_QUEUE).queue,
+      }));
+      showToast(isNowQueued ? `Added "${gameTitle}" to Up Next Queue` : `Removed "${gameTitle}" from Queue`);
+    },
+    [showToast, updateSave]
+  );
+
+  const handlePromoteQueuedGame = useCallback(
+    (gameId: GameId) => {
+      const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Game';
+      updateSave((prev) => ({
+        ...prev,
+        playQueue: promoteQueuedGameToFront(prev.playQueue ?? [], gameId),
+      }));
+      showToast(`"${gameTitle}" moved to front of Queue`);
+    },
+    [showToast, updateSave]
+  );
+
+  const handleClearPlayQueue = useCallback(() => {
+    updateSave((prev) => ({
+      ...prev,
+      playQueue: [],
+    }));
+    showToast('Cleared Up Next Play Queue');
+  }, [showToast, updateSave]);
+
+  const handleFeatureInSpotlight = useCallback(
+    (game: GameMeta) => {
+      soundFx.uiNav();
+      setSpotlightGameId(game.id);
+      if (activeNav !== 'games') {
+        setActiveNav('games');
+      }
+      if (searchQuery) setSearchQuery('');
+      if (category !== 'All') setCategory('All');
+      if (!saveRef.current.preferences.showSpotlight) {
+        updateSave((prev) => ({
+          ...prev,
+          preferences: {
+            ...prev.preferences,
+            showSpotlight: true,
+          },
+        }));
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Featured "${game.title}" in Spotlight`);
+    },
+    [activeNav, category, searchQuery, showToast, updateSave]
+  );
+
+  const handleCreateCollectionWithGame = useCallback(
+    (name: string, gameId: GameId): { ok: boolean; error?: string } => {
+      const now = Date.now();
+      const current = saveRef.current.collections ?? [];
+      const res = createCollection(current, name, [gameId], now);
+      if (!res.created) {
+        return { ok: false, error: res.error };
+      }
+      updateSave((prev) => ({
+        ...prev,
+        collections: createCollection(prev.collections ?? [], name, [gameId], now).collections,
+      }));
+      const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'game';
+      showToast(`Created "${res.created.name}" with ${gameTitle}`);
+      return { ok: true };
+    },
+    [showToast, updateSave]
+  );
+
+  const handleSetGameGoal = useCallback(
+    (gameId: GameId, goal: number | null) => {
+      const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? 'Game';
+      updateSave((prev) => {
+        const nextGoals = { ...(prev.gameGoals ?? {}) };
+        if (goal === null) {
+          delete nextGoals[gameId];
+        } else {
+          nextGoals[gameId] = goal;
+        }
+        return { ...prev, gameGoals: nextGoals };
+      });
+      showToast(
+        goal === null
+          ? `Cleared personal goal for ${gameTitle}`
+          : `Personal goal set: ${goal.toLocaleString()} pts in ${gameTitle}`
+      );
+    },
+    [showToast, updateSave]
+  );
+
+  const handleCopyStatsCard = useCallback(
+    (game: GameMeta) => {
+      const latest = saveRef.current;
+      const clearedCount = SKILL_BOUNTIES.filter(
+        (b) => b.gameId === game.id && latest.completedBounties.includes(b.id)
+      ).length;
+      const cardText = buildGameStatsClipboardCard(game, latest, clearedCount);
+      soundFx.uiCopy();
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard.writeText(cardText).catch(() => {});
+      }
+      showToast(`Copied ${game.title} stats card!`);
+    },
+    [showToast]
+  );
+
+  const handleResetGameRecord = useCallback(
+    (game: GameMeta) => {
+      updateSave((prev) => resetSingleGameRecord(prev, game.id));
+      showToast(`Reset saved record for ${game.title}`);
+    },
+    [showToast, updateSave]
   );
 
   const openDataSettings = useCallback(() => {
@@ -1256,6 +1583,14 @@ export default function App() {
       const bountyXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
       const totalXp = xpGained + achXp + bountyXp;
       const nextXp = candidate.xp + achXp + bountyXp;
+
+      const updatedSave: HubSaveData = {
+        ...candidate,
+        xp: nextXp,
+        unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
+        completedBounties: [...candidate.completedBounties, ...newBounties.map((b) => b.id)],
+      };
+
       const rankUp = detectRankUpEvent(prev.xp, nextXp, 'F1 Reflex Tester');
       if (!prev.quietLeveling) {
         if (rankUp) {
@@ -1266,7 +1601,7 @@ export default function App() {
           if (!rankUp) soundFx.achievement();
           showToast(`F1 Reflex ${ms}ms · +${totalXp} XP!`);
         } else if (xpGained > 0) {
-          if (!rankUp) soundFx.xpTick();
+          if (!rankUp) soundFx.coinEarned();
           showToast(
             isNewBest
               ? `New Best Reflex (${ms}ms) · +${xpGained} XP`
@@ -1277,17 +1612,15 @@ export default function App() {
         }
       }
 
-      return {
-        ...candidate,
-        xp: nextXp,
-        unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
-        completedBounties: [...candidate.completedBounties, ...newBounties.map((b) => b.id)],
-      };
+      return updatedSave;
     });
   };
 
-  const openTool = useCallback((tool: ToolId) => {
+  const openTool = useCallback((tool: ToolId, arenaMode?: 'reflex' | 'cps' | 'aim') => {
     soundFx.uiNav();
+    if (arenaMode) {
+      setToolsArenaMode(arenaMode);
+    }
     setSelectedTool(tool);
     setActiveNav('tools');
   }, []);
@@ -1321,6 +1654,10 @@ export default function App() {
           allGames={GAMES_CATALOG}
           filteredFavorites={filteredGames}
           favoriteIds={save.favorites}
+          pinnedGameIds={save.pinnedGames ?? []}
+          playQueueIds={save.playQueue ?? []}
+          maxPinnedGames={MAX_PINNED_GAMES}
+          maxPlayQueue={MAX_PLAY_QUEUE}
           collections={save.collections ?? []}
           highScores={save.highScores}
           gamePlaySeconds={save.gamePlaySeconds}
@@ -1328,6 +1665,8 @@ export default function App() {
           gridDensity={save.preferences.gridDensity}
           genreTabsNode={renderGenreTabs()}
           onPlayGame={launchGame}
+          onInspectGame={handleInspectGame}
+          onContextMenuGame={handleOpenContextMenu}
           onShuffleGames={(pool) => {
             const pick = pickNextRandomGame(pool, lastRandomGameIdRef.current);
             if (!pick) return;
@@ -1335,6 +1674,10 @@ export default function App() {
             launchGame(pick, false);
           }}
           onToggleFavorite={toggleFavorite}
+          onTogglePin={handleTogglePin}
+          onToggleQueue={handleToggleQueue}
+          onPromoteQueuedGame={handlePromoteQueuedGame}
+          onClearPlayQueue={handleClearPlayQueue}
           onBrowseAll={() => {
             soundFx.uiNav();
             setSearchQuery('');
@@ -1360,9 +1703,12 @@ export default function App() {
       {activeNav === 'tools' && (
         <ToolsSuite
           initialTool={selectedTool}
+          initialArenaMode={toolsArenaMode}
           notesText={save.notesText}
           bestReactionMs={save.bestReactionMs}
           bestCps={save.bestCps ?? null}
+          bestAimScore={save.bestAimScore ?? null}
+          bestWpm={save.bestWpm ?? null}
           soundEnabled={save.soundEnabled}
           onEnableSound={() => {
             if (!save.soundEnabled) toggleSound();
@@ -1370,6 +1716,8 @@ export default function App() {
           onNotesChange={(text) => updateSave((prev) => ({ ...prev, notesText: text }))}
           onRecordReaction={handleRecordReaction}
           onRecordCps={handleRecordCps}
+          onRecordAim={handleRecordAim}
+          onRecordTyping={handleRecordTyping}
           onOpenStealth={() => setActiveNav('stealth')}
           onActivateStealth={activateStealth}
           onLaunchRandom={launchRandomGame}
@@ -1382,8 +1730,10 @@ export default function App() {
           storagePersisted={storagePersisted}
           linkedFileName={backupFileHandle?.name ?? null}
           onUpdateUsername={(name) => {
-            updateSave((prev) => ({ ...prev, username: name }));
-            showToast(`Handle updated to ${name}`);
+            const cleaned = name.trim().slice(0, 24);
+            if (!cleaned) return;
+            updateSave((prev) => ({ ...prev, username: cleaned }));
+            showToast(`Handle updated to ${cleaned}`);
           }}
           onClaimDailyBonus={handleClaimDailyBonus}
           onClaimDailyQuest={handleClaimDailyQuest}
@@ -1405,6 +1755,10 @@ export default function App() {
           onUnlinkComputerFile={handleUnlinkComputerFile}
           onChangeTheme={handleThemeChange}
           onUpdatePreferences={handleUpdatePreferences}
+          onOpenStealth={() => {
+            soundFx.uiNav();
+            setActiveNav('stealth');
+          }}
           onResetPreferences={handleResetPreferences}
           onToggleQuietLeveling={handleToggleQuietLeveling}
           onToggleSound={toggleSound}
@@ -1650,10 +2004,61 @@ export default function App() {
         playedGameIds={playedGameIds}
         highScores={save.highScores}
         gamePlaySeconds={save.gamePlaySeconds}
+        save={save}
         reducedMotion={save.preferences.reducedMotion}
         onClose={() => setWheelModalOpen(false)}
         onLaunchGame={(game) => launchGame(game, false)}
         onToggleFavorite={toggleFavorite}
+        onInspectGame={setInspectedGame}
+      />
+
+      <GameContextMenu
+        menu={contextMenu}
+        catalog={GAMES_CATALOG}
+        save={save}
+        isSpotlighted={Boolean(contextMenu && contextMenu.game.id === spotlightGameId)}
+        onClose={() => setContextMenu(null)}
+        onPlay={(game) => launchGame(game, false)}
+        onInspect={handleInspectGame}
+        onFeatureInSpotlight={handleFeatureInSpotlight}
+        onToggleFavorite={toggleFavorite}
+        onTogglePin={handleTogglePin}
+        onToggleQueue={handleToggleQueue}
+        onToggleGameInCollection={handleToggleGameInCollection}
+        onCreateCollectionWithGame={handleCreateCollectionWithGame}
+        onSetGameGoal={handleSetGameGoal}
+        onCopyStatsCard={handleCopyStatsCard}
+        onResetGameRecord={handleResetGameRecord}
+      />
+
+      <GameInfoModal
+        game={inspectedGame}
+        catalog={GAMES_CATALOG}
+        save={save}
+        isSpotlighted={Boolean(inspectedGame && inspectedGame.id === spotlightGameId)}
+        focusSection={inspectorFocusSection}
+        onClose={() => {
+          setInspectedGame(null);
+          setInspectorFocusSection(null);
+        }}
+        onSelectGame={(nextGame) => {
+          setInspectorFocusSection(null);
+          setInspectedGame(nextGame);
+        }}
+        onPlay={(game) => launchGame(game, false)}
+        onToggleFavorite={toggleFavorite}
+        onTogglePin={handleTogglePin}
+        onToggleQueue={handleToggleQueue}
+        onFeatureInSpotlight={handleFeatureInSpotlight}
+        onToggleGameInCollection={handleToggleGameInCollection}
+        onCreateCollectionWithGame={handleCreateCollectionWithGame}
+        onSetGameGoal={handleSetGameGoal}
+        onCopyStatsCard={handleCopyStatsCard}
+        onUpdateGameNote={handleChangeGameNote}
+        onOpenFavorites={() => {
+          soundFx.uiNav();
+          setActiveNav('favorites');
+        }}
       />
 
       <CommandPalette
@@ -1681,7 +2086,8 @@ export default function App() {
             SYNTH_CHANNELS.find((c) => c.id === snap.mood)?.title ?? 'Synth Radio';
           showToast(snap.playing ? `Synth Radio · ${chTitle} ON` : 'Synth Radio paused');
         }}
-        onOpenReflexCps={() => openTool('reaction')}
+        onOpenReflexCps={() => openTool('reaction', 'reflex')}
+        onOpenAimTrainer={() => openTool('reaction', 'aim')}
         onOpenFavorites={() => {
           soundFx.uiNav();
           setActiveNav('favorites');
@@ -1755,7 +2161,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen hub-arena-bg text-white flex relative">
-        <aside className="hidden lg:flex w-[216px] shrink-0 flex-col border-r border-white/[0.08] bg-[#07060a]/95 px-3.5 py-4 sticky top-0 h-screen">
+        <aside className="hidden lg:flex w-[224px] shrink-0 flex-col border-r border-white/[0.09] bg-[#06060b]/92 backdrop-blur-2xl px-3.5 py-4 sticky top-0 h-screen shadow-[inset_-1px_0_0_rgba(255,255,255,0.03)]">
           <button
             type="button"
             onClick={() => {
@@ -1764,7 +2170,7 @@ export default function App() {
             }}
             className="flex items-center gap-3 pb-5 pl-0.5 cursor-pointer group text-left"
           >
-            <BrandEmblem size={42} className="rounded-xl group-hover:scale-[1.03] transition-transform" />
+            <BrandEmblem size={42} animated className="rounded-xl group-hover:scale-[1.03] transition-transform" />
             <BrandWordmark compact />
           </button>
 
@@ -1799,14 +2205,6 @@ export default function App() {
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => openTool('calculator')}
-              className="w-full h-[42px] flex items-center gap-3 px-3.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white hover:bg-white/[0.05] transition-all active:scale-[0.97] cursor-pointer"
-            >
-              <Calculator className="w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" />
-              <span>Calculator</span>
-            </button>
           </nav>
 
           <button
@@ -1820,12 +2218,12 @@ export default function App() {
         </aside>
 
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="border-b border-white/[0.07] bg-[#0a0a0e]/95 px-5 py-3 flex flex-wrap items-center gap-3 sticky top-0 z-20">
+          <header className="hub-console-topbar px-5 py-3 flex flex-wrap items-center gap-3 sticky top-0 z-20">
             <button
               type="button"
               onClick={openMobileMenu}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white cursor-pointer"
+              className="lg:hidden p-2 rounded-xl hub-glass-btn text-zinc-200 hover:text-white cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -1844,7 +2242,7 @@ export default function App() {
                 }}
                 placeholder="Search games... (/)"
                 aria-label="Search games"
-                className="w-full h-9 rounded-lg bg-[#07070a] border border-white/[0.08] focus:border-white/25 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-10 pr-10 text-sm text-white placeholder:text-zinc-500 transition-all"
+                className="w-full h-9 rounded-xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-10 pr-10 text-sm text-white placeholder:text-zinc-500 transition-all"
               />
               {searchQuery && (
                 <button
@@ -1858,26 +2256,16 @@ export default function App() {
               )}
             </div>
 
-            <div
-              className="inline-flex items-center h-9 p-1 rounded-lg bg-[#07070a] border border-white/[0.08] ml-auto shrink-0"
-              role="group"
-              aria-label="Hub visual layout"
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Open Quick Launcher (Ctrl+K)"
+              className="ml-auto inline-flex items-center gap-2 h-9 px-3 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <button
-                type="button"
-                onClick={() => handleThemeChange('amber')}
-                className="px-3 h-full rounded-md text-xs font-semibold text-zinc-400 hover:text-white transition-colors active:scale-[0.96] cursor-pointer whitespace-nowrap"
-              >
-                Console
-              </button>
-              <button
-                type="button"
-                onClick={() => handleThemeChange('midnight')}
-                className="px-3 h-full rounded-md text-xs font-semibold hub-segment-active cursor-pointer whitespace-nowrap"
-              >
-                Deck
-              </button>
-            </div>
+              <Command className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+              <span className="hidden sm:inline">Quick Launcher</span>
+              <span className="font-mono-num text-[10px] text-zinc-400">⌘K</span>
+            </button>
           </header>
 
           <main className="flex-1 px-5 py-6 space-y-6 max-w-[1260px] w-full">
@@ -1892,99 +2280,168 @@ export default function App() {
                       gameLevels={save.gameLevels}
                       gamePlaySeconds={save.gamePlaySeconds}
                       onPlay={launchGame}
+                      onContextMenuGame={handleOpenContextMenu}
+                    />
+                  )}
+                  {(save.playQueue ?? []).length > 0 && (
+                    <UpNextQueueBar
+                      queueIds={save.playQueue ?? []}
+                      catalog={GAMES_CATALOG}
+                      onPlayNext={(game) => launchGame(game, false)}
+                      onPromoteToFront={handlePromoteQueuedGame}
+                      onRemoveFromQueue={handleToggleQueue}
+                      onClearQueue={handleClearPlayQueue}
+                      onContextMenuGame={handleOpenContextMenu}
                     />
                   )}
                   <section className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-baseline gap-2.5">
-                        <h1 className="font-display text-2xl sm:text-3xl text-white">
-                          {searchQuery
-                            ? `Results (${filteredGames.length})`
-                            : category !== 'All'
-                            ? `${category} Games`
-                            : 'All Games'}
-                        </h1>
-                        <span className="text-xs font-mono-num font-semibold text-zinc-400">
-                          {filteredGames.length} playable
-                        </span>
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-baseline gap-2.5">
+                          <h1 className="font-display text-2xl sm:text-3xl text-white">
+                            {searchQuery
+                              ? `Results (${filteredGames.length})`
+                              : category !== 'All'
+                              ? `${category} Games`
+                              : 'Game Library'}
+                          </h1>
+                          <span className="text-xs font-mono-num font-semibold text-zinc-400">
+                            {filteredGames.length} playable
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2">
+
+                      <div className="flex flex-wrap items-center justify-between gap-2.5">
                         {renderGenreTabs()}
-                        <div
-                          role="group"
-                          aria-label="Filter by play status"
-                          className="inline-flex items-center h-9 p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0"
-                        >
-                          {(
-                            [
-                              { id: 'all', label: 'All', count: playStatusCounts.all },
-                              { id: 'played', label: 'Played', count: playStatusCounts.played },
-                              { id: 'unplayed', label: 'Unplayed', count: playStatusCounts.unplayed },
-                            ] as const
-                          ).map((opt) => {
-                            const active = playStatusFilter === opt.id;
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                aria-pressed={active}
-                                onClick={() => {
-                                  if (!active) soundFx.uiNav();
-                                  setPlayStatusFilter(opt.id);
-                                }}
-                                className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
-                                  active
-                                    ? 'hub-segment-active text-white'
-                                    : 'text-zinc-400 hover:text-white'
-                                }`}
-                              >
-                                <span>{opt.label}</span>
-                                {playStatusCounts.played > 0 && opt.id !== 'all' && (
-                                  <span className="font-mono-num text-[10px] opacity-75">
-                                    {opt.count}
-                                  </span>
-                                )}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {(category !== 'All' || playStatusFilter !== 'all' || searchQuery.trim() !== '') && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              soundFx.uiClick();
-                              setCategory('All');
-                              setPlayStatusFilter('all');
-                              setSearchQuery('');
-                            }}
-                            className="h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                        <div className="flex flex-wrap items-center gap-2">
+                          <div
+                            role="group"
+                            aria-label="Filter by play status"
+                            className="inline-flex items-center h-9 p-1 rounded-xl hub-recessed-well shrink-0"
                           >
-                            <X className="w-3.5 h-3.5" />
-                            <span>Reset</span>
-                          </button>
-                        )}
+                            {(
+                              [
+                                { id: 'all', label: 'All', count: playStatusCounts.all },
+                                { id: 'played', label: 'Played', count: playStatusCounts.played },
+                                { id: 'unplayed', label: 'Unplayed', count: playStatusCounts.unplayed },
+                              ] as const
+                            ).map((opt) => {
+                              const active = playStatusFilter === opt.id;
+                              return (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => {
+                                    if (!active) soundFx.uiNav();
+                                    setPlayStatusFilter(opt.id);
+                                  }}
+                                  className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                                    active
+                                      ? 'hub-segment-active text-white'
+                                      : 'text-zinc-400 hover:text-white'
+                                  }`}
+                                >
+                                  <span>{opt.label}</span>
+                                  {playStatusCounts.played > 0 && opt.id !== 'all' && (
+                                    <span className="font-mono-num text-[10px] opacity-75">
+                                      {opt.count}
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          <div className="relative shrink-0">
+                            <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <select
+                              value={sortMode}
+                              onChange={(e) => {
+                                soundFx.uiNav();
+                                setSortMode(e.target.value as GameSortMode);
+                              }}
+                              aria-label="Sort games"
+                              className="appearance-none h-9 rounded-xl hub-recessed-well hover:border-white/20 focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
+                            >
+                              <option value="featured" className="bg-[#0e0e14] text-white">Featured</option>
+                              <option value="most-played" className="bg-[#0e0e14] text-white">Most Played</option>
+                              <option value="top-score" className="bg-[#0e0e14] text-white">Top Score</option>
+                              <option value="alphabetical" className="bg-[#0e0e14] text-white">A–Z</option>
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                          {(category !== 'All' || playStatusFilter !== 'all' || searchQuery.trim() !== '') && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                soundFx.uiClick();
+                                setCategory('All');
+                                setPlayStatusFilter('all');
+                                setSearchQuery('');
+                              }}
+                              className="h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                              <span>Reset</span>
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
-                    <div className={getLibraryGridClasses(save.preferences.gridDensity, 'deck')}>
-                      {filteredGames.map((game, idx) => (
-                        <div
-                          key={`deck-${category}-${game.id}`}
-                          className="hub-grid-slot"
-                          style={{ animationDelay: `${Math.min(idx, 11) * 32}ms` }}
+                    {filteredGames.length === 0 ? (
+                      <div className="rounded-3xl hub-card-glass p-12 text-center space-y-3">
+                        <p className="font-display text-2xl uppercase text-white">
+                          {searchQuery.trim()
+                            ? `No games match "${searchQuery.trim()}"`
+                            : playStatusFilter === 'played'
+                            ? 'No played games here yet'
+                            : playStatusFilter === 'unplayed'
+                            ? 'You have played every game in this category'
+                            : 'No games found'}
+                        </p>
+                        <p className="text-sm text-zinc-400">
+                          {searchQuery.trim()
+                            ? 'Try searching for Dirtillion, Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, or 2048.'
+                            : 'Reset your filters to browse the full catalog.'}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundFx.uiClick();
+                            setSearchQuery('');
+                            setCategory('All');
+                            setPlayStatusFilter('all');
+                          }}
+                          className="px-5 py-2 rounded-xl hub-crimson-cta text-xs font-semibold cursor-pointer"
                         >
-                          <GamePosterCard
-                            game={game}
-                            entranceIndex={idx}
-                            isFavorite={save.favorites.includes(game.id)}
-                            bestScore={save.highScores[game.id]}
-                            playSeconds={save.gamePlaySeconds[game.id]}
-                            levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
-                            onPlay={launchGame}
-                            onToggleFavorite={toggleFavorite}
-                          />
-                        </div>
-                      ))}
-                    </div>
+                          Show All Games
+                        </button>
+                      </div>
+                    ) : (
+                      <div className={getLibraryGridClasses(save.preferences.gridDensity, 'deck')}>
+                        {filteredGames.map((game, idx) => (
+                          <div
+                            key={`deck-${category}-${playStatusFilter}-${sortMode}-${game.id}`}
+                            className="hub-grid-slot"
+                            style={{ animationDelay: `${Math.min(idx, 11) * 32}ms` }}
+                          >
+                            <GamePosterCard
+                              game={game}
+                              entranceIndex={idx}
+                              isFavorite={save.favorites.includes(game.id)}
+                              isPinned={(save.pinnedGames ?? []).includes(game.id)}
+                              bestScore={save.highScores[game.id]}
+                              playSeconds={save.gamePlaySeconds[game.id]}
+                              levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
+                              onPlay={launchGame}
+                              onToggleFavorite={toggleFavorite}
+                              onInspectGame={handleInspectGame}
+                              onContextMenuGame={handleOpenContextMenu}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </section>
                 </div>
               ) : (
@@ -1994,12 +2451,12 @@ export default function App() {
           </main>
         </div>
 
-        <aside className="hidden xl:flex w-[250px] shrink-0 flex-col justify-between border-l border-white/[0.08] bg-[#07060a]/95 p-4 sticky top-0 h-screen">
+        <aside className="hidden xl:flex w-[258px] shrink-0 flex-col justify-between border-l border-white/[0.09] bg-[#06060b]/92 backdrop-blur-2xl p-4 sticky top-0 h-screen shadow-[inset_1px_0_0_rgba(255,255,255,0.03)]">
           <div className="space-y-3.5">
             <button
               type="button"
               onClick={activateStealth}
-              className="w-full py-3 px-4 rounded-xl hub-card-glass border-[#ff6a00]/45 text-[#ff8c1a] hover:bg-[#ff1e2d]/20 hover:border-[#ff6a00] hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl hub-card-glass border-[var(--hub-accent-border)] text-[var(--hub-accent-bright)] hover:bg-[var(--hub-accent)] hover:border-transparent hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <EyeOff className="w-4 h-4" />
               Stealth Mode
@@ -2012,7 +2469,7 @@ export default function App() {
                 soundFx.uiNav();
                 setActiveNav('profile');
               }}
-              className={`w-full rounded-xl hub-card-glass p-3.5 text-left space-y-2.5 hover:border-[#ff6a00]/65 transition-all cursor-pointer ${
+              className={`w-full rounded-xl hub-card-glass p-3.5 text-left space-y-2.5 hover:border-[var(--hub-accent-border)] transition-all cursor-pointer ${
                 recentRankUp ? 'hub-rankup-flash border-[#ffb84d]/80' : ''
               }`}
             >
@@ -2021,7 +2478,7 @@ export default function App() {
                   <RankBadge tier={rankTier} level={levelInfo.level} size="xs" celebrating={Boolean(recentRankUp)} />
                   <span className="font-display text-sm text-white truncate">{save.username}</span>
                 </div>
-                <span className="font-mono-num text-xs font-bold text-[#ff8524] shrink-0">LVL {levelInfo.level}</span>
+                <span className="font-mono-num text-xs font-bold text-[var(--hub-accent-bright)] shrink-0">LVL {levelInfo.level}</span>
               </div>
               <div className="h-1.5 rounded-full bg-black/80 overflow-hidden ring-1 ring-white/10">
                 <div
@@ -2034,14 +2491,17 @@ export default function App() {
                   <span aria-hidden="true" className="hub-bar-sheen absolute inset-0 block" />
                 </div>
               </div>
-              <div className="text-[11px] font-mono-num text-zinc-400">
-                {rankTier.title} · {save.unlockedAchievements.length}/{ACHIEVEMENTS.length} trophies
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono-num text-zinc-400">
+                <span className="truncate">{rankTier.title}</span>
+                <span className="shrink-0 text-zinc-300">
+                  {save.unlockedAchievements.length}/{ACHIEVEMENTS.length} trophies
+                </span>
               </div>
             </button>
             )}
 
-            <div className="rounded-xl hub-card-glass border-[#ff6a00]/45 p-3 space-y-2.5">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#ff8524] flex items-center justify-between">
+            <div className="rounded-xl hub-card-glass border-[var(--hub-accent-border)] p-3 space-y-2.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] flex items-center justify-between">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> Today’s Pick
                 </span>
@@ -2075,9 +2535,9 @@ export default function App() {
                 soundFx.uiNav();
                 setActiveNav('settings');
               }}
-              className="w-full py-2.5 px-4 rounded-xl hub-card-glass text-zinc-200 hover:border-[#ff6a00]/70 hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl hub-card-glass text-zinc-200 hover:border-[var(--hub-accent-border)] hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <Settings className="w-4 h-4 text-[#ff6a00]" />
+              <Settings className="w-4 h-4 text-[var(--hub-accent-bright)]" />
               Settings
             </button>
 
@@ -2105,14 +2565,14 @@ export default function App() {
                     soundFx.uiClick();
                     importInputRef.current?.click();
                   }}
-                  className="py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[#ff6a00]/70 text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                  className="py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[var(--hub-accent-border)] text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer"
                 >
                   Import
                 </button>
                 <button
                   type="button"
                   onClick={handleExportSave}
-                  className="py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[#ff6a00]/70 text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                  className="py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[var(--hub-accent-border)] text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer"
                 >
                   Export
                 </button>
@@ -2121,14 +2581,14 @@ export default function App() {
           </div>
 
           <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/[0.07]">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={openPalette}
                 aria-label="Open Quick Launcher (Ctrl+K)"
-                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[#ff6a00]/65 text-zinc-300 hover:text-[#ff8524] flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
               >
-                <Command className="w-4 h-4" />
+                <Command className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
@@ -2137,23 +2597,23 @@ export default function App() {
                   setActiveNav('profile');
                 }}
                 aria-label="Open Achievements and Trophies"
-                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
               >
-                <Trophy className="w-4 h-4" />
+                <Trophy className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={toggleSound}
                 aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-                className="w-9 h-9 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer"
               >
-                {save.soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-zinc-500" />}
+                {save.soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5 text-zinc-500" />}
               </button>
             </div>
             <button
               type="button"
               onClick={activateStealth}
-              className="px-3 py-2 rounded-lg hub-card-glass border-[var(--hub-accent-border)] hover:border-[var(--hub-accent-bright)] text-[var(--hub-accent-bright)] hover:text-white text-xs font-mono-num font-bold transition-all cursor-pointer"
+              className="h-8 px-2.5 rounded-lg hub-card-glass border-[var(--hub-accent-border)] hover:border-[var(--hub-accent-bright)] text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-mono-num font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer"
             >
               PANIC [{formatPanicKeyBadge(save.panicKey)}]
             </button>
@@ -2170,15 +2630,17 @@ export default function App() {
   // =========================================================================
   const topNavLinks: Array<{ id: NavSection; label: string }> = [
     { id: 'games', label: 'Games' },
-    { id: 'favorites', label: 'Favorites' },
-    { id: 'profile', label: 'Profile' },
+    { id: 'favorites', label: 'My Lists' },
     { id: 'tools', label: 'Tools' },
-    { id: 'stealth', label: 'Stealth' },
-    { id: 'settings', label: 'Settings' },
+    { id: 'profile', label: 'Profile' },
   ];
 
   const spotlightGame =
     GAMES_CATALOG.find((g) => g.id === spotlightGameId) ?? GAMES_CATALOG[0];
+  const defaultFeaturedGames = GAMES_CATALOG.slice(0, 5);
+  const spotlightFeaturedGames = defaultFeaturedGames.some((g) => g.id === spotlightGame.id)
+    ? defaultFeaturedGames
+    : [spotlightGame, ...defaultFeaturedGames.slice(0, 4)];
 
   return (
     <div className="min-h-screen hub-arena-bg text-white relative overflow-x-clip flex flex-col">
@@ -2263,7 +2725,7 @@ export default function App() {
           <nav
             ref={topNavRef}
             aria-label="Main navigation"
-            className="relative hidden md:flex items-center justify-center gap-5 h-full justify-self-center"
+            className="relative hidden md:flex items-center justify-center gap-4 xl:gap-5 h-full justify-self-center"
           >
             {navGlider.ready && (
               <>
@@ -2314,16 +2776,19 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Compact Utility Cluster (Search, Level, Sound, Auto-Save, Stealth) */}
+          {/* Zone 3: Compact Utility Cluster (Search, Level, Sound, Settings, Stealth) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-self-end">
             <button
               type="button"
               onClick={openPalette}
               aria-label="Search games"
               title="Quick Launcher (Ctrl+K)"
-              className="flex w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white items-center justify-center transition-all cursor-pointer shrink-0"
+              className="flex items-center justify-center gap-2 w-8 h-8 sm:w-9 sm:h-9 xl:w-auto xl:px-3 rounded-xl hub-glass-btn text-zinc-200 hover:text-white cursor-pointer shrink-0"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-4 h-4 shrink-0" />
+              <span className="hidden xl:inline font-mono-num text-[11px] font-semibold text-zinc-400">
+                ⌘K
+              </span>
             </button>
 
             {!save.quietLeveling && (
@@ -2339,7 +2804,7 @@ export default function App() {
                 className={`group flex items-center gap-2 h-9 pl-1.5 pr-3 rounded-xl transition-all cursor-pointer shrink-0 ${
                   recentRankUp
                     ? 'hub-rankup-flash bg-[#161015] border border-[#ffb84d]/80'
-                    : 'bg-gradient-to-b from-white/[0.07] to-white/[0.03] hover:from-white/[0.12] hover:to-white/[0.05] border border-white/[0.12] hover:border-[#fde047]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'hub-glass-btn hover:border-[#fde047]/65'
                 }`}
               >
                 <RankBadge
@@ -2355,7 +2820,7 @@ export default function App() {
                 >
                   LVL {recentRankUp ? recentRankUp.newLevel : levelInfo.level}
                 </span>
-                <span className="w-12 h-1.5 rounded-full bg-black/70 ring-1 ring-white/[0.1] overflow-hidden">
+                <span className="w-12 h-1.5 rounded-full bg-black/80 ring-1 ring-white/[0.1] overflow-hidden">
                   <span
                     className="relative block h-full rounded-full overflow-hidden transition-all duration-300"
                     style={{
@@ -2394,18 +2859,54 @@ export default function App() {
             )}
 
             {radioSnap.playing && save.soundEnabled && (
-              <button
-                type="button"
-                onClick={() => openTool('radio')}
-                title={`Synth Radio: ${SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Live'} — click to open controls`}
-                aria-label="Open Synth Radio controls"
-                className="hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.14)] text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap"
+              <div
+                role="group"
+                aria-label="Live Synth Radio controls"
+                className="hidden sm:inline-flex items-center h-9 rounded-xl border border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.14)] overflow-hidden shrink-0"
               >
-                <Radio className="w-3.5 h-3.5 animate-pulse shrink-0" />
-                <span className="hidden lg:inline">
-                  {SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Radio'}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => openTool('radio')}
+                  title={`Synth Radio: ${SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Live'} — click to open Radio Deck`}
+                  aria-label="Open Synth Radio Deck"
+                  className="inline-flex items-center gap-1.5 h-full pl-2.5 pr-2 text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Radio className="w-3.5 h-3.5 animate-pulse shrink-0" />
+                  <span className="hidden lg:inline">
+                    {SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Radio'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = SYNTH_CHANNELS.findIndex((c) => c.id === radioSnap.mood);
+                    const nextChannel = SYNTH_CHANNELS[(idx + 1) % SYNTH_CHANNELS.length];
+                    if (nextChannel) {
+                      soundFx.uiNav();
+                      ambientSynth.setMood(nextChannel.id);
+                      showToast(`Synth Radio · ${nextChannel.title}`);
+                    }
+                  }}
+                  title="Switch to next Synth Radio channel"
+                  aria-label="Next Synth Radio channel"
+                  className="w-7 h-full inline-flex items-center justify-center border-l border-white/10 text-zinc-200 hover:text-white hover:bg-white/[0.1] transition-colors cursor-pointer"
+                >
+                  <SkipForward className="w-3 h-3" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.uiClick();
+                    ambientSynth.toggle();
+                    showToast('Synth Radio paused');
+                  }}
+                  title="Pause Synth Radio (Shift+R)"
+                  aria-label="Pause Synth Radio"
+                  className="w-7 h-full inline-flex items-center justify-center border-l border-white/10 text-zinc-200 hover:text-white hover:bg-white/[0.1] transition-colors cursor-pointer"
+                >
+                  <Pause className="w-3 h-3" />
+                </button>
+              </div>
             )}
 
             <button
@@ -2416,7 +2917,7 @@ export default function App() {
               aria-label={save.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
               className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
                 save.soundEnabled
-                  ? 'border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[var(--hub-accent-bright)] hover:text-white'
+                  ? 'hub-glass-btn text-[var(--hub-accent-bright)] hover:text-white'
                   : 'border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20'
               }`}
             >
@@ -2425,12 +2926,21 @@ export default function App() {
 
             <button
               type="button"
-              onClick={openDataSettings}
-              title={`${formatLastSavedLabel(save.lastSavedAt)} on this computer · No sign-in required — Click for Backup & Save Code`}
-              aria-label="Automatic Computer Save & Backups"
-              className="hidden sm:flex w-9 h-9 rounded-xl border border-emerald-400/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/60 items-center justify-center transition-all cursor-pointer shrink-0"
+              onClick={() => {
+                if (activeNav !== 'settings') soundFx.uiNav();
+                setSettingsInitialTab('appearance');
+                setActiveNav('settings');
+              }}
+              title="Settings, Backups & Stealth Cloak"
+              aria-label="Settings"
+              aria-current={activeNav === 'settings' ? 'page' : undefined}
+              className={`hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${
+                activeNav === 'settings'
+                  ? 'border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.16)] text-white'
+                  : 'hub-glass-btn text-zinc-300 hover:text-white'
+              }`}
             >
-              <HardDrive className="w-4 h-4" />
+              <Settings className="w-4 h-4" />
             </button>
 
             <button
@@ -2438,7 +2948,7 @@ export default function App() {
               onClick={activateStealth}
               title={`Instant Stealth (${formatPanicKeyBadge(save.panicKey)})`}
               aria-label="Activate Stealth Mode"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl hub-glass-btn text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
             >
               <EyeOff className="w-4 h-4" />
             </button>
@@ -2455,7 +2965,7 @@ export default function App() {
               {!searchQuery && category === 'All' && save.preferences.showSpotlight && (
                 <ConsoleSpotlight
                   game={spotlightGame}
-                  featuredGames={GAMES_CATALOG.slice(0, 5)}
+                  featuredGames={spotlightFeaturedGames}
                   bestScore={save.highScores[spotlightGame.id]}
                   playSeconds={save.gamePlaySeconds[spotlightGame.id]}
                   isFavorite={save.favorites.includes(spotlightGame.id)}
@@ -2463,6 +2973,8 @@ export default function App() {
                   onPlay={launchGame}
                   onToggleFavorite={toggleFavorite}
                   onLaunchRandom={openMysteryWheel}
+                  onInspectGame={handleInspectGame}
+                  onContextMenuGame={handleOpenContextMenu}
                   onSelectSpotlight={setSpotlightGameId}
                 />
               )}
@@ -2489,139 +3001,162 @@ export default function App() {
                   gameLevels={save.gameLevels}
                   gamePlaySeconds={save.gamePlaySeconds}
                   onPlay={launchGame}
+                  onContextMenuGame={handleOpenContextMenu}
                 />
               )}
 
-              {/* Library Filter Bar + Balanced 4-Column Collector Grid */}
-              <section className="space-y-5 pt-5 relative">
+              {/* Up Next Play Queue Bar (Only Shown When 1+ Games Are Queued) */}
+              {(save.playQueue ?? []).length > 0 && (
+                <UpNextQueueBar
+                  queueIds={save.playQueue ?? []}
+                  catalog={GAMES_CATALOG}
+                  onPlayNext={(game) => launchGame(game, false)}
+                  onPromoteToFront={handlePromoteQueuedGame}
+                  onRemoveFromQueue={handleToggleQueue}
+                  onClearQueue={handleClearPlayQueue}
+                  onContextMenuGame={handleOpenContextMenu}
+                />
+              )}
+
+              {/* Library Control Bar + Collector Grid */}
+              <section className="space-y-6 pt-5 relative">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3.5 flex-wrap">
-                    <div className="flex items-baseline gap-2.5 pr-1">
+
+                {/* Clean 2-Tier Library Control Header */}
+                <div className="space-y-3">
+                  {/* Row 1: Section Title & Search */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-baseline gap-2.5">
                       <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white">
                         Game Library
                       </h2>
-                      <span className="text-xs font-mono-num text-zinc-500 hidden sm:inline">
-                        {filteredGames.length}
+                      <span className="text-xs font-mono-num text-zinc-400">
+                        {filteredGames.length} {filteredGames.length === 1 ? 'game' : 'games'}
                       </span>
                     </div>
-                    {renderGenreTabs()}
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                    <div
-                      role="group"
-                      aria-label="Filter by play status"
-                      className="inline-flex items-center h-9 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] shrink-0"
-                    >
-                      {(
-                        [
-                          { id: 'all', label: 'All', count: playStatusCounts.all },
-                          { id: 'played', label: 'Played', count: playStatusCounts.played },
-                          { id: 'unplayed', label: 'Unplayed', count: playStatusCounts.unplayed },
-                        ] as const
-                      ).map((opt) => {
-                        const active = playStatusFilter === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => {
-                              if (!active) soundFx.uiNav();
-                              setPlayStatusFilter(opt.id);
-                            }}
-                            className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
-                              active
-                                ? 'hub-segment-active text-white'
-                                : 'text-zinc-400 hover:text-white'
-                            }`}
-                          >
-                            <span>{opt.label}</span>
-                            {playStatusCounts.played > 0 && opt.id !== 'all' && (
-                              <span className="font-mono-num text-[10px] opacity-75">
-                                {opt.count}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="relative shrink-0">
-                      <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <select
-                        value={sortMode}
-                        onChange={(e) => {
-                          soundFx.uiNav();
-                          setSortMode(e.target.value as GameSortMode);
-                        }}
-                        aria-label="Sort games"
-                        className="appearance-none h-9 rounded-xl bg-black/45 hover:bg-black/60 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
-                      >
-                        <option value="featured" className="bg-[#0e0e14] text-white">Featured</option>
-                        <option value="most-played" className="bg-[#0e0e14] text-white">Most Played</option>
-                        <option value="top-score" className="bg-[#0e0e14] text-white">Top Score</option>
-                        <option value="alphabetical" className="bg-[#0e0e14] text-white">A–Z</option>
-                      </select>
-                      <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-
-                    <div className="relative flex-1 min-w-[160px] sm:w-52 md:w-60">
-                      <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        ref={librarySearchInputRef}
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Filter library... (/)"
-                        aria-label="Search games"
-                        className="w-full h-9 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
-                      />
-                      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                        {searchQuery ? (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              soundFx.uiClick();
-                              setSearchQuery('');
-                            }}
-                            aria-label="Clear search"
-                            className="p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer"
-                          >
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={openPalette}
-                            aria-label="Open Quick Launcher (Ctrl+K)"
-                            className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
-                          >
-                            ⌘K
-                          </button>
-                        )}
+                    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                      <div className="relative flex-1 min-w-[180px] sm:w-64">
+                        <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          ref={librarySearchInputRef}
+                          type="text"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder="Filter library... (/)"
+                          aria-label="Search games"
+                          className="w-full h-9 rounded-xl hub-recessed-well backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+                        />
+                        <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                          {searchQuery ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                soundFx.uiClick();
+                                setSearchQuery('');
+                              }}
+                              aria-label="Clear search"
+                              className="p-1 rounded-md text-zinc-400 hover:text-white cursor-pointer"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={openPalette}
+                              aria-label="Open Quick Launcher (Ctrl+K)"
+                              className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.09] font-mono-num text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
+                            >
+                              ⌘K
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
+                  </div>
 
-                    {(category !== 'All' || playStatusFilter !== 'all' || searchQuery.trim() !== '') && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundFx.uiClick();
-                          setCategory('All');
-                          setPlayStatusFilter('all');
-                          setSearchQuery('');
-                        }}
-                        className="h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                  {/* Row 2: Genre Tabs on Left, Status & Sort Controls on Right */}
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    {renderGenreTabs()}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div
+                        role="group"
+                        aria-label="Filter by play status"
+                        className="inline-flex items-center h-9 p-1 rounded-xl hub-recessed-well shrink-0"
                       >
-                        <X className="w-3.5 h-3.5" />
-                        <span>Reset</span>
-                      </button>
-                    )}
+                        {(
+                          [
+                            { id: 'all', label: 'All', count: playStatusCounts.all },
+                            { id: 'played', label: 'Played', count: playStatusCounts.played },
+                            { id: 'unplayed', label: 'Unplayed', count: playStatusCounts.unplayed },
+                          ] as const
+                        ).map((opt) => {
+                          const active = playStatusFilter === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => {
+                                if (!active) soundFx.uiNav();
+                                setPlayStatusFilter(opt.id);
+                              }}
+                              className={`px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                                active
+                                  ? 'hub-segment-active text-white'
+                                  : 'text-zinc-400 hover:text-white'
+                              }`}
+                            >
+                              <span>{opt.label}</span>
+                              {playStatusCounts.played > 0 && opt.id !== 'all' && (
+                                <span className="font-mono-num text-[10px] opacity-75">
+                                  {opt.count}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="relative shrink-0">
+                        <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <select
+                          value={sortMode}
+                          onChange={(e) => {
+                            soundFx.uiNav();
+                            setSortMode(e.target.value as GameSortMode);
+                          }}
+                          aria-label="Sort games"
+                          className="appearance-none h-9 rounded-xl hub-recessed-well hover:border-white/20 focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors"
+                        >
+                          <option value="featured" className="bg-[#0e0e14] text-white">Featured</option>
+                          <option value="most-played" className="bg-[#0e0e14] text-white">Most Played</option>
+                          <option value="top-score" className="bg-[#0e0e14] text-white">Top Score</option>
+                          <option value="alphabetical" className="bg-[#0e0e14] text-white">A–Z</option>
+                        </select>
+                        <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+
+                      {(category !== 'All' || playStatusFilter !== 'all' || searchQuery.trim() !== '') && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundFx.uiClick();
+                            setCategory('All');
+                            setPlayStatusFilter('all');
+                            setSearchQuery('');
+                          }}
+                          className="h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                          <span>Reset</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -2666,12 +3201,15 @@ export default function App() {
                           game={game}
                           entranceIndex={idx}
                           isFavorite={save.favorites.includes(game.id)}
+                          isPinned={(save.pinnedGames ?? []).includes(game.id)}
                           bestScore={save.highScores[game.id]}
                           playSeconds={save.gamePlaySeconds[game.id]}
                           levelBadge={formatGameLevelBadge(game.id, save.gameLevels[game.id])}
                           isSelected={false}
                           onPlay={launchGame}
                           onToggleFavorite={toggleFavorite}
+                          onInspectGame={handleInspectGame}
+                          onContextMenuGame={handleOpenContextMenu}
                         />
                       </div>
                     ))}
@@ -2700,8 +3238,12 @@ export default function App() {
       </main>
 
       {/* Quiet Minimal Console Footer */}
-      <footer className="relative z-10 border-t border-white/[0.06] bg-black/35">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
+      <footer className="relative z-10 border-t border-white/[0.07] bg-black/45 backdrop-blur-md">
+        <div
+          aria-hidden="true"
+          className="hub-specular-line pointer-events-none absolute inset-x-16 top-0 h-[1px] opacity-45"
+        />
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4.5 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
           <div className="flex items-center gap-2.5">
             <BrandEmblem size={26} className="rounded-lg" />
             <span className="font-display font-extrabold text-sm tracking-[0.04em] uppercase">
@@ -2712,7 +3254,7 @@ export default function App() {
               <span className="text-zinc-400 font-bold text-xs tracking-[0.14em]">GAMING HUB</span>
             </span>
             <span aria-hidden="true" className="text-zinc-700">·</span>
-            <span>{GAMES_CATALOG.length} playable games</span>
+            <span className="font-mono-num text-zinc-400">{GAMES_CATALOG.length} playable games</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <button

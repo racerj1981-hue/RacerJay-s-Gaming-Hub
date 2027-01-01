@@ -56,6 +56,10 @@ import { MeteorDefenseGame } from '../games/MeteorDefenseGame';
 import { ApexBreakerGame } from '../games/ApexBreakerGame';
 import { TurboSnakeGame } from '../games/TurboSnakeGame';
 import { Game2048Nitro } from '../games/Game2048Nitro';
+import { ApexSurvivorGame } from '../games/ApexSurvivorGame';
+import { StackRushGame } from '../games/StackRushGame';
+import { BastionTdGame } from '../games/BastionTdGame';
+import { BlockBlastGame } from '../games/BlockBlastGame';
 import { computeLevelFromXp, formatGameLevelBadge } from '../utils/storage';
 import { formatDurationExact, formatSessionClock } from '../utils/activityStats';
 import { evaluateDailyQuests } from '../utils/dailyQuests';
@@ -188,9 +192,11 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     [game, allGames]
   );
 
-  // Skill-based live XP & score milestone state + Universal Active Play XP across all 17 games
+  // Skill-based live XP & score milestone state + Universal Active Play XP across all 18 games
   const [sessionXpEarned, setSessionXpEarned] = useState(0);
   const [xpBurst, setXpBurst] = useState<{ id: number; label: string } | null>(null);
+  const autostartRef = useRef(autostart);
+  autostartRef.current = autostart;
 
   const recordedRef = useRef(false);
   const lastRunEndAtRef = useRef(0);
@@ -232,7 +238,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     setSwitcherOpen(false);
     setPitStopOpen(false);
     setRunKey(0);
-    setForceAutostart(autostart);
+    setForceAutostart(autostartRef.current);
     setIsNewBest(false);
     setSessionSeconds(0);
     setSessionXpEarned(0);
@@ -250,7 +256,9 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     baselineBestRef.current = bestScore;
     celebratedBestRef.current = false;
     setIsFullscreen(Boolean(document.fullscreenElement));
-  }, [game.id, autostart]);
+    // Only reset session counters when switching to a different game
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game.id]);
 
   const triggerLiveXp = useCallback((amount: number, reason: string, silentAudio = false) => {
     if (amount <= 0) return;
@@ -268,7 +276,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
     earnXpRef.current(amount, reason);
   }, []);
 
-  // Universal Active Play XP Ticker — runs reliably across ALL 17 games (native + WebGL + iframes)
+  // Universal Active Play XP Ticker — runs reliably across ALL 18 games (native + WebGL + iframes)
   // whenever the game tab is visible and unpaused so leveling NEVER freezes at 0.
   useEffect(() => {
     if (!usesActivePlayXp) return;
@@ -732,6 +740,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
       }
     };
     const onMessage = (e: MessageEvent) => {
+      if (e.origin && e.origin !== window.location.origin) return;
       const data = e.data as { type?: string } | null;
       if (data?.type === 'shiesty:exit-fullscreen') {
         exitFullscreenSafe();
@@ -936,6 +945,14 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             onSave2048={onSave2048}
           />
         );
+      case 'apex-survivor':
+        return <ApexSurvivorGame key={`${game.id}-${runKey}`} {...sharedProps} />;
+      case 'stack-rush':
+        return <StackRushGame key={`${game.id}-${runKey}`} {...sharedProps} soundEnabled={soundEnabled} />;
+      case 'bastion-td':
+        return <BastionTdGame key={`${game.id}-${runKey}`} {...sharedProps} soundEnabled={soundEnabled} />;
+      case 'block-blast':
+        return <BlockBlastGame key={`${game.id}-${runKey}`} {...sharedProps} soundEnabled={soundEnabled} />;
     }
   };
 
@@ -1018,6 +1035,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                 aria-label="Switch to another game"
                 className="hub-pop-enter absolute left-0 top-full mt-2 w-76 sm:w-84 rounded-2xl hub-cabinet overflow-hidden z-50"
               >
+                <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
                 <div className="p-2.5 border-b border-white/[0.08] bg-black/35">
                   <div className="relative">
                     <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1038,7 +1056,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                       }}
                       placeholder={`Switch among ${allGames.length} games...`}
                       aria-label="Filter games to switch"
-                      className="w-full h-8 rounded-lg bg-white/[0.05] border border-white/[0.1] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs text-white placeholder:text-zinc-500"
+                      className="w-full h-8 rounded-lg hub-recessed-well focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs text-white placeholder:text-zinc-500"
                     />
                     {switcherQuery && (
                       <button
@@ -1132,10 +1150,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           {/* Clean Level Progress Meter (always visible on sm+, hidden when Quiet Leveling is on) */}
           {!quietLeveling && (
           <div
-            className={`hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${
+            className={`hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl relative transition-all duration-300 ${
               recentRankUp
-                ? 'hub-rankup-flash border border-[#ffb84d]/80'
-                : 'border border-white/[0.09]'
+                ? 'hub-rankup-flash bg-white/[0.05] border border-[#ffb84d]/80'
+                : 'hub-recessed-well'
             }`}
             title={`${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`}
             aria-label={`Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP`}
@@ -1223,7 +1241,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           )}
 
           <div
-            className="flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]"
+            className="flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl hub-recessed-well"
             title={`Active session playtime for ${game.title} (auto-saved)`}
             aria-label={`Session time ${formatSessionClock(sessionSeconds)}`}
           >
@@ -1232,7 +1250,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
           </div>
 
           {isScoredGame && (
-            <div className="hidden sm:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]">
+            <div className="hidden sm:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl hub-recessed-well">
               <span>
                 Score <strong className="text-[var(--hub-accent-bright)]">{liveScore.toLocaleString()}</strong>
               </span>
@@ -1373,9 +1391,10 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
             <aside
               role="region"
               aria-label="Game Pit-Stop Info and Daily Quests"
-              className="hub-pop-enter w-full max-w-md max-h-full overflow-y-auto rounded-2xl hub-cabinet border border-white/14 p-5 space-y-4 shadow-[0_26px_70px_-14px_rgba(0,0,0,0.95)]"
+              className="hub-pop-enter relative overflow-hidden w-full max-w-md max-h-full overflow-y-auto rounded-2xl hub-cabinet border border-white/14 p-5 space-y-4 shadow-[0_26px_70px_-14px_rgba(0,0,0,0.95)]"
               onClick={(e) => e.stopPropagation()}
             >
+              <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[var(--hub-accent-bright)]">
@@ -1579,7 +1598,7 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                     <Palette className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
                     <span>Accent</span>
                   </div>
-                  <div className="flex items-center gap-2" role="group" aria-label="Switch Hub accent color">
+                  <div className="flex flex-wrap items-center justify-end gap-2" role="group" aria-label="Switch Hub accent color">
                     {HUB_ACCENT_PRESETS.map((preset) => {
                       const active = currentAccent === preset.id;
                       return (
@@ -1713,7 +1732,13 @@ export const GameTheater: React.FC<GameTheaterProps> = ({
                         ? 'Lo-Fi'
                         : ch.id === 'turbo-arcade'
                         ? 'Turbo'
-                        : 'Night Drive';
+                        : ch.id === 'night-drive'
+                        ? 'Night Drive'
+                        : ch.id === 'chill-rain'
+                        ? 'Chill Rain'
+                        : ch.id === 'cyber-drift'
+                        ? 'Cyber Drift'
+                        : 'Boss Rush';
                     return (
                       <button
                         key={ch.id}

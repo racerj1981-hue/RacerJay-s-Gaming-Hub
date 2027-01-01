@@ -1,4 +1,10 @@
-export type SynthMoodId = 'night-drive' | 'obsidian-lofi' | 'turbo-arcade';
+export type SynthMoodId =
+  | 'night-drive'
+  | 'obsidian-lofi'
+  | 'turbo-arcade'
+  | 'chill-rain'
+  | 'cyber-drift'
+  | 'boss-rush';
 
 export interface SynthChannelInfo {
   id: SynthMoodId;
@@ -29,6 +35,27 @@ export const SYNTH_CHANNELS: readonly SynthChannelInfo[] = [
     subtitle: 'Crisp retro bassline & bright lead',
     bpm: 132,
     vibe: 'High-Energy',
+  },
+  {
+    id: 'chill-rain',
+    title: 'Midnight Chill',
+    subtitle: 'Lush ambient electric piano & velvet sub',
+    bpm: 74,
+    vibe: 'Late-Night Ambient',
+  },
+  {
+    id: 'cyber-drift',
+    title: 'Cyber Drift',
+    subtitle: 'Driving outrun bassline & neon phaser arp',
+    bpm: 122,
+    vibe: 'Outrun Drift',
+  },
+  {
+    id: 'boss-rush',
+    title: 'Boss Rush',
+    subtitle: 'Hyper-tempo chiptune lead & turbo overdrive',
+    bpm: 144,
+    vibe: 'Speedrun Overdrive',
   },
 ] as const;
 
@@ -93,6 +120,48 @@ const MOOD_PATTERNS: Record<
       392.0, 493.88, 587.33, 783.99,
       440.0, 523.25, 659.25, 523.25,
       493.88, 587.33, 493.88, 392.0,
+    ],
+  },
+  'chill-rain': {
+    bpm: 74,
+    leadWave: 'triangle',
+    bassWave: 'sine',
+    filterHz: 690,
+    // Lush Fmaj7 -> Em7 -> Dm9 -> Cmaj7
+    bassNotes: [87.31, 87.31, 82.41, 82.41, 73.42, 73.42, 65.41, 65.41],
+    arpNotes: [
+      349.23, 440.0, 523.25, 659.25,
+      329.63, 392.0, 493.88, 587.33,
+      293.66, 349.23, 440.0, 523.25,
+      261.63, 329.63, 392.0, 493.88,
+    ],
+  },
+  'cyber-drift': {
+    bpm: 122,
+    leadWave: 'sawtooth',
+    bassWave: 'sawtooth',
+    filterHz: 1480,
+    // Neon D minor -> Bb -> C -> A outrun drive
+    bassNotes: [73.42, 73.42, 116.54, 116.54, 130.81, 130.81, 110.0, 98.0],
+    arpNotes: [
+      293.66, 349.23, 440.0, 587.33,
+      233.08, 293.66, 349.23, 466.16,
+      261.63, 329.63, 392.0, 523.25,
+      220.0, 277.18, 329.63, 440.0,
+    ],
+  },
+  'boss-rush': {
+    bpm: 144,
+    leadWave: 'square',
+    bassWave: 'square',
+    filterHz: 2150,
+    // Intense C minor -> Ab -> Bb -> G7 chiptune
+    bassNotes: [65.41, 65.41, 103.83, 103.83, 116.54, 116.54, 98.0, 123.47],
+    arpNotes: [
+      523.25, 622.25, 783.99, 622.25,
+      415.3, 523.25, 622.25, 830.61,
+      466.16, 587.33, 698.46, 587.33,
+      392.0, 493.88, 587.33, 783.99,
     ],
   },
 };

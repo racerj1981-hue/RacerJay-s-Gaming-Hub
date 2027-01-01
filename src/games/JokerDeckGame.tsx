@@ -18,6 +18,23 @@ const SUIT_SYMBOL: Record<PlayingCard['suit'], string> = {
   clubs: '♣',
 };
 
+const SUIT_ORDER: Record<PlayingCard['suit'], number> = {
+  spades: 0,
+  hearts: 1,
+  clubs: 2,
+  diamonds: 3,
+};
+
+function sortHandCards(cards: PlayingCard[], mode: 'rank' | 'suit'): PlayingCard[] {
+  return [...cards].sort((a, b) => {
+    if (mode === 'suit') {
+      const suitDiff = SUIT_ORDER[a.suit] - SUIT_ORDER[b.suit];
+      if (suitDiff !== 0) return suitDiff;
+    }
+    return b.rank - a.rank;
+  });
+}
+
 const BLIND_TARGETS = [260, 520, 900, 1450, 2200, 3400];
 
 function getBlindTarget(blindIdx: number): number {
@@ -46,13 +63,14 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
   const [totalRunScore, setTotalRunScore] = useState(0);
   const [coins, setCoins] = useState(6);
   const [shopOpen, setShopOpen] = useState(false);
+  const [sortMode, setSortMode] = useState<'rank' | 'suit'>('rank');
   const [lastPlayText, setLastPlayText] = useState('Select up to 5 cards to build a poker hand.');
 
   const targetScore = getBlindTarget(blindIndex);
 
-  const dealBlind = (nextBlindIdx: number) => {
+  const dealBlind = (nextBlindIdx: number, activeSort: 'rank' | 'suit' = sortMode) => {
     const fresh = shuffleDeck(createStandardDeck());
-    setHand(fresh.slice(0, 8).sort((a, b) => b.rank - a.rank));
+    setHand(sortHandCards(fresh.slice(0, 8), activeSort));
     setDeck(fresh.slice(8));
     setSelectedIds([]);
     setBlindIndex(nextBlindIdx);
@@ -110,7 +128,16 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
     }
     const draw = sourceDeck.slice(0, countNeeded);
     setDeck(sourceDeck.slice(countNeeded));
-    setHand([...remainingHand, ...draw].sort((a, b) => b.rank - a.rank));
+    setHand(sortHandCards([...remainingHand, ...draw], sortMode));
+  };
+
+  const toggleSortMode = () => {
+    soundFx.click();
+    setSortMode((prev) => {
+      const next = prev === 'rank' ? 'suit' : 'rank';
+      setHand((curr) => sortHandCards(curr, next));
+      return next;
+    });
   };
 
   const playSelectedHand = () => {
@@ -207,21 +234,21 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.09] pb-3.5">
             <div className="flex items-center gap-4">
               <div className="min-w-[160px]">
-                <div className="text-[11px] text-[#ff8524] font-bold uppercase tracking-wider">Blind {blindIndex + 1} Target</div>
+                <div className="text-[11px] text-[var(--hub-accent-bright)] font-bold uppercase tracking-wider">Blind {blindIndex + 1} Target</div>
                 <div className="font-mono-num text-2xl font-bold text-white leading-tight">
                   {blindScore.toLocaleString()}{' '}
                   <span className="text-sm text-zinc-400">/ {targetScore.toLocaleString()}</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-black/80 overflow-hidden ring-1 ring-white/10 mt-1.5">
                   <div
-                    className="h-full bg-gradient-to-r from-[#ff1e2d] to-[#ff6a00] transition-all duration-300"
-                    style={{ width: `${blindPct}%` }}
+                    className="h-full transition-all duration-300"
+                    style={{ width: `${blindPct}%`, background: 'var(--hub-cta-grad)' }}
                   />
                 </div>
               </div>
               <div className="h-10 w-px bg-white/10" />
               <div className="text-xs space-y-1 font-mono-num">
-                <div className="text-[#ff8524] font-bold">Run Total: {totalRunScore.toLocaleString()}</div>
+                <div className="text-[var(--hub-accent-bright)] font-bold">Run Total: {totalRunScore.toLocaleString()}</div>
                 <div className="text-zinc-300">
                   Hands: {handsLeft} · Discards: {discardsLeft} · Coins: ${coins}
                 </div>
@@ -230,6 +257,9 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
 
             {/* Active Jokers */}
             <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[10.5px] font-mono-num font-bold uppercase tracking-wider text-zinc-400 mr-0.5">
+                Jokers {jokers.length}/4
+              </span>
               {jokers.map((j) => (
                 <div
                   key={j.id}
@@ -247,12 +277,14 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
           {/* Center Score Preview / Shop */}
           {shopOpen ? (
             <div className="my-4 hub-game-modal hub-pop-enter rounded-2xl overflow-hidden">
-              <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]" />
+              <div aria-hidden="true" className="h-[3px] w-full" style={{ background: 'var(--hub-cta-grad)' }} />
               <div className="p-5 space-y-4">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div>
-                    <h3 className="font-display text-2xl text-[#ff8524]">Blind Cleared — Joker Shop</h3>
-                    <p className="text-xs text-zinc-400">Spend coins (${coins}) on up to 4 active Jokers before Blind {blindIndex + 2}.</p>
+                    <h3 className="font-display text-2xl text-[var(--hub-accent-bright)]">Blind Cleared — Joker Shop</h3>
+                    <p className="text-xs text-zinc-400">
+                      Coins: ${coins} · Active Jokers: {jokers.length}/4 · Next up: Blind {blindIndex + 2}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -265,7 +297,8 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {availableShopJokers.map((joker) => {
-                    const canAfford = coins >= joker.cost && jokers.length < 4;
+                    const slotsFull = jokers.length >= 4;
+                    const canAfford = coins >= joker.cost && !slotsFull;
                     return (
                       <div
                         key={joker.id}
@@ -285,7 +318,11 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
                               : 'bg-zinc-900 text-zinc-500 border border-white/5 cursor-not-allowed'
                           }`}
                         >
-                          Buy for ${joker.cost}
+                          {slotsFull
+                            ? 'Slots Full (4/4)'
+                            : coins < joker.cost
+                            ? `Need $${joker.cost}`
+                            : `Buy for $${joker.cost}`}
                         </button>
                       </div>
                     );
@@ -299,15 +336,15 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
           ) : (
             <div className="my-3 flex flex-col items-center justify-center gap-2 text-center">
               <div className="text-xs text-zinc-300 font-medium">{lastPlayText}</div>
-              <div className="flex items-center gap-3 hub-card-glass border-[#ff6a00]/45 rounded-2xl px-5 py-3">
+              <div className="flex items-center gap-3 hub-card-glass border-[var(--hub-accent-border)] rounded-2xl px-5 py-3">
                 <div className="font-display text-lg text-white min-w-[130px]">
                   {preview.handName}
                 </div>
-                <div className="px-3 py-1 rounded-lg bg-[#ff6a00]/20 border border-[#ff6a00]/55 font-mono-num text-base font-bold text-[#ff9238]">
+                <div className="px-3 py-1 rounded-lg bg-[rgba(var(--hub-accent-glow),0.18)] border border-[var(--hub-accent-border)] font-mono-num text-base font-bold text-[var(--hub-accent-bright)]">
                   {preview.finalChips}
                 </div>
                 <span className="text-zinc-400 font-bold">×</span>
-                <div className="px-3 py-1 rounded-lg bg-[#ff1e2d]/25 border border-[#ff1e2d]/55 font-mono-num text-base font-bold text-rose-300">
+                <div className="px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 font-mono-num text-base font-bold text-rose-300">
                   {preview.finalMult}
                 </div>
                 <span className="text-zinc-400 font-bold">=</span>
@@ -335,7 +372,7 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
                     <span
                       className={`w-full h-full rounded-xl bg-gradient-to-b from-white to-zinc-100 border-2 flex flex-col justify-between p-2 transition-all duration-150 ${
                         isSelected
-                          ? '-translate-y-3.5 border-[#ff6a00] shadow-[0_14px_28px_-6px_rgba(255,46,30,0.65)] ring-2 ring-[#ff6a00]/40'
+                          ? '-translate-y-3.5 border-[var(--hub-accent)] shadow-[0_14px_28px_-6px_rgba(var(--hub-accent-glow),0.6)] ring-2 ring-[var(--hub-accent)]/40'
                           : 'border-zinc-300 group-hover:-translate-y-1.5 group-hover:shadow-lg'
                       }`}
                     >
@@ -352,7 +389,7 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
               })}
             </div>
 
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 disabled={selectedCards.length === 0 || handsLeft <= 0 || shopOpen}
@@ -377,6 +414,14 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
               >
                 Clear
               </button>
+              <button
+                type="button"
+                disabled={shopOpen}
+                onClick={toggleSortMode}
+                className="px-4 py-2.5 rounded-xl hub-wire-btn disabled:opacity-40 text-sm font-bold cursor-pointer"
+              >
+                Sort: {sortMode === 'rank' ? 'Rank' : 'Suit'}
+              </button>
             </div>
           </div>
         </>
@@ -384,7 +429,7 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
 
       {phase === 'gameover' && (
         <div className="m-auto hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-sm text-center">
-          <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]" />
+          <div aria-hidden="true" className="h-[3px] w-full" style={{ background: 'var(--hub-cta-grad)' }} />
           <div className="p-6 space-y-5">
             <div>
               <h3 className="font-display text-3xl text-white">Out of Hands</h3>
@@ -393,7 +438,7 @@ export const JokerDeckGame: React.FC<GameComponentProps> = ({
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-black/65 rounded-xl p-3 border border-white/10">
                 <div className="text-xs text-zinc-400">Run Score</div>
-                <div className="font-mono-num text-xl font-bold text-[#ff8524]">{totalRunScore.toLocaleString()}</div>
+                <div className="font-mono-num text-xl font-bold text-[var(--hub-accent-bright)]">{totalRunScore.toLocaleString()}</div>
               </div>
               <div className="bg-black/65 rounded-xl p-3 border border-white/10">
                 <div className="text-xs text-zinc-400">Best Score</div>

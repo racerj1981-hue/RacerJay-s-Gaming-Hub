@@ -39,6 +39,8 @@ import { mergeCollections, validateCollections } from './collections';
 
 export const STORAGE_KEY = 'racerjay_gaming_hub_save_v1';
 export const MAX_RECENT_PLAYS = 24;
+export const MAX_PINNED_GAMES = 8;
+export const MAX_PLAY_QUEUE = 16;
 
 export function createDefaultSave(): HubSaveData {
   return {
@@ -61,8 +63,13 @@ export function createDefaultSave(): HubSaveData {
     notesText: 'Physics Formulas:\nF = m * a\nv = d / t\nKE = 1/2 m v^2\n',
     bestReactionMs: null,
     bestCps: null,
+    bestAimScore: null,
+    bestWpm: null,
     collections: [],
     gameNotes: {},
+    pinnedGames: [],
+    playQueue: [],
+    gameGoals: {},
     saved2048: null,
     ovoSaveSnapshot: null,
     dailyStreak: createDefaultDailyStreak(),
@@ -142,7 +149,8 @@ export function claimDailyLoginBonus(
     };
   }
 
-  const nextXp = save.xp + res.xpGained;
+  const totalXpGained = res.xpGained;
+  const nextXp = save.xp + totalXpGained;
   const nextInfo = computeLevelFromXp(nextXp);
 
   return {
@@ -152,7 +160,7 @@ export function claimDailyLoginBonus(
       dailyStreak: res.updatedStreak,
     },
     claimed: true,
-    xpGained: res.xpGained,
+    xpGained: totalXpGained,
     newStreakCount: res.newStreakCount,
     leveledUp: nextInfo.level > prevInfo.level,
     prevLevel: prevInfo.level,
@@ -190,7 +198,8 @@ export function claimHubDailyQuest(
     };
   }
 
-  const nextXp = save.xp + res.xpReward;
+  const totalXpGained = res.xpReward;
+  const nextXp = save.xp + totalXpGained;
   const nextInfo = computeLevelFromXp(nextXp);
 
   return {
@@ -200,7 +209,7 @@ export function claimHubDailyQuest(
       dailyQuests: res.updated,
     },
     claimed: true,
-    xpGained: res.xpReward,
+    xpGained: totalXpGained,
     questTitle: res.questTitle,
     leveledUp: nextInfo.level > prevInfo.level,
     prevLevel: prevInfo.level,
@@ -235,7 +244,8 @@ export function claimHubDailySweep(
     };
   }
 
-  const nextXp = save.xp + res.xpReward;
+  const totalXpGained = res.xpReward;
+  const nextXp = save.xp + totalXpGained;
   const nextInfo = computeLevelFromXp(nextXp);
 
   return {
@@ -245,7 +255,7 @@ export function claimHubDailySweep(
       dailyQuests: res.updated,
     },
     claimed: true,
-    xpGained: res.xpReward,
+    xpGained: totalXpGained,
     leveledUp: nextInfo.level > prevInfo.level,
     prevLevel: prevInfo.level,
     newLevel: nextInfo.level,
@@ -552,6 +562,18 @@ export function formatGameLevelBadge(
   if (gameId === 'scritchy-scratchy') {
     return progress.highestLevel > 1 ? `Loan ${progress.highestLevel}` : null;
   }
+  if (gameId === 'apex-survivor') {
+    return progress.highestLevel > 1 ? `Wave ${progress.highestLevel}` : null;
+  }
+  if (gameId === 'stack-rush') {
+    return progress.highestLevel > 1 ? `Level ${progress.highestLevel}` : null;
+  }
+  if (gameId === 'bastion-td') {
+    return progress.highestLevel > 1 ? `Wave ${progress.highestLevel}/15` : null;
+  }
+  if (gameId === 'block-blast') {
+    return progress.unlockedLevel > 1 ? `Level ${progress.unlockedLevel}` : null;
+  }
   const label = progress.label || 'Level';
   return progress.highestLevel > 1 ? `${label} ${progress.highestLevel}` : null;
 }
@@ -678,11 +700,36 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
       ? Math.max(primary.bestCps, secondary.bestCps)
       : primary.bestCps ?? secondary.bestCps ?? null;
 
+  const bestAimScore =
+    typeof primary.bestAimScore === 'number' && typeof secondary.bestAimScore === 'number'
+      ? Math.max(primary.bestAimScore, secondary.bestAimScore)
+      : primary.bestAimScore ?? secondary.bestAimScore ?? null;
+
+  const bestWpm =
+    typeof primary.bestWpm === 'number' && typeof secondary.bestWpm === 'number'
+      ? Math.max(primary.bestWpm, secondary.bestWpm)
+      : primary.bestWpm ?? secondary.bestWpm ?? null;
+
   const gameNotes: Partial<Record<GameId, string>> = { ...(secondary.gameNotes ?? {}) };
   for (const [gid, note] of Object.entries(primary.gameNotes ?? {}) as [GameId, string][]) {
     if (typeof note === 'string') {
       const prev = gameNotes[gid] ?? '';
       gameNotes[gid] = note.length >= prev.length ? note : prev;
+    }
+  }
+
+  const pinnedGames = Array.from(
+    new Set([...(primary.pinnedGames ?? []), ...(secondary.pinnedGames ?? [])])
+  ).slice(0, MAX_PINNED_GAMES);
+
+  const playQueue = Array.from(
+    new Set([...(primary.playQueue ?? []), ...(secondary.playQueue ?? [])])
+  ).slice(0, MAX_PLAY_QUEUE);
+
+  const gameGoals: Partial<Record<GameId, number>> = { ...(secondary.gameGoals ?? {}) };
+  for (const [gid, goal] of Object.entries(primary.gameGoals ?? {}) as [GameId, number][]) {
+    if (typeof goal === 'number' && Number.isFinite(goal) && goal > 0) {
+      gameGoals[gid] = Math.round(goal);
     }
   }
 
@@ -701,8 +748,13 @@ export function mergeHubSaves(primary: HubSaveData, secondary: HubSaveData): Hub
     completedBounties,
     bestReactionMs,
     bestCps,
+    bestAimScore,
+    bestWpm,
     collections: mergeCollections(primary.collections, secondary.collections),
     gameNotes,
+    pinnedGames,
+    playQueue,
+    gameGoals,
     notesText: primary.notesText.length >= secondary.notesText.length ? primary.notesText : secondary.notesText,
     saved2048,
     ovoSaveSnapshot,
@@ -765,6 +817,14 @@ export function evaluateNewAchievements(save: HubSaveData): string[] {
     (save.highScores['drive-mad'] ?? 0) >= 300 ||
       (save.gameLevels['drive-mad']?.completedLevels?.length ?? 0) >= 3
   );
+  check('apex-survivor-500', (save.highScores['apex-survivor'] ?? 0) >= 500);
+  check('stack-rush-1500', (save.highScores['stack-rush'] ?? 0) >= 1500);
+  check(
+    'bastion-wave-5',
+    (save.highScores['bastion-td'] ?? 0) >= 800 ||
+      (save.gameLevels['bastion-td']?.highestLevel ?? 0) >= 5
+  );
+  check('block-blast-1200', (save.highScores['block-blast'] ?? 0) >= 1200);
 
   return newlyUnlocked;
 }
@@ -780,13 +840,18 @@ export function recordGameSession(
   xpEarned: number,
   now = Date.now(),
   options?: { countSession?: boolean }
-): { updated: HubSaveData; newlyUnlocked: string[]; newlyCompletedBounties: string[] } {
+): {
+  updated: HubSaveData;
+  newlyUnlocked: string[];
+  newlyCompletedBounties: string[];
+} {
   const safeScore = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
-  const safeXp = Number.isFinite(xpEarned) ? Math.max(0, Math.round(xpEarned)) : 0;
+  const safeBaseXp = Number.isFinite(xpEarned) ? Math.max(0, Math.round(xpEarned)) : 0;
+  const safeXp = safeBaseXp;
   const prevBest = save.highScores[gameId] ?? 0;
   const existingRecent = save.recentPlays.find((r) => r.gameId === gameId);
   const newBest = Math.max(prevBest, existingRecent?.bestScore ?? 0, safeScore);
-  const countedAsRun = safeScore > 0 || safeXp > 0 || Boolean(options?.countSession);
+  const countedAsRun = safeScore > 0 || safeBaseXp > 0 || Boolean(options?.countSession);
 
   const filteredRecent = save.recentPlays.filter((r) => r.gameId !== gameId);
 
@@ -1039,12 +1104,55 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     typeof obj.bestCps === 'number' && Number.isFinite(obj.bestCps) && obj.bestCps > 0 && obj.bestCps <= 50
       ? Math.round(obj.bestCps * 10) / 10
       : null;
+  const bestAimScore =
+    typeof obj.bestAimScore === 'number' &&
+    Number.isFinite(obj.bestAimScore) &&
+    obj.bestAimScore > 0 &&
+    obj.bestAimScore <= 100000
+      ? Math.round(obj.bestAimScore)
+      : null;
+  const bestWpm =
+    typeof obj.bestWpm === 'number' &&
+    Number.isFinite(obj.bestWpm) &&
+    obj.bestWpm > 0 &&
+    obj.bestWpm <= 400
+      ? Math.round(obj.bestWpm)
+      : null;
   const collections = validateCollections(obj.collections, VALID_GAME_IDS);
   const gameNotes: Partial<Record<GameId, string>> = {};
   if (obj.gameNotes && typeof obj.gameNotes === 'object' && !Array.isArray(obj.gameNotes)) {
     for (const [k, v] of Object.entries(obj.gameNotes as Record<string, unknown>)) {
       if (VALID_GAME_IDS.has(k) && typeof v === 'string' && v.trim().length > 0) {
         gameNotes[k as GameId] = v.slice(0, 1200);
+      }
+    }
+  }
+
+  const pinnedGames = Array.isArray(obj.pinnedGames)
+    ? Array.from(
+        new Set(
+          obj.pinnedGames.filter(
+            (id): id is GameId => typeof id === 'string' && VALID_GAME_IDS.has(id)
+          )
+        )
+      ).slice(0, MAX_PINNED_GAMES)
+    : [];
+
+  const playQueue = Array.isArray(obj.playQueue)
+    ? Array.from(
+        new Set(
+          obj.playQueue.filter(
+            (id): id is GameId => typeof id === 'string' && VALID_GAME_IDS.has(id)
+          )
+        )
+      ).slice(0, MAX_PLAY_QUEUE)
+    : [];
+
+  const gameGoals: Partial<Record<GameId, number>> = {};
+  if (obj.gameGoals && typeof obj.gameGoals === 'object' && !Array.isArray(obj.gameGoals)) {
+    for (const [k, v] of Object.entries(obj.gameGoals as Record<string, unknown>)) {
+      if (VALID_GAME_IDS.has(k) && typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 9_999_999) {
+        gameGoals[k as GameId] = Math.round(v);
       }
     }
   }
@@ -1101,8 +1209,13 @@ export function validateSaveData(raw: unknown): HubSaveData | null {
     notesText,
     bestReactionMs,
     bestCps,
+    bestAimScore,
+    bestWpm,
     collections,
     gameNotes,
+    pinnedGames,
+    playQueue,
+    gameGoals,
     saved2048,
     ovoSaveSnapshot,
     dailyStreak,

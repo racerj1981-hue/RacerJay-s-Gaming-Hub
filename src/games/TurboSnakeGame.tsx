@@ -16,6 +16,7 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
   const [phase, setPhase] = useState<GamePhase>(autostart ? 'playing' : 'title');
   const [hud, setHud] = useState({ score: 0, length: 4, turbo: false });
   const [finalScore, setFinalScore] = useState(0);
+  const [boardCleared, setBoardCleared] = useState(false);
 
   const phaseRef = useRef<GamePhase>(phase);
   const pausedExternallyRef = useRef(isPausedExternally);
@@ -32,7 +33,7 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
     ],
     dir: { x: 1, y: 0 },
     dirQueue: [] as Array<{ x: number; y: number }>,
-    food: { x: 19, y: 9, gold: false },
+    food: { x: 19, y: 9, gold: false } as { x: number; y: number; gold: boolean } | null,
     score: 0,
     turbo: false,
     acc: 0,
@@ -46,7 +47,8 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
         if (!occupied.has(`${x},${y}`)) emptyCells.push({ x, y });
       }
     }
-    const pick = emptyCells.length > 0 ? emptyCells[Math.floor(Math.random() * emptyCells.length)] : { x: 0, y: 0 };
+    if (emptyCells.length === 0) return null;
+    const pick = emptyCells[Math.floor(Math.random() * emptyCells.length)];
     return { x: pick.x, y: pick.y, gold: Math.random() < 0.22 };
   };
 
@@ -66,6 +68,7 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
     s.acc = 0;
 
     phaseRef.current = nextPhase;
+    setBoardCleared(false);
     setPhase(nextPhase);
     setHud({ score: 0, length: 4, turbo: false });
     callbacksRef.current.onScoreChange(0);
@@ -91,6 +94,13 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
   useEffect(() => {
     const onDown = (e: KeyboardEvent) => {
       if (pausedExternallyRef.current) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      ) {
+        return;
+      }
       if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
         if (e.repeat) return;
         if (phaseRef.current === 'playing') {
@@ -203,7 +213,7 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
           const head = s.snake[0];
           const nx = (head.x + s.dir.x + COLS) % COLS;
           const ny = (head.y + s.dir.y + ROWS) % ROWS;
-          const willEat = nx === s.food.x && ny === s.food.y;
+          const willEat = Boolean(s.food && nx === s.food.x && ny === s.food.y);
 
           // Self-collision check (tail moves out of the way unless growing)
           const checkLimit = willEat ? s.snake.length : s.snake.length - 1;
@@ -218,13 +228,23 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
           }
 
           s.snake.unshift({ x: nx, y: ny });
-          if (willEat) {
+          if (willEat && s.food) {
             const pts = (s.food.gold ? 60 : 20) * (s.turbo ? 2 : 1);
             s.score += pts;
-            s.food = spawnFood(s.snake);
-            soundFx.score();
+            const nextFood = spawnFood(s.snake);
+            s.food = nextFood;
             setHud({ score: s.score, length: s.snake.length, turbo: s.turbo });
             callbacksRef.current.onScoreChange(s.score);
+            if (!nextFood) {
+              setBoardCleared(true);
+              setFinalScore(s.score);
+              phaseRef.current = 'gameover';
+              setPhase('gameover');
+              soundFx.victory();
+              callbacksRef.current.onRunEnd(s.score, true);
+              break;
+            }
+            soundFx.score();
           } else {
             s.snake.pop();
           }
@@ -264,10 +284,12 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
       }
 
       // Food orb
-      ctx.fillStyle = s.food.gold ? '#fbbf24' : '#10b981';
-      ctx.beginPath();
-      ctx.arc(ox + (s.food.x + 0.5) * cell, oy + (s.food.y + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
-      ctx.fill();
+      if (s.food) {
+        ctx.fillStyle = s.food.gold ? '#fbbf24' : '#10b981';
+        ctx.beginPath();
+        ctx.arc(ox + (s.food.x + 0.5) * cell, oy + (s.food.y + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       // Snake segments
       s.snake.forEach((seg, idx) => {
@@ -302,7 +324,10 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
           <div className="hub-hud-chip rounded-xl px-3.5 py-1.5 font-mono-num text-sm font-bold text-white flex items-center gap-2.5">
             <span>Score {hud.score.toLocaleString()} · Length {hud.length}</span>
             {hud.turbo && (
-              <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#ff1e2d] to-[#ff6a00] text-[10px] font-extrabold uppercase text-white">
+              <span
+                className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase text-white"
+                style={{ background: 'var(--hub-cta-grad)' }}
+              >
                 2× TURBO
               </span>
             )}
@@ -340,7 +365,7 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
       {phase === 'paused' && (
         <div className="absolute inset-0 bg-black/75 flex items-center justify-center p-6">
           <div className="hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-sm text-center">
-            <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]" />
+            <div aria-hidden="true" className="h-[3px] w-full" style={{ background: 'var(--hub-cta-grad)' }} />
             <div className="p-6 space-y-4">
               <h3 className="font-display text-2xl text-white">Paused</h3>
               <button
@@ -368,13 +393,15 @@ export const TurboSnakeGame: React.FC<GameComponentProps> = ({
       {phase === 'gameover' && (
         <div className="absolute inset-0 bg-black/80 flex items-center justify-center p-6">
           <div className="hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-sm text-center">
-            <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]" />
+            <div aria-hidden="true" className="h-[3px] w-full" style={{ background: 'var(--hub-cta-grad)' }} />
             <div className="p-6 space-y-5">
-              <h3 className="font-display text-3xl text-white">Tail Collision</h3>
+              <h3 className="font-display text-3xl text-white">
+                {boardCleared ? 'Perfect Board Clear!' : 'Tail Collision'}
+              </h3>
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-black/65 rounded-xl p-3 border border-white/10">
                   <div className="text-xs text-zinc-400">Score</div>
-                  <div className="font-mono-num text-xl font-bold text-[#ff8524]">{finalScore.toLocaleString()}</div>
+                  <div className="font-mono-num text-xl font-bold text-[var(--hub-accent-bright)]">{finalScore.toLocaleString()}</div>
                 </div>
                 <div className="bg-black/65 rounded-xl p-3 border border-white/10">
                   <div className="text-xs text-zinc-400">Best</div>

@@ -1171,26 +1171,9 @@ async function startServer() {
     }
   }
 
-  app.get([`${DIRTILLION_NEUTRAL_PREFIX}/ping.json`, '/api/dirtillion/status'], async (_req: Request, res: Response) => {
+  app.get([`${DIRTILLION_NEUTRAL_PREFIX}/ping.json`, '/api/dirtillion/status'], (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store');
-    try {
-      const upstream = await fetch(`${DIRTILLION_OFFICIAL_ORIGIN}/room`, {
-        headers: {
-          'User-Agent': 'RacerJaysGamingHub/1.0',
-          Origin: DIRTILLION_OFFICIAL_ORIGIN,
-          Referer: `${DIRTILLION_OFFICIAL_ORIGIN}/`,
-        },
-        signal: AbortSignal.timeout(5000),
-      });
-      if (!upstream.ok) {
-        res.json({ ok: true, online: false, status: upstream.status });
-        return;
-      }
-      const room = (await upstream.json()) as Record<string, unknown>;
-      res.json({ ok: true, online: true, room });
-    } catch {
-      res.json({ ok: true, online: false });
-    }
+    res.json({ ok: true, mode: 'proxy', online: true });
   });
 
   const serveDirtillionPage = async (_req: Request, res: Response) => {

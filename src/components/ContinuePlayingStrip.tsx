@@ -14,6 +14,7 @@ interface ContinuePlayingStripProps {
   gameLevels: Partial<Record<GameId, GameLevelProgress>>;
   gamePlaySeconds?: Partial<Record<GameId, number>>;
   onPlay: (game: GameMeta) => void;
+  onContextMenuGame?: (game: GameMeta, x: number, y: number) => void;
 }
 
 export const ContinuePlayingStrip: React.FC<ContinuePlayingStripProps> = ({
@@ -23,6 +24,7 @@ export const ContinuePlayingStrip: React.FC<ContinuePlayingStripProps> = ({
   gameLevels,
   gamePlaySeconds = {},
   onPlay,
+  onContextMenuGame,
 }) => {
   const recentGames = getRecentlyPlayedGames(catalog, recentPlays, 4);
   if (recentGames.length === 0) return null;
@@ -53,16 +55,26 @@ export const ContinuePlayingStrip: React.FC<ContinuePlayingStripProps> = ({
               type="button"
               onMouseEnter={() => soundFx.uiHover()}
               onClick={() => onPlay(game)}
+              onContextMenu={(e) => {
+                if (!onContextMenuGame) return;
+                e.preventDefault();
+                soundFx.uiOpen();
+                onContextMenuGame(game, e.clientX, e.clientY);
+              }}
               aria-label={`Resume ${game.title}`}
-              className="group relative flex items-center gap-3 p-2.5 pr-3.5 rounded-2xl hub-card-glass hover:border-[var(--hub-accent-border)] transition-all duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)] overflow-hidden"
+              className="group relative flex items-center gap-3 p-2.5 pr-3.5 rounded-2xl hub-card-glass hover:border-[var(--hub-accent-border)] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-18px_rgba(0,0,0,0.96),0_0_24px_-12px_rgba(var(--hub-accent-glow),0.4)] transition-all duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)] overflow-hidden"
             >
-              <div className="relative w-13 h-13 rounded-xl overflow-hidden ring-1 ring-white/15 group-hover:ring-[var(--hub-accent-border)] shrink-0">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+              />
+              <div className="relative w-13 h-13 rounded-xl overflow-hidden ring-1 ring-white/18 group-hover:ring-[var(--hub-accent-border)] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.9)] shrink-0">
                 {game.coverImage ? (
                   <img
                     src={game.coverImage}
                     alt={game.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-300"
                   />
                 ) : (
                   <BrandEmblem size={52} className="rounded-xl" />

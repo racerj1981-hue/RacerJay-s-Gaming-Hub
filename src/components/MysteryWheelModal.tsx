@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Clock, Dices, Play, RotateCw, Sparkles, Star, Trophy, X } from 'lucide-react';
-import { GameId, GameMeta } from '../types';
+import { Clock, Compass, Dices, Info, Play, RotateCw, Sparkles, Star, Trophy, X } from 'lucide-react';
+import { GameId, GameMeta, HubSaveData } from '../types';
 import { formatDurationExact } from '../utils/activityStats';
 import {
   buildSpinReelSequence,
@@ -9,11 +9,13 @@ import {
   MysteryWheelFilter,
   pickMysteryWheelGame,
 } from '../utils/mysteryWheel';
+import { buildSmartPicks, SmartPickMood } from '../utils/recommendations';
 import { soundFx } from '../utils/sound';
 
 interface MysteryWheelModalProps {
   open: boolean;
   catalog: GameMeta[];
+  save?: HubSaveData;
   favorites: GameId[];
   playedGameIds?: GameId[];
   highScores: Partial<Record<GameId, number>>;
@@ -22,6 +24,7 @@ interface MysteryWheelModalProps {
   onClose: () => void;
   onLaunchGame: (game: GameMeta) => void;
   onToggleFavorite?: (gameId: GameId) => void;
+  onInspectGame?: (game: GameMeta) => void;
 }
 
 const WHEEL_FILTERS: MysteryWheelFilter[] = [
@@ -38,6 +41,7 @@ const WHEEL_FILTERS: MysteryWheelFilter[] = [
 export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
   open,
   catalog,
+  save,
   favorites,
   playedGameIds = [],
   highScores,
@@ -46,7 +50,10 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
   onClose,
   onLaunchGame,
   onToggleFavorite,
+  onInspectGame,
 }) => {
+  const [studioMode, setStudioMode] = useState<'wheel' | 'smart'>('wheel');
+  const [smartMood, setSmartMood] = useState<SmartPickMood>('auto');
   const [filter, setFilter] = useState<MysteryWheelFilter>('All');
   const [spinning, setSpinning] = useState(false);
   const [displayedGame, setDisplayedGame] = useState<GameMeta | null>(null);
@@ -57,6 +64,11 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
   const eligibleGames = useMemo(
     () => getEligibleWheelGames(catalog, favorites, filter, playedGameIds),
     [catalog, favorites, filter, playedGameIds]
+  );
+
+  const smartPicks = useMemo(
+    () => (save ? buildSmartPicks(catalog, save, smartMood, 3) : []),
+    [catalog, save, smartMood]
   );
 
   const clearTimers = useCallback(() => {
@@ -182,34 +194,182 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
 
         <div className="p-5 sm:p-6 space-y-5">
           {/* Header */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl hub-crimson-cta flex items-center justify-center shrink-0">
-                <Dices className="w-5 h-5 text-white" />
+          <div className="space-y-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl hub-crimson-cta flex items-center justify-center shrink-0">
+                  {studioMode === 'wheel' ? (
+                    <Dices className="w-5 h-5 text-white" />
+                  ) : (
+                    <Compass className="w-5 h-5 text-white" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h2 className="font-display text-xl sm:text-2xl font-black text-white tracking-[-0.02em] leading-tight">
+                    {studioMode === 'wheel' ? 'Mystery Wheel' : 'Smart Picks'}
+                  </h2>
+                  <p className="text-xs text-zinc-400">
+                    {studioMode === 'wheel'
+                      ? `Spin to pick from ${eligibleGames.length} ${filter === 'All' ? 'games' : `${filter.toLowerCase()} picks`}`
+                      : 'Tailored from your bounties, favorite genres & session time'}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h2 className="font-display text-xl sm:text-2xl font-black text-white tracking-[-0.02em] leading-tight">
-                  Mystery Wheel
-                </h2>
-                <p className="text-xs text-zinc-400">
-                  Spin to pick from {eligibleGames.length}{' '}
-                  {filter === 'All' ? 'games' : `${filter.toLowerCase()} picks`}
-                </p>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.uiClose();
+                  onClose();
+                }}
+                aria-label="Close Mystery Wheel"
+                className="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                soundFx.uiClose();
-                onClose();
-              }}
-              aria-label="Close Mystery Wheel"
-              className="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-            >
-              <X className="w-4 h-4" />
-            </button>
+
+            {save && (
+              <div
+                role="tablist"
+                aria-label="Discovery mode"
+                className="grid grid-cols-2 p-1 rounded-xl hub-recessed-well"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={studioMode === 'wheel'}
+                  onClick={() => {
+                    soundFx.uiNav();
+                    setStudioMode('wheel');
+                  }}
+                  className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    studioMode === 'wheel' ? 'hub-segment-active text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Spin Wheel
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={studioMode === 'smart'}
+                  onClick={() => {
+                    soundFx.uiNav();
+                    clearTimers();
+                    setSpinning(false);
+                    setStudioMode('smart');
+                  }}
+                  className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    studioMode === 'smart' ? 'hub-segment-active text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Smart Picks
+                </button>
+              </div>
+            )}
           </div>
 
+          {studioMode === 'smart' && save ? (
+            <div className="space-y-4">
+              {/* Mood Filter Row */}
+              <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Smart pick mood">
+                {(
+                  [
+                    { id: 'auto', label: 'For You' },
+                    { id: 'bounty', label: 'XP Bounties' },
+                    { id: 'quick', label: 'Quick Break' },
+                    { id: 'unplayed', label: 'Unplayed' },
+                  ] as Array<{ id: SmartPickMood; label: string }>
+                ).map((item) => {
+                  const active = smartMood === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => {
+                        soundFx.uiClick();
+                        setSmartMood(item.id);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                        active
+                          ? 'hub-segment-active text-white'
+                          : 'hub-glass-btn text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* 3 Tailored Recommendation Cards */}
+              <div className="space-y-2.5">
+                {smartPicks.map((pick) => (
+                  <div
+                    key={pick.game.id}
+                    className="rounded-2xl bg-white/[0.03] hover:bg-white/[0.055] border border-white/[0.09] hover:border-[var(--hub-accent-border)] p-3 flex items-center gap-3.5 transition-all"
+                  >
+                    {pick.game.coverImage && (
+                      <img
+                        src={pick.game.coverImage}
+                        alt={pick.game.title}
+                        referrerPolicy="no-referrer"
+                        className="w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 text-[11px] font-bold">
+                        <span className="text-[var(--hub-accent-bright)] uppercase tracking-wider">
+                          {pick.tag}
+                        </span>
+                        {pick.xpHint && (
+                          <>
+                            <span aria-hidden="true" className="text-zinc-600">·</span>
+                            <span className="font-mono-num text-amber-300">{pick.xpHint}</span>
+                          </>
+                        )}
+                      </div>
+                      <div className="font-display text-base font-extrabold text-white truncate">
+                        {pick.game.title}
+                      </div>
+                      <p className="text-xs text-zinc-400 truncate">{pick.reason}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {onInspectGame && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundFx.uiOpen();
+                            onClose();
+                            onInspectGame(pick.game);
+                          }}
+                          aria-label={`Inspect ${pick.game.title}`}
+                          title="Game details & notes"
+                          className="w-9 h-9 rounded-xl hub-glass-btn flex items-center justify-center cursor-pointer"
+                        >
+                          <Info className="w-4 h-4 text-zinc-300" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onLaunchGame(pick.game);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white cursor-pointer whitespace-nowrap"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        Play
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
           {/* Filter Bar */}
           <div
             role="radiogroup"
@@ -371,6 +531,8 @@ export const MysteryWheelModal: React.FC<MysteryWheelModalProps> = ({
               Play {winner ? winner.title : 'Pick'}
             </button>
           </div>
+            </>
+          )}
         </div>
       </div>
     </div>

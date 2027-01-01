@@ -234,7 +234,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
             title="Same-origin 2 MB chunked proxy (school-network safe)"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               source === 'proxy'
-                ? 'bg-[#ff5714] text-white'
+                ? 'bg-[var(--hub-accent)] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -248,7 +248,7 @@ export const ShiestyGame: React.FC<ShiestyGameProps> = ({
             title="Direct official CDN"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               source === 'official'
-                ? 'bg-[#ff5714] text-white'
+                ? 'bg-[var(--hub-accent)] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >

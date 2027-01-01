@@ -42,7 +42,7 @@ export const GenreTabs: React.FC<GenreTabsProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative inline-flex items-center gap-0.5 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.55)] backdrop-blur-md overflow-x-auto no-scrollbar max-w-full"
+      className="relative inline-flex items-center gap-0.5 p-1 rounded-xl hub-recessed-well backdrop-blur-md overflow-x-auto no-scrollbar max-w-full"
       role="tablist"
       aria-label="Filter games by genre"
     >

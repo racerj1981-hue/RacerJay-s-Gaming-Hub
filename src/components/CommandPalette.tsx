@@ -3,6 +3,7 @@ import {
   Calculator,
   Clock,
   CornerDownLeft,
+  Crosshair,
   Dices,
   EyeOff,
   Gamepad2,
@@ -26,6 +27,7 @@ import { GAMES_CATALOG } from '../data/catalog';
 import { GameId, GameMeta, HubAccentId, HubSaveData } from '../types';
 import { formatPlaytimeClear } from '../utils/activityStats';
 import {
+  ALL_HUB_ACCENT_ORDER,
   formatRelativePlayedTime,
   getNextAccentId,
   getRecentlyPlayedGames,
@@ -51,6 +53,7 @@ interface CommandPaletteProps {
   onOpenRadio?: () => void;
   onToggleRadio?: () => void;
   onOpenReflexCps?: () => void;
+  onOpenAimTrainer?: () => void;
   onOpenFavorites?: () => void;
   onOpenProfile?: () => void;
   onOpenDailyQuests?: () => void;
@@ -93,6 +96,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onOpenRadio,
   onToggleRadio,
   onOpenReflexCps,
+  onOpenAimTrainer,
   onOpenFavorites,
   onOpenProfile,
   onOpenDailyQuests,
@@ -137,7 +141,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     [q, recentPlays]
   );
 
-  const nextAccentLabel = HUB_ACCENT_LABELS[getNextAccentId(currentAccent)];
+  const nextAccentLabel = HUB_ACCENT_LABELS[getNextAccentId(currentAccent, ALL_HUB_ACCENT_ORDER)];
   const currentAccentLabel = HUB_ACCENT_LABELS[currentAccent];
 
   const allQuickActions = useMemo<QuickActionItem[]>(
@@ -273,7 +277,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             {
               id: 'open-radio',
               label: 'Open Offline Synth Radio Deck',
-              hint: '3 Channels',
+              hint: '6 Channels',
               keywords: ['radio', 'music', 'lofi', 'night drive', 'turbo arcade', 'equalizer', 'beats'],
               icon: Radio,
               run: () => {
@@ -293,6 +297,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               icon: Zap,
               run: () => {
                 onOpenReflexCps();
+                onClose();
+              },
+            },
+          ]
+        : []),
+      ...(onOpenAimTrainer
+        ? [
+            {
+              id: 'open-aim',
+              label: 'Open Apex Precision Aim Trainer',
+              hint: 'Target Drill & XP',
+              keywords: ['aim', 'trainer', 'target', 'crosshair', 'accuracy', 'fps', 'drill', 'xp'],
+              icon: Crosshair,
+              run: () => {
+                onOpenAimTrainer();
                 onClose();
               },
             },
@@ -359,6 +378,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       onToggleRadio,
       onOpenRadio,
       onOpenReflexCps,
+      onOpenAimTrainer,
       onOpenFavorites,
       onActivateStealth,
       onOpenCalculator,

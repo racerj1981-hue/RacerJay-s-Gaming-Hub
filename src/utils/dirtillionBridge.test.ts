@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildDirtillionDirectIframeUrl,
   buildDirtillionIframeUrl,
+  buildDirtillionStaticPlayCss,
+  buildDirtillionStaticPlayHtml,
   buildDirtillionUpstreamHeaders,
   DIRTILLION_NEUTRAL_API_PREFIX,
   DIRTILLION_NEUTRAL_PREFIX,
@@ -11,11 +14,19 @@ import {
   injectDirtillionHtmlBridge,
   isDirtillionBackendPath,
   isDirtillionStaticPath,
+  isStaticGitHubPagesHost,
   resolveDirtillionHttpTarget,
   resolveDirtillionWsTarget,
   rewriteDirtillionCss,
   rewriteDirtillionJs,
 } from './dirtillionBridge';
+
+function assertInlineBridgeScriptParses(html: string) {
+  const match = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(match && match[1], 'Expected inline bridge <script> block');
+  // Throws SyntaxError if any regex or string escape inside the template literal is malformed
+  assert.doesNotThrow(() => new Function(match[1]));
+}
 
 test('buildDirtillionIframeUrl uses school-safe neutral /m/dt1 prefix with optional mute and reload nonce', () => {
   assert.equal(buildDirtillionIframeUrl(), `${DIRTILLION_NEUTRAL_PREFIX}/index.html`);
@@ -26,6 +37,17 @@ test('buildDirtillionIframeUrl uses school-safe neutral /m/dt1 prefix with optio
   assert.equal(DIRTILLION_STATUS_URL, `${DIRTILLION_NEUTRAL_PREFIX}/ping.json`);
   assert.ok(!buildDirtillionIframeUrl().includes('dirtillion'));
   assert.ok(!buildDirtillionIframeUrl().includes('/games/'));
+});
+
+test('buildDirtillionDirectIframeUrl builds relative static play.html URLs and detects github.io hosts', () => {
+  assert.equal(buildDirtillionDirectIframeUrl(), './games/dirtillion/play.html');
+  assert.equal(
+    buildDirtillionDirectIframeUrl({ muted: true, reloadNonce: 2 }),
+    './games/dirtillion/play.html?muted=1&r=2'
+  );
+  assert.equal(isStaticGitHubPagesHost('racerj1981-hue.github.io'), true);
+  assert.equal(isStaticGitHubPagesHost('localhost'), false);
+  assert.equal(isStaticGitHubPagesHost('127.0.0.1'), false);
 });
 
 test('isDirtillionBackendPath allows official backend routes and blocks traversal', () => {
@@ -121,12 +143,16 @@ test('resolveDirtillionWsTarget resolves both neutral /m/dt1/x/ws and legacy /ap
   }
 });
 
-test('rewriteDirtillionCss and rewriteDirtillionJs prefix root asset paths without double-prefixing', () => {
+test('rewriteDirtillionCss, buildDirtillionStaticPlayCss, and rewriteDirtillionJs rewrite asset paths cleanly', () => {
   const css = `@font-face{src:url(/assets/fonts/Jersey15.ttf) format("truetype");background:url("/flags/us.svg")}`;
   const rewrittenCss = rewriteDirtillionCss(css);
   assert.ok(rewrittenCss.includes('url(/m/dt1/assets/fonts/Jersey15.ttf)'));
   assert.ok(rewrittenCss.includes('url("/m/dt1/flags/us.svg")'));
   assert.equal(rewriteDirtillionCss(rewrittenCss), rewrittenCss);
+
+  const staticCss = buildDirtillionStaticPlayCss(css);
+  assert.ok(staticCss.includes('url(./assets/fonts/Jersey15.ttf)'));
+  assert.ok(staticCss.includes(`url("${DIRTILLION_OFFICIAL_ORIGIN}/flags/us.svg")`));
 
   const js = `eo.src="/assets/music/theme.mp3?v=1";t.src=\`/flags/\${c}.svg\`;aB("/spritework.js?v=2");const h=\`<img src="/flags/us.svg">\`;`;
   const rewrittenJs = rewriteDirtillionJs(js);
@@ -137,7 +163,7 @@ test('rewriteDirtillionCss and rewriteDirtillionJs prefix root asset paths witho
   assert.equal(rewriteDirtillionJs(rewrittenJs), rewrittenJs);
 });
 
-test('injectDirtillionHtmlBridge rewrites static assets to /m/dt1 and bridges backend calls to /m/dt1/x', () => {
+test('injectDirtillionHtmlBridge rewrites static assets to /m/dt1 and emits valid JS bridge', () => {
   const sample = `<!doctype html><html><head><link rel="stylesheet" href="/style.css?v=1"><link rel="icon" href="/assets/icon.png"><link rel="manifest" href="/manifest.webmanifest"></head><body><a href="/about">About</a><script type="module" src="/main.js?v=2"></script></body></html>`;
   const out = injectDirtillionHtmlBridge(sample);
 
@@ -150,4 +176,19 @@ test('injectDirtillionHtmlBridge rewrites static assets to /m/dt1 and bridges ba
   assert.ok(out.includes("p.startsWith('/api/')"));
   assert.ok(out.includes("p.startsWith('/replay/')"));
   assert.ok(out.includes('dirtillion:ready'));
+  assertInlineBridgeScriptParses(out);
+});
+
+test('buildDirtillionStaticPlayHtml produces a self-contained static-host launcher with valid JS bridge', () => {
+  const sample = `<!doctype html><html><head><link rel="stylesheet" href="/style.css?v=1"><link rel="icon" href="/assets/icon.png"><link rel="manifest" href="/manifest.webmanifest"></head><body><a href="/about">About</a><script type="module" src="/main.js?v=2"></script></body></html>`;
+  const out = buildDirtillionStaticPlayHtml(sample);
+
+  assert.ok(out.includes('href="./play.css?v=1"'));
+  assert.ok(out.includes('href="./assets/icon.png"'));
+  assert.ok(out.includes('href="./manifest.webmanifest"'));
+  assert.ok(out.includes('href="./about/index.html"'));
+  assert.ok(out.includes('src="./main.js?v=2"'));
+  assert.ok(out.includes("const OFFICIAL_WSS = 'wss://' + \"dirtillion.com\""));
+  assert.ok(out.includes('dirtillion:ready'));
+  assertInlineBridgeScriptParses(out);
 });

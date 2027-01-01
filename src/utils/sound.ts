@@ -735,6 +735,11 @@ class ArcadeSoundEngine {
     this.tone(320, 0.16, 'sawtooth', 0.08, 210);
     setTimeout(() => this.tone(200, 0.26, 'sawtooth', 0.08, 95), 140);
   }
+
+  public coinEarned(): void {
+    this.tone(988, 0.075, 'sine', 0.06, 1318);
+    setTimeout(() => this.tone(1318, 0.13, 'triangle', 0.055, 1568), 65);
+  }
 }
 
 export const soundFx = new ArcadeSoundEngine();

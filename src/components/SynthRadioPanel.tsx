@@ -70,8 +70,9 @@ export const SynthRadioPanel: React.FC<SynthRadioPanelProps> = ({
   return (
     <div
       data-synth-radio="true"
-      className="rounded-3xl hub-card-glass overflow-hidden"
+      className="relative rounded-3xl hub-card-glass overflow-hidden"
     >
+      <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none" />
       {/* Top Deck Header */}
       <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
@@ -142,7 +143,7 @@ export const SynthRadioPanel: React.FC<SynthRadioPanelProps> = ({
         )}
 
         {/* Live Frequency Visualizer Stage */}
-        <div className="rounded-2xl bg-[#07070c] border border-white/[0.08] p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl hub-recessed-well p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--hub-accent-bright)]">
@@ -202,7 +203,7 @@ export const SynthRadioPanel: React.FC<SynthRadioPanelProps> = ({
           </div>
         </div>
 
-        {/* 3 Channel Cards */}
+        {/* Channel Cards (All 6 Synth Radio Channels Unlocked) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {SYNTH_CHANNELS.map((channel) => {
             const active = snap.mood === channel.id;
@@ -213,17 +214,17 @@ export const SynthRadioPanel: React.FC<SynthRadioPanelProps> = ({
                 aria-pressed={active}
                 data-radio-channel={channel.id}
                 onClick={() => handleSelectChannel(channel.id)}
-                className={`rounded-2xl p-4 text-left border transition-all cursor-pointer space-y-1.5 ${
+                className={`rounded-2xl p-4 text-left border transition-all cursor-pointer space-y-1.5 hover:-translate-y-0.5 ${
                   active
-                    ? 'bg-white/[0.07] border-[var(--hub-accent-border)] shadow-[0_14px_30px_-16px_rgba(var(--hub-accent-glow),0.55)]'
-                    : 'bg-white/[0.025] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.045]'
+                    ? 'bg-white/[0.075] border-[var(--hub-accent-border)] shadow-[0_16px_32px_-16px_rgba(var(--hub-accent-glow),0.6),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'bg-white/[0.025] border-white/[0.08] hover:border-white/22 hover:bg-white/[0.05]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-base font-extrabold text-white">
-                    {channel.title}
+                  <span className="font-display text-base font-extrabold text-white inline-flex items-center gap-1.5 min-w-0 truncate">
+                    <span className="truncate">{channel.title}</span>
                   </span>
-                  <span className="font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] tabular-nums">
+                  <span className="font-mono-num text-[11px] font-bold tabular-nums shrink-0 text-[var(--hub-accent-bright)]">
                     {channel.bpm} BPM
                   </span>
                 </div>

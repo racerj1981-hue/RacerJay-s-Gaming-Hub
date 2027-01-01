@@ -11579,6 +11579,26 @@ var ArrowUpDown = createLucideIcon("arrow-up-down", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowUpToLine = createLucideIcon("arrow-up-to-line", [
+	["path", {
+		d: "M5 3h14",
+		key: "7usisc"
+	}],
+	["path", {
+		d: "m18 13-6-6-6 6",
+		key: "1kf1n9"
+	}],
+	["path", {
+		d: "M12 7v14",
+		key: "1akyts"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Award = createLucideIcon("award", [["path", {
 	d: "m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526",
 	key: "1yiouv"
@@ -11768,6 +11788,28 @@ var CircleAlert = createLucideIcon("circle-alert", [
 		y1: "16",
 		y2: "16",
 		key: "4dfq90"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleArrowUp = createLucideIcon("circle-arrow-up", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "m16 12-4-4-4 4",
+		key: "177agl"
+	}],
+	["path", {
+		d: "M12 16V8",
+		key: "1sbj14"
 	}]
 ]);
 /**
@@ -12053,6 +12095,19 @@ var Eye = createLucideIcon("eye", [["path", {
 	cy: "12",
 	r: "3",
 	key: "1v7zrd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FastForward = createLucideIcon("fast-forward", [["path", {
+	d: "M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z",
+	key: "b19h5q"
+}], ["path", {
+	d: "M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z",
+	key: "h7h5ge"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12468,6 +12523,112 @@ var LayoutGrid = createLucideIcon("layout-grid", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Lightbulb = createLucideIcon("lightbulb", [
+	["path", {
+		d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",
+		key: "1gvzjb"
+	}],
+	["path", {
+		d: "M9 18h6",
+		key: "x1upvd"
+	}],
+	["path", {
+		d: "M10 22h4",
+		key: "ceow96"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ListMusic = createLucideIcon("list-music", [
+	["path", {
+		d: "M16 5H3",
+		key: "m91uny"
+	}],
+	["path", {
+		d: "M11 12H3",
+		key: "51ecnj"
+	}],
+	["path", {
+		d: "M11 19H3",
+		key: "zflm78"
+	}],
+	["path", {
+		d: "M21 16V5",
+		key: "yxg4q8"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "16",
+		r: "3",
+		key: "1hluhg"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ListPlus = createLucideIcon("list-plus", [
+	["path", {
+		d: "M16 5H3",
+		key: "m91uny"
+	}],
+	["path", {
+		d: "M11 12H3",
+		key: "51ecnj"
+	}],
+	["path", {
+		d: "M16 19H3",
+		key: "zzsher"
+	}],
+	["path", {
+		d: "M18 9v6",
+		key: "1twb98"
+	}],
+	["path", {
+		d: "M21 12h-6",
+		key: "bt1uis"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ListX = createLucideIcon("list-x", [
+	["path", {
+		d: "M16 5H3",
+		key: "m91uny"
+	}],
+	["path", {
+		d: "M11 12H3",
+		key: "51ecnj"
+	}],
+	["path", {
+		d: "M16 19H3",
+		key: "zzsher"
+	}],
+	["path", {
+		d: "m15.5 9.5 5 5",
+		key: "ytk86i"
+	}],
+	["path", {
+		d: "m20.5 9.5-5 5",
+		key: "17o44f"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Lock = createLucideIcon("lock", [["rect", {
 	width: "18",
 	height: "11",
@@ -12679,6 +12840,43 @@ var Pencil = createLucideIcon("pencil", [["path", {
 }], ["path", {
 	d: "m15 5 4 4",
 	key: "1mk7zo"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var PinOff = createLucideIcon("pin-off", [
+	["path", {
+		d: "M12 17v5",
+		key: "bb1du9"
+	}],
+	["path", {
+		d: "M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89",
+		key: "znwnzq"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11",
+		key: "c9qhm2"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Pin = createLucideIcon("pin", [["path", {
+	d: "M12 17v5",
+	key: "bb1du9"
+}], ["path", {
+	d: "M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z",
+	key: "1nkz8b"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12957,6 +13155,19 @@ var Shuffle = createLucideIcon("shuffle", [
 		key: "os18l9"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var SkipForward = createLucideIcon("skip-forward", [["path", {
+	d: "M21 4v16",
+	key: "7j8fe9"
+}], ["path", {
+	d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z",
+	key: "zs4d6"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13380,6 +13591,62 @@ var Zap = createLucideIcon("zap", [["path", {
 var import_client = require_client();
 var GAMES_CATALOG = [
 	{
+		id: "block-blast",
+		title: "Block Blast",
+		tagline: "Classic 8×8 jewel block puzzle with combo streaks, particle blasts & high scores",
+		description: "Drag colorful jewel blocks onto the 8×8 board, clear full rows and columns for explosive combo multipliers, and chase your all-time high score.",
+		category: "Puzzle",
+		controls: "Click & Drag Blocks · Clear Rows & Columns · Menu Icon for Options",
+		heroImage: "./src/assets/images/cover_block_blast_1798813721970.jpg",
+		coverImage: "./src/assets/images/cover_block_blast_1798813721970.jpg",
+		accentColor: "#ff9500",
+		featured: true,
+		xpPerRun: 45,
+		estimatedSession: "3-12 min"
+	},
+	{
+		id: "apex-survivor",
+		title: "Apex Survivor",
+		tagline: "Bullet-heaven roguelike arena with 3-choice upgrades, bosses & Phase Dash",
+		description: "Survive relentless neon swarm waves, vacuum magnetic XP shards to draft devastating weapon and aura upgrades mid-run, and outmaneuver boss shockwaves with your Phase Dash.",
+		category: "Action",
+		controls: "WASD / Arrows Move · Auto-Fire · Space Phase Dash · 1/2/3 Upgrade · P Pause",
+		heroImage: "./src/assets/images/cover_apex_survivor_1798810902965.jpg",
+		coverImage: "./src/assets/images/cover_apex_survivor_1798810902965.jpg",
+		accentColor: "#ff6a00",
+		featured: true,
+		xpPerRun: 45,
+		estimatedSession: "3-10 min"
+	},
+	{
+		id: "stack-rush",
+		title: "Stack Rush",
+		tagline: "Hyper-speed falling-blocks puzzle with Hold, Ghost piece & Quad Blast combos",
+		description: "Drop faceted neon blocks at blistering velocity with a fair 7-bag randomizer, SRS wall kicks, Hold swap, 3-piece preview queue, and Back-to-Back Quad Blast combo scoring.",
+		category: "Puzzle",
+		controls: "←/→ Move · ↑/Z Rotate · ↓ Soft Drop · Space Hard Drop · C Hold · P Pause",
+		heroImage: "./src/assets/images/cover_stack_rush_1798810904055.jpg",
+		coverImage: "./src/assets/images/cover_stack_rush_1798810904055.jpg",
+		accentColor: "#06b6d4",
+		featured: true,
+		xpPerRun: 40,
+		estimatedSession: "3-10 min"
+	},
+	{
+		id: "bastion-td",
+		title: "Bastion TD",
+		tagline: "Neon-obsidian tactical tower defense with 4 upgradable turrets & boss waves",
+		description: "Command Pulse Cannons, Cryo Emitters, Rail Snipers, and Chain-Lightning Tesla Arcs across 15 escalating waves with Lv 1–3 upgrades, 2x speed, and Dreadnought bosses.",
+		category: "Strategy",
+		controls: "Click Build/Select · 1-4 Turrets · Space Next Wave · F 2x Speed · U Upgrade",
+		heroImage: "./src/assets/images/cover_bastion_td_1798810903618.jpg",
+		coverImage: "./src/assets/images/cover_bastion_td_1798810903618.jpg",
+		accentColor: "#38bdf8",
+		featured: true,
+		xpPerRun: 50,
+		estimatedSession: "5-15 min"
+	},
+	{
 		id: "dirtillion",
 		title: "Dirtillion",
 		tagline: "One world, one trillion dirt — live official shared world, guilds, trading & 228+ items",
@@ -13666,6 +13933,14 @@ var CLOAK_PRESETS = [
 		faviconBg: "#334155",
 		faviconSymbol: "W",
 		description: "Clean encyclopedia tab title and muted monochrome badge."
+	},
+	{
+		id: "canvas",
+		label: "Canvas LMS",
+		tabTitle: "Dashboard - Canvas",
+		faviconBg: "#dc2626",
+		faviconSymbol: "Cv",
+		description: "Matches standard school Canvas dashboard tab title and crimson badge."
 	}
 ];
 var ACHIEVEMENTS = [
@@ -13710,6 +13985,30 @@ var ACHIEVEMENTS = [
 		title: "Drive Mad Stuntman",
 		description: "Score 300+ points across stunt stages in Drive Mad.",
 		xpReward: 50
+	},
+	{
+		id: "apex-survivor-500",
+		title: "Swarm Breaker",
+		description: "Score 500+ points in Apex Survivor.",
+		xpReward: 55
+	},
+	{
+		id: "stack-rush-1500",
+		title: "Quad Stacker",
+		description: "Score 1,500+ points in Stack Rush.",
+		xpReward: 55
+	},
+	{
+		id: "bastion-wave-5",
+		title: "Dreadnought Defense",
+		description: "Reach Wave 5+ or score 800+ points in Bastion TD.",
+		xpReward: 60
+	},
+	{
+		id: "block-blast-1200",
+		title: "Line Blaster",
+		description: "Score 1,200+ points in a single Block Blast run.",
+		xpReward: 55
 	}
 ];
 var GAME_SCORE_RULES = {
@@ -13820,6 +14119,30 @@ var GAME_SCORE_RULES = {
 		xpPerStep: 12,
 		maxStepsPerRun: 10,
 		minQualifyingScore: 120
+	},
+	"apex-survivor": {
+		step: 200,
+		xpPerStep: 14,
+		maxStepsPerRun: 12,
+		minQualifyingScore: 100
+	},
+	"stack-rush": {
+		step: 350,
+		xpPerStep: 14,
+		maxStepsPerRun: 12,
+		minQualifyingScore: 150
+	},
+	"bastion-td": {
+		step: 250,
+		xpPerStep: 15,
+		maxStepsPerRun: 12,
+		minQualifyingScore: 100
+	},
+	"block-blast": {
+		step: 250,
+		xpPerStep: 14,
+		maxStepsPerRun: 12,
+		minQualifyingScore: 100
 	}
 };
 /**
@@ -14039,6 +14362,50 @@ var SKILL_BOUNTIES = [
 		targetMs: 260,
 		xpReward: 60,
 		tier: "Silver"
+	},
+	{
+		id: "bounty-apex-survivor-800",
+		title: "Arena Survivor",
+		description: "Score 800+ points in Apex Survivor.",
+		gameId: "apex-survivor",
+		targetScore: 800,
+		xpReward: 65,
+		tier: "Silver"
+	},
+	{
+		id: "bounty-stack-rush-2000",
+		title: "Quad Blast Master",
+		description: "Score 2,000+ points in Stack Rush.",
+		gameId: "stack-rush",
+		targetScore: 2e3,
+		xpReward: 70,
+		tier: "Silver"
+	},
+	{
+		id: "bounty-bastion-td-1500",
+		title: "Bastion Commander",
+		description: "Score 1,500+ points defending the core in Bastion TD.",
+		gameId: "bastion-td",
+		targetScore: 1500,
+		xpReward: 85,
+		tier: "Gold"
+	},
+	{
+		id: "bounty-block-blast-1500",
+		title: "Block Blaster",
+		description: "Score 1,500+ points in Block Blast.",
+		gameId: "block-blast",
+		targetScore: 1500,
+		xpReward: 70,
+		tier: "Silver"
+	},
+	{
+		id: "bounty-typing-60wpm",
+		title: "Nitro Keystroke",
+		description: "Hit 60+ net WPM in the Typing Sprint tool.",
+		targetWpm: 60,
+		xpReward: 55,
+		tier: "Silver"
 	}
 ];
 /**
@@ -14104,6 +14471,8 @@ function evaluateNewBounties(save, liveOverride) {
 			if ((save.gamePlaySeconds?.[bounty.gameId] ?? 0) >= bounty.targetPlaySeconds) newlyCompleted.push(bounty);
 		} else if (bounty.targetMs !== void 0) {
 			if (save.bestReactionMs !== null && save.bestReactionMs < bounty.targetMs) newlyCompleted.push(bounty);
+		} else if (bounty.targetWpm !== void 0) {
+			if (typeof save.bestWpm === "number" && save.bestWpm >= bounty.targetWpm) newlyCompleted.push(bounty);
 		}
 	}
 	return newlyCompleted;
@@ -14179,6 +14548,50 @@ var HUB_ACCENT_PRESETS = [
 		red: "#be123c",
 		border: "rgba(251, 113, 133, 0.48)",
 		glowRgb: "225, 29, 72"
+	},
+	{
+		id: "neon-violet",
+		label: "Cyber Violet",
+		swatchFrom: "#9333ea",
+		swatchTo: "#c084fc",
+		accent: "#a855f7",
+		accentBright: "#c084fc",
+		red: "#7e22ce",
+		border: "rgba(192, 132, 252, 0.48)",
+		glowRgb: "168, 85, 247"
+	},
+	{
+		id: "arctic-cyan",
+		label: "Arctic Ice",
+		swatchFrom: "#0891b2",
+		swatchTo: "#67e8f9",
+		accent: "#06b6d4",
+		accentBright: "#67e8f9",
+		red: "#0e7490",
+		border: "rgba(103, 232, 249, 0.48)",
+		glowRgb: "6, 182, 212"
+	},
+	{
+		id: "toxic-lime",
+		label: "Hyper Lime",
+		swatchFrom: "#65a30d",
+		swatchTo: "#bef264",
+		accent: "#84cc16",
+		accentBright: "#bef264",
+		red: "#4d7c0f",
+		border: "rgba(190, 242, 100, 0.48)",
+		glowRgb: "132, 204, 22"
+	},
+	{
+		id: "obsidian-rose",
+		label: "Midnight Sakura",
+		swatchFrom: "#db2777",
+		swatchTo: "#f9a8d4",
+		accent: "#ec4899",
+		accentBright: "#f9a8d4",
+		red: "#be185d",
+		border: "rgba(249, 168, 212, 0.48)",
+		glowRgb: "236, 72, 153"
 	}
 ];
 var VALID_ACCENTS = /* @__PURE__ */ new Set([
@@ -14186,7 +14599,11 @@ var VALID_ACCENTS = /* @__PURE__ */ new Set([
 	"gold",
 	"cobalt",
 	"emerald",
-	"crimson"
+	"crimson",
+	"neon-violet",
+	"arctic-cyan",
+	"toxic-lime",
+	"obsidian-rose"
 ]);
 var VALID_DENSITIES = /* @__PURE__ */ new Set([
 	"comfortable",
@@ -15517,8 +15934,13 @@ function createDefaultSave() {
 		notesText: "Physics Formulas:\nF = m * a\nv = d / t\nKE = 1/2 m v^2\n",
 		bestReactionMs: null,
 		bestCps: null,
+		bestAimScore: null,
+		bestWpm: null,
 		collections: [],
 		gameNotes: {},
+		pinnedGames: [],
+		playQueue: [],
+		gameGoals: {},
 		saved2048: null,
 		ovoSaveSnapshot: null,
 		dailyStreak: createDefaultDailyStreak(),
@@ -15573,7 +15995,8 @@ function claimDailyLoginBonus(save, todayKey = getLocalDateKey()) {
 		prevLevel: prevInfo.level,
 		newLevel: prevInfo.level
 	};
-	const nextXp = save.xp + res.xpGained;
+	const totalXpGained = res.xpGained;
+	const nextXp = save.xp + totalXpGained;
 	const nextInfo = computeLevelFromXp(nextXp);
 	return {
 		updated: {
@@ -15582,7 +16005,7 @@ function claimDailyLoginBonus(save, todayKey = getLocalDateKey()) {
 			dailyStreak: res.updatedStreak
 		},
 		claimed: true,
-		xpGained: res.xpGained,
+		xpGained: totalXpGained,
 		newStreakCount: res.newStreakCount,
 		leveledUp: nextInfo.level > prevInfo.level,
 		prevLevel: prevInfo.level,
@@ -15604,7 +16027,8 @@ function claimHubDailyQuest(save, questId, todayKey = getLocalDateKey()) {
 		prevLevel: prevInfo.level,
 		newLevel: prevInfo.level
 	};
-	const nextXp = save.xp + res.xpReward;
+	const totalXpGained = res.xpReward;
+	const nextXp = save.xp + totalXpGained;
 	const nextInfo = computeLevelFromXp(nextXp);
 	return {
 		updated: {
@@ -15613,7 +16037,7 @@ function claimHubDailyQuest(save, questId, todayKey = getLocalDateKey()) {
 			dailyQuests: res.updated
 		},
 		claimed: true,
-		xpGained: res.xpReward,
+		xpGained: totalXpGained,
 		questTitle: res.questTitle,
 		leveledUp: nextInfo.level > prevInfo.level,
 		prevLevel: prevInfo.level,
@@ -15634,7 +16058,8 @@ function claimHubDailySweep(save, todayKey = getLocalDateKey()) {
 		prevLevel: prevInfo.level,
 		newLevel: prevInfo.level
 	};
-	const nextXp = save.xp + res.xpReward;
+	const totalXpGained = res.xpReward;
+	const nextXp = save.xp + totalXpGained;
 	const nextInfo = computeLevelFromXp(nextXp);
 	return {
 		updated: {
@@ -15643,7 +16068,7 @@ function claimHubDailySweep(save, todayKey = getLocalDateKey()) {
 			dailyQuests: res.updated
 		},
 		claimed: true,
-		xpGained: res.xpReward,
+		xpGained: totalXpGained,
 		leveledUp: nextInfo.level > prevInfo.level,
 		prevLevel: prevInfo.level,
 		newLevel: nextInfo.level
@@ -15804,6 +16229,10 @@ function formatGameLevelBadge(gameId, progress) {
 		return null;
 	}
 	if (gameId === "scritchy-scratchy") return progress.highestLevel > 1 ? `Loan ${progress.highestLevel}` : null;
+	if (gameId === "apex-survivor") return progress.highestLevel > 1 ? `Wave ${progress.highestLevel}` : null;
+	if (gameId === "stack-rush") return progress.highestLevel > 1 ? `Level ${progress.highestLevel}` : null;
+	if (gameId === "bastion-td") return progress.highestLevel > 1 ? `Wave ${progress.highestLevel}/15` : null;
+	if (gameId === "block-blast") return progress.unlockedLevel > 1 ? `Level ${progress.unlockedLevel}` : null;
 	const label = progress.label || "Level";
 	return progress.highestLevel > 1 ? `${label} ${progress.highestLevel}` : null;
 }
@@ -15867,11 +16296,17 @@ function mergeHubSaves(primary, secondary) {
 	const totalPlaySeconds = Math.max(primary.totalPlaySeconds ?? 0, secondary.totalPlaySeconds ?? 0, sumPerGameSeconds, sumDailySeconds);
 	const lastSavedAt = primary.lastSavedAt !== null && secondary.lastSavedAt !== null ? Math.max(primary.lastSavedAt, secondary.lastSavedAt) : primary.lastSavedAt ?? secondary.lastSavedAt ?? null;
 	const bestCps = typeof primary.bestCps === "number" && typeof secondary.bestCps === "number" ? Math.max(primary.bestCps, secondary.bestCps) : primary.bestCps ?? secondary.bestCps ?? null;
+	const bestAimScore = typeof primary.bestAimScore === "number" && typeof secondary.bestAimScore === "number" ? Math.max(primary.bestAimScore, secondary.bestAimScore) : primary.bestAimScore ?? secondary.bestAimScore ?? null;
+	const bestWpm = typeof primary.bestWpm === "number" && typeof secondary.bestWpm === "number" ? Math.max(primary.bestWpm, secondary.bestWpm) : primary.bestWpm ?? secondary.bestWpm ?? null;
 	const gameNotes = { ...secondary.gameNotes ?? {} };
 	for (const [gid, note] of Object.entries(primary.gameNotes ?? {})) if (typeof note === "string") {
 		const prev = gameNotes[gid] ?? "";
 		gameNotes[gid] = note.length >= prev.length ? note : prev;
 	}
+	const pinnedGames = Array.from(/* @__PURE__ */ new Set([...primary.pinnedGames ?? [], ...secondary.pinnedGames ?? []])).slice(0, 8);
+	const playQueue = Array.from(/* @__PURE__ */ new Set([...primary.playQueue ?? [], ...secondary.playQueue ?? []])).slice(0, 16);
+	const gameGoals = { ...secondary.gameGoals ?? {} };
+	for (const [gid, goal] of Object.entries(primary.gameGoals ?? {})) if (typeof goal === "number" && Number.isFinite(goal) && goal > 0) gameGoals[gid] = Math.round(goal);
 	return {
 		...primary,
 		username: useSecondaryUsername ? secondary.username : primary.username,
@@ -15887,8 +16322,13 @@ function mergeHubSaves(primary, secondary) {
 		completedBounties,
 		bestReactionMs,
 		bestCps,
+		bestAimScore,
+		bestWpm,
 		collections: mergeCollections(primary.collections, secondary.collections),
 		gameNotes,
+		pinnedGames,
+		playQueue,
+		gameGoals,
 		notesText: primary.notesText.length >= secondary.notesText.length ? primary.notesText : secondary.notesText,
 		saved2048,
 		ovoSaveSnapshot,
@@ -15923,6 +16363,10 @@ function evaluateNewAchievements(save) {
 	check("speed-demon", save.bestReactionMs !== null && save.bestReactionMs < 300);
 	check("veteran-5", save.totalGamesPlayed >= 5);
 	check("bridge-master", (save.highScores["drive-mad"] ?? 0) >= 300 || (save.gameLevels["drive-mad"]?.completedLevels?.length ?? 0) >= 3);
+	check("apex-survivor-500", (save.highScores["apex-survivor"] ?? 0) >= 500);
+	check("stack-rush-1500", (save.highScores["stack-rush"] ?? 0) >= 1500);
+	check("bastion-wave-5", (save.highScores["bastion-td"] ?? 0) >= 800 || (save.gameLevels["bastion-td"]?.highestLevel ?? 0) >= 5);
+	check("block-blast-1200", (save.highScores["block-blast"] ?? 0) >= 1200);
 	return newlyUnlocked;
 }
 function getAchievementXpReward(achievementId) {
@@ -15930,11 +16374,12 @@ function getAchievementXpReward(achievementId) {
 }
 function recordGameSession(save, gameId, score, xpEarned, now = Date.now(), options) {
 	const safeScore = Number.isFinite(score) ? Math.max(0, Math.round(score)) : 0;
-	const safeXp = Number.isFinite(xpEarned) ? Math.max(0, Math.round(xpEarned)) : 0;
+	const safeBaseXp = Number.isFinite(xpEarned) ? Math.max(0, Math.round(xpEarned)) : 0;
+	const safeXp = safeBaseXp;
 	const prevBest = save.highScores[gameId] ?? 0;
 	const existingRecent = save.recentPlays.find((r) => r.gameId === gameId);
 	const newBest = Math.max(prevBest, existingRecent?.bestScore ?? 0, safeScore);
-	const countedAsRun = safeScore > 0 || safeXp > 0 || Boolean(options?.countSession);
+	const countedAsRun = safeScore > 0 || safeBaseXp > 0 || Boolean(options?.countSession);
 	const filteredRecent = save.recentPlays.filter((r) => r.gameId !== gameId);
 	const nextRecent = [{
 		gameId,
@@ -16069,10 +16514,18 @@ function validateSaveData(raw) {
 	const notesText = typeof obj.notesText === "string" ? obj.notesText.slice(0, 4e3) : base.notesText;
 	const bestReactionMs = typeof obj.bestReactionMs === "number" && Number.isFinite(obj.bestReactionMs) && obj.bestReactionMs > 0 ? Math.round(obj.bestReactionMs) : null;
 	const bestCps = typeof obj.bestCps === "number" && Number.isFinite(obj.bestCps) && obj.bestCps > 0 && obj.bestCps <= 50 ? Math.round(obj.bestCps * 10) / 10 : null;
+	const bestAimScore = typeof obj.bestAimScore === "number" && Number.isFinite(obj.bestAimScore) && obj.bestAimScore > 0 && obj.bestAimScore <= 1e5 ? Math.round(obj.bestAimScore) : null;
+	const bestWpm = typeof obj.bestWpm === "number" && Number.isFinite(obj.bestWpm) && obj.bestWpm > 0 && obj.bestWpm <= 400 ? Math.round(obj.bestWpm) : null;
 	const collections = validateCollections(obj.collections, VALID_GAME_IDS);
 	const gameNotes = {};
 	if (obj.gameNotes && typeof obj.gameNotes === "object" && !Array.isArray(obj.gameNotes)) {
 		for (const [k, v] of Object.entries(obj.gameNotes)) if (VALID_GAME_IDS.has(k) && typeof v === "string" && v.trim().length > 0) gameNotes[k] = v.slice(0, 1200);
+	}
+	const pinnedGames = Array.isArray(obj.pinnedGames) ? Array.from(new Set(obj.pinnedGames.filter((id) => typeof id === "string" && VALID_GAME_IDS.has(id)))).slice(0, 8) : [];
+	const playQueue = Array.isArray(obj.playQueue) ? Array.from(new Set(obj.playQueue.filter((id) => typeof id === "string" && VALID_GAME_IDS.has(id)))).slice(0, 16) : [];
+	const gameGoals = {};
+	if (obj.gameGoals && typeof obj.gameGoals === "object" && !Array.isArray(obj.gameGoals)) {
+		for (const [k, v] of Object.entries(obj.gameGoals)) if (VALID_GAME_IDS.has(k) && typeof v === "number" && Number.isFinite(v) && v > 0 && v <= 9999999) gameGoals[k] = Math.round(v);
 	}
 	const gamePlaySeconds = {};
 	if (obj.gamePlaySeconds && typeof obj.gamePlaySeconds === "object") {
@@ -16105,8 +16558,13 @@ function validateSaveData(raw) {
 		notesText,
 		bestReactionMs,
 		bestCps,
+		bestAimScore,
+		bestWpm,
 		collections,
 		gameNotes,
+		pinnedGames,
+		playQueue,
+		gameGoals,
 		saved2048,
 		ovoSaveSnapshot,
 		dailyStreak,
@@ -17048,6 +17506,10 @@ var ArcadeSoundEngine = class {
 		this.tone(320, .16, "sawtooth", .08, 210);
 		setTimeout(() => this.tone(200, .26, "sawtooth", .08, 95), 140);
 	}
+	coinEarned() {
+		this.tone(988, .075, "sine", .06, 1318);
+		setTimeout(() => this.tone(1318, .13, "triangle", .055, 1568), 65);
+	}
 };
 var soundFx = new ArcadeSoundEngine();
 // node_modules/react/cjs/react-jsx-runtime.production.js
@@ -17126,7 +17588,7 @@ var BrandEmblem = ({ size = 52, className = "", animated = false }) => {
 			width: size,
 			height: size
 		},
-		className: `relative shrink-0 rounded-[11px] overflow-hidden shadow-[0_8px_22px_-6px_rgba(255,58,20,0.52)] ${className}`,
+		className: `relative shrink-0 rounded-[11px] overflow-hidden shadow-[0_10px_26px_-6px_rgba(255,58,20,0.56)] ${className}`,
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 				src: SITE_ICON_URL,
@@ -17142,7 +17604,11 @@ var BrandEmblem = ({ size = 52, className = "", animated = false }) => {
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/18"
+				className: "pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/24"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute inset-x-2 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/55 to-transparent"
 			})
 		]
 	});
@@ -17151,7 +17617,7 @@ var BrandWordmark = ({ compact = false }) => {
 	if (compact) return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 		className: "inline-flex flex-col justify-center leading-none select-none min-w-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "font-display font-extrabold text-[17px] tracking-[0.02em] leading-none whitespace-nowrap",
+			className: "font-display font-extrabold text-[17px] tracking-[0.025em] leading-none whitespace-nowrap",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "hub-brand-chrome-text",
 				children: "RACER"
@@ -17177,16 +17643,16 @@ var BrandWordmark = ({ compact = false }) => {
 			className: "relative inline-flex items-center justify-center shrink-0",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				"aria-hidden": "true",
-				className: "hub-icon-glow pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-tr from-[#ff2229]/40 via-[#ff6a00]/40 to-[#ffc233]/30 blur-[8px] group-hover:opacity-95 transition-opacity duration-300"
+				className: "hub-icon-glow pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-tr from-[#ff2229]/45 via-[#ff6a00]/45 to-[#ffc233]/35 blur-[9px] group-hover:opacity-100 transition-opacity duration-300"
 			}), /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
 				size: 42,
 				animated: true,
-				className: "relative z-10 !w-9 !h-9 sm:!w-[42px] sm:!h-[42px] rounded-[11px] shadow-[0_8px_24px_-6px_rgba(255,58,20,0.65)] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
+				className: "relative z-10 !w-9 !h-9 sm:!w-[42px] sm:!h-[42px] rounded-[11px] shadow-[0_10px_28px_-6px_rgba(255,58,20,0.68)] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
 			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 			className: "relative inline-flex flex-col justify-center leading-none py-0.5",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-				className: "font-display font-extrabold text-[18px] sm:text-[22px] tracking-[0.03em] leading-none drop-shadow-[0_2px_12px_rgba(255,68,20,0.34)] transition-transform duration-300 ease-out group-hover:translate-x-0.5",
+				className: "font-display font-extrabold text-[18px] sm:text-[22px] tracking-[0.03em] leading-none drop-shadow-[0_2px_14px_rgba(255,68,20,0.38)] transition-transform duration-300 ease-out group-hover:translate-x-0.5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "hub-brand-chrome-text",
 					children: "RACER"
@@ -17198,7 +17664,7 @@ var BrandWordmark = ({ compact = false }) => {
 				className: "inline-flex items-center gap-2 mt-1.5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					"aria-hidden": "true",
-					className: "relative h-[2.5px] w-5 sm:w-6 rounded-full bg-gradient-to-r from-[#ff2e1f] via-[#ff7518] to-[#ffc233] overflow-hidden shrink-0 transition-all duration-300 group-hover:w-8 shadow-[0_0_8px_rgba(255,106,0,0.6)]",
+					className: "relative h-[2.5px] w-5 sm:w-6 rounded-full bg-gradient-to-r from-[#ff2e1f] via-[#ff7518] to-[#ffc233] overflow-hidden shrink-0 transition-all duration-300 group-hover:w-8 shadow-[0_0_10px_rgba(255,106,0,0.65)]",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "hub-track-pulse absolute inset-y-0 left-0 w-2.5 bg-white/95 rounded-full" })
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "font-display font-bold text-[9.5px] sm:text-[10.5px] tracking-[0.26em] uppercase text-zinc-300/90 group-hover:text-white transition-colors leading-none",
@@ -17493,7 +17959,7 @@ var CustomGamePosterArt = ({ gameId }) => {
 };
 // src/components/ConsoleSpotlight.tsx
 var AUTO_CYCLE_MS = 8500;
-var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFavorite, autoCycleEnabled = true, onPlay, onToggleFavorite, onLaunchRandom, onSelectSpotlight }) => {
+var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFavorite, autoCycleEnabled = true, onPlay, onToggleFavorite, onLaunchRandom, onInspectGame, onContextMenuGame, onSelectSpotlight }) => {
 	const [paused, setPaused] = import_react.useState(false);
 	const featuredIndex = featuredGames.findIndex((g) => g.id === game.id);
 	const canCycle = featuredGames.length > 1 && Boolean(onSelectSpotlight);
@@ -17522,6 +17988,11 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 	const accent = game.accentColor || "#ff5a00";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 		"aria-label": `Spotlight: ${game.title}`,
+		onContextMenu: (e) => {
+			if (!onContextMenuGame) return;
+			e.preventDefault();
+			onContextMenuGame(game, e.clientX, e.clientY);
+		},
 		onMouseEnter: () => setPaused(true),
 		onMouseLeave: () => setPaused(false),
 		onFocus: () => setPaused(true),
@@ -17532,9 +18003,11 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 			if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 			if (e.key === "ArrowLeft") {
 				e.preventDefault();
+				e.stopPropagation();
 				stepSpotlight(-1);
 			} else if (e.key === "ArrowRight") {
 				e.preventDefault();
+				e.stopPropagation();
 				stepSpotlight(1);
 			}
 		},
@@ -17568,7 +18041,7 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 					alt: "",
 					referrerPolicy: "no-referrer",
 					draggable: false,
-					className: "hub-ken-burns w-full h-full object-cover object-center opacity-55 md:opacity-95 transition-opacity duration-500"
+					className: `hub-ken-burns w-full h-full object-cover ${game.id === "dirtillion" ? "object-[center_78%] md:object-bottom" : "object-center"} opacity-42 sm:opacity-62 md:opacity-95 transition-opacity duration-500`
 				}, game.id) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "w-full h-full opacity-80",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id })
@@ -17576,15 +18049,15 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "hub-specular-line pointer-events-none absolute inset-x-10 top-0 h-[1px] z-20 opacity-90"
+				className: "hub-specular-line pointer-events-none absolute inset-x-10 top-0 h-[1px] z-20 opacity-95"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050509] via-[#06060b]/94 via-46% md:via-50% to-transparent"
+				className: "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050509] via-[#06060b]/94 via-44% md:via-46% to-[#050509]/25 md:to-transparent"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509] via-[#06060b]/34 to-[#06060b]/40"
+				className: "pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050509]/82 via-[#06060b]/22 via-42% to-[#050509]/95 md:from-[#050509]/64 md:via-transparent md:via-38% md:to-[#050509]/90"
 			}),
 			isSquareIconShowcase && game.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
@@ -17603,22 +18076,32 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] opacity-80 transition-all duration-500",
-				style: { background: "linear-gradient(90deg, var(--hub-red) 0%, var(--hub-accent) 26%, var(--hub-accent-bright) 52%, transparent 88%)" }
+				className: "pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] opacity-85 transition-all duration-500",
+				style: { background: "linear-gradient(90deg, var(--hub-red) 0%, var(--hub-accent) 28%, var(--hub-accent-bright) 54%, transparent 88%)" }
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "relative z-10 w-full min-w-0 p-6 sm:p-9 lg:px-11 lg:py-10 flex flex-col justify-between gap-6",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center justify-between gap-3",
+						className: "flex items-center justify-between gap-2 sm:gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "hub-spotlight-swap flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-300",
+							className: "hub-spotlight-swap flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-2.5 text-xs font-semibold text-zinc-200 min-w-0",
 							style: { animationDelay: "0ms" },
 							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-display italic font-bold uppercase tracking-[0.14em] text-[13px]",
-									style: { color: accent },
-									children: game.category
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-2 shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "w-3.5 sm:w-4 h-[2px] rounded-full shrink-0",
+										style: {
+											backgroundColor: accent,
+											boxShadow: `0 0 10px ${accent}`
+										}
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-display italic font-bold uppercase tracking-[0.14em] sm:tracking-[0.15em] text-[12px] sm:text-[13px]",
+										style: { color: accent },
+										children: game.category
+									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									"aria-hidden": "true",
@@ -17626,22 +18109,22 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 									children: "·"
 								}),
 								playSeconds !== void 0 && playSeconds > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1 font-mono-num text-zinc-200",
+									className: "inline-flex items-center gap-1 font-mono-num text-zinc-100 whitespace-nowrap",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }),
 										formatPlaytimeClear(playSeconds),
 										" played"
 									]
 								}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono-num text-zinc-300/90",
+									className: "font-mono-num text-zinc-300 whitespace-nowrap",
 									children: game.estimatedSession
 								}),
 								bestScore !== void 0 && bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									"aria-hidden": "true",
-									className: "text-zinc-600",
+									className: "text-zinc-600 hidden sm:inline",
 									children: "·"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1 font-mono-num font-bold text-amber-300",
+									className: "hidden sm:inline-flex items-center gap-1 font-mono-num font-bold text-amber-300 whitespace-nowrap",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3.5 h-3.5" }),
 										"Best ",
@@ -17650,14 +18133,14 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 								})] })
 							]
 						}, `meta-${game.id}`), canCycle && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "inline-flex items-center gap-1 p-1 pl-3 rounded-xl bg-black/55 border border-white/[0.14] backdrop-blur-xl shadow-[0_8px_24px_-8px_rgba(0,0,0,0.85)] shrink-0",
+							className: "inline-flex items-center gap-1 p-1 pl-2.5 sm:pl-3 rounded-xl bg-[#07070d]/72 border border-white/[0.14] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_28px_-8px_rgba(0,0,0,0.92)] shrink-0",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "font-mono-num text-[11px] sm:text-xs font-bold tracking-wider text-white pr-1.5",
+									className: "font-mono-num text-[11px] sm:text-xs font-bold tracking-wider text-white pr-1 sm:pr-1.5 whitespace-nowrap",
 									children: [
 										String(Math.max(1, featuredIndex + 1)).padStart(2, "0"),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-zinc-500 mx-1",
+											className: "text-zinc-500 mx-0.5 sm:mx-1",
 											children: "/"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -17670,27 +18153,27 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 									type: "button",
 									onClick: () => stepSpotlight(-1),
 									"aria-label": "Previous featured game",
-									className: "w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-white/[0.15] text-zinc-200 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer",
+									className: "w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-white/[0.16] text-zinc-200 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => stepSpotlight(1),
 									"aria-label": "Next featured game",
-									className: "w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-white/[0.15] text-zinc-200 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer",
+									className: "w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-white/[0.16] text-zinc-200 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4 h-4" })
 								})
 							]
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "max-w-[560px] space-y-3",
+						className: "max-w-[540px] space-y-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "hub-spotlight-swap font-display text-4xl sm:text-5xl lg:text-[58px] font-black tracking-[-0.025em] text-white leading-[1.01] [text-wrap:balance] drop-shadow-[0_8px_28px_rgba(0,0,0,0.92)]",
+							className: "hub-spotlight-swap font-display text-4xl sm:text-5xl lg:text-[58px] font-black tracking-[-0.028em] text-white leading-[1.01] [text-wrap:balance] drop-shadow-[0_10px_30px_rgba(0,0,0,0.95)]",
 							style: { animationDelay: "0ms" },
 							children: game.title
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "hub-spotlight-swap text-sm sm:text-[15.5px] text-zinc-200/90 leading-relaxed max-w-[490px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.92)]",
+							className: "hub-spotlight-swap text-sm sm:text-[15.5px] text-zinc-200/92 leading-relaxed max-w-[475px] line-clamp-3 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]",
 							style: { animationDelay: "35ms" },
 							children: game.description
 						})]
@@ -17705,7 +18188,7 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: () => onPlay(game),
-										className: "relative overflow-hidden inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl hub-crimson-cta font-display font-bold text-sm sm:text-[15px] tracking-[0.01em] cursor-pointer whitespace-nowrap w-full sm:w-auto",
+										className: "relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3 rounded-xl hub-crimson-cta font-display font-bold text-sm sm:text-[15.5px] tracking-[0.015em] cursor-pointer whitespace-nowrap w-full sm:w-auto",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
@@ -17718,33 +18201,46 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 											})
 										]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => onToggleFavorite(game.id),
-											"aria-pressed": isFavorite,
-											className: `inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap backdrop-blur-md ${isFavorite ? "border-[var(--hub-accent-border)] bg-[var(--hub-accent)]/20 text-[var(--hub-accent-bright)] hover:bg-[var(--hub-accent)]/30" : "border-white/14 bg-black/50 text-zinc-200 hover:bg-black/75 hover:border-white/25 hover:text-white"}`,
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 shrink-0 ${isFavorite ? "fill-current" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isFavorite ? "Saved" : "Favorite" })]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: onLaunchRandom,
-											className: "inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-white/14 bg-black/50 hover:bg-black/75 hover:border-white/25 backdrop-blur-md text-xs font-semibold text-zinc-200 hover:text-white transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 shrink-0 text-[var(--hub-accent-bright)]" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "sm:hidden",
-													children: "Spin Wheel"
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "hidden sm:inline",
-													children: "Surprise Me"
-												})
-											]
-										})]
+										className: `grid ${onInspectGame ? "grid-cols-3" : "grid-cols-2"} sm:flex sm:items-center gap-2 sm:gap-2.5`,
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => onToggleFavorite(game.id),
+												"aria-pressed": isFavorite,
+												className: `inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4.5 py-2.5 sm:py-3 rounded-xl border text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap backdrop-blur-xl ${isFavorite ? "border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.22)] text-[var(--hub-accent-bright)] hover:bg-[rgba(var(--hub-accent-glow),0.3)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]" : "hub-glass-btn !bg-[#08080e]/60 hover:!bg-[#11111a]/80"}`,
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 shrink-0 ${isFavorite ? "fill-current" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isFavorite ? "Saved" : "Favorite" })]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: onLaunchRandom,
+												className: "inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4.5 py-2.5 sm:py-3 rounded-xl hub-glass-btn !bg-[#08080e]/60 hover:!bg-[#11111a]/80 backdrop-blur-xl text-xs font-semibold cursor-pointer whitespace-nowrap",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 shrink-0 text-[var(--hub-accent-bright)]" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "sm:hidden",
+														children: "Spin"
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "hidden sm:inline",
+														children: "Surprise Me"
+													})
+												]
+											}),
+											onInspectGame && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => {
+													soundFx.uiOpen();
+													onInspectGame(game);
+												},
+												"aria-label": `Inspect ${game.title} details`,
+												className: "inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl hub-glass-btn !bg-[#08080e]/60 hover:!bg-[#11111a]/80 backdrop-blur-xl text-xs font-semibold cursor-pointer whitespace-nowrap",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-3.5 h-3.5 shrink-0 text-zinc-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Details" })]
+											})
+										]
 									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-300/90 font-medium tracking-wide line-clamp-2 sm:truncate max-w-[540px]",
+									className: "text-xs text-zinc-300/85 font-medium tracking-wide line-clamp-2 sm:truncate max-w-[520px]",
 									children: game.controls
 								}),
 								featuredGames.length > 1 && onSelectSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -17776,7 +18272,7 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 								})
 							]
 						}), featuredGames.length > 1 && onSelectSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "hidden lg:flex items-center gap-2 p-1.5 rounded-2xl bg-black/45 border border-white/[0.1] backdrop-blur-xl shadow-[0_14px_34px_-12px_rgba(0,0,0,0.9)] shrink-0",
+							className: "hidden lg:flex items-center gap-2 p-2 rounded-2xl bg-[#07070d]/68 border border-white/[0.12] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_42px_-12px_rgba(0,0,0,0.95)] shrink-0",
 							role: "group",
 							"aria-label": "Featured spotlight games",
 							children: featuredGames.map((item) => {
@@ -17793,29 +18289,35 @@ var ConsoleSpotlight = ({ game, featuredGames = [], bestScore, playSeconds, isFa
 											onSelectSpotlight(item.id);
 										}
 									},
+									onContextMenu: (e) => {
+										if (!onContextMenuGame) return;
+										e.preventDefault();
+										e.stopPropagation();
+										onContextMenuGame(item, e.clientX, e.clientY);
+									},
 									title: item.title,
 									"aria-label": `Spotlight ${item.title}`,
 									"aria-pressed": active,
-									className: `group/thumb relative w-[96px] xl:w-[106px] h-[62px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${active ? "ring-2 ring-[var(--hub-accent-bright)] -translate-y-0.5 shadow-[0_12px_26px_-6px_rgba(0,0,0,0.95),0_0_22px_-4px_rgba(var(--hub-accent-glow),0.58)]" : "ring-1 ring-white/15 opacity-75 hover:opacity-100 hover:ring-white/35 hover:-translate-y-0.5"}`,
+									className: `group/thumb relative w-[100px] xl:w-[110px] h-[64px] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${active ? "ring-2 ring-[var(--hub-accent-bright)] -translate-y-0.5 shadow-[0_14px_28px_-6px_rgba(0,0,0,0.96),0_0_24px_-4px_rgba(var(--hub-accent-glow),0.62)]" : "ring-1 ring-white/15 opacity-78 hover:opacity-100 hover:ring-white/38 hover:-translate-y-0.5"}`,
 									children: [
 										item.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 											src: item.coverImage,
 											alt: item.title,
 											referrerPolicy: "no-referrer",
 											draggable: false,
-											className: "w-full h-full object-cover object-center transition-transform duration-300 group-hover/thumb:scale-[1.07]"
+											className: "w-full h-full object-cover object-center transition-transform duration-300 group-hover/thumb:scale-[1.08]"
 										}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: item.id }),
 										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											"aria-hidden": "true",
-											className: `absolute inset-0 transition-opacity ${active ? "bg-gradient-to-t from-black/85 via-black/15 via-45% to-transparent" : "bg-gradient-to-t from-black/85 via-black/25 to-black/15 group-hover/thumb:via-black/10"}`
+											className: `absolute inset-0 transition-opacity ${active ? "bg-gradient-to-t from-black/88 via-black/18 via-48% to-transparent" : "bg-gradient-to-t from-black/88 via-black/28 to-black/15 group-hover/thumb:via-black/12"}`
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "absolute inset-x-2 bottom-1.5 z-[2] text-[10px] font-display font-bold tracking-tight text-white truncate drop-shadow-[0_1px_5px_rgba(0,0,0,0.98)] text-left",
+											className: "absolute inset-x-2 bottom-1.5 z-[2] text-[10.5px] font-display font-bold tracking-tight text-white truncate drop-shadow-[0_1px_5px_rgba(0,0,0,0.98)] text-left",
 											children: shortTitle
 										}),
 										active && !paused && autoCycleEnabled && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											"aria-hidden": "true",
-											className: "hub-spotlight-progress absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-[var(--hub-accent-bright)] shadow-[0_0_8px_rgba(var(--hub-accent-glow),0.9)]",
+											className: "hub-spotlight-progress absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-[var(--hub-accent-bright)] shadow-[0_0_10px_rgba(var(--hub-accent-glow),0.95)]",
 											style: { animationDuration: `${AUTO_CYCLE_MS}ms` }
 										}, `${item.id}-progress`)
 									]
@@ -18071,20 +18573,37 @@ var HUB_ACCENT_ORDER = [
 	"emerald",
 	"crimson"
 ];
+var ALL_HUB_ACCENT_ORDER = [
+	"ember",
+	"gold",
+	"cobalt",
+	"emerald",
+	"crimson",
+	"neon-violet",
+	"arctic-cyan",
+	"toxic-lime",
+	"obsidian-rose"
+];
 var HUB_ACCENT_LABELS = {
 	ember: "Ember",
 	gold: "Gold",
 	cobalt: "Cobalt",
 	emerald: "Emerald",
-	crimson: "Crimson"
+	crimson: "Crimson",
+	"neon-violet": "Cyber Violet",
+	"arctic-cyan": "Arctic Ice",
+	"toxic-lime": "Hyper Lime",
+	"obsidian-rose": "Midnight Sakura"
 };
 /**
-* Cycles cleanly to the next hub accent preset.
+* Cycles cleanly to the next hub accent preset (defaults to base 5 presets for backwards compatibility,
+* or accepts an explicit unlocked pool).
 */
-function getNextAccentId(current) {
-	const idx = HUB_ACCENT_ORDER.indexOf(current);
-	if (idx < 0) return HUB_ACCENT_ORDER[0];
-	return HUB_ACCENT_ORDER[(idx + 1) % HUB_ACCENT_ORDER.length];
+function getNextAccentId(current, pool = HUB_ACCENT_ORDER) {
+	const safePool = pool.length > 0 ? pool : HUB_ACCENT_ORDER;
+	const idx = safePool.indexOf(current);
+	if (idx < 0) return safePool[0];
+	return safePool[(idx + 1) % safePool.length];
 }
 /**
 * Recommends up to `count` next games to jump into from Game Theater Pit-Stop:
@@ -18104,7 +18623,7 @@ function getSimilarGames(currentGame, catalog, count = 3) {
 	].slice(0, count);
 }
 // src/components/ContinuePlayingStrip.tsx
-var ContinuePlayingStrip = ({ catalog, recentPlays, highScores, gameLevels, gamePlaySeconds = {}, onPlay }) => {
+var ContinuePlayingStrip = ({ catalog, recentPlays, highScores, gameLevels, gamePlaySeconds = {}, onPlay, onContextMenuGame }) => {
 	const recentGames = getRecentlyPlayedGames(catalog, recentPlays, 4);
 	if (recentGames.length === 0) return null;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -18133,16 +18652,26 @@ var ContinuePlayingStrip = ({ catalog, recentPlays, highScores, gameLevels, game
 					type: "button",
 					onMouseEnter: () => soundFx.uiHover(),
 					onClick: () => onPlay(game),
+					onContextMenu: (e) => {
+						if (!onContextMenuGame) return;
+						e.preventDefault();
+						soundFx.uiOpen();
+						onContextMenuGame(game, e.clientX, e.clientY);
+					},
 					"aria-label": `Resume ${game.title}`,
-					className: "group relative flex items-center gap-3 p-2.5 pr-3.5 rounded-2xl hub-card-glass hover:border-[var(--hub-accent-border)] transition-all duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)] overflow-hidden",
+					className: "group relative flex items-center gap-3 p-2.5 pr-3.5 rounded-2xl hub-card-glass hover:border-[var(--hub-accent-border)] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-18px_rgba(0,0,0,0.96),0_0_24px_-12px_rgba(var(--hub-accent-glow),0.4)] transition-all duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)] overflow-hidden",
 					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "relative w-13 h-13 rounded-xl overflow-hidden ring-1 ring-white/15 group-hover:ring-[var(--hub-accent-border)] shrink-0",
+							className: "relative w-13 h-13 rounded-xl overflow-hidden ring-1 ring-white/18 group-hover:ring-[var(--hub-accent-border)] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.9)] shrink-0",
 							children: game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 								src: game.coverImage,
 								alt: game.title,
 								referrerPolicy: "no-referrer",
-								className: "w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-300"
+								className: "w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-300"
 							}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
 								size: 52,
 								className: "rounded-xl"
@@ -18457,11 +18986,1874 @@ var DailyQuestsPanel = ({ dailyQuests, variant, open = true, onClose, onClaimQue
 		})
 	});
 };
+// src/data/gameProfiles.ts
+var GAME_PROFILES = {
+	dirtillion: {
+		vibe: "Shared MMO Sandbox",
+		difficulty: "Chill",
+		highlights: [
+			"1 trillion shared blocks",
+			"Guilds & live trading",
+			"228+ collectible items"
+		],
+		proTips: [
+			"Match full tool and outfit sets early to unlock passive set-bonus dig speed.",
+			"Open pack bundles in batches so duplicate drops can be traded with guildmates.",
+			"Use M to scout dense rare-vein tunnels other players already carved down to."
+		],
+		suggestedGoalScore: 500,
+		similarIds: [
+			"scritchy-scratchy",
+			"shiesty",
+			"nitro-2048"
+		]
+	},
+	"scritchy-scratchy": {
+		vibe: "Tactile Jackpot Sim",
+		difficulty: "Chill",
+		highlights: [
+			"Real Unity WebGL v1.2.98d",
+			"Multiplier upgrade shop",
+			"Auto-saved progress"
+		],
+		proTips: [
+			"Reinvest early ticket payouts into multiplier upgrades before buying top-tier cards.",
+			"Sweep wide diagonal strokes across silver foil to reveal symbols faster with fewer passes.",
+			"Save a bankroll buffer so a cold streak never stalls your highest-yield ticket tier."
+		],
+		suggestedGoalScore: 1e3,
+		similarIds: [
+			"joker-deck",
+			"dirtillion",
+			"nitro-2048"
+		]
+	},
+	shiesty: {
+		vibe: "3D Urban Sandbox",
+		difficulty: "Intense",
+		highlights: [
+			"Open-city free roam",
+			"Drivable getaway cars",
+			"Police chase escapes"
+		],
+		proTips: [
+			"Park a fast getaway car facing the main road right outside before hitting a shop.",
+			"Break line-of-sight around tight city blocks instead of driving in straight lines.",
+			"Tap Tab to check upgrades and stash gear between chases when heat drops."
+		],
+		suggestedGoalScore: 800,
+		similarIds: [
+			"dirtillion",
+			"drive-mad-original",
+			"meteor-defense"
+		]
+	},
+	"drive-mad-original": {
+		vibe: "100+ Physics Stunts",
+		difficulty: "Balanced",
+		highlights: [
+			"Official Fancade WASM",
+			"Collapsing bridges",
+			"100+ wild vehicles"
+		],
+		proTips: [
+			"Feather gas and reverse in mid-air to level your tires right before touchdown.",
+			"Pause a split-second before loose bridge planks so your front axle does not catch.",
+			"Tap R or Space immediately on bad flips to keep muscle memory sharp for tough gaps."
+		],
+		suggestedGoalScore: 300,
+		similarIds: [
+			"drive-mad",
+			"nitro-drift",
+			"rocket-bounce"
+		]
+	},
+	"drive-mad": {
+		vibe: "Voxel Suspension Stunts",
+		difficulty: "Balanced",
+		highlights: [
+			"10 handcrafted stages",
+			"Bouncy spring physics",
+			"Tilting seesaw jumps"
+		],
+		proTips: [
+			"Ease off the throttle at the crest of steep ramps to prevent uncontrolled backflips.",
+			"On seesaws, brake right past the pivot point so the far edge rises smoothly.",
+			"Land slightly rear-wheels-first on big drops to let the suspension absorb impact."
+		],
+		suggestedGoalScore: 300,
+		similarIds: [
+			"drive-mad-original",
+			"nitro-drift",
+			"rocket-bounce"
+		]
+	},
+	"geometry-dash": {
+		vibe: "Precision Rhythm Runner",
+		difficulty: "Master",
+		highlights: [
+			"Full GD 2.209 WASM",
+			"Crisp jump buffering",
+			"Local progress saves"
+		],
+		proTips: [
+			"Hold jump slightly before hitting yellow/pink pads to buffer tight chain inputs.",
+			"Listen to the beat rather than watching only spikes—most hazards align to the music.",
+			"Use Practice checkpoints to drill the last 25% of a level before going for a full clear."
+		],
+		suggestedGoalScore: 500,
+		similarIds: [
+			"pulse-orbit",
+			"ovo",
+			"slope"
+		]
+	},
+	slope: {
+		vibe: "Hyper-Speed 3D Runner",
+		difficulty: "Intense",
+		highlights: [
+			"Endless neon speedrun",
+			"Hair-trigger steering",
+			"Dynamic slope physics"
+		],
+		proTips: [
+			"Use short feather taps instead of holding A/D so momentum never whips you off the edge.",
+			"Keep your eyes two ramps ahead to line up landing lanes before you leave the lip.",
+			"Stay near the center lane on narrow tunnels so you have equal escape room left or right."
+		],
+		suggestedGoalScore: 40,
+		similarIds: [
+			"ovo",
+			"geometry-dash",
+			"nitro-drift"
+		]
+	},
+	ovo: {
+		vibe: "Parkour Speedrun Lab",
+		difficulty: "Intense",
+		highlights: [
+			"Slide-jump momentum",
+			"Dive & wall-kick tech",
+			"Built for speedrunning"
+		],
+		proTips: [
+			"Chain Down (slide) right into Jump for a huge horizontal burst across wide spike pits.",
+			"Tap Down in mid-air to smash through fragile glass floors and bounce higher off ground slams.",
+			"Wall-slide briefly to reset jump timing on vertical shafts before kicking off the opposite wall."
+		],
+		suggestedGoalScore: 300,
+		similarIds: [
+			"geometry-dash",
+			"slope",
+			"portal-2"
+		]
+	},
+	"portal-2": {
+		vibe: "Spatial Portal Puzzles",
+		difficulty: "Balanced",
+		highlights: [
+			"8 Aperture chambers",
+			"Momentum flinging",
+			"HTTPortal live cube lab"
+		],
+		proTips: [
+			"Remember momentum conservation: speedy thing goes into floor portal, speedy thing comes out wall portal.",
+			"Drop Weighted Cubes onto buttons first so doors stay open while you reposition portals.",
+			"In HTTPortal Lab, stack HTML tag cubes cleanly in order to test live rendered webpages."
+		],
+		suggestedGoalScore: 400,
+		similarIds: [
+			"portal-2-source",
+			"ovo",
+			"nitro-2048"
+		]
+	},
+	"portal-2-source": {
+		vibe: "First-Person 3D Chambers",
+		difficulty: "Balanced",
+		highlights: [
+			"3D Source-style chambers",
+			"Faith Plates & Fizzlers",
+			"Live .vmf map viewer"
+		],
+		proTips: [
+			"Always clear Fizzlers before carrying cubes across—Fizzlers vaporize portals and test cubes.",
+			"Use Aerial Faith Plates to build flight arcs, then place your exit portal at the peak of your jump.",
+			"Tap Tab anytime to inspect the real .vmf blueprint geometry behind the current chamber."
+		],
+		suggestedGoalScore: 450,
+		similarIds: [
+			"portal-2",
+			"shiesty",
+			"slope"
+		]
+	},
+	"nitro-drift": {
+		vibe: "Midnight Highway Racer",
+		difficulty: "Balanced",
+		highlights: [
+			"Launch ramp combos",
+			"Nitro boost chains",
+			"Near-miss scoring"
+		],
+		proTips: [
+			"Trigger Nitro right before hitting a launch ramp to multiply airborne distance points.",
+			"Thread clean near-misses between traffic lanes to keep your drift multiplier climbing.",
+			"Save a burst of boost for straightaways rather than tight chicane corners."
+		],
+		suggestedGoalScore: 450,
+		similarIds: [
+			"drive-mad",
+			"drive-mad-original",
+			"slope"
+		]
+	},
+	"rocket-bounce": {
+		vibe: "Stratosphere Launch Arcade",
+		difficulty: "Balanced",
+		highlights: [
+			"Timing power gauge",
+			"Mid-air slam dives",
+			"Golden ring chains"
+		],
+		proTips: [
+			"Hit Space right at the peak of the launch needle for maximum initial canyon velocity.",
+			"Slam-dive straight onto spring pads and jet boosters to convert height into forward speed.",
+			"Aim through golden sky rings on the descent to refill boost momentum into orbit."
+		],
+		suggestedGoalScore: 350,
+		similarIds: [
+			"drive-mad",
+			"pulse-orbit",
+			"apex-breaker"
+		]
+	},
+	"joker-deck": {
+		vibe: "Poker Roguelike Builder",
+		difficulty: "Balanced",
+		highlights: [
+			"Stacking Joker combos",
+			"Escalating Ante blinds",
+			"Between-round shop"
+		],
+		proTips: [
+			"Pair at least one Chips Joker with a Mult Joker so your score scales multiplicatively.",
+			"Use discards aggressively to hunt Flushes or Full Houses on Boss Blinds.",
+			"Keep a small gold reserve between shops so you never miss a rare synergy Joker."
+		],
+		suggestedGoalScore: 600,
+		similarIds: [
+			"scritchy-scratchy",
+			"nitro-2048",
+			"portal-2"
+		]
+	},
+	"pulse-orbit": {
+		vibe: "Cosmic Rhythm Timing",
+		difficulty: "Intense",
+		highlights: [
+			"Twin fire & ice planets",
+			"Accelerating cosmic tracks",
+			"1-button precision"
+		],
+		proTips: [
+			"Focus on the next corner tile ahead of your moving planet rather than the center pivot.",
+			"Sharp 90-degree turns need quicker double-taps than straight 180-degree tiles.",
+			"Lock into the audio pulse—closing your eyes to visual flare makes high BPM sections easier."
+		],
+		suggestedGoalScore: 250,
+		similarIds: [
+			"geometry-dash",
+			"rocket-bounce",
+			"turbo-snake"
+		]
+	},
+	"meteor-defense": {
+		vibe: "Vector Starfighter Arena",
+		difficulty: "Intense",
+		highlights: [
+			"3 distinct enemy classes",
+			"Thruster dash dodge",
+			"Escalating wave bossing"
+		],
+		proTips: [
+			"Save Space thruster dash strictly to cross telegraphed beam-charger firing lanes.",
+			"Clear fast swarm chasers first while circling wide around slower orbiters.",
+			"Lead your shots slightly ahead of flanking enemies to maintain continuous damage."
+		],
+		suggestedGoalScore: 500,
+		similarIds: [
+			"shiesty",
+			"apex-breaker",
+			"turbo-snake"
+		]
+	},
+	"apex-breaker": {
+		vibe: "Plasma Brick Fortress",
+		difficulty: "Balanced",
+		highlights: [
+			"Multi-ball chaos drops",
+			"Angled paddle physics",
+			"Layered crystal forts"
+		],
+		proTips: [
+			"Catch balls near the outer edges of the paddle to carve sharp angles behind top-row bricks.",
+			"Always prioritize catching Multi-Ball over Wide Paddle to shred armored crystal layers.",
+			"Tunnel up one side column early so the plasma ball bounces rapidly above the fortress."
+		],
+		suggestedGoalScore: 400,
+		similarIds: [
+			"turbo-snake",
+			"meteor-defense",
+			"rocket-bounce"
+		]
+	},
+	"turbo-snake": {
+		vibe: "Neon Nitro Serpent",
+		difficulty: "Balanced",
+		highlights: [
+			"Hold-to-boost nitro",
+			"Expiring golden orbs",
+			"Combo trail chains"
+		],
+		proTips: [
+			"Tap Turbo Boost in short controlled bursts to snatch expiring golden orbs safely.",
+			"Coil cleanly along outer walls once your trail gets long so you never box yourself in.",
+			"Leave an escape lane of at least 2 grid widths before turning back toward the center."
+		],
+		suggestedGoalScore: 300,
+		similarIds: [
+			"apex-breaker",
+			"pulse-orbit",
+			"slope"
+		]
+	},
+	"nitro-2048": {
+		vibe: "Molten Tile Strategy",
+		difficulty: "Chill",
+		highlights: [
+			"Instant Z-key Undo",
+			"Endless post-2048 mode",
+			"Auto-saved board state"
+		],
+		proTips: [
+			"Anchor your highest tile in one corner and never swipe away from that anchor edge.",
+			"Keep your top row strictly ordered from largest to smallest so chain merges cascade cleanly.",
+			"Use Z Undo immediately if a random 2-tile spawns underneath your corner anchor."
+		],
+		suggestedGoalScore: 2048,
+		similarIds: [
+			"joker-deck",
+			"portal-2",
+			"scritchy-scratchy"
+		]
+	},
+	"apex-survivor": {
+		vibe: "Bullet-Heaven Arena",
+		difficulty: "Intense",
+		highlights: [
+			"Mid-run 3-choice drafts",
+			"Magnetic XP vacuums",
+			"Phase Dash boss dodges"
+		],
+		proTips: [
+			"Stack Magnet Radius early so XP crystals fly in safely while you kite boss swarms.",
+			"Hold Phase Dash (Space) to slip cleanly out of corner traps rather than dashing into crowds.",
+			"Pair Orbiting Blades with Rapid Fire to shred fast swarmers while focusing heavy bosses."
+		],
+		suggestedGoalScore: 1e3,
+		similarIds: [
+			"meteor-defense",
+			"bastion-td",
+			"shiesty"
+		]
+	},
+	"stack-rush": {
+		vibe: "Neon Speed Stacker",
+		difficulty: "Balanced",
+		highlights: [
+			"7-Bag SRS wall kicks",
+			"Hold & 3-piece queue",
+			"B2B Quad Blast combos"
+		],
+		proTips: [
+			"Keep a clean 1-column well along the right edge and stash an I-piece in Hold for instant Quad Blasts.",
+			"Use quick Hard Drops (Space) once lined up with the Ghost outline to maximize drop bonus points.",
+			"Stay calm at Level 6+—you still get a brief lock-delay slide window to spin pieces into tight slots."
+		],
+		suggestedGoalScore: 2500,
+		similarIds: [
+			"nitro-2048",
+			"portal-2",
+			"pulse-orbit"
+		]
+	},
+	"bastion-td": {
+		vibe: "Neon Tactical Defense",
+		difficulty: "Balanced",
+		highlights: [
+			"4 specialized turrets",
+			"Lv 1–3 upgrades & sell",
+			"15 waves + Dreadnoughts"
+		],
+		proTips: [
+			"Place a Cryo Emitter at inner track bends so nearby Rail Snipers and Pulse Cannons get double firing time.",
+			"Upgrading a well-placed center turret to Lv 2 often out-damages two scattered Lv 1 turrets.",
+			"Build at least one Rail Sniper before Wave 5 to melt the Dreadnought Boss from across the map."
+		],
+		suggestedGoalScore: 1800,
+		similarIds: [
+			"joker-deck",
+			"apex-survivor",
+			"meteor-defense"
+		]
+	},
+	"block-blast": {
+		vibe: "Classic 8×8 Block Puzzle",
+		difficulty: "Chill",
+		highlights: [
+			"Classic 8×8 jewel grid",
+			"Multi-line combo multipliers",
+			"Tactile drag & shatter effects"
+		],
+		proTips: [
+			"Chain clears within 3 moves to keep your combo multiplier climbing fast.",
+			"Clearing multiple rows and columns at once triggers huge multi-line bonus points.",
+			"Keep an open 3×3 pocket whenever possible so big square and L-shaped blocks never trap your hand."
+		],
+		suggestedGoalScore: 1500,
+		similarIds: [
+			"stack-rush",
+			"nitro-2048",
+			"portal-2"
+		]
+	}
+};
+var MASTERY_THRESHOLDS = [
+	{
+		tier: "Unranked",
+		minPoints: 0,
+		color: "#a1a1aa"
+	},
+	{
+		tier: "Challenger",
+		minPoints: 15,
+		color: "#38bdf8"
+	},
+	{
+		tier: "Contender",
+		minPoints: 45,
+		color: "#34d399"
+	},
+	{
+		tier: "Specialist",
+		minPoints: 90,
+		color: "#facc15"
+	},
+	{
+		tier: "Master",
+		minPoints: 160,
+		color: "#fb923c"
+	},
+	{
+		tier: "Apex Legend",
+		minPoints: 260,
+		color: "#f43f5e"
+	}
+];
+/**
+* Pure per-game Mastery calculation from real player telemetry (runs, playtime, score, bounties).
+*/
+function computeGameMastery(gameId, save, clearedBountyCountForGame = 0) {
+	const bestScore = save.highScores[gameId] ?? 0;
+	const playSeconds = save.gamePlaySeconds?.[gameId] ?? 0;
+	const runs = save.recentPlays.find((r) => r.gameId === gameId)?.playCount ?? 0;
+	const profile = GAME_PROFILES[gameId];
+	const runPoints = Math.min(80, runs * 12);
+	const timePoints = Math.min(90, Math.floor(playSeconds / 30) * 5);
+	const scoreRatio = profile.suggestedGoalScore > 0 ? bestScore / profile.suggestedGoalScore : 0;
+	const scorePoints = Math.min(80, Math.round(scoreRatio * 60));
+	const bountyPoints = clearedBountyCountForGame * 35;
+	const points = runPoints + timePoints + scorePoints + bountyPoints;
+	let idx = 0;
+	for (let i = 0; i < MASTERY_THRESHOLDS.length; i++) if (points >= MASTERY_THRESHOLDS[i].minPoints) idx = i;
+	const current = MASTERY_THRESHOLDS[idx];
+	const next = MASTERY_THRESHOLDS[idx + 1] ?? null;
+	if (!next) return {
+		tier: current.tier,
+		points,
+		nextTier: null,
+		progressPercent: 100,
+		color: current.color
+	};
+	const span = Math.max(1, next.minPoints - current.minPoints);
+	const progressPercent = Math.max(0, Math.min(100, Math.round((points - current.minPoints) / span * 100)));
+	return {
+		tier: current.tier,
+		points,
+		nextTier: next.tier,
+		progressPercent,
+		color: current.color
+	};
+}
+function getUniqueGameProfile(gameId) {
+	return GAME_PROFILES[gameId];
+}
+function getRelatedGames(game, catalog) {
+	const byId = new Map(catalog.map((g) => [g.id, g]));
+	const profile = GAME_PROFILES[game.id];
+	const picks = [];
+	for (const id of profile.similarIds) {
+		const found = byId.get(id);
+		if (found && found.id !== game.id && !picks.some((p) => p.id === found.id)) picks.push(found);
+	}
+	if (picks.length < 3) {
+		for (const candidate of catalog) if (candidate.id !== game.id && candidate.category === game.category && !picks.some((p) => p.id === candidate.id)) {
+			picks.push(candidate);
+			if (picks.length >= 3) break;
+		}
+	}
+	return picks.slice(0, 3);
+}
+/**
+* Clamps a right-click context menu coordinate cleanly inside the viewport
+* with consistent padding so the menu never clips off-screen on any edge.
+*/
+function clampContextMenuPosition(clientX, clientY, menuWidth, menuHeight, viewportWidth, viewportHeight, margin = 12) {
+	const safeWidth = Math.max(160, menuWidth);
+	const safeHeight = Math.max(120, menuHeight);
+	let left = clientX;
+	if (left + safeWidth + margin > viewportWidth) left = clientX - safeWidth;
+	left = Math.max(margin, Math.min(left, Math.max(margin, viewportWidth - safeWidth - margin)));
+	let top = clientY;
+	if (top + safeHeight + margin > viewportHeight) top = clientY - safeHeight;
+	top = Math.max(margin, Math.min(top, Math.max(margin, viewportHeight - safeHeight - margin)));
+	return {
+		left: Math.round(left),
+		top: Math.round(top)
+	};
+}
+/**
+* Toggles a game in the pinned games list (max MAX_PINNED_GAMES).
+*/
+function togglePinnedGame(pinned, gameId, maxPins = 4) {
+	if (pinned.includes(gameId)) return {
+		pinned: pinned.filter((id) => id !== gameId),
+		action: "unpinned"
+	};
+	if (pinned.length >= maxPins) return {
+		pinned,
+		action: "limit"
+	};
+	return {
+		pinned: [gameId, ...pinned],
+		action: "pinned"
+	};
+}
+/**
+* Adds or removes a game from the Up Next play queue (max MAX_PLAY_QUEUE).
+*/
+function togglePlayQueueGame(queue, gameId, maxQueue = 8) {
+	if (queue.includes(gameId)) return {
+		queue: queue.filter((id) => id !== gameId),
+		action: "removed"
+	};
+	if (queue.length >= maxQueue) return {
+		queue,
+		action: "limit"
+	};
+	return {
+		queue: [...queue, gameId],
+		action: "added"
+	};
+}
+/**
+* Removes a game from the play queue when launched from the queue or directly.
+*/
+function consumeFromPlayQueue(queue, gameId) {
+	if (!queue.includes(gameId)) return queue;
+	return queue.filter((id) => id !== gameId);
+}
+/**
+* Moves a queued game up/down (or to front) cleanly without mutating the source array.
+*/
+function promoteQueuedGameToFront(queue, gameId) {
+	if (!queue.includes(gameId)) return queue;
+	return [gameId, ...queue.filter((id) => id !== gameId)];
+}
+/**
+* Moves pinned games to the top of a sorted game list while preserving relative order.
+*/
+function prioritizePinnedGames(games, pinnedIds) {
+	if (!pinnedIds || pinnedIds.length === 0) return games;
+	const pinnedOrder = new Map(pinnedIds.map((id, idx) => [id, idx]));
+	const pinned = [];
+	const rest = [];
+	for (const g of games) if (pinnedOrder.has(g.id)) pinned.push(g);
+	else rest.push(g);
+	pinned.sort((a, b) => (pinnedOrder.get(a.id) ?? 0) - (pinnedOrder.get(b.id) ?? 0));
+	return [...pinned, ...rest];
+}
+/**
+* Sanitizes a user-entered personal score goal (or clears it when empty/invalid).
+*/
+function sanitizeGameGoal(raw) {
+	if (raw === null || raw === void 0) return null;
+	const numeric = typeof raw === "number" ? raw : Number(String(raw).replace(/,/g, "").trim());
+	if (!Number.isFinite(numeric) || numeric <= 0) return null;
+	return Math.min(9999999, Math.round(numeric));
+}
+/**
+* Formats a crisp plain-text per-game stats card for 1-click clipboard sharing.
+*/
+function buildGameStatsClipboardCard(game, save, clearedBountyCount = 0) {
+	const profile = getUniqueGameProfile(game.id);
+	const mastery = computeGameMastery(game.id, save, clearedBountyCount);
+	const bestScore = save.highScores[game.id] ?? 0;
+	const playSecs = save.gamePlaySeconds?.[game.id] ?? 0;
+	const goal = save.gameGoals?.[game.id] ?? null;
+	return [
+		`${game.title} — ${save.username} (${mastery.tier})`,
+		`Style: ${profile.vibe} · ${game.category}`,
+		`Best Score: ${bestScore > 0 ? bestScore.toLocaleString() : "No record yet"}${goal ? ` (Goal: ${goal.toLocaleString()})` : ""}`,
+		`Playtime: ${playSecs > 0 ? formatDurationExact(playSecs) : "Unplayed"}`
+	].join("\n");
+}
+/**
+* Clears saved records (best score, level progress, playtime, goal, note) for a single game
+* without touching the player's hub rank, XP, or other games.
+*/
+function resetSingleGameRecord(save, gameId) {
+	const nextHighScores = { ...save.highScores };
+	delete nextHighScores[gameId];
+	const nextLevels = { ...save.gameLevels };
+	delete nextLevels[gameId];
+	const nextPlaySeconds = { ...save.gamePlaySeconds };
+	delete nextPlaySeconds[gameId];
+	const nextNotes = { ...save.gameNotes ?? {} };
+	delete nextNotes[gameId];
+	const nextGoals = { ...save.gameGoals ?? {} };
+	delete nextGoals[gameId];
+	return {
+		...save,
+		highScores: nextHighScores,
+		gameLevels: nextLevels,
+		gamePlaySeconds: nextPlaySeconds,
+		recentPlays: save.recentPlays.filter((r) => r.gameId !== gameId),
+		gameNotes: nextNotes,
+		gameGoals: nextGoals,
+		saved2048: gameId === "nitro-2048" ? null : save.saved2048,
+		ovoSaveSnapshot: gameId === "ovo" ? null : save.ovoSaveSnapshot
+	};
+}
+// src/components/GameContextMenu.tsx
+var GameContextMenu = ({ menu, catalog, save, isSpotlighted, onClose, onPlay, onInspect, onFeatureInSpotlight, onToggleFavorite, onTogglePin, onToggleQueue, onToggleGameInCollection, onCreateCollectionWithGame, onSetGameGoal, onCopyStatsCard, onResetGameRecord }) => {
+	const menuRef = import_react.useRef(null);
+	const [pos, setPos] = import_react.useState({
+		left: 16,
+		top: 16
+	});
+	const [playlistsOpen, setPlaylistsOpen] = import_react.useState(false);
+	const [goalOpen, setGoalOpen] = import_react.useState(false);
+	const [newPlaylistName, setNewPlaylistName] = import_react.useState("");
+	const [playlistErr, setPlaylistErr] = import_react.useState(null);
+	const [goalDraft, setGoalDraft] = import_react.useState("");
+	const [confirmReset, setConfirmReset] = import_react.useState(false);
+	import_react.useEffect(() => {
+		if (!menu) return;
+		setPlaylistsOpen(false);
+		setGoalOpen(false);
+		setNewPlaylistName("");
+		setPlaylistErr(null);
+		setConfirmReset(false);
+		const existingGoal = save.gameGoals?.[menu.game.id];
+		setGoalDraft(existingGoal ? String(existingGoal) : "");
+	}, [
+		menu?.game.id,
+		menu?.x,
+		menu?.y,
+		save.gameGoals
+	]);
+	import_react.useLayoutEffect(() => {
+		if (!menu || !menuRef.current) return;
+		const rect = menuRef.current.getBoundingClientRect();
+		const clamped = clampContextMenuPosition(menu.x, menu.y, rect.width || 292, rect.height || 440, window.innerWidth, window.innerHeight, 12);
+		setPos(clamped);
+	}, [
+		menu,
+		playlistsOpen,
+		goalOpen,
+		confirmReset,
+		save.collections?.length
+	]);
+	import_react.useEffect(() => {
+		if (!menu) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") {
+				e.preventDefault();
+				e.stopPropagation();
+				soundFx.uiClose();
+				onClose();
+			}
+		};
+		const onPointerDown = (e) => {
+			const target = e.target;
+			if (menuRef.current && target && menuRef.current.contains(target)) return;
+			onClose();
+		};
+		const onResize = () => onClose();
+		window.addEventListener("keydown", onKeyDown, true);
+		window.addEventListener("pointerdown", onPointerDown, true);
+		window.addEventListener("resize", onResize);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown, true);
+			window.removeEventListener("pointerdown", onPointerDown, true);
+			window.removeEventListener("resize", onResize);
+		};
+	}, [menu, onClose]);
+	const game = menu?.game ?? null;
+	const clearedBountyCount = import_react.useMemo(() => {
+		if (!game) return 0;
+		return SKILL_BOUNTIES.filter((b) => b.gameId === game.id && save.completedBounties.includes(b.id)).length;
+	}, [game, save.completedBounties]);
+	const relatedGame = import_react.useMemo(() => {
+		if (!game) return null;
+		return getRelatedGames(game, catalog)[0] ?? null;
+	}, [game, catalog]);
+	if (!menu || !game) return null;
+	const profile = getUniqueGameProfile(game.id);
+	const mastery = computeGameMastery(game.id, save, clearedBountyCount);
+	const accent = game.accentColor || "#ff5a00";
+	const isFavorite = save.favorites.includes(game.id);
+	const isPinned = (save.pinnedGames ?? []).includes(game.id);
+	const isQueued = (save.playQueue ?? []).includes(game.id);
+	const queueIndex = (save.playQueue ?? []).indexOf(game.id);
+	const bestScore = save.highScores[game.id] ?? 0;
+	const playSeconds = save.gamePlaySeconds?.[game.id] ?? 0;
+	const existingNote = (save.gameNotes?.[game.id] ?? "").trim();
+	const currentGoal = save.gameGoals?.[game.id] ?? null;
+	const collections = save.collections ?? [];
+	const maxPins = 8;
+	const maxQueue = 16;
+	const hasSavedRecord = bestScore > 0 || playSeconds > 0 || Boolean(save.gameLevels[game.id]) || existingNote.length > 0 || currentGoal !== null || save.recentPlays.some((r) => r.gameId === game.id);
+	const handleCreateInlinePlaylist = (e) => {
+		e.preventDefault();
+		const res = onCreateCollectionWithGame(newPlaylistName, game.id);
+		if (!res.ok) {
+			setPlaylistErr(res.error ?? "Could not create playlist.");
+			return;
+		}
+		soundFx.uiClick();
+		setNewPlaylistName("");
+		setPlaylistErr(null);
+	};
+	const handleSaveGoal = (e) => {
+		e.preventDefault();
+		const parsed = sanitizeGameGoal(goalDraft);
+		soundFx.uiClick();
+		onSetGameGoal(game.id, parsed);
+		setGoalOpen(false);
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		ref: menuRef,
+		role: "menu",
+		"aria-label": `${game.title} quick actions`,
+		"data-game-context-menu": game.id,
+		onContextMenu: (e) => e.preventDefault(),
+		style: {
+			left: `${pos.left}px`,
+			top: `${pos.top}px`
+		},
+		className: "fixed z-[60] w-[296px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto rounded-2xl bg-[#090910]/96 backdrop-blur-2xl border border-white/[0.14] shadow-[0_28px_72px_-12px_rgba(0,0,0,0.98),0_0_0_1px_rgba(255,255,255,0.04)] hub-pop-enter select-none",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "h-[2.5px] w-full shrink-0",
+				style: { background: `linear-gradient(90deg, ${accent}, color-mix(in srgb, ${accent} 45%, transparent), transparent 92%)` }
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-3 border-b border-white/[0.08] space-y-2.5 bg-gradient-to-b from-white/[0.03] to-transparent",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-11 h-11 rounded-xl overflow-hidden shrink-0 ring-1",
+						style: {
+							borderColor: `${accent}66`,
+							boxShadow: `0 6px 18px -6px ${accent}70`
+						},
+						children: game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+							src: game.coverImage,
+							alt: game.title,
+							referrerPolicy: "no-referrer",
+							className: "w-full h-full object-cover"
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0 flex-1",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-display text-sm font-black text-white truncate leading-tight",
+								children: game.title
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 mt-0.5 text-[11px] font-semibold truncate",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										style: { color: accent },
+										className: "truncate",
+										children: profile.vibe
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "text-zinc-600",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										style: { color: mastery.color },
+										className: "shrink-0",
+										children: mastery.tier
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2 mt-0.5 text-[10.5px] font-mono-num text-zinc-400",
+								children: [
+									bestScore > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1 text-amber-300 font-bold",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-2.5 h-2.5" }), bestScore.toLocaleString()]
+									}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+										"+",
+										game.xpPerRun,
+										" XP/run"
+									] }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "text-zinc-700",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-2.5 h-2.5 text-zinc-500" }), playSeconds > 0 ? formatPlaytimeClear(playSeconds) : game.estimatedSession]
+									})
+								]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between text-[10px] font-mono-num text-zinc-400",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Mastery · ", mastery.tier] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: mastery.nextTier ? `${mastery.progressPercent}% to ${mastery.nextTier}` : "Maxed" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "h-1 rounded-full bg-black/75 overflow-hidden ring-1 ring-white/[0.06]",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-full rounded-full transition-all duration-300",
+							style: {
+								width: `${Math.max(4, mastery.progressPercent)}%`,
+								background: `linear-gradient(90deg, ${accent}, ${mastery.color})`
+							}
+						})
+					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-2 border-b border-white/[0.07] grid grid-cols-2 gap-1.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					role: "menuitem",
+					onClick: () => {
+						onClose();
+						onPlay(game);
+					},
+					style: {
+						background: `linear-gradient(135deg, color-mix(in srgb, ${accent} 84%, #000) 0%, color-mix(in srgb, ${accent} 58%, #000) 100%)`,
+						borderColor: `color-mix(in srgb, ${accent} 70%, #fff)`,
+						boxShadow: `0 10px 24px -8px ${accent}90, inset 0 1px 0 rgba(255,255,255,0.26)`
+					},
+					className: "h-9 px-3 rounded-xl border text-xs font-display font-extrabold text-white inline-flex items-center justify-center gap-1.5 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3.5 h-3.5 fill-current" }), "Play Now"]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					role: "menuitem",
+					onClick: () => {
+						soundFx.uiOpen();
+						onClose();
+						onInspect(game);
+					},
+					className: "h-9 px-3 rounded-xl hub-glass-btn text-xs font-bold text-zinc-100 hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Info, {
+						className: "w-3.5 h-3.5",
+						style: { color: accent }
+					}), "Game Dossier"]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-1.5 space-y-0.5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							soundFx.uiNav();
+							onFeatureInSpotlight(game);
+							onClose();
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+								className: "w-3.5 h-3.5 shrink-0",
+								style: { color: accent }
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: isSpotlighted ? "Featured in Spotlight" : "Feature in Spotlight"
+							})]
+						}), isSpotlighted && /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-300 shrink-0" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							soundFx.uiClick();
+							onToggleQueue(game.id);
+							onClose();
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [isQueued ? /* @__PURE__ */ import_jsx_runtime.jsx(ListX, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(ListPlus, { className: "w-3.5 h-3.5 text-sky-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: isQueued ? "Remove from Play Queue" : "Add to Up Next Queue"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-mono-num text-[10px] text-zinc-500 shrink-0",
+							children: isQueued ? `#${queueIndex + 1}` : `${(save.playQueue ?? []).length}/${maxQueue}`
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							soundFx.uiClick();
+							onTogglePin(game.id);
+							onClose();
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [isPinned ? /* @__PURE__ */ import_jsx_runtime.jsx(PinOff, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Pin, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: isPinned ? "Unpin from Top" : "Pin to Top of Library"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono-num text-[10px] text-zinc-500 shrink-0",
+							children: [
+								(save.pinnedGames ?? []).length,
+								"/",
+								maxPins
+							]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							onToggleFavorite(game.id);
+							onClose();
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 shrink-0 ${isFavorite ? "text-amber-300 fill-current" : "text-zinc-400"}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: isFavorite ? "Remove Favorite" : "Add to Favorites"
+							})]
+						}), isFavorite && /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						"aria-expanded": playlistsOpen,
+						onClick: () => {
+							soundFx.uiHover();
+							setPlaylistsOpen((prev) => !prev);
+							setGoalOpen(false);
+						},
+						className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold transition-colors cursor-pointer ${playlistsOpen ? "bg-white/[0.09] text-white" : "text-zinc-200 hover:text-white hover:bg-white/[0.07]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Layers$1, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: "Playlists"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-1 text-[10px] font-mono-num text-zinc-400 shrink-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: collections.filter((c) => c.gameIds.includes(game.id)).length }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: `w-3.5 h-3.5 transition-transform ${playlistsOpen ? "rotate-90" : ""}` })]
+						})]
+					}), playlistsOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "mt-1 mb-1.5 mx-1 p-2 rounded-xl hub-recessed-well space-y-1.5",
+						children: [
+							collections.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "space-y-1 max-h-28 overflow-y-auto",
+								children: collections.map((col) => {
+									const included = col.gameIds.includes(game.id);
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => {
+											soundFx.uiClick();
+											onToggleGameInCollection(col.id, game.id);
+										},
+										className: `w-full px-2 py-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${included ? "bg-[rgba(var(--hub-accent-glow),0.18)] text-white" : "text-zinc-300 hover:bg-white/[0.06] hover:text-white"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "truncate",
+											children: col.name
+										}), included ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3 h-3 text-zinc-500 shrink-0" })]
+									}, col.id);
+								})
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] text-zinc-500 px-1",
+								children: "Create your first playlist below:"
+							}),
+							collections.length < 8 && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+								onSubmit: handleCreateInlinePlaylist,
+								className: "flex items-center gap-1 pt-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "text",
+									value: newPlaylistName,
+									onChange: (e) => {
+										setNewPlaylistName(e.target.value);
+										if (playlistErr) setPlaylistErr(null);
+									},
+									maxLength: 24,
+									placeholder: "New playlist...",
+									"aria-label": "New playlist name",
+									className: "flex-1 min-w-0 h-7 rounded-lg bg-black/70 border border-white/10 focus:border-[var(--hub-accent-border)] focus:outline-none px-2 text-[11px] text-white placeholder:text-zinc-500"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "submit",
+									"aria-label": "Create playlist and add game",
+									className: "h-7 px-2 rounded-lg hub-crimson-cta text-[11px] font-bold text-white inline-flex items-center gap-1 cursor-pointer shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FolderPlus, { className: "w-3 h-3" }), "Add"]
+								})]
+							}),
+							playlistErr && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[10.5px] text-rose-300 px-1",
+								children: playlistErr
+							})
+						]
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						"aria-expanded": goalOpen,
+						onClick: () => {
+							soundFx.uiHover();
+							setGoalOpen((prev) => !prev);
+							setPlaylistsOpen(false);
+						},
+						className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold transition-colors cursor-pointer ${goalOpen ? "bg-white/[0.09] text-white" : "text-zinc-200 hover:text-white hover:bg-white/[0.07]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-3.5 h-3.5 text-emerald-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: currentGoal ? `Goal: ${currentGoal.toLocaleString()} pts` : "Set Personal Goal"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: `w-3.5 h-3.5 text-zinc-400 transition-transform shrink-0 ${goalOpen ? "rotate-90" : ""}` })]
+					}), goalOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+						onSubmit: handleSaveGoal,
+						className: "mt-1 mb-1.5 mx-1 p-2 rounded-xl hub-recessed-well space-y-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "number",
+								min: 1,
+								max: 9999999,
+								value: goalDraft,
+								onChange: (e) => setGoalDraft(e.target.value),
+								placeholder: `e.g. ${profile.suggestedGoalScore}`,
+								"aria-label": `Target score goal for ${game.title}`,
+								className: "flex-1 min-w-0 h-7 rounded-lg bg-black/70 border border-white/10 focus:border-[var(--hub-accent-border)] focus:outline-none px-2 font-mono-num text-[11px] text-white placeholder:text-zinc-500"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "submit",
+								className: "h-7 px-2.5 rounded-lg hub-crimson-cta text-[11px] font-bold text-white cursor-pointer shrink-0",
+								children: "Save"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-1 text-[10.5px]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									const suggested = Math.max(profile.suggestedGoalScore, bestScore > 0 ? Math.round(bestScore * 1.25 / 10) * 10 : profile.suggestedGoalScore);
+									setGoalDraft(String(suggested));
+									soundFx.uiClick();
+									onSetGameGoal(game.id, suggested);
+									setGoalOpen(false);
+								},
+								className: "text-[var(--hub-accent-bright)] hover:underline font-semibold cursor-pointer",
+								children: [
+									"Use Suggested (",
+									Math.max(profile.suggestedGoalScore, bestScore > 0 ? Math.round(bestScore * 1.25 / 10) * 10 : profile.suggestedGoalScore).toLocaleString(),
+									")"
+								]
+							}), currentGoal && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => {
+									soundFx.uiReset();
+									onSetGameGoal(game.id, null);
+									setGoalDraft("");
+									setGoalOpen(false);
+								},
+								className: "text-zinc-400 hover:text-rose-300 cursor-pointer",
+								children: "Clear"
+							})]
+						})]
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							soundFx.uiOpen();
+							onClose();
+							onInspect(game, "notes");
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-3.5 h-3.5 text-zinc-400 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: existingNote ? "Edit Strategy Note" : "Write Strategy Note"
+							})]
+						}), existingNote && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] font-mono-num text-emerald-300 shrink-0",
+							children: "Saved"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-1.5 border-t border-white/[0.07] space-y-0.5",
+				children: [
+					relatedGame && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							soundFx.uiLaunch();
+							onClose();
+							onPlay(relatedGame);
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Compass, { className: "w-3.5 h-3.5 text-sky-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "truncate",
+								children: ["Play Similar: ", relatedGame.title]
+							})]
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							onCopyStatsCard(game);
+							onClose();
+						},
+						className: "w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5 text-zinc-400 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: "Copy Game Stats Card"
+							})]
+						})
+					}),
+					hasSavedRecord && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						role: "menuitem",
+						onClick: () => {
+							if (!confirmReset) {
+								soundFx.uiHover();
+								setConfirmReset(true);
+								return;
+							}
+							soundFx.uiReset();
+							onResetGameRecord(game);
+							onClose();
+						},
+						className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold transition-colors cursor-pointer ${confirmReset ? "bg-rose-500/20 text-rose-200 border border-rose-400/40" : "text-zinc-400 hover:text-rose-200 hover:bg-rose-500/10"}`,
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "truncate",
+								children: confirmReset ? "Click Again to Reset Record" : "Reset Saved Record"
+							})]
+						})
+					})
+				]
+			})
+		]
+	});
+};
+// src/components/GameInfoModal.tsx
+var GameInfoModal = ({ game, catalog, save, isSpotlighted = false, focusSection = null, onClose, onSelectGame, onPlay, onToggleFavorite, onTogglePin, onToggleQueue, onFeatureInSpotlight, onToggleGameInCollection, onCreateCollectionWithGame, onSetGameGoal, onCopyStatsCard, onUpdateGameNote, onOpenFavorites }) => {
+	const notesRef = import_react.useRef(null);
+	const goalInputRef = import_react.useRef(null);
+	const [goalDraft, setGoalDraft] = import_react.useState("");
+	const [editingGoal, setEditingGoal] = import_react.useState(false);
+	const [newPlaylistName, setNewPlaylistName] = import_react.useState("");
+	const [playlistErr, setPlaylistErr] = import_react.useState(null);
+	import_react.useEffect(() => {
+		if (!game) return;
+		const existingGoal = save.gameGoals?.[game.id];
+		setGoalDraft(existingGoal ? String(existingGoal) : "");
+		setEditingGoal(focusSection === "goal");
+		setNewPlaylistName("");
+		setPlaylistErr(null);
+		if (focusSection === "notes") window.setTimeout(() => {
+			notesRef.current?.scrollIntoView({
+				behavior: "smooth",
+				block: "center"
+			});
+			notesRef.current?.focus();
+		}, 90);
+		else if (focusSection === "goal") window.setTimeout(() => {
+			goalInputRef.current?.focus();
+		}, 90);
+	}, [
+		game?.id,
+		focusSection,
+		save.gameGoals
+	]);
+	import_react.useEffect(() => {
+		if (!game) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") {
+				e.preventDefault();
+				soundFx.uiClose();
+				onClose();
+			}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [game, onClose]);
+	const gameBounties = import_react.useMemo(() => {
+		if (!game) return [];
+		return SKILL_BOUNTIES.filter((b) => b.gameId === game.id);
+	}, [game]);
+	const relatedGames = import_react.useMemo(() => {
+		if (!game) return [];
+		return getRelatedGames(game, catalog);
+	}, [game, catalog]);
+	if (!game) return null;
+	const profile = getUniqueGameProfile(game.id);
+	const clearedBountyCount = gameBounties.filter((b) => save.completedBounties.includes(b.id)).length;
+	const mastery = computeGameMastery(game.id, save, clearedBountyCount);
+	const accent = game.accentColor || "#ff5a00";
+	const isFavorite = save.favorites.includes(game.id);
+	const isPinned = (save.pinnedGames ?? []).includes(game.id);
+	const isQueued = (save.playQueue ?? []).includes(game.id);
+	const bestScore = save.highScores[game.id] ?? 0;
+	const playSeconds = save.gamePlaySeconds?.[game.id] ?? 0;
+	const levelProgress = save.gameLevels[game.id];
+	const levelBadge = formatGameLevelBadge(game.id, levelProgress);
+	const playCount = save.recentPlays.find((r) => r.gameId === game.id)?.playCount ?? 0;
+	const collections = save.collections ?? [];
+	const gameNote = save.gameNotes?.[game.id] ?? "";
+	const personalGoal = save.gameGoals?.[game.id] ?? null;
+	const goalPct = personalGoal && personalGoal > 0 ? Math.min(100, Math.round(bestScore / personalGoal * 100)) : 0;
+	const goalMet = Boolean(personalGoal && bestScore >= personalGoal);
+	const handleDismiss = () => {
+		soundFx.uiClose();
+		onClose();
+	};
+	const handleGoalSubmit = (e) => {
+		e.preventDefault();
+		if (!onSetGameGoal) return;
+		const parsed = sanitizeGameGoal(goalDraft);
+		soundFx.uiClick();
+		onSetGameGoal(game.id, parsed);
+		setEditingGoal(false);
+	};
+	const handleCreatePlaylist = (e) => {
+		e.preventDefault();
+		if (!onCreateCollectionWithGame) return;
+		const res = onCreateCollectionWithGame(newPlaylistName, game.id);
+		if (!res.ok) {
+			setPlaylistErr(res.error ?? "Could not create playlist.");
+			return;
+		}
+		soundFx.uiClick();
+		setNewPlaylistName("");
+		setPlaylistErr(null);
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": `${game.title} details`,
+		onClick: handleDismiss,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			"data-game-inspector": game.id,
+			className: "hub-pop-enter relative w-full max-w-2xl max-h-[90vh] rounded-3xl hub-cabinet overflow-hidden flex flex-col shadow-[0_32px_96px_-18px_rgba(0,0,0,0.98)]",
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					"aria-hidden": "true",
+					className: "h-[3px] w-full shrink-0 relative z-20",
+					style: { background: `linear-gradient(90deg, ${accent}, color-mix(in srgb, ${accent} 45%, transparent), transparent 90%)` }
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "relative h-52 sm:h-56 shrink-0 bg-[#08080e] overflow-hidden",
+					children: [
+						game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+							src: game.coverImage,
+							alt: game.title,
+							referrerPolicy: "no-referrer",
+							className: "w-full h-full object-cover object-center opacity-80"
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "absolute inset-0",
+							style: { background: `radial-gradient(ellipse 60% 70% at 88% 12%, ${accent}38 0%, transparent 65%)` }
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "absolute inset-0 bg-gradient-to-t from-[#09090f] via-[#09090f]/68 to-[#09090f]/25"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: handleDismiss,
+							"aria-label": "Close game details",
+							className: "absolute top-4 right-4 z-10 w-9 h-9 rounded-xl bg-black/65 hover:bg-black/85 border border-white/15 text-zinc-200 hover:text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0 space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-zinc-300",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-display font-bold uppercase tracking-[0.14em]",
+											style: { color: accent },
+											children: game.category
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500",
+											children: "·"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-zinc-200",
+											children: profile.vibe
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500",
+											children: "·"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-mono-num text-zinc-300",
+											children: profile.difficulty
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500 hidden sm:inline",
+											children: "·"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "font-mono-num text-zinc-300 hidden sm:inline",
+											children: [
+												"+",
+												game.xpPerRun,
+												" XP/run"
+											]
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em] leading-none truncate",
+									children: game.title
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2 shrink-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => onToggleFavorite(game.id),
+									"aria-pressed": isFavorite,
+									className: `inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isFavorite ? "bg-amber-400/15 border border-amber-300/50 text-amber-200 hover:bg-amber-400/25" : "hub-glass-btn text-zinc-100"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` }), isFavorite ? "Favorited" : "Favorite"]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										onClose();
+										onPlay(game);
+									},
+									style: {
+										background: `linear-gradient(135deg, color-mix(in srgb, ${accent} 84%, #000) 0%, color-mix(in srgb, ${accent} 58%, #000) 100%)`,
+										borderColor: `color-mix(in srgb, ${accent} 70%, #fff)`,
+										boxShadow: `0 12px 28px -8px ${accent}95, inset 0 1px 0 rgba(255,255,255,0.28)`
+									},
+									className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border text-sm font-display font-extrabold text-white hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 fill-current" }), "Play Now"]
+								})]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "p-5 sm:p-6 space-y-5 overflow-y-auto",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								onToggleQueue && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									"aria-pressed": isQueued,
+									onClick: () => {
+										soundFx.uiClick();
+										onToggleQueue(game.id);
+									},
+									className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap ${isQueued ? "bg-sky-500/15 border-sky-400/45 text-sky-200" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+									children: [isQueued ? /* @__PURE__ */ import_jsx_runtime.jsx(ListX, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(ListPlus, { className: "w-3.5 h-3.5 text-sky-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isQueued ? "In Play Queue" : "Add to Queue" })]
+								}),
+								onTogglePin && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									"aria-pressed": isPinned,
+									onClick: () => {
+										soundFx.uiClick();
+										onTogglePin(game.id);
+									},
+									className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap ${isPinned ? "bg-[rgba(var(--hub-accent-glow),0.16)] border-[var(--hub-accent-border)] text-white" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Pin, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isPinned ? "Pinned to Top" : "Pin to Top" })]
+								}),
+								onFeatureInSpotlight && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									"aria-pressed": isSpotlighted,
+									onClick: () => {
+										soundFx.uiNav();
+										onFeatureInSpotlight(game);
+									},
+									className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap ${isSpotlighted ? "bg-emerald-500/15 border-emerald-400/45 text-emerald-200" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+										className: "w-3.5 h-3.5",
+										style: { color: accent }
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isSpotlighted ? "In Spotlight" : "Feature in Spotlight" })]
+								}),
+								onCopyStatsCard && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => onCopyStatsCard(game),
+									className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white transition-all cursor-pointer whitespace-nowrap ml-auto",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5 text-zinc-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Copy Stats" })]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-sm text-zinc-300 leading-relaxed",
+								children: game.description
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-zinc-400",
+								children: profile.highlights.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [idx > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600",
+									children: "·"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-200",
+									children: item
+								})] }, item))
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl hub-recessed-well px-3.5 py-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] font-semibold text-zinc-500",
+										children: "Best Score"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "font-mono-num text-sm font-black text-amber-300 mt-1 inline-flex items-center gap-1.5 tabular-nums",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3.5 h-3.5 shrink-0" }), bestScore > 0 ? bestScore.toLocaleString() : "—"]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl hub-recessed-well px-3.5 py-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] font-semibold text-zinc-500",
+										children: "Playtime"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "font-mono-num text-sm font-black text-white mt-1 inline-flex items-center gap-1.5 tabular-nums",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, {
+											className: "w-3.5 h-3.5 shrink-0",
+											style: { color: accent }
+										}), playSeconds > 0 ? formatDurationExact(playSeconds) : "Unplayed"]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl hub-recessed-well px-3.5 py-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] font-semibold text-zinc-500",
+										children: "Saved Progress"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-sm font-black text-emerald-300 mt-1 truncate",
+										children: levelBadge ?? "Ready"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl hub-recessed-well px-3.5 py-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] font-semibold text-zinc-500",
+										children: "Sessions"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-sm font-black text-zinc-100 mt-1 tabular-nums",
+										children: playCount > 0 ? `${playCount} ${playCount === 1 ? "run" : "runs"}` : "0 runs"
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-2xl bg-white/[0.025] border border-white/[0.08] p-4 space-y-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Award, {
+												className: "w-4 h-4 shrink-0",
+												style: { color: mastery.color }
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Game Mastery" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-display text-sm font-black",
+											style: { color: mastery.color },
+											children: mastery.tier
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-1.5 rounded-full hub-recessed-well overflow-hidden",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "h-full rounded-full transition-all duration-300",
+											style: {
+												width: `${Math.max(4, mastery.progressPercent)}%`,
+												background: `linear-gradient(90deg, ${accent}, ${mastery.color})`
+											}
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between text-[11px] font-mono-num text-zinc-400",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [mastery.points, " mastery pts"] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: mastery.nextTier ? `${mastery.progressPercent}% → ${mastery.nextTier}` : "Max Rank" })]
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-2xl bg-white/[0.025] border border-white/[0.08] p-4 space-y-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-4 h-4 text-emerald-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Personal Score Goal" })]
+									}), onSetGameGoal && !editingGoal && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											soundFx.uiClick();
+											setEditingGoal(true);
+										},
+										className: "text-[11px] font-semibold text-[var(--hub-accent-bright)] hover:underline cursor-pointer",
+										children: personalGoal ? "Edit Goal" : "Set Goal"
+									})]
+								}), editingGoal && onSetGameGoal ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+									onSubmit: handleGoalSubmit,
+									className: "space-y-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											ref: goalInputRef,
+											type: "number",
+											min: 1,
+											max: 9999999,
+											value: goalDraft,
+											onChange: (e) => setGoalDraft(e.target.value),
+											placeholder: `Target (e.g. ${profile.suggestedGoalScore})`,
+											"aria-label": `Personal score goal for ${game.title}`,
+											className: "flex-1 min-w-0 h-8 rounded-lg hub-recessed-well focus:border-[var(--hub-accent-border)] focus:outline-none px-2.5 font-mono-num text-xs text-white placeholder:text-zinc-500"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "submit",
+											className: "h-8 px-3 rounded-lg hub-crimson-cta text-xs font-bold text-white cursor-pointer shrink-0",
+											children: "Save"
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between text-[11px]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => {
+												const suggested = Math.max(profile.suggestedGoalScore, bestScore > 0 ? Math.round(bestScore * 1.25 / 10) * 10 : profile.suggestedGoalScore);
+												setGoalDraft(String(suggested));
+												onSetGameGoal(game.id, suggested);
+												setEditingGoal(false);
+											},
+											className: "text-[var(--hub-accent-bright)] hover:underline cursor-pointer",
+											children: ["Suggested: ", Math.max(profile.suggestedGoalScore, bestScore > 0 ? Math.round(bestScore * 1.25 / 10) * 10 : profile.suggestedGoalScore).toLocaleString()]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setEditingGoal(false),
+											className: "text-zinc-400 hover:text-white cursor-pointer",
+											children: "Cancel"
+										})]
+									})]
+								}) : personalGoal ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "h-1.5 rounded-full hub-recessed-well overflow-hidden",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-full rounded-full transition-all duration-300",
+										style: {
+											width: `${Math.max(4, goalPct)}%`,
+											background: goalMet ? "linear-gradient(90deg, #10b981, #34d399)" : `linear-gradient(90deg, ${accent}, var(--hub-accent-bright))`
+										}
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between text-[11px] font-mono-num",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-zinc-300",
+										children: [
+											bestScore.toLocaleString(),
+											" / ",
+											personalGoal.toLocaleString()
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: goalMet ? "text-emerald-300 font-bold" : "text-zinc-400",
+										children: goalMet ? "Goal Reached" : `${goalPct}%`
+									})]
+								})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs text-zinc-400",
+									children: [
+										"Set a personal target score (suggested: ",
+										profile.suggestedGoalScore.toLocaleString(),
+										" pts) to track your runs."
+									]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 space-y-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 text-xs font-bold",
+								style: { color: accent },
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gamepad2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Controls" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-sm font-semibold text-white",
+								children: game.controls
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lightbulb, { className: "w-3.5 h-3.5 text-amber-300" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Pro Tips for ", game.title] })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "space-y-2",
+								children: profile.proTips.map((tip, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-start gap-3 rounded-xl bg-white/[0.025] border border-white/[0.07] px-3.5 py-2.5 text-xs text-zinc-200 leading-relaxed",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-mono-num text-[11px] font-black shrink-0 mt-0.5",
+										style: { color: accent },
+										children: [
+											"0",
+											idx + 1,
+											"."
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: tip })]
+								}, tip))
+							})]
+						}),
+						gameBounties.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Skill Bounties" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
+								children: gameBounties.map((bounty) => {
+									const done = save.completedBounties.includes(bounty.id);
+									const currentVal = bounty.targetScore ? bestScore : bounty.targetPlaySeconds ? playSeconds : 0;
+									const targetVal = bounty.targetScore ?? bounty.targetPlaySeconds ?? 1;
+									const pct = done ? 100 : Math.min(100, Math.round(currentVal / targetVal * 100));
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: `rounded-xl p-3.5 border space-y-2 ${done ? "bg-emerald-500/[0.07] border-emerald-400/35" : "bg-white/[0.025] border-white/[0.08]"}`,
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "font-display text-sm font-bold text-white truncate",
+													children: bounty.title
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: `font-mono-num text-[11px] font-bold shrink-0 ${done ? "text-emerald-300" : "text-[var(--hub-accent-bright)]"}`,
+													children: done ? "Cleared" : `+${bounty.xpReward} XP`
+												})]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-xs text-zinc-400",
+												children: bounty.description
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "h-1.5 rounded-full hub-recessed-well overflow-hidden",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "h-full rounded-full transition-all duration-300",
+													style: {
+														width: `${pct}%`,
+														background: done ? "linear-gradient(90deg, #10b981, #34d399)" : `linear-gradient(90deg, ${accent}, var(--hub-accent-bright))`
+													}
+												})
+											})
+										]
+									}, bounty.id);
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Layers$1, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Custom Playlists" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											soundFx.uiNav();
+											onClose();
+											onOpenFavorites();
+										},
+										className: "text-[11px] font-semibold text-[var(--hub-accent-bright)] hover:underline cursor-pointer",
+										children: "Manage All"
+									})]
+								}),
+								collections.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex flex-wrap gap-2",
+									children: collections.map((col) => {
+										const included = col.gameIds.includes(game.id);
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											"aria-pressed": included,
+											onClick: () => {
+												soundFx.uiClick();
+												onToggleGameInCollection(col.id, game.id);
+											},
+											className: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${included ? "bg-[rgba(var(--hub-accent-glow),0.16)] border-[var(--hub-accent-border)] text-white" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+											children: [included && /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: col.name })]
+										}, col.id);
+									})
+								}),
+								onCreateCollectionWithGame && collections.length < 8 && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+									onSubmit: handleCreatePlaylist,
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "text",
+										value: newPlaylistName,
+										onChange: (e) => {
+											setNewPlaylistName(e.target.value);
+											if (playlistErr) setPlaylistErr(null);
+										},
+										maxLength: 28,
+										placeholder: `New playlist with ${game.title}...`,
+										"aria-label": "Create new playlist with this game",
+										className: "flex-1 min-w-0 h-8 rounded-xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:outline-none px-3 text-xs text-white placeholder:text-zinc-500"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "submit",
+										className: "h-8 px-3 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold text-zinc-100 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(FolderPlus, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Create & Add"]
+									})]
+								}),
+								playlistErr && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-rose-300",
+									children: playlistErr
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "game-inspector-notes",
+									className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Personal Notes & Tips" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[11px] text-zinc-500",
+									children: "Synced with Game Theater"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+								ref: notesRef,
+								id: "game-inspector-notes",
+								rows: 3,
+								value: gameNote,
+								onChange: (e) => onUpdateGameNote(game.id, e.target.value),
+								placeholder: `Write strategies, seed codes, or level notes for ${game.title}...`,
+								className: "w-full rounded-xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:outline-none px-3.5 py-2.5 text-xs font-mono text-zinc-100 placeholder:text-zinc-600 resize-y"
+							})]
+						}),
+						relatedGames.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2.5 pt-2 border-t border-white/[0.08]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5 text-xs font-bold text-zinc-300",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Compass, { className: "w-3.5 h-3.5 text-sky-300" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Similar Games You’ll Like" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
+								children: relatedGames.map((rel) => {
+									const relProfile = getUniqueGameProfile(rel.id);
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "rounded-xl hub-recessed-well border border-white/[0.07] hover:border-white/20 p-2.5 flex items-center gap-2.5 transition-colors",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => {
+												soundFx.uiNav();
+												if (onSelectGame) onSelectGame(rel);
+											},
+											className: "flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer group",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "w-10 h-10 rounded-lg overflow-hidden ring-1 ring-white/15 shrink-0",
+												children: rel.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+													src: rel.coverImage,
+													alt: rel.title,
+													referrerPolicy: "no-referrer",
+													className: "w-full h-full object-cover group-hover:scale-105 transition-transform"
+												}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: rel.id })
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "font-display text-xs font-extrabold text-white group-hover:text-[var(--hub-accent-bright)] truncate",
+													children: rel.title
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "text-[10.5px] text-zinc-400 truncate",
+													children: relProfile.vibe
+												})]
+											})]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => {
+												onClose();
+												onPlay(rel);
+											},
+											"aria-label": `Play ${rel.title}`,
+											className: "w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-[var(--hub-accent)] text-zinc-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3 h-3 fill-current" })
+										})]
+									}, rel.id);
+								})
+							})]
+						})
+					]
+				})
+			]
+		})
+	});
+};
 // src/components/GamePosterCard.tsx
-var GamePosterCard = ({ game, isFavorite, bestScore, playSeconds, levelBadge, isSelected = false, onPlay, onToggleFavorite, onHoverGame }) => {
+var GamePosterCard = ({ game, isFavorite, isPinned = false, bestScore, playSeconds, levelBadge, isSelected = false, onPlay, onToggleFavorite, onHoverGame, onInspectGame, onContextMenuGame }) => {
 	const [imgFailed, setImgFailed] = import_react.useState(false);
 	const hitRef = import_react.useRef(null);
 	const visualRef = import_react.useRef(null);
+	import_react.useEffect(() => {
+		setImgFailed(false);
+	}, [game.coverImage]);
 	const handleMouseMove = (e) => {
 		const hitEl = hitRef.current;
 		const visEl = visualRef.current;
@@ -18497,118 +20889,140 @@ var GamePosterCard = ({ game, isFavorite, bestScore, playSeconds, levelBadge, is
 		className: "game-poster-hit group relative rounded-2xl select-none",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			ref: visualRef,
-			className: `game-poster-visual relative rounded-2xl overflow-hidden bg-[#0b0b11] transition-[box-shadow,border-color,transform] duration-200 ${isSelected ? "ring-2 ring-[var(--hub-accent-bright)] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.95),0_0_24px_-6px_rgba(var(--hub-accent-glow),0.55)]" : "ring-1 ring-white/[0.1] group-hover:ring-2 group-hover:ring-[var(--hub-accent-bright)] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9)]"}`,
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-				type: "button",
-				onClick: () => onPlay(game),
-				onFocus: () => onHoverGame?.(game),
-				"aria-label": `Play ${game.title}`,
-				className: "relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)]",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "absolute inset-0 bg-[#08070c]",
-						children: game.coverImage && !imgFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-							src: game.coverImage,
-							alt: game.title,
-							referrerPolicy: "no-referrer",
-							draggable: false,
-							onError: () => setImgFailed(true),
-							className: "w-full h-full object-cover object-center select-none transition-all duration-500 ease-out group-hover:scale-[1.06] group-hover:brightness-[1.06]"
-						}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id })
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "poster-foil pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 mix-blend-screen"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.15] group-hover:ring-[var(--hub-accent-border)] rounded-2xl transition-colors duration-200"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent opacity-80"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: `pointer-events-none absolute inset-0 bg-gradient-to-t ${isSquareIcon ? "from-[#040408]/95 via-[#07060c]/42 via-32% to-transparent" : "from-[#040408]/97 via-[#07060c]/48 via-36% to-transparent"}`
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none",
-						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] truncate group-hover:text-[var(--hub-accent-bright)] transition-colors duration-200",
-								children: game.title
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-300/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] whitespace-nowrap overflow-hidden",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "shrink-0",
-										children: game.category
-									}),
-									bestScore !== void 0 && bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										"aria-hidden": "true",
-										className: "text-zinc-500 shrink-0",
-										children: "·"
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] shrink-0",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestScore.toLocaleString()]
-									})] }),
-									levelBadge ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										"aria-hidden": "true",
-										className: "text-zinc-500 shrink-0",
-										children: "·"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-mono-num font-bold text-emerald-300 truncate",
-										children: levelBadge
-									})] }) : !(bestScore !== void 0 && bestScore > 0) ? playSeconds !== void 0 && playSeconds > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										"aria-hidden": "true",
-										className: "text-zinc-500 shrink-0",
-										children: "·"
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 font-mono-num font-semibold text-zinc-200 truncate",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" }), formatPlaytimeClear(playSeconds)]
-									})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										"aria-hidden": "true",
-										className: "text-zinc-500 shrink-0",
-										children: "·"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-mono-num text-zinc-400 truncate",
-										children: game.estimatedSession
-									})] }) : null
-								]
-							})]
+			className: `game-poster-visual relative rounded-2xl overflow-hidden bg-[#0a0a10] transition-[box-shadow,border-color,transform] duration-200 ${isSelected ? "ring-2 ring-[var(--hub-accent-bright)] shadow-[0_20px_44px_-12px_rgba(0,0,0,0.96),0_0_26px_-6px_rgba(var(--hub-accent-glow),0.58)]" : "ring-1 ring-white/[0.11] group-hover:ring-2 group-hover:ring-[var(--hub-accent-bright)] shadow-[0_16px_36px_-14px_rgba(0,0,0,0.94)]"}`,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onPlay(game),
+					onContextMenu: (e) => {
+						if (onContextMenuGame) {
+							e.preventDefault();
+							soundFx.uiOpen();
+							onContextMenuGame(game, e.clientX, e.clientY);
+							return;
+						}
+						if (!onInspectGame) return;
+						e.preventDefault();
+						soundFx.uiOpen();
+						onInspectGame(game);
+					},
+					onFocus: () => onHoverGame?.(game),
+					title: `${game.title} — Click to play · Right-click for quick menu`,
+					"aria-label": `Play ${game.title}`,
+					className: "relative block w-full aspect-square text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-accent-bright)]",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute inset-0 bg-[#08070c]",
+							children: game.coverImage && !imgFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: game.coverImage,
+								alt: game.title,
+								referrerPolicy: "no-referrer",
+								draggable: false,
+								onError: () => setImgFailed(true),
+								className: "w-full h-full object-cover object-center select-none transition-all duration-500 ease-out group-hover:scale-[1.065] group-hover:brightness-[1.06] group-hover:saturate-[1.08]"
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "poster-foil pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 mix-blend-screen"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.16] group-hover:ring-[var(--hub-accent-border)] rounded-2xl transition-colors duration-200"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-85"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: `pointer-events-none absolute inset-0 bg-gradient-to-t ${isSquareIcon ? "from-[#030307] via-[#06060c]/64 via-28% to-transparent" : "from-[#030307] via-[#06060c]/68 via-32% to-transparent"}`
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "font-display text-[17px] sm:text-[19px] font-extrabold tracking-[-0.022em] text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)] truncate group-hover:text-[var(--hub-accent-bright)] transition-colors duration-200",
+									children: game.title
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1.5 mt-1 text-[11px] sm:text-[11.5px] font-semibold text-zinc-200/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.98)] whitespace-nowrap overflow-hidden",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "shrink-0",
+											children: game.category
+										}),
+										bestScore !== void 0 && bestScore > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500 shrink-0",
+											children: "·"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "inline-flex items-center gap-1 font-mono-num font-bold text-[#fde047] shrink-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3 shrink-0" }), bestScore.toLocaleString()]
+										})] }),
+										levelBadge ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500 shrink-0",
+											children: "·"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-mono-num font-bold text-emerald-300 truncate",
+											children: levelBadge
+										})] }) : !(bestScore !== void 0 && bestScore > 0) ? playSeconds !== void 0 && playSeconds > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500 shrink-0",
+											children: "·"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "inline-flex items-center gap-1 font-mono-num font-semibold text-zinc-100 truncate",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-[var(--hub-accent-bright)] shrink-0" }), formatPlaytimeClear(playSeconds)]
+										})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-500 shrink-0",
+											children: "·"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-mono-num text-zinc-300/85 truncate",
+											children: game.estimatedSession
+										})] }) : null
+									]
+								})]
+							})
+						}),
+						isSelected && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute inset-x-3 bottom-0 h-[2.5px] overflow-hidden rounded-full",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "hub-selected-beam block h-full w-1/2 rounded-full",
+								style: { background: "linear-gradient(90deg, transparent, var(--hub-accent), var(--hub-accent-bright), var(--hub-accent), transparent)" }
+							})
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "absolute inset-x-4 bottom-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200",
+							style: { background: "linear-gradient(90deg, transparent, var(--hub-accent-bright), transparent)" }
 						})
-					}),
-					isSelected && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "pointer-events-none absolute inset-x-3 bottom-0 h-[2.5px] overflow-hidden rounded-full",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "hub-selected-beam block h-full w-1/2 rounded-full",
-							style: { background: "linear-gradient(90deg, transparent, var(--hub-accent), var(--hub-accent-bright), var(--hub-accent), transparent)" }
-						})
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						"aria-hidden": "true",
-						className: "absolute inset-x-4 bottom-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200",
-						style: { background: "linear-gradient(90deg, transparent, var(--hub-accent-bright), transparent)" }
-					})
-				]
-			}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-				type: "button",
-				onClick: (e) => {
-					e.stopPropagation();
-					onToggleFavorite(game.id);
-				},
-				"aria-label": isFavorite ? `Remove ${game.title} from Favorites` : `Add ${game.title} to Favorites`,
-				"aria-pressed": isFavorite,
-				className: `absolute top-2.5 right-2.5 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-xl ${isFavorite ? "bg-black/65 text-[#fde047] opacity-95 hover:bg-rose-600/90 hover:text-white ring-1 ring-[#facc15]/60 shadow-[0_6px_18px_-4px_rgba(0,0,0,0.9),0_0_14px_-3px_rgba(250,204,21,0.45)]" : "bg-black/50 text-zinc-200 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[var(--hub-accent)] hover:text-white ring-1 ring-white/20 shadow-[0_6px_16px_-4px_rgba(0,0,0,0.85)]"}`,
-				children: /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` })
-			})]
+					]
+				}),
+				isPinned && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					"aria-label": `${game.title} is pinned to top`,
+					title: "Pinned to top · Right-click to unpin",
+					className: "pointer-events-none absolute top-2.5 left-2.5 w-7 h-7 rounded-xl bg-[#090910]/74 backdrop-blur-xl ring-1 ring-[var(--hub-accent-border)] text-[var(--hub-accent-bright)] flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(0,0,0,0.92)]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Pin, { className: "w-3.5 h-3.5 fill-current" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: (e) => {
+						e.stopPropagation();
+						onToggleFavorite(game.id);
+					},
+					"aria-label": isFavorite ? `Remove ${game.title} from Favorites` : `Add ${game.title} to Favorites`,
+					"aria-pressed": isFavorite,
+					className: `absolute top-2.5 right-2.5 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-xl active:scale-90 ${isFavorite ? "bg-[#090910]/72 text-[#fde047] opacity-95 hover:bg-rose-600/90 hover:text-white ring-1 ring-[#facc15]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_18px_-4px_rgba(0,0,0,0.92),0_0_14px_-3px_rgba(250,204,21,0.48)]" : "bg-[#090910]/58 text-zinc-200 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[var(--hub-accent)] hover:text-white hover:scale-105 ring-1 ring-white/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_-4px_rgba(0,0,0,0.88)]"}`,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}` })
+				})
+			]
 		})
 	});
 };
@@ -19042,7 +21456,7 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 						onClick: () => switchSource("proxy"),
 						"aria-pressed": source === "proxy",
 						title: "Same-origin 2 MB chunked proxy (school-network safe)",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "proxy" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -19050,7 +21464,7 @@ var ShiestyGame = ({ isPausedExternally = false, soundEnabled = true, isFullscre
 						onClick: () => switchSource("official"),
 						"aria-pressed": source === "official",
 						title: "Direct official CDN",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "official" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "official" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Official"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
@@ -20238,7 +22652,7 @@ function computeStageProgress(world) {
 	return Math.max(0, Math.min(1, raw));
 }
 // src/games/DriveMadGame.tsx
-var PARTICLE_POOL_SIZE = 72;
+var PARTICLE_POOL_SIZE$2 = 72;
 var DriveMadGame = ({ bestScore, onScoreChange, onRunEnd, onEarnBonusXp, levelProgress, onLevelProgress, autostart = false, isPausedExternally = false }) => {
 	const initialUnlockedIdx = Math.min(DRIVE_MAD_STAGES.length - 1, Math.max(0, Math.floor(bestScore / 100), (levelProgress?.unlockedLevel ?? 1) - 1));
 	const initialStageIdx = Math.min(initialUnlockedIdx, Math.max(0, (levelProgress?.currentLevel ?? initialUnlockedIdx + 1) - 1));
@@ -20267,7 +22681,7 @@ var DriveMadGame = ({ bestScore, onScoreChange, onRunEnd, onEarnBonusXp, levelPr
 		onEarnBonusXp,
 		onLevelProgress
 	};
-	const particlesRef = import_react.useRef(Array.from({ length: PARTICLE_POOL_SIZE }, () => ({
+	const particlesRef = import_react.useRef(Array.from({ length: PARTICLE_POOL_SIZE$2 }, () => ({
 		active: false,
 		x: 0,
 		y: 0,
@@ -20293,7 +22707,7 @@ var DriveMadGame = ({ bestScore, onScoreChange, onRunEnd, onEarnBonusXp, levelPr
 	const [wreckReason, setWreckReason] = import_react.useState("flipped");
 	const spawnParticle = import_react.useCallback((x, y, vx, vy, size, color, maxLife) => {
 		const p = particlesRef.current[particleCursorRef.current];
-		particleCursorRef.current = (particleCursorRef.current + 1) % PARTICLE_POOL_SIZE;
+		particleCursorRef.current = (particleCursorRef.current + 1) % PARTICLE_POOL_SIZE$2;
 		p.active = true;
 		p.x = x;
 		p.y = y;
@@ -22119,14 +24533,14 @@ var OvoGame = ({ onScoreChange, isPausedExternally = false, soundEnabled = true,
 						type: "button",
 						onClick: () => switchSource("proxy"),
 						"aria-pressed": source === "proxy",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "proxy" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: () => switchSource("direct"),
 						"aria-pressed": source === "direct",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "direct" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${source === "direct" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-400 hover:text-white hover:bg-white/5"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Direct"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
@@ -60959,7 +63373,7 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: handleReload,
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ff5714] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer",
+									className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--hub-accent)] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), "Retry"]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -60990,7 +63404,7 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 						onClick: () => switchSource("proxy"),
 						"aria-pressed": activeMode === "proxy",
 						title: "Same-origin 2 MB chunked Hub Proxy (school-network safe)",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "proxy" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "proxy" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -60998,7 +63412,7 @@ var ScritchyScratchyGame = ({ isPausedExternally = false, soundEnabled = true, i
 						onClick: () => switchSource("direct"),
 						"aria-pressed": activeMode === "direct",
 						title: "Direct static build loader (works offline/GitHub Pages)",
-						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "direct" ? "bg-[#ff5714] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${activeMode === "direct" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-400 hover:text-white hover:bg-white/10"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Direct"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -61037,27 +63451,49 @@ function buildDirtillionIframeUrl(opts = {}) {
 	const qs = params.toString();
 	return qs ? `${DIRTILLION_NEUTRAL_PREFIX}/index.html?${qs}` : `${DIRTILLION_NEUTRAL_PREFIX}/index.html`;
 }
+function buildDirtillionDirectIframeUrl(opts = {}) {
+	const params = new URLSearchParams();
+	if (opts.muted) params.set("muted", "1");
+	if (opts.reloadNonce && opts.reloadNonce > 0) params.set("r", String(opts.reloadNonce));
+	const qs = params.toString();
+	return qs ? `./games/dirtillion/play.html?${qs}` : "./games/dirtillion/play.html";
+}
+function isStaticGitHubPagesHost(hostname) {
+	const clean = (hostname || "").trim().toLowerCase();
+	return clean === "github.io" || clean.endsWith(".github.io");
+}
 // src/games/DirtillionGame.tsx
 var DirtillionGame = ({ isPausedExternally = false, soundEnabled = true, isFullscreen = false, cornerDockAutoHide = "normal" }) => {
 	const dockTimings = getCornerDockTimings(cornerDockAutoHide);
 	const iframeRef = import_react.useRef(null);
+	const revealTimerRef = import_react.useRef(null);
 	const initialMutedRef = import_react.useRef(!soundEnabled);
 	const soundEnabledRef = import_react.useRef(soundEnabled);
 	soundEnabledRef.current = soundEnabled;
 	const isPausedRef = import_react.useRef(isPausedExternally);
 	isPausedRef.current = isPausedExternally;
-	const [hostMode, setHostMode] = import_react.useState("checking");
+	const [hostMode, setHostMode] = import_react.useState(() => typeof window !== "undefined" && isStaticGitHubPagesHost(window.location.hostname) ? "direct" : "checking");
+	const [manualOverride, setManualOverride] = import_react.useState(null);
 	const [gameReady, setGameReady] = import_react.useState(false);
 	const [reloadNonce, setReloadNonce] = import_react.useState(0);
 	const [loadStatus, setLoadStatus] = import_react.useState("Connecting to Official Dirtillion…");
-	const [loadError, setLoadError] = import_react.useState(null);
 	import_react.useEffect(() => {
+		if (manualOverride) {
+			setHostMode(manualOverride);
+			setLoadStatus(manualOverride === "proxy" ? "Entering live shared world via Hub Proxy…" : "Entering live shared world…");
+			return;
+		}
+		if (typeof window !== "undefined" && isStaticGitHubPagesHost(window.location.hostname)) {
+			setHostMode("direct");
+			setLoadStatus("Entering live shared world…");
+			return;
+		}
 		let cancelled = false;
 		setHostMode("checking");
 		setGameReady(false);
 		setLoadStatus("Connecting to Official Dirtillion…");
 		const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-		const timer = window.setTimeout(() => controller?.abort(), 3500);
+		const timer = window.setTimeout(() => controller?.abort(), 1800);
 		fetch(DIRTILLION_STATUS_URL, {
 			method: "GET",
 			credentials: "same-origin",
@@ -61070,40 +63506,45 @@ var DirtillionGame = ({ isPausedExternally = false, soundEnabled = true, isFulls
 			return res.json();
 		}).then((data) => {
 			if (cancelled) return;
-			if (!data?.ok) {
-				setHostMode("static");
-				return;
+			if (data?.ok) {
+				setHostMode("proxy");
+				setLoadStatus("Entering live shared world…");
+			} else {
+				setHostMode("direct");
+				setLoadStatus("Entering live shared world…");
 			}
-			setHostMode("proxy");
-			if (data.online) setLoadStatus("Entering live shared world…");
 		}).catch(() => {
 			window.clearTimeout(timer);
-			if (!cancelled) setHostMode("static");
+			if (!cancelled) {
+				setHostMode("direct");
+				setLoadStatus("Entering live shared world…");
+			}
 		});
 		return () => {
 			cancelled = true;
 			window.clearTimeout(timer);
 			controller?.abort();
 		};
-	}, [reloadNonce]);
+	}, [manualOverride, reloadNonce]);
 	import_react.useEffect(() => {
-		if (hostMode !== "proxy") return;
+		if (hostMode === "checking") return;
 		const onMessage = (ev) => {
 			if (iframeRef.current && ev.source !== iframeRef.current.contentWindow) return;
 			const data = ev.data;
 			if (!data || typeof data !== "object") return;
-			if (data.type === "dirtillion:ready") {
-				setLoadError(null);
-				setGameReady(true);
-			}
+			if (data.type === "dirtillion:ready") setGameReady(true);
 		};
 		window.addEventListener("message", onMessage);
 		const safetyTimer = window.setTimeout(() => {
 			setGameReady(true);
-		}, 6500);
+		}, 2200);
 		return () => {
 			window.removeEventListener("message", onMessage);
 			window.clearTimeout(safetyTimer);
+			if (revealTimerRef.current !== null) {
+				window.clearTimeout(revealTimerRef.current);
+				revealTimerRef.current = null;
+			}
 		};
 	}, [hostMode, reloadNonce]);
 	import_react.useEffect(() => {
@@ -61117,24 +63558,32 @@ var DirtillionGame = ({ isPausedExternally = false, soundEnabled = true, isFulls
 			}, "*");
 		} catch {}
 	}, [soundEnabled, isPausedExternally]);
-	const iframeSrc = buildDirtillionIframeUrl({
+	const iframeSrc = hostMode === "proxy" ? buildDirtillionIframeUrl({
+		muted: initialMutedRef.current,
+		reloadNonce
+	}) : buildDirtillionDirectIframeUrl({
 		muted: initialMutedRef.current,
 		reloadNonce
 	});
 	const handleReload = () => {
 		setGameReady(false);
-		setLoadError(null);
 		setLoadStatus("Reconnecting to Official Dirtillion…");
 		setReloadNonce((n) => n + 1);
 	};
-	const showLoadingScreen = hostMode !== "static" && !gameReady && !loadError;
+	const switchMode = (next) => {
+		if (hostMode === next) return;
+		setGameReady(false);
+		setManualOverride(next);
+		setReloadNonce((n) => n + 1);
+	};
+	const showLoadingScreen = hostMode === "checking" || !gameReady;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		"data-testid": "dirtillion-stage",
-		"data-mode": hostMode === "static" ? "static" : "official",
-		"data-state": hostMode === "static" ? "static-fallback" : loadError ? "error" : gameReady ? "playing" : "loading",
+		"data-mode": hostMode,
+		"data-state": gameReady && hostMode !== "checking" ? "playing" : "loading",
 		className: "w-full h-full bg-[#0b0b0f] relative overflow-hidden select-none",
 		children: [
-			hostMode === "proxy" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
+			hostMode !== "checking" && /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 				ref: iframeRef,
 				src: iframeSrc,
 				title: "Dirtillion — One World, One Trillion Dirt",
@@ -61146,118 +63595,53 @@ var DirtillionGame = ({ isPausedExternally = false, soundEnabled = true, isFulls
 							muted: !soundEnabledRef.current || isPausedRef.current
 						}, "*");
 					} catch {}
+					if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current);
+					revealTimerRef.current = window.setTimeout(() => {
+						setGameReady(true);
+					}, 350);
 				},
 				className: "w-full h-full border-0 block bg-[#0b0b0f]"
-			}, `dirtillion-official-${reloadNonce}`),
+			}, `dirtillion-${hostMode}-${reloadNonce}`),
 			/* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
 				visible: showLoadingScreen,
-				sessionKey: `dirtillion-official-${reloadNonce}`,
+				sessionKey: `dirtillion-${hostMode}-${reloadNonce}`,
 				title: "Dirtillion",
 				progress: null,
 				statusText: loadStatus,
-				detailText: "Live official shared world — real multiplayer, accounts, guilds, trading, pets & 228+ items via school-safe proxy.",
+				detailText: "Live official shared world — real multiplayer, accounts, guilds, trading, pets & 228+ items.",
 				onRetry: handleReload
 			}),
-			hostMode === "static" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "absolute inset-0 z-30 flex items-center justify-center bg-[#09090e] p-6",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "w-full max-w-md rounded-2xl border border-white/12 bg-[#111118] p-6 shadow-2xl space-y-4",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-5 h-5 text-amber-400" })
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] font-bold uppercase tracking-[0.14em] text-amber-400",
-								children: "Live Multiplayer World"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-display text-lg font-extrabold text-white mt-0.5",
-								children: "Dirtillion Live Proxy Unavailable Here"
-							})] })]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-zinc-300 leading-relaxed",
-							children: "Dirtillion connects to the live official multiplayer server through the Hub's built-in proxy, which isn't active on static GitHub Pages hosting. Open the official world directly in a new tab or launch from the full Hub server."
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-center gap-2 pt-1",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-								href: "https://dirtillion.com",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff5714] hover:brightness-110 text-white text-xs font-bold transition",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, { className: "w-3.5 h-3.5" }), "Play Official Dirtillion"]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: handleReload,
-								className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-100 text-xs font-semibold transition cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), "Retry Hub Proxy"]
-							})]
-						})
-					]
-				})
-			}),
-			loadError && !gameReady && hostMode !== "static" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "absolute inset-0 z-30 flex items-center justify-center bg-[#09090e]/95 backdrop-blur-md p-6",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "w-full max-w-md rounded-2xl border border-white/12 bg-[#111118] p-6 shadow-2xl space-y-4",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-5 h-5 text-rose-400" })
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] font-bold uppercase tracking-[0.14em] text-rose-400",
-								children: "Connection Interrupted"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-display text-lg font-extrabold text-white mt-0.5",
-								children: "Could not reach Official Dirtillion"
-							})] })]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-zinc-300 leading-relaxed",
-							children: loadError
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-center gap-2 pt-1",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: handleReload,
-								className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ff5714] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" }), "Retry Connection"]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-								href: "https://dirtillion.com",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-100 text-xs font-semibold transition",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, { className: "w-3.5 h-3.5" }), "Open in New Tab"]
-							})]
-						})
-					]
-				})
-			}),
-			!isFullscreen && !showLoadingScreen && hostMode === "proxy" && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
+			!isFullscreen && !showLoadingScreen && /* @__PURE__ */ import_jsx_runtime.jsxs(AutoHideCornerDock, {
 				ariaLabel: "Dirtillion controls",
 				initialDelayMs: dockTimings.initialDelayMs,
 				leaveDelayMs: dockTimings.leaveDelayMs,
 				startHidden: dockTimings.startHidden,
 				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						title: "Connected to the official dirtillion.com live multiplayer server",
-						className: "flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-emerald-300 bg-emerald-500/10",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Official Live"]
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => switchMode("proxy"),
+						"aria-pressed": hostMode === "proxy",
+						title: "Play via school-safe Hub Proxy",
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${hostMode === "proxy" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-300 hover:text-white hover:bg-white/10"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "w-3 h-3" }), "Hub Proxy"]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => switchMode("direct"),
+						"aria-pressed": hostMode === "direct",
+						title: "Connect directly to official dirtillion.com multiplayer",
+						className: `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${hostMode === "direct" ? "bg-[var(--hub-accent)] text-white" : "text-zinc-300 hover:text-white hover:bg-white/10"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Globe, { className: "w-3 h-3" }), "Direct Live"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: handleReload,
 						title: "Reload Dirtillion",
-						className: "flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+						className: "flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3 h-3" }), "Reload"]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-						href: iframeSrc,
+						href: hostMode === "proxy" ? iframeSrc : "https://dirtillion.com",
 						target: "_blank",
 						rel: "noopener noreferrer",
 						title: "Open Dirtillion in a full browser tab",
@@ -62848,6 +65232,21 @@ var SUIT_SYMBOL = {
 	diamonds: "♦",
 	clubs: "♣"
 };
+var SUIT_ORDER = {
+	spades: 0,
+	hearts: 1,
+	clubs: 2,
+	diamonds: 3
+};
+function sortHandCards(cards, mode) {
+	return [...cards].sort((a, b) => {
+		if (mode === "suit") {
+			const suitDiff = SUIT_ORDER[a.suit] - SUIT_ORDER[b.suit];
+			if (suitDiff !== 0) return suitDiff;
+		}
+		return b.rank - a.rank;
+	});
+}
 var BLIND_TARGETS = [
 	260,
 	520,
@@ -62873,11 +65272,12 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 	const [totalRunScore, setTotalRunScore] = import_react.useState(0);
 	const [coins, setCoins] = import_react.useState(6);
 	const [shopOpen, setShopOpen] = import_react.useState(false);
+	const [sortMode, setSortMode] = import_react.useState("rank");
 	const [lastPlayText, setLastPlayText] = import_react.useState("Select up to 5 cards to build a poker hand.");
 	const targetScore = getBlindTarget(blindIndex);
-	const dealBlind = (nextBlindIdx) => {
+	const dealBlind = (nextBlindIdx, activeSort = sortMode) => {
 		const fresh = shuffleDeck(createStandardDeck());
-		setHand(fresh.slice(0, 8).sort((a, b) => b.rank - a.rank));
+		setHand(sortHandCards(fresh.slice(0, 8), activeSort));
 		setDeck(fresh.slice(8));
 		setSelectedIds([]);
 		setBlindIndex(nextBlindIdx);
@@ -62923,7 +65323,15 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 		}
 		const draw = sourceDeck.slice(0, countNeeded);
 		setDeck(sourceDeck.slice(countNeeded));
-		setHand([...remainingHand, ...draw].sort((a, b) => b.rank - a.rank));
+		setHand(sortHandCards([...remainingHand, ...draw], sortMode));
+	};
+	const toggleSortMode = () => {
+		soundFx.click();
+		setSortMode((prev) => {
+			const next = prev === "rank" ? "suit" : "rank";
+			setHand((curr) => sortHandCards(curr, next));
+			return next;
+		});
 	};
 	const playSelectedHand = () => {
 		if (selectedCards.length === 0 || handsLeft <= 0 || shopOpen || isPausedExternally) return;
@@ -63020,7 +65428,7 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 								className: "min-w-[160px]",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-[11px] text-[#ff8524] font-bold uppercase tracking-wider",
+										className: "text-[11px] text-[var(--hub-accent-bright)] font-bold uppercase tracking-wider",
 										children: [
 											"Blind ",
 											blindIndex + 1,
@@ -63041,8 +65449,11 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "h-1.5 w-full rounded-full bg-black/80 overflow-hidden ring-1 ring-white/10 mt-1.5",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "h-full bg-gradient-to-r from-[#ff1e2d] to-[#ff6a00] transition-all duration-300",
-											style: { width: `${blindPct}%` }
+											className: "h-full transition-all duration-300",
+											style: {
+												width: `${blindPct}%`,
+												background: "var(--hub-cta-grad)"
+											}
 										})
 									})
 								]
@@ -63051,7 +65462,7 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "text-xs space-y-1 font-mono-num",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "text-[#ff8524] font-bold",
+									className: "text-[var(--hub-accent-bright)] font-bold",
 									children: ["Run Total: ", totalRunScore.toLocaleString()]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "text-zinc-300",
@@ -63066,9 +65477,16 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 								})]
 							})
 						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2 flex-wrap",
-						children: jokers.map((j) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-[10.5px] font-mono-num font-bold uppercase tracking-wider text-zinc-400 mr-0.5",
+							children: [
+								"Jokers ",
+								jokers.length,
+								"/4"
+							]
+						}), jokers.map((j) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							title: j.description,
 							className: "hub-card-glass rounded-xl px-3 py-1.5 text-left",
 							style: { borderColor: j.accent },
@@ -63079,29 +65497,31 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 								className: "text-[11px] text-zinc-400 leading-tight",
 								children: j.description
 							})]
-						}, j.id))
+						}, j.id))]
 					})]
 				}),
 				shopOpen ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "my-4 hub-game-modal hub-pop-enter rounded-2xl overflow-hidden",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
-						className: "h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]"
+						className: "h-[3px] w-full",
+						style: { background: "var(--hub-cta-grad)" }
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "p-5 space-y-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center justify-between gap-3 flex-wrap",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-display text-2xl text-[#ff8524]",
+								className: "font-display text-2xl text-[var(--hub-accent-bright)]",
 								children: "Blind Cleared — Joker Shop"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 								className: "text-xs text-zinc-400",
 								children: [
-									"Spend coins ($",
+									"Coins: $",
 									coins,
-									") on up to 4 active Jokers before Blind ",
-									blindIndex + 2,
-									"."
+									" · Active Jokers: ",
+									jokers.length,
+									"/4 · Next up: Blind ",
+									blindIndex + 2
 								]
 							})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
@@ -63112,7 +65532,8 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
 							children: [availableShopJokers.map((joker) => {
-								const canAfford = coins >= joker.cost && jokers.length < 4;
+								const slotsFull = jokers.length >= 4;
+								const canAfford = coins >= joker.cost && !slotsFull;
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "hub-card-glass rounded-xl p-3.5 flex flex-col justify-between gap-3",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -63121,12 +65542,12 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-xs text-zinc-400 mt-1",
 										children: joker.description
-									})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										disabled: !canAfford,
 										onClick: () => buyJoker(joker),
 										className: `w-full py-2 rounded-xl text-xs font-bold cursor-pointer ${canAfford ? "hub-crimson-cta" : "bg-zinc-900 text-zinc-500 border border-white/5 cursor-not-allowed"}`,
-										children: ["Buy for $", joker.cost]
+										children: slotsFull ? "Slots Full (4/4)" : coins < joker.cost ? `Need $${joker.cost}` : `Buy for $${joker.cost}`
 									})]
 								}, joker.id);
 							}), availableShopJokers.length === 0 && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -63141,14 +65562,14 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 						className: "text-xs text-zinc-300 font-medium",
 						children: lastPlayText
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-3 hub-card-glass border-[#ff6a00]/45 rounded-2xl px-5 py-3",
+						className: "flex items-center gap-3 hub-card-glass border-[var(--hub-accent-border)] rounded-2xl px-5 py-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "font-display text-lg text-white min-w-[130px]",
 								children: preview.handName
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "px-3 py-1 rounded-lg bg-[#ff6a00]/20 border border-[#ff6a00]/55 font-mono-num text-base font-bold text-[#ff9238]",
+								className: "px-3 py-1 rounded-lg bg-[rgba(var(--hub-accent-glow),0.18)] border border-[var(--hub-accent-border)] font-mono-num text-base font-bold text-[var(--hub-accent-bright)]",
 								children: preview.finalChips
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -63156,7 +65577,7 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 								children: "×"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "px-3 py-1 rounded-lg bg-[#ff1e2d]/25 border border-[#ff1e2d]/55 font-mono-num text-base font-bold text-rose-300",
+								className: "px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 font-mono-num text-base font-bold text-rose-300",
 								children: preview.finalMult
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -63183,7 +65604,7 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 								onClick: () => toggleCard(card.id),
 								className: "group relative w-[70px] sm:w-[80px] h-[104px] sm:h-[116px] cursor-pointer disabled:opacity-50 focus-visible:outline-none",
 								children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: `w-full h-full rounded-xl bg-gradient-to-b from-white to-zinc-100 border-2 flex flex-col justify-between p-2 transition-all duration-150 ${isSelected ? "-translate-y-3.5 border-[#ff6a00] shadow-[0_14px_28px_-6px_rgba(255,46,30,0.65)] ring-2 ring-[#ff6a00]/40" : "border-zinc-300 group-hover:-translate-y-1.5 group-hover:shadow-lg"}`,
+									className: `w-full h-full rounded-xl bg-gradient-to-b from-white to-zinc-100 border-2 flex flex-col justify-between p-2 transition-all duration-150 ${isSelected ? "-translate-y-3.5 border-[var(--hub-accent)] shadow-[0_14px_28px_-6px_rgba(var(--hub-accent-glow),0.6)] ring-2 ring-[var(--hub-accent)]/40" : "border-zinc-300 group-hover:-translate-y-1.5 group-hover:shadow-lg"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: `text-left font-bold leading-none text-base ${isRed ? "text-red-600" : "text-zinc-900"}`,
 										children: [getRankLabel(card.rank), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -63198,7 +65619,7 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 							}, card.id);
 						})
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-center gap-3",
+						className: "flex flex-wrap items-center justify-center gap-2.5 sm:gap-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
@@ -63228,6 +65649,13 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 								onClick: () => setSelectedIds([]),
 								className: "px-4 py-2.5 rounded-xl hub-wire-btn disabled:opacity-40 text-sm font-bold cursor-pointer",
 								children: "Clear"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								disabled: shopOpen,
+								onClick: toggleSortMode,
+								className: "px-4 py-2.5 rounded-xl hub-wire-btn disabled:opacity-40 text-sm font-bold cursor-pointer",
+								children: ["Sort: ", sortMode === "rank" ? "Rank" : "Suit"]
 							})
 						]
 					})]
@@ -63237,7 +65665,8 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 				className: "m-auto hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-sm text-center",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"aria-hidden": "true",
-					className: "h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]"
+					className: "h-[3px] w-full",
+					style: { background: "var(--hub-cta-grad)" }
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "p-6 space-y-5",
 					children: [
@@ -63256,7 +65685,7 @@ var JokerDeckGame = ({ bestScore, onScoreChange, onRunEnd, levelProgress, onLeve
 									className: "text-xs text-zinc-400",
 									children: "Run Score"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "font-mono-num text-xl font-bold text-[#ff8524]",
+									className: "font-mono-num text-xl font-bold text-[var(--hub-accent-bright)]",
 									children: totalRunScore.toLocaleString()
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -64992,6 +67421,7 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 		turbo: false
 	});
 	const [finalScore, setFinalScore] = import_react.useState(0);
+	const [boardCleared, setBoardCleared] = import_react.useState(false);
 	const phaseRef = import_react.useRef(phase);
 	const pausedExternallyRef = import_react.useRef(isPausedExternally);
 	pausedExternallyRef.current = isPausedExternally;
@@ -65043,10 +67473,8 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 			x,
 			y
 		});
-		const pick = emptyCells.length > 0 ? emptyCells[Math.floor(Math.random() * emptyCells.length)] : {
-			x: 0,
-			y: 0
-		};
+		if (emptyCells.length === 0) return null;
+		const pick = emptyCells[Math.floor(Math.random() * emptyCells.length)];
 		return {
 			x: pick.x,
 			y: pick.y,
@@ -65083,6 +67511,7 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 		s.turbo = false;
 		s.acc = 0;
 		phaseRef.current = nextPhase;
+		setBoardCleared(false);
 		setPhase(nextPhase);
 		setHud({
 			score: 0,
@@ -65108,6 +67537,8 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 	import_react.useEffect(() => {
 		const onDown = (e) => {
 			if (pausedExternallyRef.current) return;
+			const target = e.target;
+			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
 			if (e.key === "Escape" || e.key.toLowerCase() === "p") {
 				if (e.repeat) return;
 				if (phaseRef.current === "playing") {
@@ -65226,7 +67657,7 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 					const head = s.snake[0];
 					const nx = (head.x + s.dir.x + COLS) % COLS;
 					const ny = (head.y + s.dir.y + ROWS) % ROWS;
-					const willEat = nx === s.food.x && ny === s.food.y;
+					const willEat = Boolean(s.food && nx === s.food.x && ny === s.food.y);
 					const checkLimit = willEat ? s.snake.length : s.snake.length - 1;
 					if (s.snake.slice(1, checkLimit).some((seg) => seg.x === nx && seg.y === ny)) {
 						setFinalScore(s.score);
@@ -65241,17 +67672,27 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 						x: nx,
 						y: ny
 					});
-					if (willEat) {
+					if (willEat && s.food) {
 						const pts = (s.food.gold ? 60 : 20) * (s.turbo ? 2 : 1);
 						s.score += pts;
-						s.food = spawnFood(s.snake);
-						soundFx.score();
+						const nextFood = spawnFood(s.snake);
+						s.food = nextFood;
 						setHud({
 							score: s.score,
 							length: s.snake.length,
 							turbo: s.turbo
 						});
 						callbacksRef.current.onScoreChange(s.score);
+						if (!nextFood) {
+							setBoardCleared(true);
+							setFinalScore(s.score);
+							phaseRef.current = "gameover";
+							setPhase("gameover");
+							soundFx.victory();
+							callbacksRef.current.onRunEnd(s.score, true);
+							break;
+						}
+						soundFx.score();
 					} else s.snake.pop();
 				}
 			}
@@ -65281,10 +67722,12 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 				ctx.lineTo(ox + boardW, oy + r * cell);
 				ctx.stroke();
 			}
-			ctx.fillStyle = s.food.gold ? "#fbbf24" : "#10b981";
-			ctx.beginPath();
-			ctx.arc(ox + (s.food.x + .5) * cell, oy + (s.food.y + .5) * cell, cell * .38, 0, Math.PI * 2);
-			ctx.fill();
+			if (s.food) {
+				ctx.fillStyle = s.food.gold ? "#fbbf24" : "#10b981";
+				ctx.beginPath();
+				ctx.arc(ox + (s.food.x + .5) * cell, oy + (s.food.y + .5) * cell, cell * .38, 0, Math.PI * 2);
+				ctx.fill();
+			}
 			s.snake.forEach((seg, idx) => {
 				const ratio = 1 - idx / Math.max(1, s.snake.length + 4);
 				ctx.fillStyle = idx === 0 ? s.turbo ? "#38bdf8" : "#fbbf24" : `rgba(16, 185, 129, ${.35 + ratio * .65})`;
@@ -65318,7 +67761,8 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 						" · Length ",
 						hud.length
 					] }), hud.turbo && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "px-2 py-0.5 rounded-full bg-gradient-to-r from-[#ff1e2d] to-[#ff6a00] text-[10px] font-extrabold uppercase text-white",
+						className: "px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase text-white",
+						style: { background: "var(--hub-cta-grad)" },
 						children: "2× TURBO"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -65362,7 +67806,8 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 					className: "hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-sm text-center",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
-						className: "h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]"
+						className: "h-[3px] w-full",
+						style: { background: "var(--hub-cta-grad)" }
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "p-6 space-y-4",
 						children: [
@@ -65395,13 +67840,14 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 					className: "hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-sm text-center",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
-						className: "h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]"
+						className: "h-[3px] w-full",
+						style: { background: "var(--hub-cta-grad)" }
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "p-6 space-y-5",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 								className: "font-display text-3xl text-white",
-								children: "Tail Collision"
+								children: boardCleared ? "Perfect Board Clear!" : "Tail Collision"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "grid grid-cols-2 gap-3",
@@ -65411,7 +67857,7 @@ var TurboSnakeGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, i
 										className: "text-xs text-zinc-400",
 										children: "Score"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "font-mono-num text-xl font-bold text-[#ff8524]",
+										className: "font-mono-num text-xl font-bold text-[var(--hub-accent-bright)]",
 										children: finalScore.toLocaleString()
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -65566,6 +68012,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 	const [prevScore, setPrevScore] = import_react.useState(0);
 	const [score, setScore] = import_react.useState(() => hasValidResume && saved2048 ? saved2048.score : 0);
 	const [gameOver, setGameOver] = import_react.useState(false);
+	const touchStartRef = import_react.useRef(null);
 	import_react.useEffect(() => {
 		if (hasValidResume && saved2048 && saved2048.score > 0) onScoreChange(saved2048.score, { isResume: true });
 	}, []);
@@ -65584,7 +68031,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 		soundFx.click();
 	};
 	const undo = import_react.useCallback(() => {
-		if (!prevGrid || gameOver) return;
+		if (!prevGrid || gameOver || isPausedExternally) return;
 		setGrid(prevGrid);
 		setScore(prevScore);
 		setPrevGrid(null);
@@ -65598,11 +68045,12 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 		prevGrid,
 		prevScore,
 		gameOver,
+		isPausedExternally,
 		onScoreChange,
 		onSave2048
 	]);
 	const handleMove = import_react.useCallback((dir) => {
-		if (gameOver) return;
+		if (gameOver || isPausedExternally) return;
 		const result = moveGrid(grid, dir);
 		if (!result.moved) return;
 		setPrevGrid(cloneGrid(grid));
@@ -65634,6 +68082,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 		grid,
 		score,
 		gameOver,
+		isPausedExternally,
 		onScoreChange,
 		onRunEnd,
 		onSave2048,
@@ -65689,7 +68138,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 						children: [
 							"Max Tile: ",
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-[#ff8524] font-mono-num",
+								className: "text-[var(--hub-accent-bright)] font-mono-num",
 								children: maxTile
 							}),
 							maxTile >= 2048 ? " · 2048 Unlocked!" : ""
@@ -65702,7 +68151,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 								className: "text-[10px] uppercase tracking-wider text-zinc-400 font-bold",
 								children: "Score"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "font-mono-num text-base font-bold text-[#ff8524]",
+								className: "font-mono-num text-base font-bold text-[var(--hub-accent-bright)]",
 								children: score.toLocaleString()
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -65718,7 +68167,26 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "hub-cabinet rounded-2xl p-3 grid grid-cols-4 gap-2.5 aspect-square",
+					onTouchStart: (e) => {
+						const touch = e.touches[0];
+						if (!touch) return;
+						touchStartRef.current = {
+							x: touch.clientX,
+							y: touch.clientY
+						};
+					},
+					onTouchEnd: (e) => {
+						const start = touchStartRef.current;
+						touchStartRef.current = null;
+						const touch = e.changedTouches[0];
+						if (!start || !touch) return;
+						const dx = touch.clientX - start.x;
+						const dy = touch.clientY - start.y;
+						if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+						if (Math.abs(dx) > Math.abs(dy)) handleMove(dx > 0 ? "right" : "left");
+						else handleMove(dy > 0 ? "down" : "up");
+					},
+					className: "hub-cabinet rounded-2xl p-3 grid grid-cols-4 gap-2.5 aspect-square touch-none",
 					children: grid.flatMap((row, r) => row.map((val, c) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: `rounded-xl border flex items-center justify-center font-display font-extrabold shadow-inner transition-all duration-150 ${val >= 1024 ? "text-2xl" : val >= 128 ? "text-3xl" : "text-4xl"} ${TILE_STYLES[val] ?? "bg-orange-400 text-zinc-950 border-white"}`,
 						children: val > 0 ? val : ""
@@ -65742,7 +68210,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "text-xs text-zinc-400",
-						children: "WASD / Arrow Keys"
+						children: "WASD / Arrows / Swipe"
 					})]
 				})
 			]
@@ -65752,7 +68220,8 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 				className: "hub-game-modal hub-pop-enter rounded-2xl overflow-hidden w-full max-w-xs text-center",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"aria-hidden": "true",
-					className: "h-[3px] w-full bg-gradient-to-r from-[#ff1e2d] via-[#ff6a00] to-[#ff1e2d]"
+					className: "h-[3px] w-full",
+					style: { background: "var(--hub-cta-grad)" }
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "p-6 space-y-4",
 					children: [
@@ -65761,7 +68230,7 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 							children: "No Moves Left"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "font-mono-num text-[#ff8524] text-xl font-bold",
+							className: "font-mono-num text-[var(--hub-accent-bright)] text-xl font-bold",
 							children: ["Score: ", score.toLocaleString()]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -65774,6 +68243,4730 @@ var Game2048Nitro = ({ bestScore, onScoreChange, onRunEnd, saved2048, onSave2048
 					]
 				})]
 			})
+		})]
+	});
+};
+// src/utils/apexSurvivorEngine.ts
+var SURVIVOR_UPGRADES = [
+	{
+		id: "twin-blaster",
+		name: "Split Plasma",
+		tag: "WEAPON",
+		description: "+1 extra plasma bolt per volley and +18% bolt damage.",
+		accent: "#ff6a00",
+		maxRank: 5
+	},
+	{
+		id: "orbit-blades",
+		name: "Orbital Saw Blades",
+		tag: "WEAPON",
+		description: "Summons spinning plasma saws that shred enemies on contact.",
+		accent: "#38bdf8",
+		maxRank: 5
+	},
+	{
+		id: "chain-arc",
+		name: "Volt Chain Arc",
+		tag: "WEAPON",
+		description: "Periodic lightning bolt that leaps across nearby hostiles.",
+		accent: "#a855f7",
+		maxRank: 5
+	},
+	{
+		id: "nova-pulse",
+		name: "Solar Nova Ring",
+		tag: "WEAPON",
+		description: "Emits an expanding shockwave ring that knocks back swarms.",
+		accent: "#facc15",
+		maxRank: 5
+	},
+	{
+		id: "overclock",
+		name: "Turbo Overclock",
+		tag: "STAT",
+		description: "+18% fire rate and faster dash recharge.",
+		accent: "#fb7185",
+		maxRank: 5
+	},
+	{
+		id: "thruster-magnet",
+		name: "Magnet Thrusters",
+		tag: "UTILITY",
+		description: "+14% move speed and +45% XP shard magnet pull radius.",
+		accent: "#34d399",
+		maxRank: 4
+	},
+	{
+		id: "hull-plating",
+		name: "Nano Hull Repair",
+		tag: "DEFENSE",
+		description: "Restore +35 HP immediately and increase Max HP by +25.",
+		accent: "#22d3ee",
+		maxRank: 5
+	}
+];
+function createInitialLoadout() {
+	return {
+		ranks: {
+			"twin-blaster": 1,
+			"orbit-blades": 0,
+			"chain-arc": 0,
+			"nova-pulse": 0,
+			overclock: 0,
+			"thruster-magnet": 0,
+			"hull-plating": 0
+		},
+		maxHp: 100,
+		hp: 100,
+		moveSpeed: 235,
+		magnetRadius: 96,
+		fireInterval: .42,
+		boltCount: 1,
+		boltDamage: 24,
+		dashCooldown: 2.3,
+		bladeCount: 0,
+		bladeDamage: 20,
+		arcTargets: 0,
+		arcDamage: 32,
+		novaRadius: 0,
+		novaDamage: 38
+	};
+}
+function xpRequiredForRunLevel(level) {
+	const safe = Math.max(1, Math.floor(level));
+	return Math.round(32 + (safe - 1) * 22 + Math.pow(safe - 1, 1.35) * 9);
+}
+function applySurvivorUpgrade(loadout, id) {
+	const def = SURVIVOR_UPGRADES.find((u) => u.id === id);
+	if (!def) return loadout;
+	const currentRank = loadout.ranks[id] ?? 0;
+	if (currentRank >= def.maxRank) return loadout;
+	const nextRank = currentRank + 1;
+	const next = {
+		...loadout,
+		ranks: {
+			...loadout.ranks,
+			[id]: nextRank
+		}
+	};
+	switch (id) {
+		case "twin-blaster":
+			next.boltCount = Math.min(6, 1 + (nextRank - 1));
+			next.boltDamage = Math.round(24 * (1 + (nextRank - 1) * .2));
+			break;
+		case "orbit-blades":
+			next.bladeCount = Math.min(6, 1 + nextRank);
+			next.bladeDamage = Math.round(22 + nextRank * 9);
+			break;
+		case "chain-arc":
+			next.arcTargets = Math.min(7, 2 + nextRank);
+			next.arcDamage = Math.round(34 + nextRank * 14);
+			break;
+		case "nova-pulse":
+			next.novaRadius = Math.min(240, 115 + nextRank * 24);
+			next.novaDamage = Math.round(36 + nextRank * 16);
+			break;
+		case "overclock":
+			next.fireInterval = Math.max(.16, Number((.42 * Math.pow(.85, nextRank)).toFixed(3)));
+			next.dashCooldown = Math.max(1.05, Number((2.3 * Math.pow(.88, nextRank)).toFixed(2)));
+			break;
+		case "thruster-magnet":
+			next.moveSpeed = Math.round(235 * (1 + nextRank * .12));
+			next.magnetRadius = Math.round(96 + nextRank * 42);
+			break;
+		case "hull-plating":
+			next.maxHp = loadout.maxHp + 25;
+			next.hp = Math.min(next.maxHp, loadout.hp + 35);
+	}
+	return next;
+}
+function rollUpgradeChoices(loadout, count = 3, rng = Math.random) {
+	const pool = SURVIVOR_UPGRADES.filter((u) => (loadout.ranks[u.id] ?? 0) < u.maxRank);
+	if (pool.length <= count) return [...pool];
+	const copy = [...pool];
+	const picks = [];
+	while (picks.length < count && copy.length > 0) {
+		const idx = Math.floor(rng() * copy.length);
+		picks.push(copy.splice(idx, 1)[0]);
+	}
+	return picks;
+}
+function computeWaveDifficulty(elapsedSeconds) {
+	const safeTime = Math.max(0, elapsedSeconds);
+	const wave = Math.floor(safeTime / 20) + 1;
+	const ramp = Math.min(1, safeTime / 240);
+	const spawnIntervalSec = safeTime < 12 ? Math.max(.95, 1.35 - safeTime * .03) : Math.max(.28, Number((1.05 - ramp * .72).toFixed(3)));
+	const maxActiveEnemies = Math.min(62, Math.round(10 + wave * 4.5));
+	const hpMultiplier = Number((1 + (wave - 1) * .24).toFixed(2));
+	const speedMultiplier = Number((1 + Math.min(.55, (wave - 1) * .06)).toFixed(2));
+	const sniperWeight = wave >= 2 ? Math.min(.32, .14 + (wave - 2) * .04) : 0;
+	const juggernautWeight = wave >= 3 ? Math.min(.24, .1 + (wave - 3) * .035) : 0;
+	return {
+		wave,
+		spawnIntervalSec,
+		maxActiveEnemies,
+		hpMultiplier,
+		speedMultiplier,
+		archetypeWeights: {
+			swarmer: Math.max(.42, Number((1 - sniperWeight - juggernautWeight).toFixed(3))),
+			sniper: Number(sniperWeight.toFixed(3)),
+			juggernaut: Number(juggernautWeight.toFixed(3))
+		}
+	};
+}
+function pickEnemyArchetype(profile, roll) {
+	const r = Math.max(0, Math.min(.999999, roll));
+	if (r < profile.archetypeWeights.swarmer) return "swarmer";
+	if (r < profile.archetypeWeights.swarmer + profile.archetypeWeights.sniper) return "sniper";
+	return "juggernaut";
+}
+function getEnemyStats(archetype, profile) {
+	switch (archetype) {
+		case "swarmer": return {
+			radius: 13,
+			hp: Math.round(28 * profile.hpMultiplier),
+			speed: Math.round(122 * profile.speedMultiplier),
+			contactDamage: 10,
+			xpValue: 10,
+			scoreValue: 25,
+			color: "#f43f5e"
+		};
+		case "sniper": return {
+			radius: 15,
+			hp: Math.round(42 * profile.hpMultiplier),
+			speed: Math.round(98 * profile.speedMultiplier),
+			contactDamage: 12,
+			xpValue: 18,
+			scoreValue: 45,
+			color: "#a855f7"
+		};
+		case "juggernaut": return {
+			radius: 21,
+			hp: Math.round(105 * profile.hpMultiplier),
+			speed: Math.round(76 * profile.speedMultiplier),
+			contactDamage: 18,
+			xpValue: 30,
+			scoreValue: 85,
+			color: "#f59e0b"
+		};
+		case "boss": return {
+			radius: 34,
+			hp: Math.round(460 * profile.hpMultiplier),
+			speed: Math.round(88 * profile.speedMultiplier),
+			contactDamage: 24,
+			xpValue: 120,
+			scoreValue: 400,
+			color: "#ff2229"
+		};
+	}
+}
+function computeSurvivorScore(kills, elapsedSeconds, level) {
+	const safeKills = Math.max(0, Math.floor(kills));
+	const safeTime = Math.max(0, Math.floor(elapsedSeconds));
+	const safeLevel = Math.max(1, Math.floor(level));
+	return safeKills * 20 + safeTime * 3 + (safeLevel - 1) * 50;
+}
+// src/games/ApexSurvivorGame.tsx
+var ARENA_HALF = 980;
+var PARTICLE_POOL_SIZE$1 = 180;
+var ApexSurvivorGame = ({ bestScore, onScoreChange, onRunEnd, autostart = false, isPausedExternally = false, onLevelProgress }) => {
+	const containerRef = import_react.useRef(null);
+	const canvasRef = import_react.useRef(null);
+	const [phase, setPhase] = import_react.useState(autostart ? "playing" : "title");
+	const [muted, setMuted] = import_react.useState(!soundFx.enabled);
+	const [upgradeChoices, setUpgradeChoices] = import_react.useState(null);
+	const [hud, setHud] = import_react.useState({
+		score: 0,
+		best: bestScore,
+		hp: 100,
+		maxHp: 100,
+		trailHp: 100,
+		wave: 1,
+		level: 1,
+		xp: 0,
+		xpNext: xpRequiredForRunLevel(1),
+		kills: 0,
+		elapsedSec: 0,
+		dashReadyRatio: 1,
+		bossHpRatio: null
+	});
+	const [finalSnapshot, setFinalSnapshot] = import_react.useState(null);
+	const phaseRef = import_react.useRef(phase);
+	phaseRef.current = phase;
+	const upgradeOpenRef = import_react.useRef(false);
+	upgradeOpenRef.current = Boolean(upgradeChoices);
+	const bestScoreRef = import_react.useRef(bestScore);
+	bestScoreRef.current = Math.max(bestScoreRef.current, bestScore);
+	const callbacksRef = import_react.useRef({
+		onScoreChange,
+		onRunEnd,
+		onLevelProgress
+	});
+	callbacksRef.current = {
+		onScoreChange,
+		onRunEnd,
+		onLevelProgress
+	};
+	const simRef = import_react.useRef({
+		playerX: 0,
+		playerY: 0,
+		playerVx: 0,
+		playerVy: 0,
+		playerAngle: 0,
+		invulnTimer: 0,
+		dashTimer: 0,
+		dashCooldownLeft: 0,
+		dashDirX: 1,
+		dashDirY: 0,
+		fireCooldown: 0,
+		arcCooldown: 1.2,
+		novaCooldown: 2.5,
+		bladeAngle: 0,
+		loadout: createInitialLoadout(),
+		trailHp: 100,
+		xp: 0,
+		level: 1,
+		kills: 0,
+		elapsedSec: 0,
+		lastWaveReported: 1,
+		nextBossAt: 45,
+		spawnTimer: 1.8,
+		score: 0,
+		lastReportedScore: 0,
+		hitstop: 0,
+		trauma: 0,
+		nextEntityId: 1,
+		enemies: [],
+		bolts: [],
+		shards: [],
+		arcs: [],
+		novas: [],
+		particles: Array.from({ length: PARTICLE_POOL_SIZE$1 }, () => ({
+			active: false,
+			x: 0,
+			y: 0,
+			vx: 0,
+			vy: 0,
+			size: 3,
+			life: 0,
+			maxLife: .4,
+			color: "#ff6a00"
+		})),
+		particleCursor: 0,
+		hudTimer: 0,
+		titleOrbit: 0,
+		keys: /* @__PURE__ */ new Set(),
+		dashBuffered: 0,
+		defeatDelay: 0
+	});
+	const emitParticles = import_react.useCallback((x, y, count, color, speedMin = 60, speedMax = 240, size = 3.5) => {
+		const sim = simRef.current;
+		for (let i = 0; i < count; i += 1) {
+			const p = sim.particles[sim.particleCursor];
+			sim.particleCursor = (sim.particleCursor + 1) % PARTICLE_POOL_SIZE$1;
+			const a = Math.random() * Math.PI * 2;
+			const spd = speedMin + Math.random() * (speedMax - speedMin);
+			p.active = true;
+			p.x = x;
+			p.y = y;
+			p.vx = Math.cos(a) * spd;
+			p.vy = Math.sin(a) * spd;
+			p.size = size * (.7 + Math.random() * .7);
+			p.maxLife = .24 + Math.random() * .34;
+			p.life = p.maxLife;
+			p.color = color;
+		}
+	}, []);
+	const resetRun = import_react.useCallback(() => {
+		const sim = simRef.current;
+		sim.playerX = 0;
+		sim.playerY = 0;
+		sim.playerVx = 0;
+		sim.playerVy = 0;
+		sim.playerAngle = 0;
+		sim.invulnTimer = 1.2;
+		sim.dashTimer = 0;
+		sim.dashCooldownLeft = 0;
+		sim.fireCooldown = .15;
+		sim.arcCooldown = 1.4;
+		sim.novaCooldown = 2.4;
+		sim.bladeAngle = 0;
+		sim.loadout = createInitialLoadout();
+		sim.trailHp = 100;
+		sim.xp = 0;
+		sim.level = 1;
+		sim.kills = 0;
+		sim.elapsedSec = 0;
+		sim.lastWaveReported = 1;
+		sim.nextBossAt = 45;
+		sim.spawnTimer = .25;
+		sim.score = 0;
+		sim.lastReportedScore = 0;
+		sim.hitstop = 0;
+		sim.trauma = 0;
+		sim.enemies = [];
+		sim.bolts = [];
+		sim.shards = [];
+		sim.arcs = [];
+		sim.novas = [];
+		sim.dashBuffered = 0;
+		sim.defeatDelay = 0;
+		sim.keys.clear();
+		for (const p of sim.particles) p.active = false;
+		setUpgradeChoices(null);
+		setFinalSnapshot(null);
+		setHud({
+			score: 0,
+			best: bestScoreRef.current,
+			hp: 100,
+			maxHp: 100,
+			trailHp: 100,
+			wave: 1,
+			level: 1,
+			xp: 0,
+			xpNext: xpRequiredForRunLevel(1),
+			kills: 0,
+			elapsedSec: 0,
+			dashReadyRatio: 1,
+			bossHpRatio: null
+		});
+	}, []);
+	const startGame = import_react.useCallback(() => {
+		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+		resetRun();
+		soundFx.uiLaunch();
+		phaseRef.current = "playing";
+		document.body.dataset.state = "playing";
+		setPhase("playing");
+	}, [resetRun]);
+	const selectUpgrade = import_react.useCallback((id) => {
+		const sim = simRef.current;
+		sim.loadout = applySurvivorUpgrade(sim.loadout, id);
+		sim.trailHp = Math.max(sim.trailHp, sim.loadout.hp);
+		sim.invulnTimer = Math.max(sim.invulnTimer, .75);
+		sim.keys.clear();
+		soundFx.levelUp();
+		emitParticles(sim.playerX, sim.playerY, 22, "#facc15", 90, 290, 4.5);
+		upgradeOpenRef.current = false;
+		setUpgradeChoices(null);
+	}, [emitParticles]);
+	const togglePause = import_react.useCallback(() => {
+		if (upgradeOpenRef.current) return;
+		if (phaseRef.current === "playing") {
+			simRef.current.keys.clear();
+			phaseRef.current = "paused";
+			document.body.dataset.state = "paused";
+			setPhase("paused");
+			soundFx.uiClick();
+		} else if (phaseRef.current === "paused") {
+			simRef.current.keys.clear();
+			phaseRef.current = "playing";
+			document.body.dataset.state = "playing";
+			setPhase("playing");
+			soundFx.uiClick();
+		}
+	}, []);
+	import_react.useEffect(() => {
+		document.body.dataset.state = phase;
+		return () => {
+			delete document.body.dataset.state;
+		};
+	}, [phase]);
+	import_react.useEffect(() => {
+		if (isPausedExternally && phaseRef.current === "playing") {
+			simRef.current.keys.clear();
+			phaseRef.current = "paused";
+			document.body.dataset.state = "paused";
+			setPhase("paused");
+		}
+	}, [isPausedExternally]);
+	import_react.useEffect(() => {
+		if (autostart) startGame();
+	}, [autostart, startGame]);
+	import_react.useEffect(() => {
+		const onKeyDown = (e) => {
+			const code = e.code;
+			const key = e.key.toLowerCase();
+			if (phaseRef.current === "title" && (code === "Enter" || code === "Space")) {
+				e.preventDefault();
+				startGame();
+				return;
+			}
+			if (phaseRef.current === "gameover" && (code === "Enter" || code === "Space" || key === "r")) {
+				e.preventDefault();
+				startGame();
+				return;
+			}
+			if (upgradeOpenRef.current) {
+				if (key === "1" || key === "2" || key === "3") {
+					e.preventDefault();
+					const idx = Number(key) - 1;
+					setUpgradeChoices((choices) => {
+						if (choices && choices[idx]) selectUpgrade(choices[idx].id);
+						return choices;
+					});
+				}
+				return;
+			}
+			if (key === "p" || code === "Escape") {
+				if (phaseRef.current === "playing" || phaseRef.current === "paused") {
+					e.preventDefault();
+					togglePause();
+				}
+				return;
+			}
+			if (key === "r" && (phaseRef.current === "playing" || phaseRef.current === "paused")) {
+				e.preventDefault();
+				startGame();
+				return;
+			}
+			if (key === "m") {
+				const next = !soundFx.enabled;
+				soundFx.enabled = next;
+				setMuted(!next);
+				return;
+			}
+			if ([
+				"ArrowUp",
+				"ArrowDown",
+				"ArrowLeft",
+				"ArrowRight",
+				"Space"
+			].includes(code) && phaseRef.current === "playing") e.preventDefault();
+			if (!e.repeat && (code === "Space" || code === "ShiftLeft" || code === "ShiftRight")) simRef.current.dashBuffered = .14;
+			simRef.current.keys.add(code);
+		};
+		const onKeyUp = (e) => {
+			simRef.current.keys.delete(e.code);
+		};
+		const clearInputs = () => {
+			simRef.current.keys.clear();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		window.addEventListener("keyup", onKeyUp);
+		window.addEventListener("blur", clearInputs);
+		document.addEventListener("visibilitychange", clearInputs);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown);
+			window.removeEventListener("keyup", onKeyUp);
+			window.removeEventListener("blur", clearInputs);
+			document.removeEventListener("visibilitychange", clearInputs);
+		};
+	}, [
+		selectUpgrade,
+		startGame,
+		togglePause
+	]);
+	import_react.useEffect(() => {
+		const canvas = canvasRef.current;
+		const container = containerRef.current;
+		if (!canvas || !container) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		let width = Math.max(320, container.clientWidth);
+		let height = Math.max(240, container.clientHeight);
+		let dpr = Math.min(2, window.devicePixelRatio || 1);
+		const syncCanvasSize = () => {
+			width = Math.max(320, container.clientWidth);
+			height = Math.max(240, container.clientHeight);
+			dpr = Math.min(2, window.devicePixelRatio || 1);
+			canvas.width = Math.floor(width * dpr);
+			canvas.height = Math.floor(height * dpr);
+			canvas.style.width = `${width}px`;
+			canvas.style.height = `${height}px`;
+		};
+		syncCanvasSize();
+		const ro = new ResizeObserver(syncCanvasSize);
+		ro.observe(container);
+		let rafId = 0;
+		let lastTime = performance.now();
+		const spawnEnemy = (kind) => {
+			const sim = simRef.current;
+			const stats = getEnemyStats(kind, computeWaveDifficulty(sim.elapsedSec));
+			const angle = Math.random() * Math.PI * 2;
+			const dist = Math.min(540, Math.max(width, height) * .56 + 70);
+			const sx = Math.max(-940, Math.min(940, sim.playerX + Math.cos(angle) * dist));
+			const sy = Math.max(-940, Math.min(940, sim.playerY + Math.sin(angle) * dist));
+			sim.enemies.push({
+				id: sim.nextEntityId++,
+				kind,
+				x: sx,
+				y: sy,
+				vx: 0,
+				vy: 0,
+				radius: stats.radius,
+				hp: stats.hp,
+				maxHp: stats.hp,
+				speed: stats.speed,
+				contactDamage: stats.contactDamage,
+				xpValue: stats.xpValue,
+				scoreValue: stats.scoreValue,
+				color: stats.color,
+				hitFlash: 0,
+				koTimer: 0,
+				aiTimer: 1.2 + Math.random() * 1.1,
+				telegraphTimer: 0,
+				aimAngle: 0,
+				orbitDir: Math.random() > .5 ? 1 : -1
+			});
+		};
+		const damageEnemy = (e, dmg, knockX, knockY, isHeavy = false) => {
+			if (e.koTimer > 0) return;
+			const sim = simRef.current;
+			e.hp -= dmg;
+			e.hitFlash = .065;
+			e.vx += knockX;
+			e.vy += knockY;
+			emitParticles(e.x, e.y, isHeavy ? 10 : 5, e.color, 65, 220, isHeavy ? 4 : 2.8);
+			if (e.hp <= 0) {
+				e.hp = 0;
+				e.koTimer = .28;
+				sim.kills += 1;
+				sim.shards.push({
+					x: e.x,
+					y: e.y,
+					value: e.xpValue,
+					color: e.kind === "boss" ? "#facc15" : e.kind === "juggernaut" ? "#38bdf8" : "#34d399",
+					life: 24
+				});
+				emitParticles(e.x, e.y, e.kind === "boss" ? 28 : 14, e.color, 90, 310, e.kind === "boss" ? 5.2 : 3.6);
+				if (e.kind === "boss" || e.kind === "juggernaut") {
+					sim.hitstop = Math.max(sim.hitstop, .055);
+					sim.trauma = Math.min(1, sim.trauma + (e.kind === "boss" ? .65 : .32));
+					soundFx.crash();
+				} else {
+					sim.trauma = Math.min(1, sim.trauma + .12);
+					soundFx.hit();
+				}
+			}
+		};
+		const damagePlayer = (amount) => {
+			const sim = simRef.current;
+			if (sim.invulnTimer > 0 || sim.dashTimer > 0 || sim.defeatDelay > 0) return;
+			sim.loadout.hp = Math.max(0, sim.loadout.hp - amount);
+			sim.invulnTimer = .55;
+			sim.hitstop = .045;
+			sim.trauma = Math.min(1, sim.trauma + .55);
+			emitParticles(sim.playerX, sim.playerY, 18, "#ff2229", 90, 290, 4.2);
+			soundFx.gameOver();
+			if (sim.loadout.hp <= 0) sim.defeatDelay = .5;
+		};
+		const stepSimulation = (dt) => {
+			const sim = simRef.current;
+			sim.trauma = Math.max(0, sim.trauma - dt * 1.9);
+			sim.trailHp += (sim.loadout.hp - sim.trailHp) * Math.min(1, dt * 4.5);
+			for (const p of sim.particles) {
+				if (!p.active) continue;
+				p.life -= dt;
+				if (p.life <= 0) p.active = false;
+				else {
+					p.x += p.vx * dt;
+					p.y += p.vy * dt;
+					p.vx *= .94;
+					p.vy *= .94;
+				}
+			}
+			for (let i = sim.arcs.length - 1; i >= 0; i -= 1) {
+				sim.arcs[i].life -= dt;
+				if (sim.arcs[i].life <= 0) sim.arcs.splice(i, 1);
+			}
+			for (let i = sim.novas.length - 1; i >= 0; i -= 1) {
+				const n = sim.novas[i];
+				n.life -= dt;
+				n.radius += (n.maxRadius - n.radius) * Math.min(1, dt * 11);
+				if (n.life <= 0) sim.novas.splice(i, 1);
+			}
+			if (sim.defeatDelay > 0) {
+				sim.defeatDelay -= dt;
+				if (sim.defeatDelay <= 0) {
+					const finalScore = computeSurvivorScore(sim.kills, sim.elapsedSec, sim.level);
+					const nextBest = Math.max(bestScoreRef.current, finalScore);
+					bestScoreRef.current = nextBest;
+					const diff = computeWaveDifficulty(sim.elapsedSec);
+					setFinalSnapshot({
+						score: finalScore,
+						best: nextBest,
+						wave: diff.wave,
+						kills: sim.kills,
+						level: sim.level,
+						elapsedSec: Math.floor(sim.elapsedSec)
+					});
+					phaseRef.current = "gameover";
+					document.body.dataset.state = "gameover";
+					setPhase("gameover");
+					callbacksRef.current.onRunEnd(finalScore, false);
+				}
+				return;
+			}
+			if (sim.hitstop > 0) {
+				sim.hitstop = Math.max(0, sim.hitstop - dt);
+				return;
+			}
+			sim.elapsedSec += dt;
+			sim.invulnTimer = Math.max(0, sim.invulnTimer - dt);
+			sim.dashCooldownLeft = Math.max(0, sim.dashCooldownLeft - dt);
+			sim.dashBuffered = Math.max(0, sim.dashBuffered - dt);
+			sim.bladeAngle += dt * 3.8;
+			let ix = 0;
+			let iy = 0;
+			if (sim.keys.has("KeyW") || sim.keys.has("ArrowUp")) iy -= 1;
+			if (sim.keys.has("KeyS") || sim.keys.has("ArrowDown")) iy += 1;
+			if (sim.keys.has("KeyA") || sim.keys.has("ArrowLeft")) ix -= 1;
+			if (sim.keys.has("KeyD") || sim.keys.has("ArrowRight")) ix += 1;
+			const mag = Math.hypot(ix, iy);
+			if (mag > 0) {
+				ix /= mag;
+				iy /= mag;
+				sim.playerAngle = Math.atan2(iy, ix);
+			}
+			if (sim.dashBuffered > 0 && sim.dashCooldownLeft <= 0 && sim.dashTimer <= 0) {
+				sim.dashBuffered = 0;
+				sim.dashTimer = .16;
+				sim.dashCooldownLeft = sim.loadout.dashCooldown;
+				sim.dashDirX = mag > 0 ? ix : Math.cos(sim.playerAngle);
+				sim.dashDirY = mag > 0 ? iy : Math.sin(sim.playerAngle);
+				emitParticles(sim.playerX, sim.playerY, 14, "#38bdf8", 70, 240, 4);
+				soundFx.boost();
+			}
+			if (sim.dashTimer > 0) {
+				sim.dashTimer -= dt;
+				sim.playerVx = sim.dashDirX * 720;
+				sim.playerVy = sim.dashDirY * 720;
+				emitParticles(sim.playerX, sim.playerY, 2, "#ff8a2b", 20, 70, 3);
+			} else {
+				const targetVx = ix * sim.loadout.moveSpeed;
+				const targetVy = iy * sim.loadout.moveSpeed;
+				const accel = Math.min(1, dt * 15);
+				sim.playerVx += (targetVx - sim.playerVx) * accel;
+				sim.playerVy += (targetVy - sim.playerVy) * accel;
+			}
+			sim.playerX = Math.max(-960, Math.min(960, sim.playerX + sim.playerVx * dt));
+			sim.playerY = Math.max(-960, Math.min(960, sim.playerY + sim.playerVy * dt));
+			const diff = computeWaveDifficulty(sim.elapsedSec);
+			if (diff.wave > sim.lastWaveReported) {
+				sim.lastWaveReported = diff.wave;
+				callbacksRef.current.onLevelProgress?.({
+					unlockedLevel: diff.wave,
+					currentLevel: diff.wave,
+					highestLevel: diff.wave,
+					label: "Wave"
+				});
+			}
+			if (sim.elapsedSec >= sim.nextBossAt) {
+				sim.nextBossAt += 45;
+				spawnEnemy("boss");
+				sim.trauma = Math.min(1, sim.trauma + .35);
+			}
+			sim.spawnTimer -= dt;
+			if (sim.spawnTimer <= 0 && sim.enemies.length < diff.maxActiveEnemies) {
+				sim.spawnTimer = diff.spawnIntervalSec;
+				spawnEnemy(pickEnemyArchetype(diff, Math.random()));
+			}
+			sim.fireCooldown -= dt;
+			if (sim.fireCooldown <= 0) {
+				let nearest = null;
+				let bestD2 = 270400;
+				for (const e of sim.enemies) {
+					if (e.koTimer > 0) continue;
+					const d2 = (e.x - sim.playerX) ** 2 + (e.y - sim.playerY) ** 2;
+					if (d2 < bestD2) {
+						bestD2 = d2;
+						nearest = e;
+					}
+				}
+				if (nearest) {
+					sim.fireCooldown = sim.loadout.fireInterval;
+					const baseAngle = Math.atan2(nearest.y - sim.playerY, nearest.x - sim.playerX);
+					const count = sim.loadout.boltCount;
+					const spread = .14;
+					for (let i = 0; i < count; i += 1) {
+						const ang = baseAngle + (i - (count - 1) / 2) * spread;
+						sim.bolts.push({
+							x: sim.playerX + Math.cos(ang) * 18,
+							y: sim.playerY + Math.sin(ang) * 18,
+							vx: Math.cos(ang) * 560,
+							vy: Math.sin(ang) * 560,
+							radius: 5.5,
+							damage: sim.loadout.boltDamage,
+							fromEnemy: false,
+							life: 1.25,
+							color: "#ff8a2b"
+						});
+					}
+					soundFx.laser();
+				}
+			}
+			if (sim.loadout.arcTargets > 0) {
+				sim.arcCooldown -= dt;
+				if (sim.arcCooldown <= 0) {
+					const candidates = sim.enemies.filter((e) => e.koTimer <= 0 && Math.hypot(e.x - sim.playerX, e.y - sim.playerY) < 380).sort((a, b) => Math.hypot(a.x - sim.playerX, a.y - sim.playerY) - Math.hypot(b.x - sim.playerX, b.y - sim.playerY)).slice(0, sim.loadout.arcTargets);
+					if (candidates.length > 0) {
+						sim.arcCooldown = 1.85;
+						const pts = [[sim.playerX, sim.playerY]];
+						for (const target of candidates) {
+							pts.push([target.x, target.y]);
+							damageEnemy(target, sim.loadout.arcDamage, 0, 0, false);
+						}
+						sim.arcs.push({
+							points: pts,
+							life: .22,
+							color: "#c084fc"
+						});
+						soundFx.score();
+					}
+				}
+			}
+			if (sim.loadout.novaRadius > 0) {
+				sim.novaCooldown -= dt;
+				if (sim.novaCooldown <= 0) {
+					sim.novaCooldown = 3.1;
+					sim.novas.push({
+						x: sim.playerX,
+						y: sim.playerY,
+						radius: 20,
+						maxRadius: sim.loadout.novaRadius,
+						life: .34
+					});
+					for (const e of sim.enemies) {
+						if (e.koTimer > 0) continue;
+						const dx = e.x - sim.playerX;
+						const dy = e.y - sim.playerY;
+						const dist = Math.hypot(dx, dy);
+						if (dist <= sim.loadout.novaRadius && dist > .01) damageEnemy(e, sim.loadout.novaDamage, dx / dist * 240, dy / dist * 240, true);
+					}
+					soundFx.boost();
+				}
+			}
+			if (sim.loadout.bladeCount > 0) {
+				const orbitR = 76;
+				for (let b = 0; b < sim.loadout.bladeCount; b += 1) {
+					const ang = sim.bladeAngle + b * Math.PI * 2 / sim.loadout.bladeCount;
+					const bx = sim.playerX + Math.cos(ang) * orbitR;
+					const by = sim.playerY + Math.sin(ang) * orbitR;
+					for (const e of sim.enemies) {
+						if (e.koTimer > 0 || e.hitFlash > 0) continue;
+						const dx = e.x - bx;
+						const dy = e.y - by;
+						if (dx * dx + dy * dy < (e.radius + 14) ** 2) {
+							const dist = Math.max(1, Math.hypot(dx, dy));
+							damageEnemy(e, sim.loadout.bladeDamage, dx / dist * 140, dy / dist * 140, false);
+						}
+					}
+				}
+			}
+			for (let i = sim.bolts.length - 1; i >= 0; i -= 1) {
+				const b = sim.bolts[i];
+				b.x += b.vx * dt;
+				b.y += b.vy * dt;
+				b.life -= dt;
+				if (b.life <= 0) {
+					sim.bolts.splice(i, 1);
+					continue;
+				}
+				if (b.fromEnemy) {
+					if ((b.x - sim.playerX) ** 2 + (b.y - sim.playerY) ** 2 < (b.radius + 14) ** 2) {
+						sim.bolts.splice(i, 1);
+						damagePlayer(b.damage);
+					}
+				} else {
+					let hit = false;
+					for (const e of sim.enemies) {
+						if (e.koTimer > 0) continue;
+						if ((b.x - e.x) ** 2 + (b.y - e.y) ** 2 < (b.radius + e.radius) ** 2) {
+							damageEnemy(e, b.damage, b.vx * .14, b.vy * .14, false);
+							hit = true;
+							break;
+						}
+					}
+					if (hit) sim.bolts.splice(i, 1);
+				}
+			}
+			let activeAttackers = 0;
+			for (let i = sim.enemies.length - 1; i >= 0; i -= 1) {
+				const e = sim.enemies[i];
+				e.hitFlash = Math.max(0, e.hitFlash - dt);
+				if (e.koTimer > 0) {
+					e.koTimer -= dt;
+					e.x += e.vx * dt;
+					e.y += e.vy * dt;
+					e.vx *= .88;
+					e.vy *= .88;
+					if (e.koTimer <= 0) sim.enemies.splice(i, 1);
+					continue;
+				}
+				const dx = sim.playerX - e.x;
+				const dy = sim.playerY - e.y;
+				const dist = Math.max(1, Math.hypot(dx, dy));
+				const nx = dx / dist;
+				const ny = dy / dist;
+				if (e.kind === "swarmer") {
+					const weave = Math.sin(sim.elapsedSec * 5 + e.id) * .35;
+					const vx = (nx - ny * weave) * e.speed;
+					const vy = (ny + nx * weave) * e.speed;
+					e.vx += (vx - e.vx) * Math.min(1, dt * 7);
+					e.vy += (vy - e.vy) * Math.min(1, dt * 7);
+				} else if (e.kind === "sniper") {
+					const radial = dist > 285 ? 1 : dist < 210 ? -.9 : 0;
+					const tx = -ny * e.orbitDir;
+					const ty = nx * e.orbitDir;
+					const vx = (nx * radial + tx * .85) * e.speed;
+					const vy = (ny * radial + ty * .85) * e.speed;
+					e.vx += (vx - e.vx) * Math.min(1, dt * 6);
+					e.vy += (vy - e.vy) * Math.min(1, dt * 6);
+					if (e.telegraphTimer > 0) {
+						e.telegraphTimer -= dt;
+						e.vx *= .82;
+						e.vy *= .82;
+						if (e.telegraphTimer <= 0) {
+							sim.bolts.push({
+								x: e.x,
+								y: e.y,
+								vx: Math.cos(e.aimAngle) * 340,
+								vy: Math.sin(e.aimAngle) * 340,
+								radius: 6,
+								damage: 14,
+								fromEnemy: true,
+								life: 1.9,
+								color: "#e879f9"
+							});
+							e.aiTimer = 2.6 + Math.random() * .9;
+						}
+					} else {
+						e.aiTimer -= dt;
+						if (e.aiTimer <= 0 && dist < 440 && activeAttackers < 4) {
+							activeAttackers += 1;
+							e.aimAngle = Math.atan2(dy, dx);
+							e.telegraphTimer = .65;
+						}
+					}
+				} else if (e.telegraphTimer > 0) {
+					e.telegraphTimer -= dt;
+					e.vx *= .8;
+					e.vy *= .8;
+					if (e.telegraphTimer <= 0) {
+						const burst = e.kind === "boss" ? 420 : 390;
+						e.vx = Math.cos(e.aimAngle) * burst;
+						e.vy = Math.sin(e.aimAngle) * burst;
+						e.aiTimer = e.kind === "boss" ? 2.4 : 3.1;
+						if (e.kind === "boss") for (let k = 0; k < 8; k += 1) {
+							const a = k * Math.PI / 4 + sim.elapsedSec;
+							sim.bolts.push({
+								x: e.x,
+								y: e.y,
+								vx: Math.cos(a) * 230,
+								vy: Math.sin(a) * 230,
+								radius: 7,
+								damage: 16,
+								fromEnemy: true,
+								life: 2.2,
+								color: "#ff2229"
+							});
+						}
+					}
+				} else {
+					e.aiTimer -= dt;
+					e.vx += (nx * e.speed - e.vx) * Math.min(1, dt * 3.5);
+					e.vy += (ny * e.speed - e.vy) * Math.min(1, dt * 3.5);
+					if (e.aiTimer <= 0 && dist < 340 && activeAttackers < 3) {
+						activeAttackers += 1;
+						e.aimAngle = Math.atan2(dy, dx);
+						e.telegraphTimer = .62;
+					}
+				}
+				e.x = Math.max(-980 + e.radius, Math.min(ARENA_HALF - e.radius, e.x + e.vx * dt));
+				e.y = Math.max(-980 + e.radius, Math.min(ARENA_HALF - e.radius, e.y + e.vy * dt));
+				const cdx = e.x - sim.playerX;
+				const cdy = e.y - sim.playerY;
+				if (cdx * cdx + cdy * cdy < (e.radius + 15) ** 2) damagePlayer(e.contactDamage);
+			}
+			for (let i = sim.shards.length - 1; i >= 0; i -= 1) {
+				const s = sim.shards[i];
+				s.life -= dt;
+				if (s.life <= 0) {
+					sim.shards.splice(i, 1);
+					continue;
+				}
+				const dx = sim.playerX - s.x;
+				const dy = sim.playerY - s.y;
+				const dist = Math.hypot(dx, dy);
+				if (dist < sim.loadout.magnetRadius && dist > 1) {
+					const pull = 440 * dt;
+					s.x += dx / dist * pull;
+					s.y += dy / dist * pull;
+				}
+				if (dist < 22) {
+					sim.xp += s.value;
+					sim.shards.splice(i, 1);
+					soundFx.coinEarned();
+					const needed = xpRequiredForRunLevel(sim.level);
+					if (sim.xp >= needed) {
+						sim.xp -= needed;
+						sim.level += 1;
+						const choices = rollUpgradeChoices(sim.loadout, 3);
+						if (choices.length > 0) {
+							sim.keys.clear();
+							upgradeOpenRef.current = true;
+							setUpgradeChoices(choices);
+						}
+					}
+				}
+			}
+			sim.score = computeSurvivorScore(sim.kills, sim.elapsedSec, sim.level);
+			if (sim.score !== sim.lastReportedScore && sim.score - sim.lastReportedScore >= 20) {
+				sim.lastReportedScore = sim.score;
+				if (sim.score > bestScoreRef.current) bestScoreRef.current = sim.score;
+				callbacksRef.current.onScoreChange(sim.score);
+			}
+			sim.hudTimer += dt;
+			if (sim.hudTimer >= .08) {
+				sim.hudTimer = 0;
+				const activeBoss = sim.enemies.find((e) => e.kind === "boss" && e.koTimer <= 0);
+				setHud({
+					score: sim.score,
+					best: Math.max(bestScoreRef.current, sim.score),
+					hp: Math.round(sim.loadout.hp),
+					maxHp: sim.loadout.maxHp,
+					trailHp: Math.round(sim.trailHp),
+					wave: diff.wave,
+					level: sim.level,
+					xp: sim.xp,
+					xpNext: xpRequiredForRunLevel(sim.level),
+					kills: sim.kills,
+					elapsedSec: Math.floor(sim.elapsedSec),
+					dashReadyRatio: sim.dashCooldownLeft <= 0 ? 1 : Math.max(0, 1 - sim.dashCooldownLeft / sim.loadout.dashCooldown),
+					bossHpRatio: activeBoss ? activeBoss.hp / activeBoss.maxHp : null
+				});
+			}
+		};
+		const render = (dt) => {
+			const sim = simRef.current;
+			ctx.save();
+			ctx.scale(dpr, dpr);
+			ctx.fillStyle = "#07070c";
+			ctx.fillRect(0, 0, width, height);
+			const isTitle = phaseRef.current === "title";
+			if (isTitle) sim.titleOrbit += dt * .45;
+			const shakeMag = sim.trauma * sim.trauma * 12;
+			const shakeX = shakeMag > .1 ? (Math.random() - .5) * 2 * shakeMag : 0;
+			const shakeY = shakeMag > .1 ? (Math.random() - .5) * 2 * shakeMag : 0;
+			const camX = isTitle ? Math.cos(sim.titleOrbit) * 180 : sim.playerX;
+			const camY = isTitle ? Math.sin(sim.titleOrbit * .8) * 110 : sim.playerY;
+			ctx.save();
+			ctx.translate(width / 2 - camX + shakeX, height / 2 - camY + shakeY);
+			const gridStep = 72;
+			const startX = Math.floor((camX - width / 2) / gridStep) * gridStep;
+			const endX = camX + width / 2 + gridStep;
+			const startY = Math.floor((camY - height / 2) / gridStep) * gridStep;
+			const endY = camY + height / 2 + gridStep;
+			ctx.strokeStyle = "rgba(255, 106, 0, 0.09)";
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			for (let gx = startX; gx <= endX; gx += gridStep) {
+				ctx.moveTo(gx, startY);
+				ctx.lineTo(gx, endY);
+			}
+			for (let gy = startY; gy <= endY; gy += gridStep) {
+				ctx.moveTo(startX, gy);
+				ctx.lineTo(endX, gy);
+			}
+			ctx.stroke();
+			ctx.strokeStyle = "rgba(255, 34, 41, 0.55)";
+			ctx.lineWidth = 4;
+			ctx.strokeRect(-980, -980, ARENA_HALF * 2, ARENA_HALF * 2);
+			if (isTitle) {
+				for (let i = 0; i < 3; i += 1) {
+					const r = 90 + (sim.titleOrbit * 120 + i * 110) % 330;
+					ctx.strokeStyle = `rgba(255, 90, 0, ${Math.max(0, .25 - r / 1400)})`;
+					ctx.lineWidth = 2;
+					ctx.beginPath();
+					ctx.arc(camX, camY, r, 0, Math.PI * 2);
+					ctx.stroke();
+				}
+				for (let i = 0; i < 8; i += 1) {
+					const a = sim.titleOrbit * 1.1 + i * Math.PI * 2 / 8;
+					const dx = camX + Math.cos(a) * 230;
+					const dy = camY + Math.sin(a) * 160;
+					ctx.fillStyle = i % 2 === 0 ? "rgba(244, 63, 94, 0.5)" : "rgba(168, 85, 247, 0.5)";
+					ctx.beginPath();
+					ctx.arc(dx, dy, 9, 0, Math.PI * 2);
+					ctx.fill();
+				}
+			}
+			for (const s of sim.shards) {
+				ctx.fillStyle = s.color;
+				ctx.beginPath();
+				ctx.moveTo(s.x, s.y - 6);
+				ctx.lineTo(s.x + 5, s.y);
+				ctx.lineTo(s.x, s.y + 6);
+				ctx.lineTo(s.x - 5, s.y);
+				ctx.closePath();
+				ctx.fill();
+			}
+			for (const n of sim.novas) {
+				ctx.strokeStyle = `rgba(250, 204, 21, ${Math.min(1, n.life * 3)})`;
+				ctx.lineWidth = 4;
+				ctx.beginPath();
+				ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+				ctx.stroke();
+			}
+			for (const arc of sim.arcs) {
+				ctx.strokeStyle = arc.color;
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				arc.points.forEach(([px, py], idx) => {
+					if (idx === 0) ctx.moveTo(px, py);
+					else ctx.lineTo(px + (Math.random() - .5) * 10, py + (Math.random() - .5) * 10);
+				});
+				ctx.stroke();
+			}
+			for (const e of sim.enemies) {
+				const alpha = e.koTimer > 0 ? Math.max(0, e.koTimer / .28) : 1;
+				ctx.save();
+				ctx.globalAlpha = alpha;
+				if (e.telegraphTimer > 0 && e.koTimer <= 0) {
+					ctx.strokeStyle = e.kind === "sniper" ? "rgba(232, 121, 249, 0.78)" : "rgba(250, 204, 21, 0.8)";
+					ctx.lineWidth = e.kind === "sniper" ? 2 : 5;
+					ctx.setLineDash([8, 6]);
+					ctx.beginPath();
+					ctx.moveTo(e.x, e.y);
+					ctx.lineTo(e.x + Math.cos(e.aimAngle) * (e.kind === "sniper" ? 380 : 210), e.y + Math.sin(e.aimAngle) * (e.kind === "sniper" ? 380 : 210));
+					ctx.stroke();
+					ctx.setLineDash([]);
+				}
+				ctx.translate(e.x, e.y);
+				if (e.koTimer > 0) {
+					const s = 1 + (1 - alpha) * .45;
+					ctx.scale(s, s);
+				}
+				ctx.fillStyle = e.hitFlash > 0 ? "#ffffff" : e.color;
+				ctx.strokeStyle = "#09090b";
+				ctx.lineWidth = 2.5;
+				if (e.kind === "swarmer") {
+					ctx.beginPath();
+					ctx.moveTo(e.radius, 0);
+					ctx.lineTo(-e.radius * .8, -e.radius * .85);
+					ctx.lineTo(-e.radius * .4, 0);
+					ctx.lineTo(-e.radius * .8, e.radius * .85);
+					ctx.closePath();
+					ctx.fill();
+					ctx.stroke();
+				} else if (e.kind === "sniper") {
+					ctx.beginPath();
+					for (let k = 0; k < 6; k += 1) {
+						const a = k * Math.PI / 3;
+						const px = Math.cos(a) * e.radius;
+						const py = Math.sin(a) * e.radius;
+						if (k === 0) ctx.moveTo(px, py);
+						else ctx.lineTo(px, py);
+					}
+					ctx.closePath();
+					ctx.fill();
+					ctx.stroke();
+				} else {
+					ctx.beginPath();
+					for (let k = 0; k < 8; k += 1) {
+						const a = k * Math.PI / 4 + Math.PI / 8;
+						const px = Math.cos(a) * e.radius;
+						const py = Math.sin(a) * e.radius;
+						if (k === 0) ctx.moveTo(px, py);
+						else ctx.lineTo(px, py);
+					}
+					ctx.closePath();
+					ctx.fill();
+					ctx.stroke();
+					ctx.fillStyle = "#09090b";
+					ctx.beginPath();
+					ctx.arc(0, 0, e.radius * .42, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				if (e.hp < e.maxHp && e.koTimer <= 0) {
+					const bw = e.radius * 2.1;
+					ctx.fillStyle = "rgba(0,0,0,0.8)";
+					ctx.fillRect(-bw / 2, -e.radius - 10, bw, 4);
+					ctx.fillStyle = e.color;
+					ctx.fillRect(-bw / 2, -e.radius - 10, bw * (e.hp / e.maxHp), 4);
+				}
+				ctx.restore();
+			}
+			for (const b of sim.bolts) {
+				ctx.fillStyle = b.color;
+				ctx.beginPath();
+				ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.fillStyle = "#ffffff";
+				ctx.beginPath();
+				ctx.arc(b.x, b.y, b.radius * .45, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			if (!isTitle && sim.loadout.bladeCount > 0) {
+				const orbitR = 76;
+				for (let b = 0; b < sim.loadout.bladeCount; b += 1) {
+					const ang = sim.bladeAngle + b * Math.PI * 2 / sim.loadout.bladeCount;
+					const bx = sim.playerX + Math.cos(ang) * orbitR;
+					const by = sim.playerY + Math.sin(ang) * orbitR;
+					ctx.save();
+					ctx.translate(bx, by);
+					ctx.rotate(sim.bladeAngle * 4);
+					ctx.fillStyle = "#38bdf8";
+					ctx.beginPath();
+					for (let k = 0; k < 8; k += 1) {
+						const a = k * Math.PI / 4;
+						const r = k % 2 === 0 ? 13 : 6;
+						if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+						else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+					}
+					ctx.closePath();
+					ctx.fill();
+					ctx.restore();
+				}
+			}
+			if (!isTitle) {
+				ctx.save();
+				ctx.translate(sim.playerX, sim.playerY);
+				ctx.rotate(sim.playerAngle);
+				if (sim.dashTimer > 0) {
+					ctx.strokeStyle = "#38bdf8";
+					ctx.lineWidth = 3;
+					ctx.beginPath();
+					ctx.arc(0, 0, 26, 0, Math.PI * 2);
+					ctx.stroke();
+				}
+				const blinking = sim.invulnTimer > 0 && Math.floor(sim.invulnTimer * 18) % 2 === 0;
+				ctx.fillStyle = blinking ? "#ffffff" : "#ff5a00";
+				ctx.strokeStyle = "#09090b";
+				ctx.lineWidth = 2.5;
+				ctx.beginPath();
+				ctx.moveTo(20, 0);
+				ctx.lineTo(-14, -14);
+				ctx.lineTo(-8, 0);
+				ctx.lineTo(-14, 14);
+				ctx.closePath();
+				ctx.fill();
+				ctx.stroke();
+				ctx.fillStyle = "#fef08a";
+				ctx.beginPath();
+				ctx.arc(4, 0, 5, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.restore();
+			}
+			for (const p of sim.particles) {
+				if (!p.active) continue;
+				ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+				ctx.fillStyle = p.color;
+				ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+			}
+			ctx.globalAlpha = 1;
+			ctx.restore();
+			if (!isTitle && sim.loadout.hp < sim.loadout.maxHp * .3) {
+				const grad = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * .25, width / 2, height / 2, Math.max(width, height) * .65);
+				grad.addColorStop(0, "rgba(220, 38, 38, 0)");
+				grad.addColorStop(1, "rgba(220, 38, 38, 0.32)");
+				ctx.fillStyle = grad;
+				ctx.fillRect(0, 0, width, height);
+			}
+			ctx.restore();
+		};
+		const loop = (now) => {
+			rafId = window.requestAnimationFrame(loop);
+			const dt = Math.min(.05, Math.max(.001, (now - lastTime) / 1e3));
+			lastTime = now;
+			if (phaseRef.current === "playing" && !upgradeOpenRef.current) stepSimulation(dt);
+			render(dt);
+		};
+		rafId = window.requestAnimationFrame(loop);
+		return () => {
+			window.cancelAnimationFrame(rafId);
+			ro.disconnect();
+		};
+	}, [emitParticles]);
+	const formatTimer = (sec) => {
+		const m = Math.floor(sec / 60);
+		const s = sec % 60;
+		return `${m}:${String(s).padStart(2, "0")}`;
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		ref: containerRef,
+		"data-testid": "apex-survivor-stage",
+		className: "relative w-full h-full min-h-[480px] bg-[#07070c] overflow-hidden select-none",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
+				ref: canvasRef,
+				className: "block w-full h-full"
+			}),
+			phase !== "title" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "pointer-events-none absolute inset-0 flex flex-col justify-between p-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start justify-between gap-3",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "flex flex-col gap-2 min-w-[200px] sm:min-w-[240px]",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl bg-[#0b0b12]/90 border border-white/15 px-3 py-2 shadow-[0_10px_24px_rgba(0,0,0,0.85)]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-baseline justify-between gap-3 mb-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[10px] font-display font-bold uppercase tracking-[0.18em] text-zinc-400",
+											children: "HULL HP"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "font-mono-num text-sm font-black text-white",
+											children: [
+												hud.hp,
+												"/",
+												hud.maxHp
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "relative h-2.5 rounded-full bg-black border border-white/10 overflow-hidden",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "absolute inset-y-0 left-0 bg-amber-300/65 transition-all duration-150",
+											style: { width: `${Math.max(0, Math.min(100, hud.trailHp / hud.maxHp * 100))}%` }
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "relative h-full bg-gradient-to-r from-[#ff2229] via-[#ff5a00] to-[#ff8a2b]",
+											style: { width: `${Math.max(0, Math.min(100, hud.hp / hud.maxHp * 100))}%` }
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2 mt-2",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-[10px] font-display font-bold uppercase tracking-[0.16em] text-emerald-300",
+												children: ["LVL ", hud.level]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "flex-1 h-1.5 rounded-full bg-black overflow-hidden",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "h-full bg-emerald-400 transition-all duration-150",
+													style: { width: `${Math.min(100, Math.round(hud.xp / Math.max(1, hud.xpNext) * 100))}%` }
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "font-mono-num text-[10px] font-bold text-zinc-400",
+												children: [
+													"W",
+													hud.wave,
+													" · ",
+													formatTimer(hud.elapsedSec)
+												]
+											})
+										]
+									})
+								]
+							})
+						}),
+						hud.bossHpRatio !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "hidden md:flex flex-col items-center gap-1 min-w-[260px] rounded-xl bg-[#16080c]/95 border border-red-500/50 px-3.5 py-2 shadow-[0_12px_28px_rgba(0,0,0,0.9)]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-[10px] font-display font-extrabold uppercase tracking-[0.2em] text-red-400",
+								children: "DREADNOUGHT BOSS"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "w-full h-2 rounded-full bg-black overflow-hidden",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "h-full bg-gradient-to-r from-red-600 to-amber-400",
+									style: { width: `${Math.max(0, Math.min(100, hud.bossHpRatio * 100))}%` }
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl bg-[#0b0b12]/90 border border-white/15 px-3.5 py-2 text-right shadow-[0_10px_24px_rgba(0,0,0,0.85)]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-[10px] font-display font-bold uppercase tracking-[0.18em] text-zinc-400",
+									children: [
+										"SCORE · ",
+										hud.kills,
+										" KILLS"
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-mono-num text-xl font-black text-white leading-none mt-0.5",
+									children: hud.score.toLocaleString()
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "pointer-events-auto flex items-center gap-1.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										tabIndex: -1,
+										onClick: (e) => {
+											e.currentTarget.blur();
+											const next = !soundFx.enabled;
+											soundFx.enabled = next;
+											setMuted(!next);
+										},
+										"aria-label": muted ? "Unmute audio (M)" : "Mute audio (M)",
+										title: "Mute [M]",
+										className: "w-9 h-9 rounded-xl bg-[#0b0b12]/90 border border-white/15 hover:border-[#ff8a2b] text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer",
+										children: muted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4" })
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										tabIndex: -1,
+										onClick: (e) => {
+											e.currentTarget.blur();
+											togglePause();
+										},
+										"aria-label": "Pause game (P)",
+										title: "Pause [P]",
+										className: "w-9 h-9 rounded-xl bg-[#0b0b12]/90 border border-white/15 hover:border-[#ff8a2b] text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-4 h-4" })
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										tabIndex: -1,
+										onClick: (e) => {
+											e.currentTarget.blur();
+											startGame();
+										},
+										"aria-label": "Restart run (R)",
+										title: "Restart [R]",
+										className: "w-9 h-9 rounded-xl bg-[#0b0b12]/90 border border-white/15 hover:border-[#ff8a2b] text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" })
+									})
+								]
+							})]
+						})
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex items-end justify-between",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "inline-flex items-center gap-2 rounded-xl bg-[#0b0b12]/90 border border-white/15 px-3 py-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.85)]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: `w-3.5 h-3.5 ${hud.dashReadyRatio >= 1 ? "text-sky-400" : "text-zinc-500"}` }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-[10px] font-display font-bold uppercase tracking-[0.14em] text-zinc-300",
+								children: "DASH [SPACE]"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "w-16 h-1.5 rounded-full bg-black overflow-hidden",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "h-full bg-sky-400 transition-all duration-100",
+									style: { width: `${Math.round(hud.dashReadyRatio * 100)}%` }
+								})
+							})
+						]
+					})
+				})]
+			}),
+			phase === "title" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "absolute inset-0 flex flex-col items-center justify-between py-10 px-6 bg-gradient-to-b from-[#07070c]/55 via-[#07070c]/30 to-[#07070c]/88",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col items-center text-center gap-5 max-w-md",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+							viewBox: "0 0 380 86",
+							className: "w-[290px] sm:w-[360px] h-auto",
+							"aria-label": "Apex Survivor",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+									id: "apexTitleGrad",
+									x1: "0",
+									y1: "0",
+									x2: "1",
+									y2: "1",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+											offset: "0%",
+											stopColor: "#ff2229"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+											offset: "55%",
+											stopColor: "#ff6a00"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+											offset: "100%",
+											stopColor: "#facc15"
+										})
+									]
+								}) }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+									points: "18,18 36,10 30,28 14,32",
+									fill: "#ff5a00"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+									points: "362,18 344,10 350,28 366,32",
+									fill: "#facc15"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+									x: "190",
+									y: "46",
+									textAnchor: "middle",
+									fill: "url(#apexTitleGrad)",
+									stroke: "#050508",
+									strokeWidth: "7",
+									paintOrder: "stroke fill",
+									style: {
+										fontFamily: "Oxanium, sans-serif",
+										fontWeight: 800,
+										fontSize: 42,
+										letterSpacing: "0.06em"
+									},
+									children: "APEX SURVIVOR"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+									x: "190",
+									y: "72",
+									textAnchor: "middle",
+									fill: "#e4e4e7",
+									style: {
+										fontFamily: "DM Sans, sans-serif",
+										fontWeight: 700,
+										fontSize: 13,
+										letterSpacing: "0.26em"
+									},
+									children: "BULLET-HEAVEN ARENA"
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							"data-start": "true",
+							onClick: startGame,
+							className: "inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#ff5a00] hover:bg-[#ff7315] text-white font-display font-extrabold text-base tracking-[0.12em] uppercase shadow-[0_14px_34px_-6px_rgba(255,90,0,0.72)] transition-transform active:scale-95 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-5 h-5 fill-current" }), "PLAY NOW"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs font-medium tracking-wide text-zinc-300/90 text-center",
+						children: "WASD / Arrows Move · Auto-Fire Plasma · Space Phase Dash · P Pause"
+					})
+				]
+			}),
+			upgradeChoices && phase === "playing" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "absolute inset-0 z-20 flex items-center justify-center p-4 bg-black/78",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "w-full max-w-2xl rounded-2xl bg-[#101016] border border-[#ff8a2b]/50 p-6 shadow-[0_28px_70px_rgba(0,0,0,0.95)] space-y-5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "text-center space-y-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "text-xs font-display font-extrabold uppercase tracking-[0.22em] text-amber-300",
+							children: [
+								"LEVEL ",
+								hud.level,
+								" REACHED"
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-2xl font-black text-white",
+							children: "Choose One Upgrade"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+						children: upgradeChoices.map((u, idx) => {
+							const nextRank = (simRef.current.loadout.ranks[u.id] ?? 0) + 1;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => selectUpgrade(u.id),
+								className: "group flex flex-col justify-between text-left rounded-xl bg-[#171720] hover:bg-[#1f1f2c] border border-white/15 hover:border-[#ff8a2b] p-4 transition-all hover:-translate-y-1 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-2",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-[10px] font-display font-extrabold tracking-[0.16em]",
+												style: { color: u.accent },
+												children: [
+													u.tag,
+													" · LV ",
+													nextRank
+												]
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "font-mono-num text-[11px] font-bold text-zinc-400",
+												children: [
+													"[",
+													idx + 1,
+													"]"
+												]
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "font-display text-base font-extrabold text-white",
+											children: u.name
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs text-zinc-300 leading-relaxed",
+											children: u.description
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "mt-4 h-1 w-full rounded-full opacity-75 group-hover:opacity-100",
+									style: { backgroundColor: u.accent }
+								})]
+							}, u.id);
+						})
+					})]
+				})
+			}),
+			phase === "paused" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "absolute inset-0 z-20 flex items-center justify-center p-4 bg-black/75",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "w-full max-w-sm rounded-2xl bg-[#101016] border border-white/15 p-6 text-center space-y-5 shadow-[0_26px_64px_rgba(0,0,0,0.95)]",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-2xl font-black text-white tracking-wide uppercase",
+							children: "Paused"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-2 gap-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl bg-black/60 border border-white/10 p-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[10px] uppercase tracking-wider text-zinc-400",
+									children: "Score"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-mono-num text-lg font-black text-white",
+									children: hud.score.toLocaleString()
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl bg-black/60 border border-white/10 p-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[10px] uppercase tracking-wider text-zinc-400",
+									children: "Wave"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-mono-num text-lg font-black text-amber-300",
+									children: hud.wave
+								})]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-col gap-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: togglePause,
+								className: "w-full py-3 rounded-xl bg-[#ff5a00] hover:bg-[#ff7315] text-white font-display font-extrabold text-sm tracking-wider uppercase cursor-pointer",
+								children: "Resume"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: startGame,
+								className: "w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-100 font-semibold text-sm cursor-pointer",
+								children: "Restart Run"
+							})]
+						})
+					]
+				})
+			}),
+			phase === "gameover" && finalSnapshot && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "absolute inset-0 z-20 flex items-center justify-center p-4 bg-black/80",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "w-full max-w-md rounded-2xl bg-[#101016] border border-red-500/45 p-6 text-center space-y-5 shadow-[0_28px_72px_rgba(0,0,0,0.96)]",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-xs font-display font-extrabold uppercase tracking-[0.2em] text-red-400",
+							children: "HULL BREACHED"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-3xl font-black text-white mt-1",
+							children: "Run Complete"
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-3 gap-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-black/60 border border-white/10 p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] uppercase tracking-wider text-zinc-400",
+										children: "Score"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-lg font-black text-white",
+										children: finalSnapshot.score.toLocaleString()
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-black/60 border border-white/10 p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] uppercase tracking-wider text-zinc-400",
+										children: "Best"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-lg font-black text-amber-300",
+										children: finalSnapshot.best.toLocaleString()
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-black/60 border border-white/10 p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] uppercase tracking-wider text-zinc-400",
+										children: "Kills"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-mono-num text-lg font-black text-emerald-300",
+										children: finalSnapshot.kills
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xs text-zinc-400",
+							children: [
+								"Reached Wave ",
+								finalSnapshot.wave,
+								" · Level ",
+								finalSnapshot.level,
+								" · Survived",
+								" ",
+								formatTimer(finalSnapshot.elapsedSec)
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							"data-start": "true",
+							onClick: startGame,
+							className: "w-full py-3.5 rounded-xl bg-[#ff5a00] hover:bg-[#ff7315] text-white font-display font-extrabold text-sm tracking-[0.14em] uppercase shadow-[0_12px_28px_-6px_rgba(255,90,0,0.65)] cursor-pointer",
+							children: "Try Again"
+						})
+					]
+				})
+			})
+		]
+	});
+};
+var TETROMINO_STYLES = {
+	I: {
+		fill: "#06b6d4",
+		glow: "rgba(6, 182, 212, 0.55)",
+		highlight: "#a5f3fc"
+	},
+	O: {
+		fill: "#eab308",
+		glow: "rgba(234, 179, 8, 0.55)",
+		highlight: "#fef08a"
+	},
+	T: {
+		fill: "#a855f7",
+		glow: "rgba(168, 85, 247, 0.55)",
+		highlight: "#e9d5ff"
+	},
+	S: {
+		fill: "#10b981",
+		glow: "rgba(16, 185, 129, 0.55)",
+		highlight: "#a7f3d0"
+	},
+	Z: {
+		fill: "#ef4444",
+		glow: "rgba(239, 68, 68, 0.55)",
+		highlight: "#fecaca"
+	},
+	J: {
+		fill: "#3b82f6",
+		glow: "rgba(59, 130, 246, 0.55)",
+		highlight: "#bfdbfe"
+	},
+	L: {
+		fill: "#f97316",
+		glow: "rgba(249, 115, 22, 0.55)",
+		highlight: "#fed7aa"
+	}
+};
+var SHAPES = {
+	I: [
+		[
+			[0, 1],
+			[1, 1],
+			[2, 1],
+			[3, 1]
+		],
+		[
+			[2, 0],
+			[2, 1],
+			[2, 2],
+			[2, 3]
+		],
+		[
+			[0, 2],
+			[1, 2],
+			[2, 2],
+			[3, 2]
+		],
+		[
+			[1, 0],
+			[1, 1],
+			[1, 2],
+			[1, 3]
+		]
+	],
+	O: [
+		[
+			[1, 0],
+			[2, 0],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[1, 0],
+			[2, 0],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[1, 0],
+			[2, 0],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[1, 0],
+			[2, 0],
+			[1, 1],
+			[2, 1]
+		]
+	],
+	T: [
+		[
+			[1, 0],
+			[0, 1],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[1, 0],
+			[1, 1],
+			[2, 1],
+			[1, 2]
+		],
+		[
+			[0, 1],
+			[1, 1],
+			[2, 1],
+			[1, 2]
+		],
+		[
+			[1, 0],
+			[0, 1],
+			[1, 1],
+			[1, 2]
+		]
+	],
+	S: [
+		[
+			[1, 0],
+			[2, 0],
+			[0, 1],
+			[1, 1]
+		],
+		[
+			[1, 0],
+			[1, 1],
+			[2, 1],
+			[2, 2]
+		],
+		[
+			[1, 1],
+			[2, 1],
+			[0, 2],
+			[1, 2]
+		],
+		[
+			[0, 0],
+			[0, 1],
+			[1, 1],
+			[1, 2]
+		]
+	],
+	Z: [
+		[
+			[0, 0],
+			[1, 0],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[2, 0],
+			[1, 1],
+			[2, 1],
+			[1, 2]
+		],
+		[
+			[0, 1],
+			[1, 1],
+			[1, 2],
+			[2, 2]
+		],
+		[
+			[1, 0],
+			[0, 1],
+			[1, 1],
+			[0, 2]
+		]
+	],
+	J: [
+		[
+			[0, 0],
+			[0, 1],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[1, 0],
+			[2, 0],
+			[1, 1],
+			[1, 2]
+		],
+		[
+			[0, 1],
+			[1, 1],
+			[2, 1],
+			[2, 2]
+		],
+		[
+			[1, 0],
+			[1, 1],
+			[0, 2],
+			[1, 2]
+		]
+	],
+	L: [
+		[
+			[2, 0],
+			[0, 1],
+			[1, 1],
+			[2, 1]
+		],
+		[
+			[1, 0],
+			[1, 1],
+			[1, 2],
+			[2, 2]
+		],
+		[
+			[0, 1],
+			[1, 1],
+			[2, 1],
+			[0, 2]
+		],
+		[
+			[0, 0],
+			[1, 0],
+			[1, 1],
+			[1, 2]
+		]
+	]
+};
+function createEmptyBoard() {
+	return Array.from({ length: 20 }, () => Array(10).fill(null));
+}
+function createShuffledBag(rng = Math.random) {
+	const bag = [
+		"I",
+		"O",
+		"T",
+		"S",
+		"Z",
+		"J",
+		"L"
+	];
+	for (let i = bag.length - 1; i > 0; i -= 1) {
+		const j = Math.floor(rng() * (i + 1));
+		[bag[i], bag[j]] = [bag[j], bag[i]];
+	}
+	return bag;
+}
+function getPieceCells(piece) {
+	const rot = (piece.rotation % 4 + 4) % 4;
+	return SHAPES[piece.type][rot].map(([dx, dy]) => [piece.x + dx, piece.y + dy]);
+}
+function getPreviewCells(type) {
+	return SHAPES[type][0].map(([dx, dy]) => [dx, dy]);
+}
+function isValidPiecePosition(board, piece) {
+	const cells = getPieceCells(piece);
+	for (const [cx, cy] of cells) {
+		if (cx < 0 || cx >= 10 || cy >= 20) return false;
+		if (cy >= 0 && board[cy][cx] !== null) return false;
+	}
+	return true;
+}
+function spawnPiece(type) {
+	return {
+		type,
+		rotation: 0,
+		x: 3,
+		y: type === "I" ? -1 : 0
+	};
+}
+function tryMovePiece(board, piece, dx, dy) {
+	const candidate = {
+		...piece,
+		x: piece.x + dx,
+		y: piece.y + dy
+	};
+	return isValidPiecePosition(board, candidate) ? candidate : null;
+}
+var SRS_KICKS = [
+	[0, 0],
+	[-1, 0],
+	[1, 0],
+	[0, -1],
+	[-2, 0],
+	[2, 0],
+	[-1, -1],
+	[1, -1]
+];
+function tryRotatePiece(board, piece, dir) {
+	if (piece.type === "O") return piece;
+	const nextRot = ((piece.rotation + dir) % 4 + 4) % 4;
+	for (const [kx, ky] of SRS_KICKS) {
+		const candidate = {
+			...piece,
+			rotation: nextRot,
+			x: piece.x + kx,
+			y: piece.y + ky
+		};
+		if (isValidPiecePosition(board, candidate)) return candidate;
+	}
+	return null;
+}
+function computeGhostY(board, piece) {
+	let y = piece.y;
+	while (isValidPiecePosition(board, {
+		...piece,
+		y: y + 1
+	})) y += 1;
+	return y;
+}
+function getLevelFromLines(totalLines) {
+	return Math.max(1, Math.floor(Math.max(0, totalLines) / 10) + 1);
+}
+function getGravityIntervalSec(level) {
+	return Math.max(.075, Number((.78 * Math.pow(.84, Math.max(1, Math.floor(level)) - 1)).toFixed(3)));
+}
+function lockPieceAndEvaluate(board, piece, level, combo, backToBack) {
+	const nextBoard = board.map((row) => [...row]);
+	let toppedOut = false;
+	for (const [cx, cy] of getPieceCells(piece)) if (cy < 0) toppedOut = true;
+	else if (cy < 20 && cx >= 0 && cx < 10) nextBoard[cy][cx] = piece.type;
+	const clearedRows = [];
+	for (let r = 0; r < 20; r += 1) if (nextBoard[r].every((cell) => cell !== null)) clearedRows.push(r);
+	if (clearedRows.length > 0) {
+		const remaining = nextBoard.filter((_, idx) => !clearedRows.includes(idx));
+		while (remaining.length < 20) remaining.unshift(Array(10).fill(null));
+		for (let r = 0; r < 20; r += 1) nextBoard[r] = remaining[r];
+	}
+	const count = clearedRows.length;
+	const basePoints = [
+		0,
+		100,
+		300,
+		500,
+		800
+	][count] ?? 800;
+	let nextCombo = count > 0 ? combo + 1 : 0;
+	let nextBackToBack = backToBack;
+	let callout = null;
+	let pointsEarned = basePoints * level;
+	if (count === 4) {
+		if (backToBack) {
+			pointsEarned = Math.round(pointsEarned * 1.5);
+			callout = "B2B QUAD BLAST!";
+		} else callout = "QUAD BLAST!";
+		nextBackToBack = true;
+	} else if (count > 0) {
+		nextBackToBack = false;
+		callout = count === 3 ? "TRIPLE CLEAR!" : count === 2 ? "DOUBLE CLEAR!" : null;
+	}
+	if (count > 0 && nextCombo >= 2) {
+		pointsEarned += (nextCombo - 1) * 50 * level;
+		if (!callout) callout = `${nextCombo}x COMBO!`;
+	}
+	return {
+		board: nextBoard,
+		clearedRows,
+		pointsEarned,
+		nextCombo,
+		nextBackToBack,
+		callout,
+		toppedOut
+	};
+}
+// src/games/StackRushGame.tsx
+var CELL_SIZE = 32;
+var BOARD_PADDING = 14;
+var CANVAS_W$1 = 10 * CELL_SIZE + 28;
+var CANVAS_H$1 = 20 * CELL_SIZE + 28;
+var LOCK_DELAY_SEC = .45;
+var MAX_LOCK_RESETS = 12;
+var DAS_DELAY_SEC = .145;
+var ARR_INTERVAL_SEC = .042;
+var PARTICLE_POOL_SIZE = 160;
+function createAudioCtx$1() {
+	if (typeof window === "undefined") return null;
+	const AudioCtor = window.AudioContext || window.webkitAudioContext;
+	if (!AudioCtor) return null;
+	try {
+		return new AudioCtor();
+	} catch {
+		return null;
+	}
+}
+var PiecePreviewGrid = ({ type, dimmed = false, size = 15 }) => {
+	if (!type) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "flex h-12 items-center justify-center text-[10px] font-bold uppercase tracking-widest text-zinc-600",
+		children: "Empty"
+	});
+	const cells = getPreviewCells(type);
+	const style = TETROMINO_STYLES[type];
+	const minX = Math.min(...cells.map(([x]) => x));
+	const maxX = Math.max(...cells.map(([x]) => x));
+	const minY = Math.min(...cells.map(([, y]) => y));
+	const maxY = Math.max(...cells.map(([, y]) => y));
+	const cols = maxX - minX + 1;
+	const rows = maxY - minY + 1;
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: `relative mx-auto my-auto transition-opacity ${dimmed ? "opacity-40" : "opacity-100"}`,
+		style: {
+			width: cols * size,
+			height: rows * size
+		},
+		children: cells.map(([x, y], idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "absolute rounded-[3px] border border-white/25",
+			style: {
+				left: (x - minX) * size,
+				top: (y - minY) * size,
+				width: size - 2,
+				height: size - 2,
+				backgroundColor: style.fill,
+				boxShadow: `inset 0 2px 0 ${style.highlight}, 0 0 8px ${style.glow}`
+			}
+		}, idx))
+	});
+};
+var StackRushGame = ({ onScoreChange, onRunEnd, onLevelProgress, soundEnabled, bestScore = 0, autostart = false }) => {
+	const canvasRef = import_react.useRef(null);
+	const audioCtxRef = import_react.useRef(null);
+	const [phase, setPhase] = import_react.useState("title");
+	const [hud, setHud] = import_react.useState({
+		score: 0,
+		lines: 0,
+		level: 1,
+		combo: 0,
+		best: bestScore,
+		hold: null,
+		holdLocked: false,
+		nextQueue: [
+			"I",
+			"T",
+			"L"
+		],
+		callout: null
+	});
+	const phaseRef = import_react.useRef("title");
+	const soundEnabledRef = import_react.useRef(soundEnabled);
+	const bestScoreRef = import_react.useRef(bestScore);
+	const onScoreChangeRef = import_react.useRef(onScoreChange);
+	const onRunEndRef = import_react.useRef(onRunEnd);
+	const onLevelProgressRef = import_react.useRef(onLevelProgress);
+	import_react.useEffect(() => {
+		soundEnabledRef.current = soundEnabled;
+	}, [soundEnabled]);
+	import_react.useEffect(() => {
+		bestScoreRef.current = Math.max(bestScoreRef.current, bestScore);
+	}, [bestScore]);
+	import_react.useEffect(() => {
+		onScoreChangeRef.current = onScoreChange;
+		onRunEndRef.current = onRunEnd;
+		onLevelProgressRef.current = onLevelProgress;
+	}, [
+		onScoreChange,
+		onRunEnd,
+		onLevelProgress
+	]);
+	import_react.useEffect(() => {
+		document.body.dataset.state = phase;
+		return () => {
+			delete document.body.dataset.state;
+		};
+	}, [phase]);
+	const engineRef = import_react.useRef({
+		board: createEmptyBoard(),
+		active: null,
+		bag: [],
+		hold: null,
+		holdLocked: false,
+		score: 0,
+		lines: 0,
+		level: 1,
+		combo: 0,
+		backToBack: false,
+		gravityTimer: 0,
+		lockTimer: 0,
+		lockResets: 0,
+		shakeTime: 0,
+		shakeMag: 0,
+		calloutText: null,
+		calloutTimer: 0,
+		flashRows: [],
+		particles: Array.from({ length: PARTICLE_POOL_SIZE }, () => ({
+			active: false,
+			x: 0,
+			y: 0,
+			vx: 0,
+			vy: 0,
+			size: 4,
+			color: "#ff6a00",
+			life: 0,
+			maxLife: .4
+		})),
+		keys: /* @__PURE__ */ new Set(),
+		dasDir: 0,
+		dasTimer: 0,
+		arrTimer: 0,
+		softDropTimer: 0,
+		demoTime: 0
+	});
+	const playTone = import_react.useCallback((freq, duration, type = "triangle", gainVal = .08, endFreq) => {
+		if (!soundEnabledRef.current) return;
+		if (!audioCtxRef.current) audioCtxRef.current = createAudioCtx$1();
+		const ctx = audioCtxRef.current;
+		if (!ctx) return;
+		if (ctx.state === "suspended") ctx.resume().catch(() => {});
+		const now = ctx.currentTime;
+		const osc = ctx.createOscillator();
+		const gain = ctx.createGain();
+		osc.type = type;
+		osc.frequency.setValueAtTime(freq, now);
+		if (endFreq !== void 0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+		gain.gain.setValueAtTime(gainVal, now);
+		gain.gain.exponentialRampToValueAtTime(1e-4, now + duration);
+		osc.connect(gain);
+		gain.connect(ctx.destination);
+		osc.start(now);
+		osc.stop(now + duration + .01);
+	}, []);
+	const spawnParticles = import_react.useCallback((px, py, color, count, spread = 160) => {
+		const pool = engineRef.current.particles;
+		let spawned = 0;
+		for (let i = 0; i < pool.length && spawned < count; i += 1) {
+			const p = pool[i];
+			if (!p.active) {
+				const angle = Math.random() * Math.PI * 2;
+				const speed = 45 + Math.random() * spread;
+				p.active = true;
+				p.x = px;
+				p.y = py;
+				p.vx = Math.cos(angle) * speed;
+				p.vy = Math.sin(angle) * speed - 40;
+				p.size = 2.5 + Math.random() * 3.5;
+				p.color = color;
+				p.maxLife = .28 + Math.random() * .26;
+				p.life = p.maxLife;
+				spawned += 1;
+			}
+		}
+	}, []);
+	const ensureBag = import_react.useCallback(() => {
+		const st = engineRef.current;
+		while (st.bag.length < 7) st.bag.push(...createShuffledBag());
+	}, []);
+	const syncHud = import_react.useCallback(() => {
+		const st = engineRef.current;
+		const best = Math.max(bestScoreRef.current, st.score);
+		bestScoreRef.current = best;
+		setHud({
+			score: st.score,
+			lines: st.lines,
+			level: st.level,
+			combo: st.combo,
+			best,
+			hold: st.hold,
+			holdLocked: st.holdLocked,
+			nextQueue: st.bag.slice(0, 3),
+			callout: st.calloutTimer > 0 ? st.calloutText : null
+		});
+	}, []);
+	const finishGame = import_react.useCallback(() => {
+		const st = engineRef.current;
+		phaseRef.current = "gameover";
+		setPhase("gameover");
+		st.keys.clear();
+		st.dasDir = 0;
+		playTone(210, .35, "sawtooth", .09, 65);
+		onScoreChangeRef.current?.(st.score);
+		onRunEndRef.current?.(st.score);
+		syncHud();
+	}, [playTone, syncHud]);
+	const spawnNextPiece = import_react.useCallback(() => {
+		const st = engineRef.current;
+		ensureBag();
+		const nextType = st.bag.shift() ?? "T";
+		ensureBag();
+		const piece = spawnPiece(nextType);
+		st.active = piece;
+		st.gravityTimer = 0;
+		st.lockTimer = 0;
+		st.lockResets = 0;
+		st.holdLocked = false;
+		if (!isValidPiecePosition(st.board, piece)) {
+			finishGame();
+			return;
+		}
+		syncHud();
+	}, [
+		ensureBag,
+		finishGame,
+		syncHud
+	]);
+	const lockActivePiece = import_react.useCallback(() => {
+		const st = engineRef.current;
+		if (!st.active) return;
+		const lockedPiece = st.active;
+		const prevLevel = st.level;
+		const result = lockPieceAndEvaluate(st.board, lockedPiece, st.level, st.combo, st.backToBack);
+		st.board = result.board;
+		st.combo = result.nextCombo;
+		st.backToBack = result.nextBackToBack;
+		if (result.clearedRows.length > 0) {
+			st.lines += result.clearedRows.length;
+			st.level = getLevelFromLines(st.lines);
+			st.score += result.pointsEarned;
+			for (const r of result.clearedRows) {
+				st.flashRows.push({
+					row: r,
+					timer: .24
+				});
+				for (let c = 0; c < 10; c += 1) {
+					const px = BOARD_PADDING + c * CELL_SIZE + CELL_SIZE * .5;
+					const py = BOARD_PADDING + r * CELL_SIZE + CELL_SIZE * .5;
+					spawnParticles(px, py, result.clearedRows.length >= 4 ? "#facc15" : "#ff8a2b", result.clearedRows.length >= 4 ? 5 : 3, 190);
+				}
+			}
+			if (result.callout) {
+				st.calloutText = result.callout;
+				st.calloutTimer = 1.25;
+			}
+			st.shakeMag = result.clearedRows.length >= 4 ? 8 : 4;
+			st.shakeTime = result.clearedRows.length >= 4 ? .22 : .12;
+			const baseFreq = 320 + result.clearedRows.length * 110;
+			playTone(baseFreq, .16, "triangle", .1, baseFreq * 1.45);
+			if (st.level > prevLevel) {
+				playTone(640, .22, "sine", .09, 980);
+				onLevelProgressRef.current?.({
+					unlockedLevel: st.level,
+					currentLevel: st.level,
+					highestLevel: st.level,
+					label: "Level"
+				});
+			}
+			onScoreChangeRef.current?.(st.score);
+		} else playTone(135, .06, "sine", .055, 90);
+		if (result.toppedOut) {
+			st.active = null;
+			finishGame();
+			return;
+		}
+		spawnNextPiece();
+	}, [
+		finishGame,
+		playTone,
+		spawnNextPiece,
+		spawnParticles
+	]);
+	const startGame = import_react.useCallback(() => {
+		const st = engineRef.current;
+		st.board = createEmptyBoard();
+		st.bag = [...createShuffledBag(), ...createShuffledBag()];
+		st.hold = null;
+		st.holdLocked = false;
+		st.score = 0;
+		st.lines = 0;
+		st.level = 1;
+		st.combo = 0;
+		st.backToBack = false;
+		st.gravityTimer = 0;
+		st.lockTimer = 0;
+		st.lockResets = 0;
+		st.shakeTime = 0;
+		st.shakeMag = 0;
+		st.calloutText = null;
+		st.calloutTimer = 0;
+		st.flashRows = [];
+		st.keys.clear();
+		st.dasDir = 0;
+		st.dasTimer = 0;
+		st.arrTimer = 0;
+		for (const p of st.particles) p.active = false;
+		phaseRef.current = "playing";
+		setPhase("playing");
+		onLevelProgressRef.current?.({
+			unlockedLevel: 1,
+			currentLevel: 1,
+			highestLevel: 1,
+			label: "Level"
+		});
+		playTone(440, .12, "triangle", .08, 660);
+		spawnNextPiece();
+	}, [playTone, spawnNextPiece]);
+	const togglePause = import_react.useCallback(() => {
+		if (phaseRef.current === "playing") {
+			phaseRef.current = "paused";
+			setPhase("paused");
+			engineRef.current.keys.clear();
+			engineRef.current.dasDir = 0;
+		} else if (phaseRef.current === "paused") {
+			phaseRef.current = "playing";
+			setPhase("playing");
+		}
+	}, []);
+	const performMove = import_react.useCallback((dx, dy) => {
+		const st = engineRef.current;
+		if (!st.active) return false;
+		const moved = tryMovePiece(st.board, st.active, dx, dy);
+		if (!moved) return false;
+		st.active = moved;
+		if (dx !== 0) {
+			if (st.lockTimer > 0 && st.lockResets < MAX_LOCK_RESETS) {
+				st.lockTimer = 0;
+				st.lockResets += 1;
+			}
+			playTone(250, .03, "triangle", .035);
+		} else if (dy > 0) {
+			st.score += 1;
+			st.gravityTimer = 0;
+			onScoreChangeRef.current?.(st.score);
+			syncHud();
+		}
+		return true;
+	}, [playTone, syncHud]);
+	const performRotate = import_react.useCallback((dir) => {
+		const st = engineRef.current;
+		if (!st.active) return;
+		const rotated = tryRotatePiece(st.board, st.active, dir);
+		if (!rotated) return;
+		st.active = rotated;
+		if (st.lockTimer > 0 && st.lockResets < MAX_LOCK_RESETS) {
+			st.lockTimer = 0;
+			st.lockResets += 1;
+		}
+		playTone(390, .045, "sine", .05, 510);
+	}, [playTone]);
+	const performHardDrop = import_react.useCallback(() => {
+		const st = engineRef.current;
+		if (!st.active) return;
+		const ghostY = computeGhostY(st.board, st.active);
+		const distance = Math.max(0, ghostY - st.active.y);
+		st.active = {
+			...st.active,
+			y: ghostY
+		};
+		if (distance > 0) {
+			st.score += distance * 2;
+			onScoreChangeRef.current?.(st.score);
+		}
+		const style = TETROMINO_STYLES[st.active.type];
+		for (const [cx, cy] of getPieceCells(st.active)) if (cy >= 0) spawnParticles(BOARD_PADDING + cx * CELL_SIZE + CELL_SIZE * .5, BOARD_PADDING + cy * CELL_SIZE + CELL_SIZE * .8, style.highlight, 3, 100);
+		st.shakeMag = Math.max(st.shakeMag, 3.2);
+		st.shakeTime = Math.max(st.shakeTime, .09);
+		playTone(150, .08, "square", .07, 62);
+		lockActivePiece();
+	}, [
+		lockActivePiece,
+		playTone,
+		spawnParticles
+	]);
+	const performHold = import_react.useCallback(() => {
+		const st = engineRef.current;
+		if (!st.active || st.holdLocked) return;
+		const currentType = st.active.type;
+		if (st.hold === null) {
+			st.hold = currentType;
+			st.holdLocked = true;
+			ensureBag();
+			const nextType = st.bag.shift() ?? "I";
+			ensureBag();
+			st.active = spawnPiece(nextType);
+		} else {
+			const swapType = st.hold;
+			st.hold = currentType;
+			st.holdLocked = true;
+			st.active = spawnPiece(swapType);
+		}
+		st.gravityTimer = 0;
+		st.lockTimer = 0;
+		st.lockResets = 0;
+		playTone(520, .06, "triangle", .055, 680);
+		syncHud();
+	}, [
+		ensureBag,
+		playTone,
+		syncHud
+	]);
+	import_react.useEffect(() => {
+		const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+		if (autostart || params?.get("autostart") === "1") startGame();
+	}, [autostart, startGame]);
+	import_react.useEffect(() => {
+		const onKeyDown = (e) => {
+			const target = e.target;
+			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+			const key = e.key;
+			const lower = key.toLowerCase();
+			if ([
+				"ArrowLeft",
+				"ArrowRight",
+				"ArrowDown",
+				"ArrowUp",
+				" ",
+				"Spacebar"
+			].includes(key)) e.preventDefault();
+			if (phaseRef.current === "title" || phaseRef.current === "gameover") {
+				if (key === "Enter" || key === " ") {
+					e.preventDefault();
+					startGame();
+				}
+				return;
+			}
+			if (lower === "p" || key === "Escape") {
+				e.preventDefault();
+				togglePause();
+				return;
+			}
+			if (phaseRef.current !== "playing") return;
+			const st = engineRef.current;
+			if (e.repeat) return;
+			if (key === "ArrowLeft" || lower === "a") {
+				st.keys.add("left");
+				st.dasDir = -1;
+				st.dasTimer = 0;
+				st.arrTimer = 0;
+				performMove(-1, 0);
+			} else if (key === "ArrowRight" || lower === "d") {
+				st.keys.add("right");
+				st.dasDir = 1;
+				st.dasTimer = 0;
+				st.arrTimer = 0;
+				performMove(1, 0);
+			} else if (key === "ArrowDown" || lower === "s") {
+				st.keys.add("down");
+				st.softDropTimer = 0;
+				performMove(0, 1);
+			} else if (key === "ArrowUp" || lower === "w" || lower === "x") performRotate(1);
+			else if (lower === "z") performRotate(-1);
+			else if (key === " ") performHardDrop();
+			else if (lower === "c" || key === "Shift") performHold();
+		};
+		const onKeyUp = (e) => {
+			const st = engineRef.current;
+			const key = e.key;
+			const lower = key.toLowerCase();
+			if (key === "ArrowLeft" || lower === "a") {
+				st.keys.delete("left");
+				st.dasDir = st.keys.has("right") ? 1 : 0;
+				st.dasTimer = 0;
+			} else if (key === "ArrowRight" || lower === "d") {
+				st.keys.delete("right");
+				st.dasDir = st.keys.has("left") ? -1 : 0;
+				st.dasTimer = 0;
+			} else if (key === "ArrowDown" || lower === "s") st.keys.delete("down");
+		};
+		const clearInputs = () => {
+			const st = engineRef.current;
+			st.keys.clear();
+			st.dasDir = 0;
+			st.dasTimer = 0;
+		};
+		window.addEventListener("keydown", onKeyDown);
+		window.addEventListener("keyup", onKeyUp);
+		window.addEventListener("blur", clearInputs);
+		document.addEventListener("visibilitychange", clearInputs);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown);
+			window.removeEventListener("keyup", onKeyUp);
+			window.removeEventListener("blur", clearInputs);
+			document.removeEventListener("visibilitychange", clearInputs);
+		};
+	}, [
+		performHardDrop,
+		performHold,
+		performMove,
+		performRotate,
+		startGame,
+		togglePause
+	]);
+	import_react.useEffect(() => {
+		let rafId = 0;
+		let lastTime = performance.now();
+		const drawBlock = (ctx, col, row, type, alpha = 1) => {
+			if (row < 0) return;
+			const style = TETROMINO_STYLES[type];
+			const x = BOARD_PADDING + col * CELL_SIZE;
+			const y = BOARD_PADDING + row * CELL_SIZE;
+			const inset = 1.5;
+			const s = CELL_SIZE - inset * 2;
+			ctx.save();
+			ctx.globalAlpha = alpha;
+			ctx.fillStyle = style.fill;
+			ctx.fillRect(x + inset, y + inset, s, s);
+			ctx.fillStyle = style.highlight;
+			ctx.globalAlpha = alpha * .55;
+			ctx.fillRect(x + inset, y + inset, s, 3.5);
+			ctx.fillRect(x + inset, y + inset, 3, s);
+			ctx.fillStyle = "rgba(0,0,0,0.34)";
+			ctx.globalAlpha = alpha;
+			ctx.fillRect(x + inset, y + inset + s - 4, s, 4);
+			ctx.fillRect(x + inset + s - 3.5, y + inset, 3.5, s);
+			ctx.fillStyle = "rgba(255,255,255,0.12)";
+			ctx.fillRect(x + inset + 5, y + inset + 5, 19, 19);
+			ctx.strokeStyle = "rgba(255,255,255,0.22)";
+			ctx.lineWidth = 1;
+			ctx.strokeRect(x + inset + .5, y + inset + .5, 28, 28);
+			ctx.restore();
+		};
+		const renderFrame = (now) => {
+			const dt = Math.min((now - lastTime) / 1e3, .05);
+			lastTime = now;
+			const st = engineRef.current;
+			st.demoTime += dt;
+			if (phaseRef.current === "playing" && st.active) {
+				if (st.dasDir !== 0) {
+					st.dasTimer += dt;
+					if (st.dasTimer >= DAS_DELAY_SEC) {
+						st.arrTimer += dt;
+						while (st.arrTimer >= ARR_INTERVAL_SEC) {
+							st.arrTimer -= ARR_INTERVAL_SEC;
+							if (!performMove(st.dasDir, 0)) break;
+						}
+					}
+				}
+				if (st.keys.has("down")) {
+					st.softDropTimer += dt;
+					if (st.softDropTimer >= .045) {
+						st.softDropTimer = 0;
+						performMove(0, 1);
+					}
+				}
+				const gravityInterval = getGravityIntervalSec(st.level);
+				st.gravityTimer += dt;
+				while (st.gravityTimer >= gravityInterval && st.active) {
+					st.gravityTimer -= gravityInterval;
+					const dropped = tryMovePiece(st.board, st.active, 0, 1);
+					if (dropped) st.active = dropped;
+					else break;
+				}
+				if (st.active && !tryMovePiece(st.board, st.active, 0, 1)) {
+					st.lockTimer += dt;
+					if (st.lockTimer >= LOCK_DELAY_SEC) lockActivePiece();
+				} else st.lockTimer = 0;
+			}
+			if (st.shakeTime > 0) st.shakeTime = Math.max(0, st.shakeTime - dt);
+			if (st.calloutTimer > 0) {
+				st.calloutTimer = Math.max(0, st.calloutTimer - dt);
+				if (st.calloutTimer === 0) setHud((prev) => prev.callout ? {
+					...prev,
+					callout: null
+				} : prev);
+			}
+			for (let i = st.flashRows.length - 1; i >= 0; i -= 1) {
+				st.flashRows[i].timer -= dt;
+				if (st.flashRows[i].timer <= 0) st.flashRows.splice(i, 1);
+			}
+			for (const p of st.particles) {
+				if (!p.active) continue;
+				p.life -= dt;
+				if (p.life <= 0) {
+					p.active = false;
+					continue;
+				}
+				p.vy += 420 * dt;
+				p.x += p.vx * dt;
+				p.y += p.vy * dt;
+			}
+			const canvas = canvasRef.current;
+			if (canvas) {
+				const ctx = canvas.getContext("2d");
+				if (ctx) {
+					ctx.save();
+					if (st.shakeTime > 0) {
+						const ox = (Math.random() - .5) * 2 * st.shakeMag;
+						const oy = (Math.random() - .5) * 2 * st.shakeMag;
+						ctx.translate(ox, oy);
+					}
+					const bg = ctx.createLinearGradient(0, 0, 0, CANVAS_H$1);
+					bg.addColorStop(0, "#0a0b11");
+					bg.addColorStop(1, "#12131d");
+					ctx.fillStyle = bg;
+					ctx.fillRect(0, 0, CANVAS_W$1, CANVAS_H$1);
+					ctx.strokeStyle = "rgba(255, 138, 43, 0.28)";
+					ctx.lineWidth = 2;
+					ctx.strokeRect(12, 12, 10 * CELL_SIZE + 4, 20 * CELL_SIZE + 4);
+					ctx.strokeStyle = "rgba(255,255,255,0.045)";
+					ctx.lineWidth = 1;
+					for (let c = 1; c < 10; c += 1) {
+						const gx = BOARD_PADDING + c * CELL_SIZE + .5;
+						ctx.beginPath();
+						ctx.moveTo(gx, BOARD_PADDING);
+						ctx.lineTo(gx, BOARD_PADDING + 20 * CELL_SIZE);
+						ctx.stroke();
+					}
+					for (let r = 1; r < 20; r += 1) {
+						const gy = BOARD_PADDING + r * CELL_SIZE + .5;
+						ctx.beginPath();
+						ctx.moveTo(BOARD_PADDING, gy);
+						ctx.lineTo(BOARD_PADDING + 10 * CELL_SIZE, gy);
+						ctx.stroke();
+					}
+					if (phaseRef.current === "title") {
+						const demoColors = [
+							"I",
+							"T",
+							"L",
+							"S",
+							"O",
+							"J",
+							"Z"
+						];
+						for (let r = 14; r < 20; r += 1) for (let c = 0; c < 10; c += 1) {
+							const hash = (r * 7 + c * 3) % 11;
+							if (hash < 7 && !(r === 14 && c % 2 === 0)) drawBlock(ctx, c, r, demoColors[hash], .36);
+						}
+						const fallRow = Math.floor(st.demoTime * 2.2 % 14);
+						const demoPiece = {
+							type: "T",
+							rotation: Math.floor(st.demoTime) % 4,
+							x: 3,
+							y: fallRow
+						};
+						for (const [cx, cy] of getPieceCells(demoPiece)) drawBlock(ctx, cx, cy, "T", .65);
+					} else {
+						for (let r = 0; r < 20; r += 1) for (let c = 0; c < 10; c += 1) {
+							const cell = st.board[r][c];
+							if (cell) drawBlock(ctx, c, r, cell, 1);
+						}
+						if (st.active) {
+							const ghostY = computeGhostY(st.board, st.active);
+							const style = TETROMINO_STYLES[st.active.type];
+							const ghostPiece = {
+								...st.active,
+								y: ghostY
+							};
+							for (const [gx, gy] of getPieceCells(ghostPiece)) {
+								if (gy < 0) continue;
+								const px = BOARD_PADDING + gx * CELL_SIZE + 2;
+								const py = BOARD_PADDING + gy * CELL_SIZE + 2;
+								ctx.save();
+								ctx.strokeStyle = style.fill;
+								ctx.fillStyle = style.glow.replace("0.55", "0.13");
+								ctx.lineWidth = 1.6;
+								ctx.fillRect(px, py, 28, 28);
+								ctx.strokeRect(px, py, 28, 28);
+								ctx.restore();
+							}
+							const lockFlash = st.lockTimer > 0 ? .85 + Math.sin(now * .03) * .15 : 1;
+							for (const [cx, cy] of getPieceCells(st.active)) drawBlock(ctx, cx, cy, st.active.type, lockFlash);
+						}
+						for (const f of st.flashRows) {
+							ctx.fillStyle = `rgba(255, 240, 180, ${Math.max(0, f.timer / .24) * .85})`;
+							ctx.fillRect(BOARD_PADDING, BOARD_PADDING + f.row * CELL_SIZE, 10 * CELL_SIZE, CELL_SIZE);
+						}
+					}
+					for (const p of st.particles) {
+						if (!p.active) continue;
+						const alpha = Math.max(0, p.life / p.maxLife);
+						ctx.fillStyle = p.color;
+						ctx.globalAlpha = alpha;
+						ctx.fillRect(p.x - p.size * .5, p.y - p.size * .5, p.size, p.size);
+					}
+					ctx.globalAlpha = 1;
+					ctx.restore();
+				}
+			}
+			rafId = requestAnimationFrame(renderFrame);
+		};
+		rafId = requestAnimationFrame(renderFrame);
+		return () => cancelAnimationFrame(rafId);
+	}, [lockActivePiece, performMove]);
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "relative flex h-full w-full items-center justify-center overflow-hidden bg-[#07080d] p-3 select-none",
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex max-h-full items-stretch gap-4",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "relative flex items-center justify-center rounded-2xl border border-white/10 bg-[#0b0c12] shadow-2xl",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
+						ref: canvasRef,
+						width: CANVAS_W$1,
+						height: CANVAS_H$1,
+						className: "block max-h-[calc(100vh-120px)] w-auto rounded-2xl"
+					}),
+					hud.callout && phase === "playing" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "pointer-events-none absolute inset-x-0 top-14 flex justify-center",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "rounded-lg border border-amber-400/50 bg-[#12131d]/90 px-3.5 py-1.5 text-sm font-black uppercase tracking-wider text-amber-300 shadow-lg",
+							children: hud.callout
+						})
+					}),
+					phase === "title" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-black/55 px-6 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+								viewBox: "0 0 280 86",
+								className: "mb-3 h-20 w-64 drop-shadow-[0_6px_18px_rgba(255,106,0,0.45)]",
+								"aria-label": "Stack Rush",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+										id: "stackTitleGrad",
+										x1: "0",
+										y1: "0",
+										x2: "1",
+										y2: "1",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+												offset: "0%",
+												stopColor: "#fde047"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+												offset: "50%",
+												stopColor: "#ff7a18"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+												offset: "100%",
+												stopColor: "#fb7185"
+											})
+										]
+									}) }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+										x: "20",
+										y: "10",
+										width: "14",
+										height: "14",
+										rx: "2.5",
+										fill: "#06b6d4"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+										x: "37",
+										y: "10",
+										width: "14",
+										height: "14",
+										rx: "2.5",
+										fill: "#a855f7"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+										x: "246",
+										y: "10",
+										width: "14",
+										height: "14",
+										rx: "2.5",
+										fill: "#10b981"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+										x: "140",
+										y: "44",
+										textAnchor: "middle",
+										fill: "url(#stackTitleGrad)",
+										fontFamily: "system-ui, sans-serif",
+										fontWeight: "900",
+										fontSize: "34",
+										letterSpacing: "3",
+										children: "STACK"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+										x: "140",
+										y: "74",
+										textAnchor: "middle",
+										fill: "#ffffff",
+										fontFamily: "system-ui, sans-serif",
+										fontWeight: "900",
+										fontSize: "24",
+										letterSpacing: "8",
+										children: "RUSH"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "mb-5 text-xs font-medium text-zinc-300",
+								children: "7-Bag SRS • Hold • Combo Multipliers"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-start": "true",
+								onClick: startGame,
+								className: "flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-7 py-3 text-sm font-black uppercase tracking-wider text-white shadow-[0_0_24px_rgba(249,115,22,0.45)] transition hover:brightness-110 active:scale-95",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-4 w-4 fill-current" }), "Play Stack Rush"]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "mt-4 text-[11px] font-semibold uppercase tracking-widest text-zinc-400",
+								children: "Press Enter or Space"
+							})
+						]
+					}),
+					phase === "paused" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-black/70 px-6 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mb-1 text-2xl font-black uppercase tracking-widest text-white",
+								children: "Paused"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mb-5 text-xs text-zinc-400",
+								children: [
+									"Level ",
+									hud.level,
+									" • ",
+									hud.lines,
+									" Lines"
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: togglePause,
+									className: "flex cursor-pointer items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition hover:bg-amber-400",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-3.5 w-3.5 fill-current" }), "Resume"]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: startGame,
+									className: "flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-zinc-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:bg-zinc-800",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5" }), "Restart"]
+								})]
+							})
+						]
+					}),
+					phase === "gameover" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-black/80 px-6 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-bold uppercase tracking-[0.25em] text-rose-400",
+								children: "Topped Out"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mt-1 text-3xl font-black tabular-nums text-white",
+								children: hud.score.toLocaleString()
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mt-2 flex items-center gap-4 text-xs text-zinc-300",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Level ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-amber-300",
+										children: hud.level
+									})] }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Lines ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-cyan-300",
+										children: hud.lines
+									})] }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Best ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-emerald-300",
+										children: hud.best.toLocaleString()
+									})] })
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-start": "true",
+								onClick: startGame,
+								className: "mt-6 flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:brightness-110 active:scale-95",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5" }), "Play Again"]
+							})
+						]
+					})
+				]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex w-44 flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-[#0d0f17] p-3.5 text-white",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl border border-white/10 bg-black/40 p-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Hold" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-500",
+									children: "[C]"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex h-12 items-center justify-center",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(PiecePreviewGrid, {
+									type: hud.hold,
+									dimmed: hud.holdLocked,
+									size: 14
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl border border-white/10 bg-black/40 p-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mb-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+								children: "Next"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex flex-col gap-3",
+								children: hud.nextQueue.map((pieceType, index) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: `flex h-11 items-center justify-center rounded-lg ${index === 0 ? "bg-white/[0.04]" : "opacity-75"}`,
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PiecePreviewGrid, {
+										type: pieceType,
+										size: index === 0 ? 14 : 12
+									})
+								}, `${pieceType}-${index}`))
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-2 gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "col-span-2 rounded-xl border border-white/10 bg-black/40 px-3 py-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+										children: "Score"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-lg font-black tabular-nums text-amber-400",
+										children: hud.score.toLocaleString()
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl border border-white/10 bg-black/40 px-2.5 py-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+										children: "Level"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-base font-black tabular-nums text-white",
+										children: hud.level
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl border border-white/10 bg-black/40 px-2.5 py-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+										children: "Lines"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-base font-black tabular-nums text-cyan-300",
+										children: hud.lines
+									})]
+								}),
+								hud.combo >= 2 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "col-span-2 rounded-lg border border-orange-500/40 bg-orange-500/15 px-2.5 py-1 text-center text-[11px] font-black uppercase tracking-wider text-orange-300",
+									children: [hud.combo, "x Combo Active"]
+								})
+							]
+						})
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-2",
+					children: [phase === "playing" || phase === "paused" ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: togglePause,
+						className: "flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 py-2 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:bg-white/10",
+						children: [phase === "paused" ? /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "h-3.5 w-3.5" }), phase === "paused" ? "Resume" : "Pause"]
+					}) : null, /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl border border-white/5 bg-black/30 px-2.5 py-2 text-[10px] leading-relaxed text-zinc-400",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-zinc-200",
+								children: "←/→"
+							}),
+							" Move • ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-zinc-200",
+								children: "↑/Z"
+							}),
+							" Spin"
+						] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-zinc-200",
+								children: "Space"
+							}),
+							" Drop • ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-zinc-200",
+								children: "C"
+							}),
+							" Hold"
+						] })]
+					})]
+				})]
+			})]
+		})
+	});
+};
+// src/utils/bastionTdLogic.ts
+var TOWER_BLUEPRINTS = [
+	{
+		id: "pulse",
+		hotkey: "1",
+		name: "Pulse Cannon",
+		role: "Rapid Single-Target",
+		cost: 60,
+		range: 2.75,
+		damage: 22,
+		fireRate: 2.6,
+		color: "#ff6a00",
+		accent: "#ffb347"
+	},
+	{
+		id: "cryo",
+		hotkey: "2",
+		name: "Cryo Emitter",
+		role: "Frost Slow AoE",
+		cost: 85,
+		range: 2.35,
+		damage: 14,
+		fireRate: 1.15,
+		slowFactor: .52,
+		slowDurationSec: 2.2,
+		color: "#38bdf8",
+		accent: "#bae6fd"
+	},
+	{
+		id: "rail",
+		hotkey: "3",
+		name: "Rail Sniper",
+		role: "Long-Range Piercer",
+		cost: 120,
+		range: 4.4,
+		damage: 92,
+		fireRate: .65,
+		color: "#facc15",
+		accent: "#fef08a"
+	},
+	{
+		id: "tesla",
+		hotkey: "4",
+		name: "Tesla Arc",
+		role: "Chain Crowd Control",
+		cost: 135,
+		range: 2.65,
+		damage: 34,
+		fireRate: 1.25,
+		chainCount: 3,
+		color: "#a855f7",
+		accent: "#e9d5ff"
+	}
+];
+/** Grid tile waypoints forming a winding S-curve tactical road */
+var TD_PATH_WAYPOINTS = [
+	[0, 1],
+	[3, 1],
+	[3, 7],
+	[7, 7],
+	[7, 2],
+	[10, 2],
+	[10, 6],
+	[13, 6]
+];
+function buildPathTiles(waypoints = TD_PATH_WAYPOINTS) {
+	const tiles = /* @__PURE__ */ new Set();
+	for (let i = 0; i < waypoints.length - 1; i += 1) {
+		const [x0, y0] = waypoints[i];
+		const [x1, y1] = waypoints[i + 1];
+		const dx = Math.sign(x1 - x0);
+		const dy = Math.sign(y1 - y0);
+		let x = x0;
+		let y = y0;
+		tiles.add(`${x},${y}`);
+		while (x !== x1 || y !== y1) {
+			x += dx;
+			y += dy;
+			tiles.add(`${x},${y}`);
+		}
+	}
+	return tiles;
+}
+var TD_PATH_TILE_SET = buildPathTiles(TD_PATH_WAYPOINTS);
+function canBuildOnTile(col, row) {
+	if (col < 0 || col >= 14 || row < 0 || row >= 9) return false;
+	return !TD_PATH_TILE_SET.has(`${col},${row}`);
+}
+function getTowerBlueprint(id) {
+	return TOWER_BLUEPRINTS.find((b) => b.id === id) ?? TOWER_BLUEPRINTS[0];
+}
+function getTowerUpgradeCost(id, currentLevel) {
+	if (currentLevel >= 3) return null;
+	const bp = getTowerBlueprint(id);
+	return Math.round(bp.cost * (currentLevel === 1 ? .85 : 1.45));
+}
+function getTowerEffectiveStats(id, level) {
+	const bp = getTowerBlueprint(id);
+	const safeLevel = Math.max(1, Math.min(3, Math.floor(level)));
+	const dmgMult = safeLevel === 1 ? 1 : safeLevel === 2 ? 1.65 : 2.55;
+	const rangeBonus = (safeLevel - 1) * .4;
+	const rateMult = safeLevel === 1 ? 1 : safeLevel === 2 ? 1.15 : 1.32;
+	return {
+		damage: Math.round(bp.damage * dmgMult),
+		range: Number((bp.range + rangeBonus).toFixed(2)),
+		fireRate: Number((bp.fireRate * rateMult).toFixed(2)),
+		chainCount: bp.chainCount ? bp.chainCount + (safeLevel - 1) : 0
+	};
+}
+function getTowerSellRefund(totalInvested) {
+	return Math.max(10, Math.round(Math.max(0, totalInvested) * .75));
+}
+function buildWaveEnemyQueue(wave) {
+	const w = Math.max(1, Math.floor(wave));
+	const hpScale = Math.pow(1.24, w - 1);
+	const queue = [];
+	const makeSpec = (kind) => {
+		switch (kind) {
+			case "scout": return {
+				kind,
+				hp: Math.round(42 * hpScale),
+				speed: 2.35 + Math.min(.8, w * .04),
+				reward: 12 + Math.floor(w * .8),
+				damageToBase: 1,
+				radius: .24,
+				color: "#34d399"
+			};
+			case "trooper": return {
+				kind,
+				hp: Math.round(78 * hpScale),
+				speed: 1.55 + Math.min(.45, w * .03),
+				reward: 16 + Math.floor(w * 1.1),
+				damageToBase: 1,
+				radius: .29,
+				color: "#fb7185"
+			};
+			case "tank": return {
+				kind,
+				hp: Math.round(195 * hpScale),
+				speed: .98 + Math.min(.25, w * .02),
+				reward: 28 + Math.floor(w * 1.6),
+				damageToBase: 2,
+				radius: .35,
+				color: "#f59e0b"
+			};
+			case "boss": return {
+				kind,
+				hp: Math.round(720 * hpScale),
+				speed: .82 + Math.min(.18, w * .015),
+				reward: 110 + w * 8,
+				damageToBase: 5,
+				radius: .43,
+				color: "#ff2229"
+			};
+		}
+	};
+	const count = 6 + w * 2;
+	for (let i = 0; i < count; i += 1) if (w >= 4 && i % 5 === 4) queue.push(makeSpec("tank"));
+	else if (w >= 2 && i % 3 === 1) queue.push(makeSpec("scout"));
+	else queue.push(makeSpec("trooper"));
+	if (w % 5 === 0) queue.push(makeSpec("boss"));
+	return queue;
+}
+function computeWaveClearBonus(wave) {
+	return 35 + Math.max(1, Math.floor(wave)) * 12;
+}
+/** Picks the enemy furthest along the path within tower range ("First" targeting). */
+function selectFirstTargetInRange(towerX, towerY, range, enemies) {
+	const r2 = range * range;
+	let best = null;
+	for (const e of enemies) {
+		if (e.hp <= 0) continue;
+		const dx = e.x - towerX;
+		const dy = e.y - towerY;
+		if (dx * dx + dy * dy <= r2) {
+			if (!best || e.progress > best.progress) best = e;
+		}
+	}
+	return best;
+}
+// src/games/BastionTdGame.tsx
+var TILE = 60;
+var CANVAS_W = 14 * TILE;
+var CANVAS_H = 9 * TILE;
+var PARTICLE_POOL = 180;
+function createAudioCtx() {
+	if (typeof window === "undefined") return null;
+	const AudioCtor = window.AudioContext || window.webkitAudioContext;
+	if (!AudioCtor) return null;
+	try {
+		return new AudioCtor();
+	} catch {
+		return null;
+	}
+}
+var BastionTdGame = ({ onScoreChange, onRunEnd, onLevelProgress, soundEnabled, bestScore = 0, autostart = false }) => {
+	const canvasRef = import_react.useRef(null);
+	const audioCtxRef = import_react.useRef(null);
+	const [phase, setPhase] = import_react.useState("title");
+	const [hud, setHud] = import_react.useState({
+		scrap: 160,
+		lives: 20,
+		wave: 0,
+		score: 0,
+		best: bestScore,
+		waveActive: false,
+		speedMult: 1,
+		selectedBuildType: "pulse",
+		selectedTower: null,
+		banner: null
+	});
+	const phaseRef = import_react.useRef("title");
+	const soundEnabledRef = import_react.useRef(soundEnabled);
+	const bestScoreRef = import_react.useRef(bestScore);
+	const onScoreChangeRef = import_react.useRef(onScoreChange);
+	const onRunEndRef = import_react.useRef(onRunEnd);
+	const onLevelProgressRef = import_react.useRef(onLevelProgress);
+	import_react.useEffect(() => {
+		soundEnabledRef.current = soundEnabled;
+	}, [soundEnabled]);
+	import_react.useEffect(() => {
+		bestScoreRef.current = Math.max(bestScoreRef.current, bestScore);
+	}, [bestScore]);
+	import_react.useEffect(() => {
+		onScoreChangeRef.current = onScoreChange;
+		onRunEndRef.current = onRunEnd;
+		onLevelProgressRef.current = onLevelProgress;
+	}, [
+		onScoreChange,
+		onRunEnd,
+		onLevelProgress
+	]);
+	import_react.useEffect(() => {
+		document.body.dataset.state = phase;
+		return () => {
+			delete document.body.dataset.state;
+		};
+	}, [phase]);
+	const worldRef = import_react.useRef({
+		scrap: 160,
+		lives: 20,
+		wave: 0,
+		score: 0,
+		speedMult: 1,
+		selectedBuildType: "pulse",
+		selectedTowerId: null,
+		hoverTile: null,
+		towers: [],
+		enemies: [],
+		spawnQueue: [],
+		spawnTimer: 0,
+		waveActive: false,
+		nextEntityId: 1,
+		projectiles: [],
+		beams: [],
+		rings: [],
+		floats: [],
+		particles: Array.from({ length: PARTICLE_POOL }, () => ({
+			active: false,
+			x: 0,
+			y: 0,
+			vx: 0,
+			vy: 0,
+			size: 3,
+			color: "#ff6a00",
+			life: 0,
+			maxLife: .35
+		})),
+		bannerText: null,
+		bannerTimer: 0,
+		shakeTime: 0,
+		shakeMag: 0,
+		time: 0
+	});
+	const playTone = import_react.useCallback((freq, dur, type = "triangle", gainVal = .06, endFreq) => {
+		if (!soundEnabledRef.current) return;
+		if (!audioCtxRef.current) audioCtxRef.current = createAudioCtx();
+		const ctx = audioCtxRef.current;
+		if (!ctx) return;
+		if (ctx.state === "suspended") ctx.resume().catch(() => {});
+		const now = ctx.currentTime;
+		const osc = ctx.createOscillator();
+		const gain = ctx.createGain();
+		osc.type = type;
+		osc.frequency.setValueAtTime(freq, now);
+		if (endFreq !== void 0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+		gain.gain.setValueAtTime(gainVal, now);
+		gain.gain.exponentialRampToValueAtTime(1e-4, now + dur);
+		osc.connect(gain);
+		gain.connect(ctx.destination);
+		osc.start(now);
+		osc.stop(now + dur + .01);
+	}, []);
+	const spawnParticles = import_react.useCallback((px, py, color, count, speed = 130) => {
+		const pool = worldRef.current.particles;
+		let spawned = 0;
+		for (let i = 0; i < pool.length && spawned < count; i += 1) {
+			const p = pool[i];
+			if (!p.active) {
+				const ang = Math.random() * Math.PI * 2;
+				const spd = 28 + Math.random() * speed;
+				p.active = true;
+				p.x = px;
+				p.y = py;
+				p.vx = Math.cos(ang) * spd;
+				p.vy = Math.sin(ang) * spd;
+				p.size = 2.2 + Math.random() * 3.2;
+				p.color = color;
+				p.maxLife = .22 + Math.random() * .26;
+				p.life = p.maxLife;
+				spawned += 1;
+			}
+		}
+	}, []);
+	const syncHud = import_react.useCallback(() => {
+		const w = worldRef.current;
+		const best = Math.max(bestScoreRef.current, w.score);
+		bestScoreRef.current = best;
+		const sel = w.selectedTowerId !== null ? w.towers.find((t) => t.id === w.selectedTowerId) ?? null : null;
+		let selectedTower = null;
+		if (sel) {
+			const bp = getTowerBlueprint(sel.type);
+			const eff = getTowerEffectiveStats(sel.type, sel.level);
+			selectedTower = {
+				id: sel.id,
+				type: sel.type,
+				name: bp.name,
+				level: sel.level,
+				damage: eff.damage,
+				range: eff.range,
+				upgradeCost: getTowerUpgradeCost(sel.type, sel.level),
+				sellRefund: getTowerSellRefund(sel.invested)
+			};
+		}
+		setHud({
+			scrap: w.scrap,
+			lives: w.lives,
+			wave: w.wave,
+			score: w.score,
+			best,
+			waveActive: w.waveActive,
+			speedMult: w.speedMult,
+			selectedBuildType: w.selectedBuildType,
+			selectedTower,
+			banner: w.bannerTimer > 0 ? w.bannerText : null
+		});
+	}, []);
+	const showBanner = import_react.useCallback((text, duration = 1.6) => {
+		const w = worldRef.current;
+		w.bannerText = text;
+		w.bannerTimer = duration;
+		syncHud();
+	}, [syncHud]);
+	const endRun = import_react.useCallback((won) => {
+		const w = worldRef.current;
+		if (won) w.score += w.lives * 50 + w.scrap;
+		const nextPhase = won ? "victory" : "gameover";
+		phaseRef.current = nextPhase;
+		setPhase(nextPhase);
+		playTone(won ? 520 : 190, .35, won ? "triangle" : "sawtooth", .09, won ? 880 : 65);
+		onScoreChangeRef.current?.(w.score);
+		onRunEndRef.current?.(w.score);
+		syncHud();
+	}, [playTone, syncHud]);
+	const startGame = import_react.useCallback(() => {
+		const w = worldRef.current;
+		w.scrap = 160;
+		w.lives = 20;
+		w.wave = 0;
+		w.score = 0;
+		w.speedMult = 1;
+		w.selectedBuildType = "pulse";
+		w.selectedTowerId = null;
+		w.towers = [];
+		w.enemies = [];
+		w.spawnQueue = [];
+		w.spawnTimer = 0;
+		w.waveActive = false;
+		w.nextEntityId = 1;
+		w.projectiles = [];
+		w.beams = [];
+		w.rings = [];
+		w.floats = [];
+		w.bannerText = "DEPLOY TURRETS & CALL WAVE 1";
+		w.bannerTimer = 2;
+		w.shakeTime = 0;
+		for (const p of w.particles) p.active = false;
+		phaseRef.current = "playing";
+		setPhase("playing");
+		onLevelProgressRef.current?.({
+			unlockedLevel: 1,
+			currentLevel: 1,
+			highestLevel: 1,
+			label: "Wave"
+		});
+		playTone(360, .14, "triangle", .075, 580);
+		syncHud();
+	}, [playTone, syncHud]);
+	const callNextWave = import_react.useCallback(() => {
+		const w = worldRef.current;
+		if (phaseRef.current !== "playing") return;
+		if (w.wave >= 15) return;
+		if (w.waveActive) {
+			if (w.spawnQueue.length > 0) return;
+			w.scrap += 20;
+			w.floats.push({
+				x: CANVAS_W * .5,
+				y: 64,
+				text: "+20 EARLY CALL",
+				color: "#facc15",
+				life: 1,
+				maxLife: 1
+			});
+		}
+		w.wave += 1;
+		const queue = buildWaveEnemyQueue(w.wave);
+		w.spawnQueue.push(...queue);
+		w.spawnTimer = .15;
+		w.waveActive = true;
+		onLevelProgressRef.current?.({
+			unlockedLevel: w.wave,
+			currentLevel: w.wave,
+			highestLevel: w.wave,
+			label: "Wave"
+		});
+		if (w.wave % 5 === 0) {
+			showBanner(`WAVE ${w.wave} — DREADNOUGHT BOSS!`, 2.2);
+			playTone(160, .3, "sawtooth", .08, 110);
+		} else {
+			showBanner(`WAVE ${w.wave} / 15`, 1.35);
+			playTone(460, .12, "triangle", .07, 640);
+		}
+		syncHud();
+	}, [
+		playTone,
+		showBanner,
+		syncHud
+	]);
+	const togglePause = import_react.useCallback(() => {
+		if (phaseRef.current === "playing") {
+			phaseRef.current = "paused";
+			setPhase("paused");
+		} else if (phaseRef.current === "paused") {
+			phaseRef.current = "playing";
+			setPhase("playing");
+		}
+	}, []);
+	const toggleSpeed = import_react.useCallback(() => {
+		const w = worldRef.current;
+		w.speedMult = w.speedMult === 1 ? 2 : 1;
+		playTone(w.speedMult === 2 ? 620 : 380, .06, "sine", .045);
+		syncHud();
+	}, [playTone, syncHud]);
+	const selectBuildType = import_react.useCallback((type) => {
+		const w = worldRef.current;
+		w.selectedBuildType = type;
+		w.selectedTowerId = null;
+		syncHud();
+	}, [syncHud]);
+	const upgradeSelectedTower = import_react.useCallback(() => {
+		const w = worldRef.current;
+		if (w.selectedTowerId === null) return;
+		const tower = w.towers.find((t) => t.id === w.selectedTowerId);
+		if (!tower) return;
+		const cost = getTowerUpgradeCost(tower.type, tower.level);
+		if (cost === null || w.scrap < cost) return;
+		w.scrap -= cost;
+		tower.level += 1;
+		tower.invested += cost;
+		const cx = (tower.col + .5) * TILE;
+		const cy = (tower.row + .5) * TILE;
+		spawnParticles(cx, cy, "#facc15", 14, 150);
+		w.floats.push({
+			x: cx,
+			y: cy - 18,
+			text: `LV ${tower.level}!`,
+			color: "#fde047",
+			life: .9,
+			maxLife: .9
+		});
+		playTone(540, .14, "triangle", .08, 840);
+		syncHud();
+	}, [
+		playTone,
+		spawnParticles,
+		syncHud
+	]);
+	const sellSelectedTower = import_react.useCallback(() => {
+		const w = worldRef.current;
+		if (w.selectedTowerId === null) return;
+		const idx = w.towers.findIndex((t) => t.id === w.selectedTowerId);
+		if (idx === -1) return;
+		const [tower] = w.towers.splice(idx, 1);
+		const refund = getTowerSellRefund(tower.invested);
+		w.scrap += refund;
+		w.selectedTowerId = null;
+		const cx = (tower.col + .5) * TILE;
+		const cy = (tower.row + .5) * TILE;
+		spawnParticles(cx, cy, "#34d399", 10, 110);
+		w.floats.push({
+			x: cx,
+			y: cy - 12,
+			text: `+${refund}`,
+			color: "#34d399",
+			life: .85,
+			maxLife: .85
+		});
+		playTone(300, .09, "sine", .06, 480);
+		syncHud();
+	}, [
+		playTone,
+		spawnParticles,
+		syncHud
+	]);
+	import_react.useEffect(() => {
+		const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+		if (autostart || params?.get("autostart") === "1") startGame();
+	}, [autostart, startGame]);
+	import_react.useEffect(() => {
+		const onKeyDown = (e) => {
+			const target = e.target;
+			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+			const key = e.key;
+			const lower = key.toLowerCase();
+			if (phaseRef.current === "title" || phaseRef.current === "gameover" || phaseRef.current === "victory") {
+				if (key === "Enter" || key === " ") {
+					e.preventDefault();
+					startGame();
+				}
+				return;
+			}
+			if (lower === "p" || key === "Escape") {
+				e.preventDefault();
+				if (worldRef.current.selectedTowerId !== null && key === "Escape") {
+					worldRef.current.selectedTowerId = null;
+					syncHud();
+					return;
+				}
+				togglePause();
+				return;
+			}
+			if (phaseRef.current !== "playing") return;
+			if (key === "1") selectBuildType("pulse");
+			else if (key === "2") selectBuildType("cryo");
+			else if (key === "3") selectBuildType("rail");
+			else if (key === "4") selectBuildType("tesla");
+			else if (key === " ") {
+				e.preventDefault();
+				callNextWave();
+			} else if (lower === "f") toggleSpeed();
+			else if (lower === "u") upgradeSelectedTower();
+			else if (key === "Backspace" || lower === "x") sellSelectedTower();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [
+		callNextWave,
+		selectBuildType,
+		sellSelectedTower,
+		startGame,
+		syncHud,
+		togglePause,
+		toggleSpeed,
+		upgradeSelectedTower
+	]);
+	const getCanvasTile = (e) => {
+		const canvas = canvasRef.current;
+		if (!canvas) return null;
+		const rect = canvas.getBoundingClientRect();
+		const scaleX = CANVAS_W / rect.width;
+		const scaleY = CANVAS_H / rect.height;
+		const col = Math.floor((e.clientX - rect.left) * scaleX / TILE);
+		const row = Math.floor((e.clientY - rect.top) * scaleY / TILE);
+		if (col < 0 || col >= 14 || row < 0 || row >= 9) return null;
+		return {
+			col,
+			row
+		};
+	};
+	const handleCanvasMove = (e) => {
+		worldRef.current.hoverTile = getCanvasTile(e);
+	};
+	const handleCanvasLeave = () => {
+		worldRef.current.hoverTile = null;
+	};
+	const handleCanvasClick = (e) => {
+		if (phaseRef.current !== "playing") return;
+		const tile = getCanvasTile(e);
+		if (!tile) return;
+		const w = worldRef.current;
+		const existing = w.towers.find((t) => t.col === tile.col && t.row === tile.row);
+		if (existing) {
+			w.selectedTowerId = w.selectedTowerId === existing.id ? null : existing.id;
+			playTone(420, .04, "sine", .04);
+			syncHud();
+			return;
+		}
+		if (!canBuildOnTile(tile.col, tile.row)) {
+			w.selectedTowerId = null;
+			syncHud();
+			return;
+		}
+		const bp = getTowerBlueprint(w.selectedBuildType);
+		if (w.scrap < bp.cost) {
+			showBanner(`NEED ${bp.cost} SCRAP FOR ${bp.name.toUpperCase()}`, 1.1);
+			playTone(170, .08, "square", .05, 130);
+			return;
+		}
+		w.scrap -= bp.cost;
+		const placed = {
+			id: w.nextEntityId++,
+			col: tile.col,
+			row: tile.row,
+			type: bp.id,
+			level: 1,
+			invested: bp.cost,
+			cooldown: 0,
+			angle: 0,
+			recoil: 0
+		};
+		w.towers.push(placed);
+		w.selectedTowerId = placed.id;
+		const cx = (tile.col + .5) * TILE;
+		const cy = (tile.row + .5) * TILE;
+		spawnParticles(cx, cy, bp.color, 12, 120);
+		w.rings.push({
+			x: cx,
+			y: cy,
+			radius: 8,
+			maxRadius: TILE * .72,
+			color: bp.color,
+			life: .25,
+			maxLife: .25
+		});
+		playTone(340, .09, "triangle", .075, 520);
+		syncHud();
+	};
+	import_react.useEffect(() => {
+		let rafId = 0;
+		let lastTime = performance.now();
+		const damageEnemy = (enemy, dmg) => {
+			const w = worldRef.current;
+			enemy.hp -= dmg;
+			enemy.hitFlash = .1;
+			if (enemy.hp <= 0) {
+				w.scrap += enemy.reward;
+				const pts = enemy.kind === "boss" ? 400 : enemy.kind === "tank" ? 85 : 35;
+				w.score += pts;
+				onScoreChangeRef.current?.(w.score);
+				const px = enemy.x * TILE;
+				const py = enemy.y * TILE;
+				spawnParticles(px, py, enemy.color, enemy.kind === "boss" ? 28 : 11, enemy.kind === "boss" ? 210 : 130);
+				w.floats.push({
+					x: px,
+					y: py - 10,
+					text: `+${enemy.reward}`,
+					color: "#fbbf24",
+					life: .7,
+					maxLife: .7
+				});
+				if (enemy.kind === "boss") {
+					w.shakeMag = 7;
+					w.shakeTime = .24;
+					playTone(120, .28, "sawtooth", .09, 48);
+				} else playTone(260, .055, "triangle", .04, 150);
+				return true;
+			}
+			return false;
+		};
+		const tick = (now) => {
+			const rawDt = Math.min((now - lastTime) / 1e3, .05);
+			lastTime = now;
+			const w = worldRef.current;
+			w.time += rawDt;
+			let hudDirty = false;
+			if (phaseRef.current === "playing") {
+				const dt = rawDt * w.speedMult;
+				if (w.spawnQueue.length > 0) {
+					w.spawnTimer -= dt;
+					if (w.spawnTimer <= 0) {
+						const spec = w.spawnQueue.shift();
+						const [sx, sy] = TD_PATH_WAYPOINTS[0];
+						w.enemies.push({
+							id: w.nextEntityId++,
+							kind: spec.kind,
+							x: sx + .5,
+							y: sy + .5,
+							waypointIdx: 1,
+							progress: 0,
+							hp: spec.hp,
+							maxHp: spec.hp,
+							speed: spec.speed,
+							reward: spec.reward,
+							damageToBase: spec.damageToBase,
+							radius: spec.radius,
+							color: spec.color,
+							slowFactor: 1,
+							slowTimer: 0,
+							hitFlash: 0
+						});
+						w.spawnTimer = spec.kind === "boss" ? 1.3 : spec.kind === "scout" ? .52 : .74;
+					}
+				}
+				for (let i = w.enemies.length - 1; i >= 0; i -= 1) {
+					const e = w.enemies[i];
+					if (e.hp <= 0) {
+						w.enemies.splice(i, 1);
+						continue;
+					}
+					if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - rawDt);
+					if (e.slowTimer > 0) {
+						e.slowTimer -= dt;
+						if (e.slowTimer <= 0) e.slowFactor = 1;
+					}
+					let remainingMove = e.speed * e.slowFactor * dt;
+					while (remainingMove > 0 && e.waypointIdx < TD_PATH_WAYPOINTS.length) {
+						const [wx, wy] = TD_PATH_WAYPOINTS[e.waypointIdx];
+						const tx = wx + .5;
+						const ty = wy + .5;
+						const dx = tx - e.x;
+						const dy = ty - e.y;
+						const dist = Math.hypot(dx, dy);
+						if (dist <= remainingMove) {
+							e.x = tx;
+							e.y = ty;
+							e.progress += dist;
+							remainingMove -= dist;
+							e.waypointIdx += 1;
+						} else {
+							e.x += dx / dist * remainingMove;
+							e.y += dy / dist * remainingMove;
+							e.progress += remainingMove;
+							remainingMove = 0;
+						}
+					}
+					if (e.waypointIdx >= TD_PATH_WAYPOINTS.length) {
+						w.lives = Math.max(0, w.lives - e.damageToBase);
+						w.shakeMag = 6;
+						w.shakeTime = .2;
+						const [bx, by] = TD_PATH_WAYPOINTS[TD_PATH_WAYPOINTS.length - 1];
+						spawnParticles((bx + .5) * TILE, (by + .5) * TILE, "#ef4444", 14, 160);
+						playTone(140, .2, "sawtooth", .08, 70);
+						w.enemies.splice(i, 1);
+						hudDirty = true;
+						if (w.lives <= 0) {
+							endRun(false);
+							break;
+						}
+					}
+				}
+				if (phaseRef.current === "playing") {
+					for (const tower of w.towers) {
+						if (tower.recoil > 0) tower.recoil = Math.max(0, tower.recoil - dt * 5);
+						if (tower.cooldown > 0) {
+							tower.cooldown -= dt;
+							continue;
+						}
+						const bp = getTowerBlueprint(tower.type);
+						const stats = getTowerEffectiveStats(tower.type, tower.level);
+						const tx = tower.col + .5;
+						const ty = tower.row + .5;
+						const target = selectFirstTargetInRange(tx, ty, stats.range, w.enemies);
+						if (!target) continue;
+						const enemyObj = w.enemies.find((e) => e.id === target.id);
+						if (!enemyObj) continue;
+						tower.angle = Math.atan2(enemyObj.y - ty, enemyObj.x - tx);
+						tower.cooldown = 1 / stats.fireRate;
+						tower.recoil = 1;
+						if (tower.type === "pulse") {
+							const spd = 12.5;
+							const dx = enemyObj.x - tx;
+							const dy = enemyObj.y - ty;
+							const d = Math.max(.01, Math.hypot(dx, dy));
+							w.projectiles.push({
+								x: tx + Math.cos(tower.angle) * .34,
+								y: ty + Math.sin(tower.angle) * .34,
+								vx: dx / d * spd,
+								vy: dy / d * spd,
+								targetId: enemyObj.id,
+								damage: stats.damage,
+								color: bp.accent,
+								life: .7
+							});
+							playTone(540, .04, "triangle", .03, 360);
+						} else if (tower.type === "cryo") {
+							w.rings.push({
+								x: tx * TILE,
+								y: ty * TILE,
+								radius: 10,
+								maxRadius: stats.range * TILE,
+								color: "#38bdf8",
+								life: .34,
+								maxLife: .34
+							});
+							const r2 = stats.range * stats.range;
+							for (const candidate of w.enemies) {
+								if (candidate.hp <= 0) continue;
+								if ((candidate.x - tx) ** 2 + (candidate.y - ty) ** 2 <= r2) {
+									candidate.slowFactor = Math.min(candidate.slowFactor, bp.slowFactor ?? .55);
+									candidate.slowTimer = Math.max(candidate.slowTimer, bp.slowDurationSec ?? 2.2);
+									if (damageEnemy(candidate, stats.damage)) hudDirty = true;
+								}
+							}
+							playTone(760, .09, "sine", .04, 420);
+						} else if (tower.type === "rail") {
+							w.beams.push({
+								points: [[(tx + Math.cos(tower.angle) * .35) * TILE, (ty + Math.sin(tower.angle) * .35) * TILE], [enemyObj.x * TILE, enemyObj.y * TILE]],
+								color: "#fef08a",
+								width: 4.2,
+								life: .18,
+								maxLife: .18
+							});
+							spawnParticles(enemyObj.x * TILE, enemyObj.y * TILE, "#facc15", 7, 130);
+							if (damageEnemy(enemyObj, stats.damage)) hudDirty = true;
+							playTone(880, .12, "sawtooth", .045, 220);
+						} else if (tower.type === "tesla") {
+							const hitIds = /* @__PURE__ */ new Set([enemyObj.id]);
+							const chainPoints = [[tx * TILE, ty * TILE], [enemyObj.x * TILE, enemyObj.y * TILE]];
+							if (damageEnemy(enemyObj, stats.damage)) hudDirty = true;
+							let current = enemyObj;
+							const maxChains = Math.max(1, stats.chainCount);
+							for (let c = 1; c < maxChains; c += 1) {
+								let nextTarget = null;
+								let bestDist2 = 2.6 * 2.6;
+								for (const cand of w.enemies) {
+									if (cand.hp <= 0 || hitIds.has(cand.id)) continue;
+									const d2 = (cand.x - current.x) ** 2 + (cand.y - current.y) ** 2;
+									if (d2 <= bestDist2) {
+										bestDist2 = d2;
+										nextTarget = cand;
+									}
+								}
+								if (!nextTarget) break;
+								hitIds.add(nextTarget.id);
+								chainPoints.push([nextTarget.x * TILE, nextTarget.y * TILE]);
+								if (damageEnemy(nextTarget, Math.round(stats.damage * .85))) hudDirty = true;
+								current = nextTarget;
+							}
+							w.beams.push({
+								points: chainPoints,
+								color: "#c084fc",
+								width: 3,
+								life: .19,
+								maxLife: .19
+							});
+							playTone(680, .075, "square", .035, 940);
+						}
+					}
+					for (let i = w.projectiles.length - 1; i >= 0; i -= 1) {
+						const proj = w.projectiles[i];
+						proj.life -= dt;
+						const target = w.enemies.find((e) => e.id === proj.targetId && e.hp > 0);
+						if (target) {
+							const dx = target.x - proj.x;
+							const dy = target.y - proj.y;
+							const dist = Math.hypot(dx, dy);
+							const step = 12.5 * dt;
+							if (dist <= step + target.radius * .6) {
+								spawnParticles(target.x * TILE, target.y * TILE, proj.color, 4, 85);
+								if (damageEnemy(target, proj.damage)) hudDirty = true;
+								w.projectiles.splice(i, 1);
+								continue;
+							}
+							proj.x += dx / dist * step;
+							proj.y += dy / dist * step;
+						} else {
+							proj.x += proj.vx * dt;
+							proj.y += proj.vy * dt;
+						}
+						if (proj.life <= 0) w.projectiles.splice(i, 1);
+					}
+					for (let i = w.enemies.length - 1; i >= 0; i -= 1) if (w.enemies[i].hp <= 0) {
+						w.enemies.splice(i, 1);
+						hudDirty = true;
+					}
+					if (w.waveActive && w.spawnQueue.length === 0 && w.enemies.length === 0) {
+						w.waveActive = false;
+						const bonus = computeWaveClearBonus(w.wave);
+						w.scrap += bonus;
+						w.score += w.wave * 120;
+						onScoreChangeRef.current?.(w.score);
+						hudDirty = true;
+						if (w.wave >= 15) endRun(true);
+						else {
+							w.bannerText = `WAVE ${w.wave} CLEARED  +${bonus} SCRAP`;
+							w.bannerTimer = 1.9;
+							playTone(520, .2, "triangle", .08, 780);
+						}
+					}
+				}
+			}
+			if (w.shakeTime > 0) w.shakeTime = Math.max(0, w.shakeTime - rawDt);
+			if (w.bannerTimer > 0) {
+				w.bannerTimer = Math.max(0, w.bannerTimer - rawDt);
+				if (w.bannerTimer === 0) hudDirty = true;
+			}
+			for (let i = w.beams.length - 1; i >= 0; i -= 1) {
+				w.beams[i].life -= rawDt;
+				if (w.beams[i].life <= 0) w.beams.splice(i, 1);
+			}
+			for (let i = w.rings.length - 1; i >= 0; i -= 1) {
+				const r = w.rings[i];
+				r.life -= rawDt;
+				const t = 1 - Math.max(0, r.life / r.maxLife);
+				r.radius = 8 + (r.maxRadius - 8) * t;
+				if (r.life <= 0) w.rings.splice(i, 1);
+			}
+			for (let i = w.floats.length - 1; i >= 0; i -= 1) {
+				const f = w.floats[i];
+				f.life -= rawDt;
+				f.y -= 28 * rawDt;
+				if (f.life <= 0) w.floats.splice(i, 1);
+			}
+			for (const p of w.particles) {
+				if (!p.active) continue;
+				p.life -= rawDt;
+				if (p.life <= 0) {
+					p.active = false;
+					continue;
+				}
+				p.x += p.vx * rawDt;
+				p.y += p.vy * rawDt;
+				p.vx *= .94;
+				p.vy *= .94;
+			}
+			if (hudDirty) syncHud();
+			const canvas = canvasRef.current;
+			if (canvas) {
+				const ctx = canvas.getContext("2d");
+				if (ctx) {
+					ctx.save();
+					if (w.shakeTime > 0) ctx.translate((Math.random() - .5) * 2 * w.shakeMag, (Math.random() - .5) * 2 * w.shakeMag);
+					ctx.fillStyle = "#0c0f17";
+					ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+					for (let r = 0; r < 9; r += 1) for (let c = 0; c < 14; c += 1) {
+						const isPath = TD_PATH_TILE_SET.has(`${c},${r}`);
+						const x = c * TILE;
+						const y = r * TILE;
+						if (isPath) {
+							ctx.fillStyle = "#181c29";
+							ctx.fillRect(x, y, TILE, TILE);
+						} else {
+							ctx.fillStyle = (c + r) % 2 === 0 ? "#0f131e" : "#111622";
+							ctx.fillRect(x + 1, y + 1, 58, 58);
+							ctx.strokeStyle = "rgba(255,255,255,0.035)";
+							ctx.lineWidth = 1;
+							ctx.strokeRect(x + 1.5, y + 1.5, 57, 57);
+							ctx.fillStyle = "rgba(255,255,255,0.09)";
+							ctx.fillRect(x + 6, y + 6, 2, 2);
+							ctx.fillRect(x + TILE - 8, y + TILE - 8, 2, 2);
+						}
+					}
+					ctx.save();
+					ctx.lineCap = "round";
+					ctx.lineJoin = "round";
+					ctx.beginPath();
+					TD_PATH_WAYPOINTS.forEach(([wx, wy], idx) => {
+						const px = (wx + .5) * TILE;
+						const py = (wy + .5) * TILE;
+						if (idx === 0) ctx.moveTo(px, py);
+						else ctx.lineTo(px, py);
+					});
+					ctx.strokeStyle = "rgba(255, 106, 0, 0.2)";
+					ctx.lineWidth = 22;
+					ctx.stroke();
+					ctx.strokeStyle = "rgba(255, 145, 55, 0.55)";
+					ctx.lineWidth = 3;
+					ctx.setLineDash([12, 16]);
+					ctx.lineDashOffset = -w.time * 48;
+					ctx.stroke();
+					ctx.restore();
+					const [startX, startY] = TD_PATH_WAYPOINTS[0];
+					const [endX, endY] = TD_PATH_WAYPOINTS[TD_PATH_WAYPOINTS.length - 1];
+					const pulse = .78 + Math.sin(w.time * 4.2) * .22;
+					ctx.save();
+					ctx.fillStyle = "rgba(244, 63, 94, 0.25)";
+					ctx.beginPath();
+					ctx.arc((startX + .5) * TILE, (startY + .5) * TILE, 21 * pulse, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.strokeStyle = "#fb7185";
+					ctx.lineWidth = 2.5;
+					ctx.stroke();
+					ctx.restore();
+					ctx.save();
+					const coreX = (endX + .5) * TILE;
+					const coreY = (endY + .5) * TILE;
+					ctx.fillStyle = "rgba(56, 189, 248, 0.24)";
+					ctx.beginPath();
+					ctx.arc(coreX, coreY, 23 * pulse, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.strokeStyle = "#38bdf8";
+					ctx.lineWidth = 2.5;
+					ctx.stroke();
+					ctx.fillStyle = "#e0f2fe";
+					ctx.beginPath();
+					ctx.arc(coreX, coreY, 8, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.restore();
+					if (phaseRef.current === "playing" && w.hoverTile) {
+						const { col, row } = w.hoverTile;
+						if (!w.towers.some((t) => t.col === col && t.row === row) && canBuildOnTile(col, row)) {
+							const bp = getTowerBlueprint(w.selectedBuildType);
+							const affordable = w.scrap >= bp.cost;
+							const cx = (col + .5) * TILE;
+							const cy = (row + .5) * TILE;
+							ctx.save();
+							ctx.beginPath();
+							ctx.arc(cx, cy, bp.range * TILE, 0, Math.PI * 2);
+							ctx.fillStyle = affordable ? "rgba(56, 189, 248, 0.08)" : "rgba(239, 68, 68, 0.08)";
+							ctx.fill();
+							ctx.strokeStyle = affordable ? bp.color : "#ef4444";
+							ctx.lineWidth = 1.5;
+							ctx.setLineDash([6, 5]);
+							ctx.stroke();
+							ctx.setLineDash([]);
+							ctx.fillStyle = affordable ? `${bp.color}44` : "rgba(239,68,68,0.28)";
+							ctx.fillRect(col * TILE + 6, row * TILE + 6, 48, 48);
+							ctx.restore();
+						}
+					}
+					if (w.selectedTowerId !== null) {
+						const sel = w.towers.find((t) => t.id === w.selectedTowerId);
+						if (sel) {
+							const bp = getTowerBlueprint(sel.type);
+							const stats = getTowerEffectiveStats(sel.type, sel.level);
+							const cx = (sel.col + .5) * TILE;
+							const cy = (sel.row + .5) * TILE;
+							ctx.save();
+							ctx.beginPath();
+							ctx.arc(cx, cy, stats.range * TILE, 0, Math.PI * 2);
+							ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+							ctx.fill();
+							ctx.strokeStyle = bp.accent;
+							ctx.lineWidth = 1.8;
+							ctx.stroke();
+							ctx.restore();
+						}
+					}
+					for (const tower of w.towers) {
+						const bp = getTowerBlueprint(tower.type);
+						const cx = (tower.col + .5) * TILE;
+						const cy = (tower.row + .5) * TILE;
+						ctx.save();
+						ctx.fillStyle = "#1b2030";
+						ctx.strokeStyle = w.selectedTowerId === tower.id ? "#ffffff" : bp.color;
+						ctx.lineWidth = w.selectedTowerId === tower.id ? 2.4 : 1.8;
+						ctx.beginPath();
+						ctx.roundRect(cx - 21, cy - 21, 42, 42, 8);
+						ctx.fill();
+						ctx.stroke();
+						ctx.translate(cx, cy);
+						ctx.rotate(tower.angle);
+						const recoilOffset = tower.recoil * 4;
+						if (tower.type === "pulse") {
+							ctx.fillStyle = bp.color;
+							ctx.fillRect(2 - recoilOffset, -7, 19, 5);
+							ctx.fillRect(2 - recoilOffset, 2, 19, 5);
+							ctx.fillStyle = bp.accent;
+							ctx.beginPath();
+							ctx.arc(0, 0, 10, 0, Math.PI * 2);
+							ctx.fill();
+						} else if (tower.type === "cryo") {
+							ctx.fillStyle = bp.color;
+							ctx.beginPath();
+							for (let s = 0; s < 6; s += 1) {
+								const ang = s * Math.PI / 3;
+								const rx = Math.cos(ang) * 14;
+								const ry = Math.sin(ang) * 14;
+								if (s === 0) ctx.moveTo(rx, ry);
+								else ctx.lineTo(rx, ry);
+							}
+							ctx.closePath();
+							ctx.fill();
+							ctx.fillStyle = "#e0f2fe";
+							ctx.beginPath();
+							ctx.arc(0, 0, 6, 0, Math.PI * 2);
+							ctx.fill();
+						} else if (tower.type === "rail") {
+							ctx.fillStyle = "#272c3f";
+							ctx.fillRect(-6, -7, 16, 14);
+							ctx.fillStyle = bp.color;
+							ctx.fillRect(4 - recoilOffset, -3.2, 24, 6.4);
+							ctx.fillStyle = "#ffffff";
+							ctx.fillRect(10 - recoilOffset, -1, 16, 2);
+						} else {
+							ctx.strokeStyle = bp.accent;
+							ctx.lineWidth = 2.2;
+							ctx.beginPath();
+							ctx.arc(0, 0, 12, 0, Math.PI * 2);
+							ctx.stroke();
+							ctx.fillStyle = bp.color;
+							ctx.beginPath();
+							ctx.arc(0, 0, 7.5, 0, Math.PI * 2);
+							ctx.fill();
+						}
+						ctx.restore();
+						for (let lvl = 0; lvl < tower.level; lvl += 1) {
+							ctx.fillStyle = "#facc15";
+							ctx.fillRect(cx - 12 + lvl * 9, cy + 14, 6, 3.5);
+						}
+					}
+					for (const r of w.rings) {
+						const alpha = Math.max(0, r.life / r.maxLife);
+						ctx.save();
+						ctx.strokeStyle = r.color;
+						ctx.globalAlpha = alpha * .75;
+						ctx.lineWidth = 2.5;
+						ctx.beginPath();
+						ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+						ctx.stroke();
+						ctx.restore();
+					}
+					for (const e of w.enemies) {
+						const px = e.x * TILE;
+						const py = e.y * TILE;
+						const rad = e.radius * TILE;
+						ctx.save();
+						if (e.slowTimer > 0) {
+							ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+							ctx.lineWidth = 2.2;
+							ctx.beginPath();
+							ctx.arc(px, py, rad + 4, 0, Math.PI * 2);
+							ctx.stroke();
+						}
+						ctx.fillStyle = e.hitFlash > 0 ? "#ffffff" : e.color;
+						ctx.beginPath();
+						if (e.kind === "boss") {
+							for (let s = 0; s < 8; s += 1) {
+								const ang = s * Math.PI / 4 + w.time * .8;
+								const rVal = s % 2 === 0 ? rad : rad * .76;
+								const x = px + Math.cos(ang) * rVal;
+								const y = py + Math.sin(ang) * rVal;
+								if (s === 0) ctx.moveTo(x, y);
+								else ctx.lineTo(x, y);
+							}
+							ctx.closePath();
+						} else if (e.kind === "tank") ctx.roundRect(px - rad, py - rad, rad * 2, rad * 2, 5);
+						else ctx.arc(px, py, rad, 0, Math.PI * 2);
+						ctx.fill();
+						ctx.strokeStyle = "rgba(0,0,0,0.45)";
+						ctx.lineWidth = 1.5;
+						ctx.stroke();
+						if (e.hp < e.maxHp || e.kind === "boss") {
+							const bw = Math.max(24, rad * 2.1);
+							const ratio = Math.max(0, e.hp / e.maxHp);
+							ctx.fillStyle = "rgba(0,0,0,0.75)";
+							ctx.fillRect(px - bw * .5, py - rad - 9, bw, 4.5);
+							ctx.fillStyle = ratio > .5 ? "#34d399" : ratio > .25 ? "#facc15" : "#ef4444";
+							ctx.fillRect(px - bw * .5, py - rad - 9, bw * ratio, 4.5);
+						}
+						ctx.restore();
+					}
+					for (const proj of w.projectiles) {
+						ctx.fillStyle = proj.color;
+						ctx.beginPath();
+						ctx.arc(proj.x * TILE, proj.y * TILE, 4.2, 0, Math.PI * 2);
+						ctx.fill();
+					}
+					for (const b of w.beams) {
+						const alpha = Math.max(0, b.life / b.maxLife);
+						ctx.save();
+						ctx.globalAlpha = alpha;
+						ctx.strokeStyle = b.color;
+						ctx.lineWidth = b.width;
+						ctx.lineCap = "round";
+						ctx.lineJoin = "round";
+						ctx.beginPath();
+						b.points.forEach(([bx, by], idx) => {
+							if (idx === 0) ctx.moveTo(bx, by);
+							else {
+								const prev = b.points[idx - 1];
+								const midX = (prev[0] + bx) * .5 + (Math.random() - .5) * 10;
+								const midY = (prev[1] + by) * .5 + (Math.random() - .5) * 10;
+								ctx.lineTo(midX, midY);
+								ctx.lineTo(bx, by);
+							}
+						});
+						ctx.stroke();
+						ctx.restore();
+					}
+					for (const p of w.particles) {
+						if (!p.active) continue;
+						ctx.fillStyle = p.color;
+						ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+						ctx.fillRect(p.x - p.size * .5, p.y - p.size * .5, p.size, p.size);
+					}
+					ctx.globalAlpha = 1;
+					ctx.font = "800 12px system-ui, sans-serif";
+					ctx.textAlign = "center";
+					for (const f of w.floats) {
+						ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
+						ctx.fillStyle = f.color;
+						ctx.fillText(f.text, f.x, f.y);
+					}
+					ctx.globalAlpha = 1;
+					ctx.restore();
+				}
+			}
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		endRun,
+		playTone,
+		spawnParticles,
+		syncHud
+	]);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#07090f] p-3 select-none",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "mb-2 flex w-full max-w-[860px] items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0d111b] px-3.5 py-2 text-xs text-white",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Scrap "
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-black tabular-nums text-amber-400",
+							children: hud.scrap
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Core "
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-black tabular-nums text-cyan-300",
+							children: hud.lives
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Wave "
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-black tabular-nums text-white",
+							children: [
+								hud.wave,
+								"/",
+								15
+							]
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Score "
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-black tabular-nums text-emerald-300",
+							children: hud.score.toLocaleString()
+						})] })
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex items-center gap-2",
+					children: phase === "playing" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: callNextWave,
+							disabled: hud.wave >= 15,
+							className: "flex cursor-pointer items-center gap-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-white transition hover:brightness-110 disabled:opacity-40",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-3 w-3 fill-current" }), hud.wave === 0 ? "Start Wave 1" : hud.waveActive ? "Next Wave" : `Call Wave ${hud.wave + 1}`]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: toggleSpeed,
+							className: `flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition ${hud.speedMult === 2 ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-200" : "border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10"}`,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(FastForward, { className: "h-3 w-3" }),
+								hud.speedMult,
+								"x"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: togglePause,
+							className: "flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-300 hover:bg-white/10",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "h-3 w-3" })
+						})
+					] })
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "relative flex aspect-[14/9] max-h-[calc(100%-108px)] w-full max-w-[860px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e16] shadow-2xl",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
+						ref: canvasRef,
+						width: CANVAS_W,
+						height: CANVAS_H,
+						onMouseMove: handleCanvasMove,
+						onMouseLeave: handleCanvasLeave,
+						onClick: handleCanvasClick,
+						className: "h-full w-full cursor-crosshair object-contain"
+					}),
+					hud.banner && phase === "playing" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "pointer-events-none absolute inset-x-0 top-3 flex justify-center",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "rounded-lg border border-amber-400/40 bg-[#0c0f17]/90 px-4 py-1 text-xs font-black uppercase tracking-widest text-amber-300 shadow-lg",
+							children: hud.banner
+						})
+					}),
+					phase === "title" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center bg-black/60 px-6 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+								viewBox: "0 0 360 90",
+								className: "mb-3 h-20 w-80 drop-shadow-[0_6px_20px_rgba(56,189,248,0.4)]",
+								"aria-label": "Bastion TD",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+										id: "bastionTitleGrad",
+										x1: "0",
+										y1: "0",
+										x2: "1",
+										y2: "0",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+												offset: "0%",
+												stopColor: "#38bdf8"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+												offset: "50%",
+												stopColor: "#f8fafc"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+												offset: "100%",
+												stopColor: "#ff7a18"
+											})
+										]
+									}) }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+										x: "180",
+										y: "46",
+										textAnchor: "middle",
+										fill: "url(#bastionTitleGrad)",
+										fontFamily: "system-ui, sans-serif",
+										fontWeight: "900",
+										fontSize: "38",
+										letterSpacing: "5",
+										children: "BASTION"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+										x: "180",
+										y: "76",
+										textAnchor: "middle",
+										fill: "#ff8a2b",
+										fontFamily: "system-ui, sans-serif",
+										fontWeight: "900",
+										fontSize: "20",
+										letterSpacing: "9",
+										children: "TOWER DEFENSE"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "mb-5 text-xs font-medium text-zinc-300",
+								children: "4 Turrets • Lv 1–3 Upgrades • 15 Waves with Dreadnought Bosses"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-start": "true",
+								onClick: startGame,
+								className: "flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-7 py-3 text-sm font-black uppercase tracking-wider text-white shadow-[0_0_24px_rgba(56,189,248,0.45)] transition hover:brightness-110 active:scale-95",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "h-4 w-4" }), "Deploy Defense"]
+							})
+						]
+					}),
+					phase === "paused" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center bg-black/75 px-6 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-2xl font-black uppercase tracking-widest text-white",
+								children: "Paused"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mt-1 text-xs text-zinc-400",
+								children: [
+									"Wave ",
+									hud.wave,
+									"/",
+									15,
+									" • Core Integrity ",
+									hud.lives
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mt-5 flex items-center gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: togglePause,
+									className: "flex cursor-pointer items-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition hover:bg-cyan-400",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-3.5 w-3.5 fill-current" }), "Resume"]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: startGame,
+									className: "flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-zinc-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-200 hover:bg-zinc-800",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5" }), "Restart"]
+								})]
+							})
+						]
+					}),
+					(phase === "gameover" || phase === "victory") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center bg-black/80 px-6 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: `text-xs font-black uppercase tracking-[0.25em] ${phase === "victory" ? "text-emerald-400" : "text-rose-400"}`,
+								children: phase === "victory" ? "Bastion Secured" : "Core Breached"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mt-1 text-3xl font-black tabular-nums text-white",
+								children: hud.score.toLocaleString()
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mt-2 flex items-center gap-4 text-xs text-zinc-300",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Wave ", /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+									className: "text-amber-300",
+									children: [
+										hud.wave,
+										"/",
+										15
+									]
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Best ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-cyan-300",
+									children: hud.best.toLocaleString()
+								})] })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-start": "true",
+								onClick: startGame,
+								className: "mt-6 flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:brightness-110",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5" }), "Play Again"]
+							})
+						]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "mt-2 flex w-full max-w-[860px] flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0d111b] px-3 py-2 text-white",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: TOWER_BLUEPRINTS.map((bp) => {
+						const active = hud.selectedBuildType === bp.id && !hud.selectedTower;
+						const affordable = hud.scrap >= bp.cost;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => selectBuildType(bp.id),
+							className: `flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left transition ${active ? "border-amber-400 bg-amber-500/15" : "border-white/10 bg-white/[0.03] hover:bg-white/[0.07]"} ${affordable ? "opacity-100" : "opacity-55"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-black text-black",
+								style: { backgroundColor: bp.color },
+								children: bp.hotkey
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-bold leading-tight text-white",
+								children: bp.name
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "text-[10px] font-semibold text-amber-300",
+								children: [bp.cost, " Scrap"]
+							})] })]
+						}, bp.id);
+					})
+				}), hud.selectedTower ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-2.5 py-1.5 text-xs",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "pr-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "text-[11px] font-bold text-white",
+								children: [
+									hud.selectedTower.name,
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-amber-300",
+										children: ["Lv ", hud.selectedTower.level]
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "text-[10px] text-zinc-400",
+								children: [
+									"DMG ",
+									hud.selectedTower.damage,
+									" • RNG ",
+									hud.selectedTower.range
+								]
+							})]
+						}),
+						hud.selectedTower.upgradeCost !== null ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: upgradeSelectedTower,
+							disabled: hud.scrap < hud.selectedTower.upgradeCost,
+							className: "flex cursor-pointer items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1 text-[11px] font-black text-black transition hover:bg-amber-400 disabled:opacity-40",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(CircleArrowUp, { className: "h-3.5 w-3.5" }),
+								"Up (",
+								hud.selectedTower.upgradeCost,
+								")"
+							]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-1 text-[10px] font-black uppercase text-emerald-300",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "h-3 w-3" }), "Max"]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: sellSelectedTower,
+							className: "flex cursor-pointer items-center gap-1 rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-1 text-[11px] font-bold text-rose-300 transition hover:bg-rose-500/25",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3 w-3" }),
+								"+",
+								hud.selectedTower.sellRefund
+							]
+						})
+					]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "text-[11px] text-zinc-400",
+					children: [
+						"Click grid tile to build • ",
+						/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+							className: "text-zinc-200",
+							children: "[1-4]"
+						}),
+						" Turret •",
+						" ",
+						/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+							className: "text-zinc-200",
+							children: "[Space]"
+						}),
+						" Wave"
+					]
+				})]
+			})
+		]
+	});
+};
+// src/utils/blockBlastBridge.ts
+function toNonNegativeInt(value) {
+	if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return 0;
+	return Math.floor(value);
+}
+/**
+* Builds the iframe URL for the real aayanaqdas/block_blast HTML5 game,
+* passing initial mute and synced Hub best-score parameters.
+*/
+function buildBlockBlastIframeUrl(options) {
+	const params = new URLSearchParams();
+	params.set("v", "aayanaqdas-1");
+	if (!options.soundEnabled) params.set("muted", "1");
+	const cleanBest = toNonNegativeInt(options.bestScore);
+	if (cleanBest > 0) params.set("best", String(cleanBest));
+	if (options.reloadNonce && options.reloadNonce > 0) params.set("r", String(options.reloadNonce));
+	return `./games/block-blast/index.html?${params.toString()}`;
+}
+/**
+* Validates and normalizes postMessage payloads emitted by hubBridge.js
+* inside the real Block Blast HTML5 iframe.
+*/
+function parseBlockBlastMessage(raw) {
+	if (!raw || typeof raw !== "object") return null;
+	const msg = raw;
+	if (msg.gameId !== "block-blast" || typeof msg.type !== "string") return null;
+	switch (msg.type) {
+		case "hub:game-ready": return {
+			type: "ready",
+			score: toNonNegativeInt(msg.score),
+			bestScore: toNonNegativeInt(msg.bestScore)
+		};
+		case "blockblast:score": return {
+			type: "score",
+			score: toNonNegativeInt(msg.score),
+			bestScore: toNonNegativeInt(msg.bestScore),
+			streak: toNonNegativeInt(msg.streak),
+			state: typeof msg.state === "string" ? msg.state : void 0
+		};
+		case "blockblast:gameover": return {
+			type: "gameover",
+			score: toNonNegativeInt(msg.score),
+			bestScore: toNonNegativeInt(msg.bestScore)
+		};
+		case "blockblast:reset": return {
+			type: "reset",
+			bestScore: toNonNegativeInt(msg.bestScore)
+		};
+		default: return null;
+	}
+}
+// src/games/BlockBlastGame.tsx
+var BlockBlastGame = ({ bestScore, onScoreChange, onRunEnd, soundEnabled = true, isFullscreen = false }) => {
+	const iframeRef = import_react.useRef(null);
+	const initialSoundRef = import_react.useRef(soundEnabled);
+	const initialBestRef = import_react.useRef(bestScore);
+	const soundEnabledRef = import_react.useRef(soundEnabled);
+	soundEnabledRef.current = soundEnabled;
+	const callbacksRef = import_react.useRef({
+		onScoreChange,
+		onRunEnd
+	});
+	callbacksRef.current = {
+		onScoreChange,
+		onRunEnd
+	};
+	const lastReportedScoreRef = import_react.useRef(0);
+	const runEndedForCurrentGameRef = import_react.useRef(false);
+	const [reloadNonce, setReloadNonce] = import_react.useState(0);
+	const [iframeLoaded, setIframeLoaded] = import_react.useState(false);
+	const [isReady, setIsReady] = import_react.useState(false);
+	const iframeSrc = import_react.useMemo(() => buildBlockBlastIframeUrl({
+		soundEnabled: initialSoundRef.current,
+		bestScore: initialBestRef.current,
+		reloadNonce
+	}), [reloadNonce]);
+	import_react.useEffect(() => {
+		const onMessage = (event) => {
+			if (iframeRef.current && event.source !== iframeRef.current.contentWindow) return;
+			const parsed = parseBlockBlastMessage(event.data);
+			if (!parsed) return;
+			if (parsed.type === "ready") {
+				setIsReady(true);
+				if (parsed.bestScore > 0) callbacksRef.current.onScoreChange(parsed.score);
+			} else if (parsed.type === "score") {
+				setIsReady(true);
+				if (parsed.score !== lastReportedScoreRef.current) {
+					lastReportedScoreRef.current = parsed.score;
+					callbacksRef.current.onScoreChange(parsed.score);
+				}
+			} else if (parsed.type === "gameover") {
+				if (!runEndedForCurrentGameRef.current) {
+					runEndedForCurrentGameRef.current = true;
+					lastReportedScoreRef.current = parsed.score;
+					callbacksRef.current.onScoreChange(parsed.score);
+					callbacksRef.current.onRunEnd(parsed.score, false);
+				}
+			} else if (parsed.type === "reset") {
+				runEndedForCurrentGameRef.current = false;
+				lastReportedScoreRef.current = 0;
+				callbacksRef.current.onScoreChange(0);
+			}
+		};
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
+	}, []);
+	import_react.useEffect(() => {
+		const win = iframeRef.current?.contentWindow;
+		if (!win) return;
+		try {
+			win.postMessage({
+				type: "hub:set-muted",
+				muted: !soundEnabled
+			}, "*");
+		} catch {}
+	}, [soundEnabled]);
+	import_react.useEffect(() => {
+		const win = iframeRef.current?.contentWindow;
+		if (!win || bestScore <= 0) return;
+		try {
+			win.postMessage({
+				type: "hub:sync-best",
+				bestScore
+			}, "*");
+		} catch {}
+	}, [bestScore]);
+	import_react.useEffect(() => {
+		if (!iframeLoaded || isReady) return;
+		const timer = window.setTimeout(() => setIsReady(true), 2500);
+		return () => window.clearTimeout(timer);
+	}, [iframeLoaded, isReady]);
+	const handleReload = () => {
+		setIsReady(false);
+		setIframeLoaded(false);
+		runEndedForCurrentGameRef.current = false;
+		lastReportedScoreRef.current = 0;
+		initialSoundRef.current = soundEnabledRef.current;
+		setReloadNonce((n) => n + 1);
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		"data-testid": "block-blast-stage",
+		className: `relative w-full h-full flex flex-col bg-[#050508] overflow-hidden ${isFullscreen ? "" : "rounded-xl"}`,
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
+			ref: iframeRef,
+			src: iframeSrc,
+			title: "Block Blast",
+			allow: "autoplay; fullscreen",
+			onLoad: () => {
+				setIframeLoaded(true);
+				try {
+					iframeRef.current?.contentWindow?.postMessage({
+						type: "hub:set-muted",
+						muted: !soundEnabledRef.current
+					}, "*");
+					iframeRef.current?.focus();
+				} catch {}
+			},
+			className: "w-full h-full flex-1 border-0 bg-[#050508]"
+		}, `block-blast-${reloadNonce}`), /* @__PURE__ */ import_jsx_runtime.jsx(GameLoadingScreen, {
+			visible: !isReady,
+			sessionKey: `block-blast-${reloadNonce}`,
+			title: "Block Blast",
+			progress: iframeLoaded ? 85 : 35,
+			statusText: "Loading Block Blast…",
+			onRetry: handleReload,
+			allowDismissWhenStalled: iframeLoaded,
+			onDismissSlowLoad: () => setIsReady(true)
 		})]
 	});
 };
@@ -65866,6 +73059,27 @@ var SYNTH_CHANNELS = [
 		subtitle: "Crisp retro bassline & bright lead",
 		bpm: 132,
 		vibe: "High-Energy"
+	},
+	{
+		id: "chill-rain",
+		title: "Midnight Chill",
+		subtitle: "Lush ambient electric piano & velvet sub",
+		bpm: 74,
+		vibe: "Late-Night Ambient"
+	},
+	{
+		id: "cyber-drift",
+		title: "Cyber Drift",
+		subtitle: "Driving outrun bassline & neon phaser arp",
+		bpm: 122,
+		vibe: "Outrun Drift"
+	},
+	{
+		id: "boss-rush",
+		title: "Boss Rush",
+		subtitle: "Hyper-tempo chiptune lead & turbo overdrive",
+		bpm: 144,
+		vibe: "Speedrun Overdrive"
 	}
 ];
 var MOOD_PATTERNS = {
@@ -65969,6 +73183,108 @@ var MOOD_PATTERNS = {
 			587.33,
 			493.88,
 			392
+		]
+	},
+	"chill-rain": {
+		bpm: 74,
+		leadWave: "triangle",
+		bassWave: "sine",
+		filterHz: 690,
+		bassNotes: [
+			87.31,
+			87.31,
+			82.41,
+			82.41,
+			73.42,
+			73.42,
+			65.41,
+			65.41
+		],
+		arpNotes: [
+			349.23,
+			440,
+			523.25,
+			659.25,
+			329.63,
+			392,
+			493.88,
+			587.33,
+			293.66,
+			349.23,
+			440,
+			523.25,
+			261.63,
+			329.63,
+			392,
+			493.88
+		]
+	},
+	"cyber-drift": {
+		bpm: 122,
+		leadWave: "sawtooth",
+		bassWave: "sawtooth",
+		filterHz: 1480,
+		bassNotes: [
+			73.42,
+			73.42,
+			116.54,
+			116.54,
+			130.81,
+			130.81,
+			110,
+			98
+		],
+		arpNotes: [
+			293.66,
+			349.23,
+			440,
+			587.33,
+			233.08,
+			293.66,
+			349.23,
+			466.16,
+			261.63,
+			329.63,
+			392,
+			523.25,
+			220,
+			277.18,
+			329.63,
+			440
+		]
+	},
+	"boss-rush": {
+		bpm: 144,
+		leadWave: "square",
+		bassWave: "square",
+		filterHz: 2150,
+		bassNotes: [
+			65.41,
+			65.41,
+			103.83,
+			103.83,
+			116.54,
+			116.54,
+			98,
+			123.47
+		],
+		arpNotes: [
+			523.25,
+			622.25,
+			783.99,
+			622.25,
+			415.3,
+			523.25,
+			622.25,
+			830.61,
+			466.16,
+			587.33,
+			698.46,
+			587.33,
+			392,
+			493.88,
+			587.33,
+			783.99
 		]
 	}
 };
@@ -67379,6 +74695,8 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 	const upNextGames = import_react.useMemo(() => getSimilarGames(game, allGames, 3), [game, allGames]);
 	const [sessionXpEarned, setSessionXpEarned] = import_react.useState(0);
 	const [xpBurst, setXpBurst] = import_react.useState(null);
+	const autostartRef = import_react.useRef(autostart);
+	autostartRef.current = autostart;
 	const recordedRef = import_react.useRef(false);
 	const lastRunEndAtRef = import_react.useRef(0);
 	const maxSessionScoreRef = import_react.useRef(0);
@@ -67415,7 +74733,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 		setSwitcherOpen(false);
 		setPitStopOpen(false);
 		setRunKey(0);
-		setForceAutostart(autostart);
+		setForceAutostart(autostartRef.current);
 		setIsNewBest(false);
 		setSessionSeconds(0);
 		setSessionXpEarned(0);
@@ -67433,7 +74751,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 		baselineBestRef.current = bestScore;
 		celebratedBestRef.current = false;
 		setIsFullscreen(Boolean(document.fullscreenElement));
-	}, [game.id, autostart]);
+	}, [game.id]);
 	const triggerLiveXp = import_react.useCallback((amount, reason, silentAudio = false) => {
 		if (amount <= 0) return;
 		sessionXpRef.current += amount;
@@ -67774,6 +75092,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 			}
 		};
 		const onMessage = (e) => {
+			if (e.origin && e.origin !== window.location.origin) return;
 			const data = e.data;
 			if (data?.type === "shiesty:exit-fullscreen") exitFullscreenSafe();
 			else if (data?.type === "gd:toggle-fullscreen") toggleNativeFullscreen();
@@ -67919,6 +75238,19 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 				saved2048,
 				onSave2048
 			}, `${game.id}-${runKey}`);
+			case "apex-survivor": return /* @__PURE__ */ import_jsx_runtime.jsx(ApexSurvivorGame, { ...sharedProps }, `${game.id}-${runKey}`);
+			case "stack-rush": return /* @__PURE__ */ import_jsx_runtime.jsx(StackRushGame, {
+				...sharedProps,
+				soundEnabled
+			}, `${game.id}-${runKey}`);
+			case "bastion-td": return /* @__PURE__ */ import_jsx_runtime.jsx(BastionTdGame, {
+				...sharedProps,
+				soundEnabled
+			}, `${game.id}-${runKey}`);
+			case "block-blast": return /* @__PURE__ */ import_jsx_runtime.jsx(BlockBlastGame, {
+				...sharedProps,
+				soundEnabled
+			}, `${game.id}-${runKey}`);
 		}
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -67989,101 +75321,108 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 						role: "menu",
 						"aria-label": "Switch to another game",
 						className: "hub-pop-enter absolute left-0 top-full mt-2 w-76 sm:w-84 rounded-2xl hub-cabinet overflow-hidden z-50",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "p-2.5 border-b border-white/[0.08] bg-black/35",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "relative",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										ref: switcherInputRef,
-										type: "text",
-										value: switcherQuery,
-										onChange: (e) => setSwitcherQuery(e.target.value),
-										onKeyDown: (e) => {
-											if (e.key === "Enter") {
-												e.preventDefault();
-												const targetEntry = switcherEntries.find((entry) => !entry.isCurrent) ?? switcherEntries[0];
-												if (targetEntry) handleSwitch(targetEntry.game);
-											}
-										},
-										placeholder: `Switch among ${allGames.length} games...`,
-										"aria-label": "Filter games to switch",
-										className: "w-full h-8 rounded-lg bg-white/[0.05] border border-white/[0.1] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs text-white placeholder:text-zinc-500"
-									}),
-									switcherQuery && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "p-2.5 border-b border-white/[0.08] bg-black/35",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											ref: switcherInputRef,
+											type: "text",
+											value: switcherQuery,
+											onChange: (e) => setSwitcherQuery(e.target.value),
+											onKeyDown: (e) => {
+												if (e.key === "Enter") {
+													e.preventDefault();
+													const targetEntry = switcherEntries.find((entry) => !entry.isCurrent) ?? switcherEntries[0];
+													if (targetEntry) handleSwitch(targetEntry.game);
+												}
+											},
+											placeholder: `Switch among ${allGames.length} games...`,
+											"aria-label": "Filter games to switch",
+											className: "w-full h-8 rounded-lg hub-recessed-well focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs text-white placeholder:text-zinc-500"
+										}),
+										switcherQuery && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setSwitcherQuery(""),
+											"aria-label": "Clear game filter",
+											className: "absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
+										})
+									]
+								})
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "p-2 max-h-[60vh] overflow-y-auto space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "px-2.5 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: switcherQuery.trim() ? "Matching Games" : "Quick Switch Game" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono-num",
+										children: switcherEntries.length
+									})]
+								}), switcherEntries.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "px-3 py-6 text-center text-xs text-zinc-400",
+									children: [
+										"No games match \"",
+										switcherQuery.trim(),
+										"\"."
+									]
+								}) : switcherEntries.map(({ game: item, isCurrent, isRecent }) => {
+									const itemBest = highScores[item.id] ?? 0;
+									const itemPlaySec = gamePlaySeconds[item.id] ?? 0;
+									const levelBadge = formatGameLevelBadge(item.id, gameLevels[item.id]);
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
-										onClick: () => setSwitcherQuery(""),
-										"aria-label": "Clear game filter",
-										className: "absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white cursor-pointer",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
-									})
-								]
-							})
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-2 max-h-[60vh] overflow-y-auto space-y-1",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-2.5 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: switcherQuery.trim() ? "Matching Games" : "Quick Switch Game" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono-num",
-									children: switcherEntries.length
-								})]
-							}), switcherEntries.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-3 py-6 text-center text-xs text-zinc-400",
-								children: [
-									"No games match \"",
-									switcherQuery.trim(),
-									"\"."
-								]
-							}) : switcherEntries.map(({ game: item, isCurrent, isRecent }) => {
-								const itemBest = highScores[item.id] ?? 0;
-								const itemPlaySec = gamePlaySeconds[item.id] ?? 0;
-								const levelBadge = formatGameLevelBadge(item.id, gameLevels[item.id]);
-								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									role: "menuitem",
-									onClick: () => handleSwitch(item),
-									className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${isCurrent ? "bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]" : "border border-transparent hover:bg-white/[0.05] text-zinc-200"}`,
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "flex items-center gap-2.5 min-w-0",
-										children: [item.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-											src: item.coverImage,
-											alt: item.title,
-											referrerPolicy: "no-referrer",
-											className: "w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
-										}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-											size: 36,
-											className: "rounded-lg shrink-0"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "block font-display text-xs font-bold text-white truncate",
-												children: item.title
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "block text-[11px] text-zinc-400 truncate",
-												children: levelBadge ? `${item.category} · ${levelBadge}` : isRecent ? `${item.category} · Recent` : item.category
+										role: "menuitem",
+										onClick: () => handleSwitch(item),
+										className: `w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer ${isCurrent ? "bg-white/[0.08] border border-[var(--hub-accent-border)] text-white shadow-[0_8px_20px_-12px_rgba(var(--hub-accent-glow),0.55)]" : "border border-transparent hover:bg-white/[0.05] text-zinc-200"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "flex items-center gap-2.5 min-w-0",
+											children: [item.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+												src: item.coverImage,
+												alt: item.title,
+												referrerPolicy: "no-referrer",
+												className: "w-9 h-9 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+											}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
+												size: 36,
+												className: "rounded-lg shrink-0"
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "min-w-0",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "block font-display text-xs font-bold text-white truncate",
+													children: item.title
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "block text-[11px] text-zinc-400 truncate",
+													children: levelBadge ? `${item.category} · ${levelBadge}` : isRecent ? `${item.category} · Recent` : item.category
+												})]
 											})]
-										})]
-									}), itemBest > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] shrink-0",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), itemBest.toLocaleString()]
-									}) : isCurrent ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] shrink-0",
-										children: "Playing"
-									}) : itemPlaySec > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 font-mono-num text-[11px] font-semibold text-zinc-400 shrink-0",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-zinc-500" }), formatDurationExact(itemPlaySec)]
-									}) : null]
-								}, item.id);
-							})]
-						})]
+										}), itemBest > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "inline-flex items-center gap-1 font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] shrink-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3 h-3" }), itemBest.toLocaleString()]
+										}) : isCurrent ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] shrink-0",
+											children: "Playing"
+										}) : itemPlaySec > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "inline-flex items-center gap-1 font-mono-num text-[11px] font-semibold text-zinc-400 shrink-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3 h-3 text-zinc-500" }), formatDurationExact(itemPlaySec)]
+										}) : null]
+									}, item.id);
+								})]
+							})
+						]
 					})]
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-center gap-2 shrink-0",
 				children: [
 					!quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.035] shadow-inner relative transition-all duration-300 ${recentRankUp ? "hub-rankup-flash border border-[#ffb84d]/80" : "border border-white/[0.09]"}`,
+						className: `hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl relative transition-all duration-300 ${recentRankUp ? "hub-rankup-flash bg-white/[0.05] border border-[#ffb84d]/80" : "hub-recessed-well"}`,
 						title: `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`,
 						"aria-label": `Level ${levelInfo.level} ${rankTier.title}, ${levelInfo.currentLevelXp} of ${levelInfo.nextLevelXp} XP`,
 						children: [
@@ -68176,13 +75515,13 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Radio, { className: "w-3.5 h-3.5 animate-pulse shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? "Radio" })]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]",
+						className: "flex items-center gap-1.5 text-xs font-mono-num tabular-nums text-zinc-300 px-2.5 py-1.5 rounded-xl hub-recessed-well",
 						title: `Active session playtime for ${game.title} (auto-saved)`,
 						"aria-label": `Session time ${formatSessionClock(sessionSeconds)}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatSessionClock(sessionSeconds) })]
 					}),
 					isScoredGame && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "hidden sm:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl bg-white/[0.035] border border-white/[0.09]",
+						className: "hidden sm:flex items-center gap-2.5 text-xs font-mono-num tabular-nums text-zinc-300 px-3 py-1.5 rounded-xl hub-recessed-well",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Score ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 								className: "text-[var(--hub-accent-bright)]",
@@ -68283,9 +75622,13 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
 					role: "region",
 					"aria-label": "Game Pit-Stop Info and Daily Quests",
-					className: "hub-pop-enter w-full max-w-md max-h-full overflow-y-auto rounded-2xl hub-cabinet border border-white/14 p-5 space-y-4 shadow-[0_26px_70px_-14px_rgba(0,0,0,0.95)]",
+					className: "hub-pop-enter relative overflow-hidden w-full max-w-md max-h-full overflow-y-auto rounded-2xl hub-cabinet border border-white/14 p-5 space-y-4 shadow-[0_26px_70px_-14px_rgba(0,0,0,0.95)]",
 					onClick: (e) => e.stopPropagation(),
 					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-start justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -68484,7 +75827,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 								className: "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400 shrink-0",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Palette, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Accent" })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex items-center gap-2",
+								className: "flex flex-wrap items-center justify-end gap-2",
 								role: "group",
 								"aria-label": "Switch Hub accent color",
 								children: HUB_ACCENT_PRESETS.map((preset) => {
@@ -68582,7 +75925,7 @@ var GameTheater = ({ game, allGames, highScores, gameLevels, gamePlaySeconds = {
 									className: "grid grid-cols-3 gap-1.5",
 									children: SYNTH_CHANNELS.map((ch) => {
 										const active = radioSnap.mood === ch.id;
-										const shortLabel = ch.id === "obsidian-lofi" ? "Lo-Fi" : ch.id === "turbo-arcade" ? "Turbo" : "Night Drive";
+										const shortLabel = ch.id === "obsidian-lofi" ? "Lo-Fi" : ch.id === "turbo-arcade" ? "Turbo" : ch.id === "night-drive" ? "Night Drive" : ch.id === "chill-rain" ? "Chill Rain" : ch.id === "cyber-drift" ? "Cyber Drift" : "Boss Rush";
 										return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => {
@@ -68745,7 +76088,7 @@ var GenreTabs = ({ categories, activeCategory, onSelect }) => {
 	}, [activeCategory, categories]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		ref: containerRef,
-		className: "relative inline-flex items-center gap-0.5 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.55)] backdrop-blur-md overflow-x-auto no-scrollbar max-w-full",
+		className: "relative inline-flex items-center gap-0.5 p-1 rounded-xl hub-recessed-well backdrop-blur-md overflow-x-auto no-scrollbar max-w-full",
 		role: "tablist",
 		"aria-label": "Filter games by genre",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -68914,11 +76257,15 @@ var MysterySpinCard = ({ totalGames, onSpin }) => {
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
-						className: "pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
+						className: "pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.16] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
-						className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509]/96 via-[#07060c]/35 via-36% to-transparent"
+						className: "pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-85"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030307] via-[#06060c]/60 via-32% to-transparent"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "absolute inset-x-0 bottom-0 p-3.5 sm:p-4 select-none",
@@ -69016,6 +76363,136 @@ function buildSpinReelSequence(eligible, winner, totalSlots = 16) {
 	result.push(winner);
 	return result;
 }
+// src/utils/recommendations.ts
+function parseMinMinutes(estimatedSession) {
+	const match = estimatedSession.match(/(\d+)/);
+	return match ? Number(match[1]) : 5;
+}
+function getPlayedIdSet(save) {
+	const played = /* @__PURE__ */ new Set();
+	for (const entry of save.recentPlays) if (entry.playCount > 0) played.add(entry.gameId);
+	for (const [id, secs] of Object.entries(save.gamePlaySeconds ?? {})) if (typeof secs === "number" && secs > 0) played.add(id);
+	for (const [id, score] of Object.entries(save.highScores ?? {})) if (typeof score === "number" && score > 0) played.add(id);
+	return played;
+}
+function getTopFavoriteCategory(catalog, save) {
+	const weights = /* @__PURE__ */ new Map();
+	const byId = new Map(catalog.map((g) => [g.id, g]));
+	for (const favId of save.favorites) {
+		const game = byId.get(favId);
+		if (game) weights.set(game.category, (weights.get(game.category) ?? 0) + 3);
+	}
+	for (const [id, secs] of Object.entries(save.gamePlaySeconds ?? {})) {
+		const game = byId.get(id);
+		if (game && typeof secs === "number" && secs > 0) weights.set(game.category, (weights.get(game.category) ?? 0) + Math.min(12, Math.ceil(secs / 60)));
+	}
+	let bestCat = null;
+	let bestScore = 0;
+	for (const [cat, score] of weights.entries()) if (score > bestScore) {
+		bestScore = score;
+		bestCat = cat;
+	}
+	return bestCat;
+}
+/**
+* Computes up to `limit` non-duplicate personalized game picks based on active bounties,
+* favorite genres, quick session lengths, and unplayed discovery.
+*/
+function buildSmartPicks(catalog, save, mood = "auto", limit = 3) {
+	if (catalog.length === 0 || limit <= 0) return [];
+	const byId = new Map(catalog.map((g) => [g.id, g]));
+	const playedIds = getPlayedIdSet(save);
+	const completedSet = new Set(save.completedBounties);
+	const picks = [];
+	const usedIds = /* @__PURE__ */ new Set();
+	const tryPush = (item) => {
+		if (picks.length >= limit || usedIds.has(item.game.id)) return;
+		usedIds.add(item.game.id);
+		picks.push(item);
+	};
+	if (mood === "bounty" || mood === "auto") {
+		const scoredBounties = SKILL_BOUNTIES.filter((b) => b.gameId && !completedSet.has(b.id)).map((bounty) => {
+			const game = bounty.gameId ? byId.get(bounty.gameId) : void 0;
+			if (!game) return null;
+			let ratio = 0;
+			if (bounty.targetScore && bounty.targetScore > 0) {
+				const best = save.highScores[game.id] ?? 0;
+				ratio = Math.min(.99, best / bounty.targetScore);
+			} else if (bounty.targetPlaySeconds && bounty.targetPlaySeconds > 0) {
+				const secs = save.gamePlaySeconds?.[game.id] ?? 0;
+				ratio = Math.min(.99, secs / bounty.targetPlaySeconds);
+			}
+			return {
+				bounty,
+				game,
+				ratio
+			};
+		}).filter((item) => item !== null).sort((a, b) => b.ratio - a.ratio || a.bounty.xpReward - b.bounty.xpReward);
+		const maxBountyPicks = mood === "bounty" ? limit : 1;
+		for (const entry of scoredBounties) {
+			if (picks.length >= maxBountyPicks) break;
+			tryPush({
+				game: entry.game,
+				tag: entry.ratio >= .3 ? "Almost Complete" : "Open Bounty",
+				reason: entry.bounty.description,
+				xpHint: `+${entry.bounty.xpReward} XP`
+			});
+		}
+	}
+	if (mood === "quick") {
+		const quickGames = [...catalog].sort((a, b) => parseMinMinutes(a.estimatedSession) - parseMinMinutes(b.estimatedSession) || Number(save.favorites.includes(b.id)) - Number(save.favorites.includes(a.id)));
+		for (const game of quickGames) tryPush({
+			game,
+			tag: "Quick Break",
+			reason: `${game.estimatedSession} · ${game.tagline}`,
+			xpHint: `+${game.xpPerRun} XP/run`
+		});
+		return picks;
+	}
+	if (mood === "unplayed") {
+		const unplayed = catalog.filter((g) => !playedIds.has(g.id));
+		for (const game of unplayed) tryPush({
+			game,
+			tag: "New Discovery",
+			reason: game.tagline,
+			xpHint: `+${game.xpPerRun} XP/run`
+		});
+		if (picks.length < limit) {
+			const leastPlayed = [...catalog].sort((a, b) => (save.gamePlaySeconds?.[a.id] ?? 0) - (save.gamePlaySeconds?.[b.id] ?? 0));
+			for (const game of leastPlayed) tryPush({
+				game,
+				tag: "Revisit Gem",
+				reason: game.tagline,
+				xpHint: `+${game.xpPerRun} XP/run`
+			});
+		}
+		return picks;
+	}
+	const topGenre = getTopFavoriteCategory(catalog, save);
+	if (topGenre) {
+		const genreMatch = catalog.find((g) => g.category === topGenre && !usedIds.has(g.id) && !playedIds.has(g.id)) ?? catalog.find((g) => g.category === topGenre && !usedIds.has(g.id));
+		if (genreMatch) tryPush({
+			game: genreMatch,
+			tag: `Top Genre · ${topGenre}`,
+			reason: playedIds.has(genreMatch.id) ? `Matches your favorite ${topGenre.toLowerCase()} style.` : `Unplayed ${topGenre.toLowerCase()} pick tailored to your garage.`,
+			xpHint: `+${genreMatch.xpPerRun} XP/run`
+		});
+	}
+	const quickUnplayed = catalog.find((g) => !usedIds.has(g.id) && !playedIds.has(g.id) && parseMinMinutes(g.estimatedSession) <= 3);
+	if (quickUnplayed) tryPush({
+		game: quickUnplayed,
+		tag: "Quick Hit",
+		reason: `Jump in for ${quickUnplayed.estimatedSession} · ${quickUnplayed.tagline}`,
+		xpHint: `+${quickUnplayed.xpPerRun} XP/run`
+	});
+	for (const game of catalog) tryPush({
+		game,
+		tag: game.featured ? "Featured Pick" : "Arcade Pick",
+		reason: game.tagline,
+		xpHint: `+${game.xpPerRun} XP/run`
+	});
+	return picks;
+}
 // src/components/MysteryWheelModal.tsx
 var WHEEL_FILTERS = [
 	"All",
@@ -69027,7 +76504,9 @@ var WHEEL_FILTERS = [
 	"Strategy",
 	"Puzzle"
 ];
-var MysteryWheelModal = ({ open, catalog, favorites, playedGameIds = [], highScores, gamePlaySeconds = {}, reducedMotion = false, onClose, onLaunchGame, onToggleFavorite }) => {
+var MysteryWheelModal = ({ open, catalog, save, favorites, playedGameIds = [], highScores, gamePlaySeconds = {}, reducedMotion = false, onClose, onLaunchGame, onToggleFavorite, onInspectGame }) => {
+	const [studioMode, setStudioMode] = import_react.useState("wheel");
+	const [smartMood, setSmartMood] = import_react.useState("auto");
 	const [filter, setFilter] = import_react.useState("All");
 	const [spinning, setSpinning] = import_react.useState(false);
 	const [displayedGame, setDisplayedGame] = import_react.useState(null);
@@ -69039,6 +76518,11 @@ var MysteryWheelModal = ({ open, catalog, favorites, playedGameIds = [], highSco
 		favorites,
 		filter,
 		playedGameIds
+	]);
+	const smartPicks = import_react.useMemo(() => save ? buildSmartPicks(catalog, save, smartMood, 3) : [], [
+		catalog,
+		save,
+		smartMood
 	]);
 	const clearTimers = import_react.useCallback(() => {
 		for (const id of timersRef.current) window.clearTimeout(id);
@@ -69144,27 +76628,23 @@ var MysteryWheelModal = ({ open, catalog, favorites, playedGameIds = [], highSco
 				style: { background: "linear-gradient(90deg, var(--hub-red), var(--hub-accent), var(--hub-accent-bright))" }
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "p-5 sm:p-6 space-y-5",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-3.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start justify-between gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-3 min-w-0",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "w-10 h-10 rounded-xl hub-crimson-cta flex items-center justify-center shrink-0",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-5 h-5 text-white" })
+								children: studioMode === "wheel" ? /* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-5 h-5 text-white" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Compass, { className: "w-5 h-5 text-white" })
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 									className: "font-display text-xl sm:text-2xl font-black text-white tracking-[-0.02em] leading-tight",
-									children: "Mystery Wheel"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									children: studioMode === "wheel" ? "Mystery Wheel" : "Smart Picks"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-xs text-zinc-400",
-									children: [
-										"Spin to pick from ",
-										eligibleGames.length,
-										" ",
-										filter === "All" ? "games" : `${filter.toLowerCase()} picks`
-									]
+									children: studioMode === "wheel" ? `Spin to pick from ${eligibleGames.length} ${filter === "All" ? "games" : `${filter.toLowerCase()} picks`}` : "Tailored from your bounties, favorite genres & session time"
 								})]
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -69177,7 +76657,136 @@ var MysteryWheelModal = ({ open, catalog, favorites, playedGameIds = [], highSco
 							className: "w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
 						})]
-					}),
+					}), save && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						role: "tablist",
+						"aria-label": "Discovery mode",
+						className: "grid grid-cols-2 p-1 rounded-xl hub-recessed-well",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							role: "tab",
+							"aria-selected": studioMode === "wheel",
+							onClick: () => {
+								soundFx.uiNav();
+								setStudioMode("wheel");
+							},
+							className: `py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${studioMode === "wheel" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+							children: "Spin Wheel"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							role: "tab",
+							"aria-selected": studioMode === "smart",
+							onClick: () => {
+								soundFx.uiNav();
+								clearTimers();
+								setSpinning(false);
+								setStudioMode("smart");
+							},
+							className: `py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${studioMode === "smart" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+							children: "Smart Picks"
+						})]
+					})]
+				}), studioMode === "smart" && save ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-4",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex flex-wrap items-center gap-1.5",
+						role: "radiogroup",
+						"aria-label": "Smart pick mood",
+						children: [
+							{
+								id: "auto",
+								label: "For You"
+							},
+							{
+								id: "bounty",
+								label: "XP Bounties"
+							},
+							{
+								id: "quick",
+								label: "Quick Break"
+							},
+							{
+								id: "unplayed",
+								label: "Unplayed"
+							}
+						].map((item) => {
+							const active = smartMood === item.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								role: "radio",
+								"aria-checked": active,
+								onClick: () => {
+									soundFx.uiClick();
+									setSmartMood(item.id);
+								},
+								className: `px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+								children: item.label
+							}, item.id);
+						})
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "space-y-2.5",
+						children: smartPicks.map((pick) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-2xl bg-white/[0.03] hover:bg-white/[0.055] border border-white/[0.09] hover:border-[var(--hub-accent-border)] p-3 flex items-center gap-3.5 transition-all",
+							children: [
+								pick.game.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+									src: pick.game.coverImage,
+									alt: pick.game.title,
+									referrerPolicy: "no-referrer",
+									className: "w-14 h-14 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0 flex-1",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-2 text-[11px] font-bold",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[var(--hub-accent-bright)] uppercase tracking-wider",
+												children: pick.tag
+											}), pick.xpHint && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												"aria-hidden": "true",
+												className: "text-zinc-600",
+												children: "·"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-mono-num text-amber-300",
+												children: pick.xpHint
+											})] })]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "font-display text-base font-extrabold text-white truncate",
+											children: pick.game.title
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs text-zinc-400 truncate",
+											children: pick.reason
+										})
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1.5 shrink-0",
+									children: [onInspectGame && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											soundFx.uiOpen();
+											onClose();
+											onInspectGame(pick.game);
+										},
+										"aria-label": `Inspect ${pick.game.title}`,
+										title: "Game details & notes",
+										className: "w-9 h-9 rounded-xl hub-glass-btn flex items-center justify-center cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-4 h-4 text-zinc-300" })
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => {
+											onClose();
+											onLaunchGame(pick.game);
+										},
+										className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white cursor-pointer whitespace-nowrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3.5 h-3.5 fill-current" }), "Play"]
+									})]
+								})
+							]
+						}, pick.game.id))
+					})]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						role: "radiogroup",
 						"aria-label": "Filter Mystery Wheel pool",
@@ -69316,7 +76925,7 @@ var MysteryWheelModal = ({ open, catalog, favorites, playedGameIds = [], highSco
 							]
 						})]
 					})
-				]
+				] })]
 			})]
 		})
 	});
@@ -70016,11 +77625,11 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 	const bountyGame = nextBounty?.bounty.gameId ? GAMES_CATALOG.find((g) => g.id === nextBounty.bounty.gameId) : null;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 		"aria-label": "Driver progress and active challenge",
-		className: "relative rounded-2xl hub-card-glass overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.07]",
+		className: "relative rounded-2xl hub-card-glass overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
-				className: "hub-specular-line pointer-events-none absolute inset-x-12 top-0 h-[1px] opacity-65"
+				className: "hub-specular-line pointer-events-none absolute inset-x-10 top-0 h-[1px] opacity-75"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 				type: "button",
@@ -70028,19 +77637,19 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 					soundFx.uiNav();
 					onOpenProfile();
 				},
-				className: "group flex items-center gap-3.5 px-5 py-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer",
+				className: "group flex items-center gap-3.5 px-4 sm:px-5 py-3.5 sm:py-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "relative w-[52px] h-[52px] rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2",
+					className: "relative w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2",
 					style: {
-						borderColor: `${rankTier.accentTo}48`,
-						background: `radial-gradient(circle at 38% 30%, ${rankTier.accentTo}35 0%, ${rankTier.accentFrom}18 58%, rgba(8,8,13,0.94) 100%)`,
-						boxShadow: `inset 0 1px 0 rgba(255,255,255,0.16), 0 8px 20px -8px ${rankTier.accentFrom}66`
+						borderColor: `${rankTier.accentTo}55`,
+						background: `radial-gradient(circle at 38% 28%, ${rankTier.accentTo}3a 0%, ${rankTier.accentFrom}1c 56%, rgba(8,8,13,0.95) 100%)`,
+						boxShadow: `inset 0 1px 0 rgba(255,255,255,0.2), 0 10px 22px -10px ${rankTier.accentFrom}75`
 					},
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(RankBadge, {
 						tier: rankTier,
 						level: levelInfo.level,
 						size: "md",
-						className: "scale-[0.94]"
+						className: "scale-[0.92] sm:scale-[0.94]"
 					})
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "min-w-0 flex-1 space-y-1.5",
@@ -70060,12 +77669,13 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 							}), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4 h-4 text-zinc-500 group-hover:text-zinc-200 group-hover:translate-x-0.5 transition-all shrink-0" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "relative h-1.5 rounded-full bg-white/[0.08] overflow-hidden",
+							className: "relative h-2 rounded-full bg-black/75 ring-1 ring-white/[0.08] p-[1px] overflow-hidden",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "relative h-full rounded-full overflow-hidden transition-all duration-300",
 								style: {
 									width: `${levelInfo.progressPercent > 0 ? Math.max(6, levelInfo.progressPercent) : 0}%`,
-									background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`
+									background: `linear-gradient(90deg, ${rankTier.accentFrom}, ${rankTier.accentTo})`,
+									boxShadow: levelInfo.progressPercent > 0 ? `0 0 10px ${rankTier.accentFrom}88` : void 0
 								},
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									"aria-hidden": "true",
@@ -70093,14 +77703,14 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "group/bounty flex items-center justify-between gap-3.5 px-5 py-4 hover:bg-white/[0.02] transition-colors",
+				className: "group/bounty flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 hover:bg-white/[0.025] transition-colors",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-3.5 min-w-0 flex-1",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "shrink-0 transition-transform duration-200 group-hover/bounty:scale-108",
+						className: "shrink-0 transition-transform duration-200 group-hover/bounty:scale-105",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(BountyTierCrest, {
 							tier: nextBounty?.bounty.tier ?? "Gold",
-							size: 46
+							size: 44
 						})
 					}), nextBounty ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0 flex-1 space-y-1",
@@ -70124,9 +77734,9 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 								children: nextBounty.bounty.description
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2",
+								className: "flex items-center gap-2 pt-0.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "relative flex-1 h-1 rounded-full bg-white/[0.08] overflow-hidden max-w-[140px]",
+									className: "relative flex-1 h-1.5 rounded-full bg-black/75 ring-1 ring-white/[0.08] overflow-hidden max-w-[140px]",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "relative h-full rounded-full overflow-hidden transition-all duration-300",
 										style: {
@@ -70161,21 +77771,21 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 						else onOpenReflexTool();
 					},
 					"aria-label": bountyGame ? `Play ${bountyGame.title} for ${nextBounty.bounty.title} bounty` : "Open F1 Reflex Tester",
-					className: "px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap",
+					className: "px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer whitespace-nowrap",
 					children: ["Go", /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" })]
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-5 py-4",
+				className: "flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-5 py-3.5 sm:py-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onPlayGame(dailyPickGame),
-					className: "group flex items-center gap-3 min-w-[160px] flex-1 text-left cursor-pointer",
+					className: "group flex items-center gap-3 min-w-[156px] flex-1 text-left cursor-pointer",
 					children: [dailyPickGame.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 						src: dailyPickGame.coverImage,
 						alt: dailyPickGame.title,
 						referrerPolicy: "no-referrer",
-						className: "w-11 h-11 rounded-xl object-cover ring-1 ring-white/15 group-hover:ring-2 group-hover:ring-[var(--hub-accent-bright)] group-hover:scale-105 transition-all duration-200 shrink-0"
+						className: "w-11 h-11 rounded-xl object-cover ring-1 ring-white/18 group-hover:ring-2 group-hover:ring-[var(--hub-accent-bright)] group-hover:scale-105 shadow-[0_6px_14px_-6px_rgba(0,0,0,0.9)] transition-all duration-200 shrink-0"
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -70187,21 +77797,22 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 						})]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center gap-1.5 shrink-0",
+					className: "flex flex-wrap items-center gap-2 shrink-0",
 					children: [
 						onClaimDailyBonus && streakStatus.canClaimToday && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: onClaimDailyBonus,
 							title: `Claim Day ${streakStatus.nextClaimStreak} Daily Streak (+${streakStatus.todayRewardXp} XP)`,
 							"aria-label": `Claim Day ${streakStatus.nextClaimStreak} daily login bonus for +${streakStatus.todayRewardXp} XP`,
-							className: "px-3 py-2 rounded-xl bg-gradient-to-b from-amber-400/24 to-amber-500/12 hover:from-amber-400/32 hover:to-amber-500/20 border border-amber-300/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_-6px_rgba(245,158,11,0.45)] text-amber-100 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all",
+							className: "flex-1 sm:flex-initial justify-center px-3 py-2 rounded-xl bg-gradient-to-b from-amber-400/24 to-amber-500/12 hover:from-amber-400/32 hover:to-amber-500/20 border border-amber-300/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_8px_18px_-6px_rgba(245,158,11,0.48)] text-amber-100 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all active:scale-[0.97]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, { className: "w-3.5 h-3.5 text-amber-300 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "font-mono-num",
 								children: [
 									"Day ",
 									streakStatus.nextClaimStreak,
 									" +",
-									streakStatus.todayRewardXp
+									streakStatus.todayRewardXp,
+									" XP"
 								]
 							})]
 						}),
@@ -70209,7 +77820,7 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 							type: "button",
 							onClick: onOpenDailyQuests,
 							title: "Open today's 3 Daily Quests & Sweep Chest",
-							className: `px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all ${dailyQuestsEval.totalClaimableActions > 0 ? "bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-200" : "hub-glass-btn hover:border-[var(--hub-accent-border)] text-zinc-200"}`,
+							className: `flex-1 sm:flex-initial justify-center px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap transition-all ${dailyQuestsEval.totalClaimableActions > 0 ? "bg-amber-400/18 hover:bg-amber-400/28 border border-amber-300/60 text-amber-200" : "hub-glass-btn hover:border-[var(--hub-accent-border)] text-zinc-200"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Target, { className: `w-3.5 h-3.5 ${dailyQuestsEval.totalClaimableActions > 0 ? "text-amber-300" : "text-[var(--hub-accent-bright)]"}` }), dailyQuestsEval.totalClaimableActions > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "font-mono-num",
 								children: ["Claim ", dailyQuestsEval.totalClaimableActions]
@@ -70226,7 +77837,7 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 							type: "button",
 							onClick: onOpenReflexTool,
 							title: "Test your F1 start reaction speed for bonus XP",
-							className: "px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap",
+							className: "flex-1 sm:flex-initial justify-center px-3 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap",
 							children: save.bestReactionMs !== null ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Timer, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "font-mono-num text-white",
 								children: [save.bestReactionMs, "ms"]
@@ -70238,29 +77849,96 @@ var RacerCommandStrip = ({ save, dailyPickGame, onPlayGame, onOpenProfile, onOpe
 		]
 	});
 };
-// src/components/StudyCalculator.tsx
-function safeEvaluate(expr) {
-	const sanitized = expr.replace(/×/g, "*").replace(/÷/g, "/").replace(/π/g, String(Math.PI)).replace(/\s+/g, "");
+// src/utils/calculatorLogic.ts
+var BINARY_OPERATORS = /* @__PURE__ */ new Set([
+	"+",
+	"-",
+	"×",
+	"÷",
+	"^"
+]);
+function formatCalculatorNumber(value) {
+	if (!Number.isFinite(value)) return "Error";
+	if (Object.is(value, -0) || Math.abs(value) < 1e-12) return "0";
+	const abs = Math.abs(value);
+	if (abs >= 1e12 || abs > 0 && abs < 1e-7) return value.toExponential(6).replace(/\.?0+e/, "e");
+	const rounded = Math.round(value * 1e10) / 1e10;
+	return Object.is(rounded, -0) ? "0" : String(rounded);
+}
+/**
+* Safely evaluates scientific calculator expressions with support for:
+* - Unicode ×, ÷, π
+* - Implicit multiplication: 2π, 3(4+5), (2)(3), π(2), (5)2, ππ
+* - Power operator (^) with proper unary negation handling: -2^2 => -4, (-2)^2 => 4
+* - Auto-closing unclosed opening parentheses
+*/
+function evaluateCalculatorExpression(expr) {
+	let raw = expr.replace(/×/g, "*").replace(/÷/g, "/").replace(/\s+/g, "");
+	if (!raw) return "0";
+	let openCount = 0;
+	for (const ch of raw) if (ch === "(") openCount++;
+	else if (ch === ")") openCount--;
+	if (openCount < 0) return "Error";
+	if (openCount > 0) raw += ")".repeat(openCount);
+	raw = raw.replace(/([0-9.)π])(?=[(π])/g, "$1*").replace(/([)π])(?=[0-9.])/g, "$1*");
+	const sanitized = raw.replace(/π/g, `(${Math.PI})`);
 	if (!/^[0-9+\-*/().^]+$/.test(sanitized)) return "Error";
+	if (/[*/^]{2,}|^[*/^]|[+\-*/^(]$/.test(sanitized)) return "Error";
 	try {
-		const jsExpr = sanitized.replace(/\^/g, "**");
-		const result = new Function(`"use strict"; return (${jsExpr});`)();
+		const jsExpr = sanitized.replace(/(^|[+\-*/(])-((\d+(\.\d+)?|\([^()]+\))\^)/g, "$1-($2").replace(/\^/g, "**");
+		let bal = 0;
+		for (const ch of jsExpr) if (ch === "(") bal++;
+		else if (ch === ")") bal--;
+		const balancedJsExpr = bal > 0 ? jsExpr + ")".repeat(bal) : jsExpr;
+		const result = new Function(`"use strict"; return (${balancedJsExpr});`)();
 		if (typeof result !== "number" || !Number.isFinite(result)) return "Error";
-		return String(Math.round(result * 1e8) / 1e8);
+		return formatCalculatorNumber(result);
 	} catch {
 		return "Error";
 	}
 }
+/**
+* Pure state transition when appending a token to the calculator display.
+*/
+function appendCalculatorToken(prev, val, wasJustEvaluated) {
+	const isOperator = BINARY_OPERATORS.has(val);
+	if (prev === "Error") {
+		if (val === ".") return "0.";
+		if (isOperator && val !== "-") return "0" + val;
+		return val;
+	}
+	if (wasJustEvaluated && !isOperator && val !== ")") return val === "." ? "0." : val;
+	if (val === ".") {
+		const currentToken = prev.split(/[+\-×÷^()]/).pop() ?? "";
+		if (currentToken.includes(".")) return prev;
+		if (currentToken === "") return prev + "0.";
+	}
+	if (isOperator && prev.length > 0) {
+		const lastChar = prev[prev.length - 1];
+		if (BINARY_OPERATORS.has(lastChar)) {
+			if (val === "-" && (lastChar === "×" || lastChar === "÷" || lastChar === "^")) return prev + val;
+			if (prev.length === 1 && lastChar === "-") return prev;
+			return prev.slice(0, -1) + val;
+		}
+	}
+	if (prev === "0") {
+		if (val === "." || isOperator) return "0" + val;
+		return val;
+	}
+	return prev + val;
+}
+// src/components/StudyCalculator.tsx
+var DISGUISE_SEED_HISTORY = [{
+	expr: "9.81 × 4.5",
+	res: "44.145"
+}, {
+	expr: "(18 + 24) ÷ 6",
+	res: "7"
+}];
 var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise }) => {
 	const [display, setDisplay] = import_react.useState("0");
 	const [lastExpr, setLastExpr] = import_react.useState("");
-	const [history, setHistory] = import_react.useState([{
-		expr: "9.81 * 4.5",
-		res: "44.145"
-	}, {
-		expr: "(18 + 24) / 6",
-		res: "7"
-	}]);
+	const [history, setHistory] = import_react.useState(() => disguiseMode ? DISGUISE_SEED_HISTORY : []);
 	const justEvaluatedRef = import_react.useRef(false);
 	const displayRef = import_react.useRef(display);
 	displayRef.current = display;
@@ -70268,35 +77946,18 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 		if (!disguiseMode) soundFx.uiClick();
 	}, [disguiseMode]);
 	const append = import_react.useCallback((val) => {
-		const isOperator = [
-			"+",
-			"-",
-			"×",
-			"÷",
-			"^"
-		].includes(val);
 		playCalcTap();
 		setDisplay((prev) => {
 			const wasEvaluated = justEvaluatedRef.current;
 			justEvaluatedRef.current = false;
-			if (prev === "Error") return val === "." ? "0." : val;
-			if (wasEvaluated && !isOperator && val !== ")") return val === "." ? "0." : val;
-			if (val === ".") {
-				const currentToken = prev.split(/[+\-×÷^()]/).pop() ?? "";
-				if (currentToken.includes(".")) return prev;
-				if (currentToken === "") return prev + "0.";
-			}
-			if (prev === "0") {
-				if (val === "." || isOperator) return "0" + val;
-				return val;
-			}
-			return prev + val;
+			return appendCalculatorToken(prev, val, wasEvaluated);
 		});
 	}, [playCalcTap]);
 	const applyUnary = (op) => {
 		playCalcTap();
-		const num = Number(safeEvaluate(display));
-		if (!Number.isFinite(num) || op === "sqrt" && num < 0) {
+		const evaluated = evaluateCalculatorExpression(display);
+		const num = Number(evaluated);
+		if (evaluated === "Error" || !Number.isFinite(num) || op === "sqrt" && num < 0) {
 			justEvaluatedRef.current = false;
 			setDisplay("Error");
 			return;
@@ -70311,7 +77972,7 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 			setDisplay("Error");
 			return;
 		}
-		const formatted = String(Math.round(out * 1e6) / 1e6);
+		const formatted = formatCalculatorNumber(out);
 		const exprLabel = `${op}(${display})`;
 		setLastExpr(exprLabel);
 		setHistory((h) => [{
@@ -70324,7 +77985,7 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 	const evaluate = import_react.useCallback(() => {
 		if (!disguiseMode) soundFx.uiNav();
 		const curr = displayRef.current;
-		const res = safeEvaluate(curr);
+		const res = evaluateCalculatorExpression(curr);
 		setDisplay(res);
 		if (res !== "Error") {
 			setLastExpr(curr);
@@ -70350,6 +78011,7 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 		const onKeyDown = (e) => {
 			if (e.defaultPrevented) return;
 			if (e.key === panicKey || e.metaKey || e.ctrlKey || e.altKey) return;
+			if (!disguiseMode && document.querySelector("[role=\"dialog\"]")) return;
 			const target = e.target;
 			if (!disguiseMode && target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
 			if (/^[0-9.()^+-]$/.test(e.key)) {
@@ -70409,10 +78071,14 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: `grid grid-cols-1 lg:grid-cols-12 gap-5 ${disguiseMode ? "max-w-4xl w-full mx-auto p-6 sm:p-10" : ""}`,
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: `lg:col-span-7 rounded-3xl p-5 sm:p-6 space-y-4 ${disguiseMode ? "bg-white border border-slate-200 shadow-sm" : "hub-card-glass"}`,
+				className: `relative overflow-hidden lg:col-span-7 rounded-3xl p-5 sm:p-6 space-y-4 ${disguiseMode ? "bg-white border border-slate-200 shadow-sm" : "hub-card-glass"}`,
 				children: [
+					!disguiseMode && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `rounded-2xl px-5 py-4 text-right font-mono-num overflow-x-auto ${disguiseMode ? "bg-slate-100 text-slate-900 border border-slate-200" : "bg-[#06060a] text-white border border-white/[0.09] shadow-[inset_0_4px_18px_rgba(0,0,0,0.95)]"}`,
+						className: `rounded-2xl px-5 py-4 text-right font-mono-num overflow-x-auto ${disguiseMode ? "bg-slate-100 text-slate-900 border border-slate-200" : "hub-recessed-well text-white shadow-[inset_0_4px_20px_rgba(0,0,0,0.96),0_1px_0_rgba(255,255,255,0.05)]"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: `text-xs min-h-[18px] truncate ${disguiseMode ? "text-slate-400" : "text-zinc-500"}`,
 							children: lastExpr ? `${lastExpr} =` : "DEG · Scientific"
@@ -70445,7 +78111,7 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 							].map((item) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: item.action,
-								className: `py-2.5 rounded-xl text-xs font-bold cursor-pointer ${disguiseMode ? "bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" : "hub-calc-key-op text-[#ff9340] hover:text-white"}`,
+								className: `py-2.5 rounded-xl text-xs font-bold cursor-pointer ${disguiseMode ? "bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" : "hub-calc-key-op text-[var(--hub-accent-bright)] hover:text-white"}`,
 								children: item.label
 							}, item.label)),
 							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -70511,60 +78177,67 @@ var StudyCalculator = ({ disguiseMode = false, panicKey = "`", onExitDisguise })
 							return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => isEquals ? evaluate() : append(btn),
-								className: `py-3.5 rounded-xl font-mono-num text-lg font-bold cursor-pointer ${isEquals ? disguiseMode ? "bg-emerald-600 hover:bg-emerald-700 text-white transition-colors" : "hub-crimson-cta" : isOp ? disguiseMode ? "bg-slate-100 hover:bg-slate-200 text-slate-900 transition-colors" : "hub-calc-key-op text-[#ff9340] hover:text-white" : disguiseMode ? "bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 transition-colors" : "hub-calc-key text-white"}`,
+								className: `py-3.5 rounded-xl font-mono-num text-lg font-bold cursor-pointer ${isEquals ? disguiseMode ? "bg-emerald-600 hover:bg-emerald-700 text-white transition-colors" : "hub-crimson-cta" : isOp ? disguiseMode ? "bg-slate-100 hover:bg-slate-200 text-slate-900 transition-colors" : "hub-calc-key-op text-[var(--hub-accent-bright)] hover:text-white" : disguiseMode ? "bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 transition-colors" : "hub-calc-key text-white"}`,
 								children: btn
 							}, btn);
 						})
 					})
 				]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: `lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between ${disguiseMode ? "bg-white border border-slate-200 shadow-sm" : "hub-card-glass"}`,
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "space-y-3.5",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `flex items-center justify-between pb-3 border-b ${disguiseMode ? "border-slate-200" : "border-white/[0.07]"}`,
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-							className: `font-display text-base font-bold ${disguiseMode ? "text-slate-900" : "text-white"}`,
-							children: "Calculation Tape"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: `text-xs ${disguiseMode ? "text-slate-400" : "text-zinc-500"}`,
-							children: "Click any entry to reuse its result"
-						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => {
-								if (!disguiseMode) soundFx.uiReset();
-								setHistory([]);
-							},
-							className: `inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors ${disguiseMode ? "text-slate-500 hover:text-slate-800" : "text-zinc-400 hover:text-[#ff8524]"}`,
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), "Clear"]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "space-y-2",
-						children: history.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-zinc-500 py-8 text-center",
-							children: "No saved calculations yet."
-						}) : history.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => {
-								playCalcTap();
-								justEvaluatedRef.current = true;
-								setDisplay(item.res);
-								setLastExpr(item.expr);
-							},
-							className: `w-full text-left rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs font-mono-num transition-all cursor-pointer ${disguiseMode ? "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200" : "bg-white/[0.03] hover:bg-white/[0.07] text-zinc-300 border border-white/[0.06] hover:border-[#ff6a00]/45"}`,
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "truncate",
-								children: item.expr
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
-								className: disguiseMode ? "text-emerald-700 shrink-0" : "text-[#ff8a2b] shrink-0",
-								children: ["= ", item.res]
+				className: `relative overflow-hidden lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between ${disguiseMode ? "bg-white border border-slate-200 shadow-sm" : "hub-card-glass"}`,
+				children: [
+					!disguiseMode && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-3.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `flex items-center justify-between pb-3 border-b ${disguiseMode ? "border-slate-200" : "border-white/[0.07]"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+								className: `font-display text-base font-bold ${disguiseMode ? "text-slate-900" : "text-white"}`,
+								children: "Calculation Tape"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: `text-xs ${disguiseMode ? "text-slate-400" : "text-zinc-500"}`,
+								children: "Click any entry to reuse its result"
+							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									if (!disguiseMode) soundFx.uiReset();
+									setHistory([]);
+								},
+								className: `inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors ${disguiseMode ? "text-slate-500 hover:text-slate-800" : "text-zinc-400 hover:text-[var(--hub-accent-bright)]"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), "Clear"]
 							})]
-						}, `${item.expr}-${idx}`))
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: `text-[11px] pt-4 mt-4 border-t ${disguiseMode ? "border-slate-100 text-slate-400" : "border-white/[0.06] text-zinc-500"}`,
-					children: "100% offline scientific computation · Keyboard supported · Angles in degrees"
-				})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "space-y-2",
+							children: history.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-zinc-500 py-8 text-center",
+								children: "No saved calculations yet."
+							}) : history.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									playCalcTap();
+									justEvaluatedRef.current = true;
+									setDisplay(item.res);
+									setLastExpr(item.expr);
+								},
+								className: `w-full text-left rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs font-mono-num transition-all cursor-pointer ${disguiseMode ? "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200" : "bg-white/[0.03] hover:bg-white/[0.07] text-zinc-300 border border-white/[0.06] hover:border-[var(--hub-accent-border)]"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "truncate",
+									children: item.expr
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+									className: disguiseMode ? "text-emerald-700 shrink-0" : "text-[var(--hub-accent-bright)] shrink-0",
+									children: ["= ", item.res]
+								})]
+							}, `${item.expr}-${idx}`))
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: `text-[11px] pt-4 mt-4 border-t ${disguiseMode ? "border-slate-100 text-slate-400" : "border-white/[0.06] text-zinc-500"}`,
+						children: "100% offline scientific computation · Keyboard supported · Angles in degrees"
+					})
+				]
 			})]
 		})]
 	});
@@ -70613,154 +78286,164 @@ var SynthRadioPanel = ({ soundEnabled, onEnableSound }) => {
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		"data-synth-radio": "true",
-		className: "rounded-3xl hub-card-glass overflow-hidden",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-center gap-3 min-w-0",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: `w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-all ${snap.playing && soundEnabled ? "hub-crimson-cta border-transparent text-white" : "bg-white/[0.05] border-white/[0.09] text-[var(--hub-accent-bright)]"}`,
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(Radio, { className: "w-4.5 h-4.5" })
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "min-w-0",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "font-display text-lg font-bold text-white leading-tight",
-						children: "Offline Synth Radio"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-zinc-400",
-						children: "100% browser-synthesized background beats — plays across menus and games, auto-mutes on Stealth."
+		className: "relative rounded-3xl hub-card-glass overflow-hidden",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-3 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: `w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-all ${snap.playing && soundEnabled ? "hub-crimson-cta border-transparent text-white" : "bg-white/[0.05] border-white/[0.09] text-[var(--hub-accent-bright)]"}`,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Radio, { className: "w-4.5 h-4.5" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-lg font-bold text-white leading-tight",
+							children: "Offline Synth Radio"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-zinc-400",
+							children: "100% browser-synthesized background beats — plays across menus and games, auto-mutes on Stealth."
+						})]
 					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: handleTogglePower,
+					"data-radio-toggle": "true",
+					className: `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${snap.playing ? "bg-white/[0.08] hover:bg-rose-500/20 border border-white/15 hover:border-rose-400/50 text-white" : "hub-crimson-cta text-white"}`,
+					children: snap.playing ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, { className: "w-3.5 h-3.5 fill-current" }), "Stop Radio"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(Waves, { className: "w-3.5 h-3.5" }),
+						"Start ",
+						activeChannel.title
+					] })
 				})]
-			}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-				type: "button",
-				onClick: handleTogglePower,
-				"data-radio-toggle": "true",
-				className: `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${snap.playing ? "bg-white/[0.08] hover:bg-rose-500/20 border border-white/15 hover:border-rose-400/50 text-white" : "hub-crimson-cta text-white"}`,
-				children: snap.playing ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, { className: "w-3.5 h-3.5 fill-current" }), "Stop Radio"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx(Waves, { className: "w-3.5 h-3.5" }),
-					"Start ",
-					activeChannel.title
-				] })
-			})]
-		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "p-6 sm:p-8 space-y-6",
-			children: [
-				!soundEnabled && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "rounded-2xl bg-amber-500/10 border border-amber-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "inline-flex items-center gap-2 font-medium",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 shrink-0 text-amber-300" }), "Hub sound is currently muted. Unmute audio to hear Synth Radio."]
-					}), onEnableSound && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: () => {
-							onEnableSound();
-							ambientSynth.setMuted(false);
-						},
-						className: "px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 font-bold cursor-pointer",
-						children: "Unmute Audio"
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "rounded-2xl bg-[#07070c] border border-white/[0.08] p-5 sm:p-6 space-y-4",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-baseline justify-between gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--hub-accent-bright)]",
-								children: snap.playing && soundEnabled ? "Live Broadcast" : "Standby Deck"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "font-display text-xl sm:text-2xl font-black text-white mt-0.5",
-								children: activeChannel.title
-							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "font-mono-num text-xs text-zinc-400 flex items-center gap-2.5",
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-6 sm:p-8 space-y-6",
+				children: [
+					!soundEnabled && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-2xl bg-amber-500/10 border border-amber-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-2 font-medium",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 shrink-0 text-amber-300" }), "Hub sound is currently muted. Unmute audio to hear Synth Radio."]
+						}), onEnableSound && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => {
+								onEnableSound();
+								ambientSynth.setMuted(false);
+							},
+							className: "px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 font-bold cursor-pointer",
+							children: "Unmute Audio"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-2xl hub-recessed-well p-5 sm:p-6 space-y-4",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-baseline justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--hub-accent-bright)]",
+									children: snap.playing && soundEnabled ? "Live Broadcast" : "Standby Deck"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-display text-xl sm:text-2xl font-black text-white mt-0.5",
+									children: activeChannel.title
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "font-mono-num text-xs text-zinc-400 flex items-center gap-2.5",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: activeChannel.vibe }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "text-zinc-600",
+											children: "·"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-zinc-200 font-bold tabular-nums",
+											children: [activeChannel.bpm, " BPM"]
+										})
+									]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "h-24 flex items-end gap-1.5 sm:gap-2 px-1 pt-2",
+								children: bars.map((level, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex-1 rounded-t-md transition-[height,opacity] duration-100",
+									style: {
+										height: `${Math.round(level * 100)}%`,
+										opacity: snap.playing && soundEnabled ? .92 : .25,
+										background: "linear-gradient(180deg, var(--hub-accent-bright) 0%, var(--hub-accent) 60%, var(--hub-red) 100%)",
+										boxShadow: snap.playing && soundEnabled ? "0 0 12px rgba(var(--hub-accent-glow), 0.35)" : "none"
+									}
+								}, idx))
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "pt-3 border-t border-white/[0.06] flex items-center gap-3",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: activeChannel.vibe }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										"aria-hidden": "true",
-										className: "text-zinc-600",
-										children: "·"
+									/* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+										htmlFor: "synth-radio-volume",
+										className: "text-xs font-semibold text-zinc-300 shrink-0",
+										children: "Radio Volume"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										id: "synth-radio-volume",
+										type: "range",
+										min: 0,
+										max: 100,
+										value: Math.round(snap.volume * 100),
+										onChange: (e) => ambientSynth.setVolume(Number(e.target.value) / 100),
+										className: "flex-1 accent-[var(--hub-accent)] cursor-pointer"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-zinc-200 font-bold tabular-nums",
-										children: [activeChannel.bpm, " BPM"]
+										className: "font-mono-num text-xs font-bold text-zinc-200 tabular-nums w-9 text-right",
+										children: [Math.round(snap.volume * 100), "%"]
 									})
 								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							"aria-hidden": "true",
-							className: "h-24 flex items-end gap-1.5 sm:gap-2 px-1 pt-2",
-							children: bars.map((level, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex-1 rounded-t-md transition-[height,opacity] duration-100",
-								style: {
-									height: `${Math.round(level * 100)}%`,
-									opacity: snap.playing && soundEnabled ? .92 : .25,
-									background: "linear-gradient(180deg, var(--hub-accent-bright) 0%, var(--hub-accent) 60%, var(--hub-red) 100%)",
-									boxShadow: snap.playing && soundEnabled ? "0 0 12px rgba(var(--hub-accent-glow), 0.35)" : "none"
-								}
-							}, idx))
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "pt-3 border-t border-white/[0.06] flex items-center gap-3",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" }),
-								/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-									htmlFor: "synth-radio-volume",
-									className: "text-xs font-semibold text-zinc-300 shrink-0",
-									children: "Radio Volume"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "synth-radio-volume",
-									type: "range",
-									min: 0,
-									max: 100,
-									value: Math.round(snap.volume * 100),
-									onChange: (e) => ambientSynth.setVolume(Number(e.target.value) / 100),
-									className: "flex-1 accent-[var(--hub-accent)] cursor-pointer"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "font-mono-num text-xs font-bold text-zinc-200 tabular-nums w-9 text-right",
-									children: [Math.round(snap.volume * 100), "%"]
-								})
-							]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-1 md:grid-cols-3 gap-3",
+						children: SYNTH_CHANNELS.map((channel) => {
+							const active = snap.mood === channel.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"aria-pressed": active,
+								"data-radio-channel": channel.id,
+								onClick: () => handleSelectChannel(channel.id),
+								className: `rounded-2xl p-4 text-left border transition-all cursor-pointer space-y-1.5 hover:-translate-y-0.5 ${active ? "bg-white/[0.075] border-[var(--hub-accent-border)] shadow-[0_16px_32px_-16px_rgba(var(--hub-accent-glow),0.6),inset_0_1px_0_rgba(255,255,255,0.12)]" : "bg-white/[0.025] border-white/[0.08] hover:border-white/22 hover:bg-white/[0.05]"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-display text-base font-extrabold text-white inline-flex items-center gap-1.5 min-w-0 truncate",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "truncate",
+												children: channel.title
+											})
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "font-mono-num text-[11px] font-bold tabular-nums shrink-0 text-[var(--hub-accent-bright)]",
+											children: [channel.bpm, " BPM"]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 leading-relaxed",
+										children: channel.subtitle
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[11px] font-semibold text-zinc-500 pt-0.5",
+										children: active && snap.playing ? "Now Playing" : channel.vibe
+									})
+								]
+							}, channel.id);
 						})
-					]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "grid grid-cols-1 md:grid-cols-3 gap-3",
-					children: SYNTH_CHANNELS.map((channel) => {
-						const active = snap.mood === channel.id;
-						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							"aria-pressed": active,
-							"data-radio-channel": channel.id,
-							onClick: () => handleSelectChannel(channel.id),
-							className: `rounded-2xl p-4 text-left border transition-all cursor-pointer space-y-1.5 ${active ? "bg-white/[0.07] border-[var(--hub-accent-border)] shadow-[0_14px_30px_-16px_rgba(var(--hub-accent-glow),0.55)]" : "bg-white/[0.025] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.045]"}`,
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-display text-base font-extrabold text-white",
-										children: channel.title
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-mono-num text-[11px] font-bold text-[var(--hub-accent-bright)] tabular-nums",
-										children: [channel.bpm, " BPM"]
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 leading-relaxed",
-									children: channel.subtitle
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "text-[11px] font-semibold text-zinc-500 pt-0.5",
-									children: active && snap.playing ? "Now Playing" : channel.vibe
-								})
-							]
-						}, channel.id);
 					})
-				})
-			]
-		})]
+				]
+			})
+		]
 	});
 };
 // src/utils/cpsStats.ts
@@ -70831,6 +78514,8 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 		else soundFx.score();
 		onCompleteCps(cps, xp);
 	};
+	const finishRunRef = import_react.useRef(finishRun);
+	finishRunRef.current = finishRun;
 	const handlePadClick = () => {
 		if (phaseRef.current === "done") return;
 		if (phaseRef.current === "idle") {
@@ -70841,7 +78526,8 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 			setFinalCps(null);
 			setWasNewPb(false);
 			startTimeRef.current = performance.now();
-			const targetMs = durationSec * 1e3;
+			const targetDuration = durationSec;
+			const targetMs = targetDuration * 1e3;
 			setRemainingMs(targetMs);
 			soundFx.uiClick();
 			clearTimer();
@@ -70849,7 +78535,7 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 				const elapsed = performance.now() - startTimeRef.current;
 				const left = Math.max(0, targetMs - elapsed);
 				setRemainingMs(left);
-				if (left <= 0) finishRun(durationSec);
+				if (left <= 0) finishRunRef.current(targetDuration);
 			}, 40);
 			return;
 		}
@@ -70857,8 +78543,8 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 		setClicks(clicksRef.current);
 		soundFx.uiHover();
 	};
-	const elapsedSec = Math.max(.1, (durationSec * 1e3 - remainingMs) / 1e3);
-	const liveCps = phase === "running" ? computeCps(clicks, elapsedSec) : phase === "done" && finalCps !== null ? finalCps : 0;
+	const elapsedSec = (durationSec * 1e3 - remainingMs) / 1e3;
+	const liveCps = phase === "running" ? elapsedSec < .25 ? 0 : computeCps(clicks, elapsedSec) : phase === "done" && finalCps !== null ? finalCps : 0;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		"data-cps-tester": "true",
 		className: "p-6 sm:p-10 space-y-7 text-center",
@@ -70868,7 +78554,7 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					role: "group",
 					"aria-label": "Select CPS test duration",
-					className: "inline-flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.09]",
+					className: "inline-flex items-center p-1 rounded-xl hub-recessed-well",
 					children: CPS_DURATIONS.map((sec) => {
 						const active = durationSec === sec;
 						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -70931,7 +78617,10 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 				type: "button",
 				"data-cps-pad": "true",
 				onClick: handlePadClick,
-				className: `w-full max-w-xl mx-auto min-h-[210px] py-8 px-6 rounded-2xl font-display transition-all active:scale-[0.985] cursor-pointer flex flex-col items-center justify-center gap-2 select-none ${phase === "running" ? "bg-gradient-to-br from-white/[0.08] via-[#111019] to-[rgba(var(--hub-accent-glow),0.18)] border-2 border-[var(--hub-accent-bright)] shadow-[0_0_40px_-10px_rgba(var(--hub-accent-glow),0.65)]" : phase === "done" ? "bg-white/[0.04] border border-emerald-400/40 cursor-default" : "bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[var(--hub-accent-border)] shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]"}`,
+				onKeyDown: (e) => {
+					if (e.repeat && (e.key === " " || e.key === "Enter")) e.preventDefault();
+				},
+				className: `w-full max-w-xl mx-auto min-h-[210px] py-8 px-6 rounded-2xl font-display transition-all active:scale-[0.985] cursor-pointer flex flex-col items-center justify-center gap-2 select-none ${phase === "running" ? "bg-gradient-to-br from-white/[0.08] via-[#111019] to-[rgba(var(--hub-accent-glow),0.18)] border-2 border-[var(--hub-accent-bright)] shadow-[0_0_40px_-10px_rgba(var(--hub-accent-glow),0.65)]" : phase === "done" ? "bg-white/[0.04] border border-emerald-400/40 cursor-default" : "hub-recessed-well hover:bg-[#12111a] hover:border-[var(--hub-accent-border)] shadow-[0_22px_44px_-18px_rgba(0,0,0,0.95),inset_0_2px_12px_rgba(0,0,0,0.7)]"}`,
 				children: [
 					phase === "idle" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx(MousePointerClick, { className: "w-8 h-8 text-[var(--hub-accent-bright)] mb-1" }),
@@ -71018,6 +78707,739 @@ var CpsTesterPanel = ({ bestCps, onCompleteCps }) => {
 		]
 	});
 };
+// src/utils/aimStats.ts
+var AIM_DIFFICULTIES = {
+	standard: {
+		id: "standard",
+		label: "Standard",
+		targetSizePx: 54,
+		scoreMultiplier: 1,
+		hint: "Balanced 54px target"
+	},
+	precision: {
+		id: "precision",
+		label: "Precision",
+		targetSizePx: 38,
+		scoreMultiplier: 1.25,
+		hint: "38px micro-target · 1.25x score"
+	}
+};
+var AIM_TARGET_COUNTS = [15, 30];
+/**
+* Generates the next target coordinate within safe arena bounds while guaranteeing
+* meaningful crosshair travel from the previous target.
+*/
+function generateNextTargetPosition(prev, minDistancePct = 20, rng = Math.random) {
+	const minX = 11;
+	const minY = 15;
+	let bestCandidate = {
+		xPct: minX + rng() * 78,
+		yPct: minY + rng() * 70
+	};
+	if (!prev) return {
+		xPct: Math.round(bestCandidate.xPct * 10) / 10,
+		yPct: Math.round(bestCandidate.yPct * 10) / 10
+	};
+	let bestDist = -1;
+	for (let attempt = 0; attempt < 12; attempt += 1) {
+		const candidate = {
+			xPct: minX + rng() * 78,
+			yPct: minY + rng() * 70
+		};
+		const dx = candidate.xPct - prev.xPct;
+		const dy = candidate.yPct - prev.yPct;
+		const dist = Math.hypot(dx, dy);
+		if (dist >= minDistancePct) return {
+			xPct: Math.round(candidate.xPct * 10) / 10,
+			yPct: Math.round(candidate.yPct * 10) / 10
+		};
+		if (dist > bestDist) {
+			bestDist = dist;
+			bestCandidate = candidate;
+		}
+	}
+	return {
+		xPct: Math.round(bestCandidate.xPct * 10) / 10,
+		yPct: Math.round(bestCandidate.yPct * 10) / 10
+	};
+}
+function computeAimAccuracy(hits, misses) {
+	const safeHits = Math.max(0, Math.floor(hits));
+	const total = safeHits + Math.max(0, Math.floor(misses));
+	if (total === 0) return 0;
+	return Math.round(safeHits / total * 100);
+}
+function computeAverageHitMs(hitTimesMs) {
+	const valid = hitTimesMs.filter((n) => Number.isFinite(n) && n > 0);
+	if (valid.length === 0) return null;
+	const sum = valid.reduce((acc, n) => acc + n, 0);
+	return Math.round(sum / valid.length);
+}
+function computeAimScore(input) {
+	const hits = Math.max(0, Math.floor(input.hits));
+	if (hits === 0) return 0;
+	const accuracy = computeAimAccuracy(hits, input.misses);
+	const avgMs = input.avgHitMs && input.avgHitMs > 0 ? input.avgHitMs : 900;
+	const speedPointsPerHit = Math.max(20, Math.min(130, Math.round(115e3 / Math.max(220, avgMs)) - 220));
+	const baseHitScore = hits * (45 + Math.max(0, speedPointsPerHit));
+	const streakBonus = Math.max(0, Math.floor(input.bestStreak)) * 18;
+	const accuracyFactor = .55 + accuracy / 100 * .55;
+	const diffMult = AIM_DIFFICULTIES[input.difficulty]?.scoreMultiplier ?? 1;
+	return Math.max(0, Math.round((baseHitScore + streakBonus) * accuracyFactor * diffMult));
+}
+function computeAimXpReward(score, accuracyPct, hits) {
+	if (hits < 10 || accuracyPct < 60 || score < 800) return 0;
+	if (score >= 3800 && accuracyPct >= 88) return 28;
+	if (score >= 2200 && accuracyPct >= 78) return 18;
+	return 10;
+}
+function getAimTier(score) {
+	if (score >= 4200) return "Apex Marksman";
+	if (score >= 3e3) return "Deadeye Pro";
+	if (score >= 2e3) return "Sharpshooter";
+	if (score >= 1200) return "Steady Aim";
+	return "Warming Up";
+}
+// src/components/AimTrainerPanel.tsx
+var AimTrainerPanel = ({ bestAimScore, onCompleteAim }) => {
+	const [difficulty, setDifficulty] = import_react.useState("standard");
+	const [targetGoal, setTargetGoal] = import_react.useState(15);
+	const [phase, setPhase] = import_react.useState("idle");
+	const [hits, setHits] = import_react.useState(0);
+	const [misses, setMisses] = import_react.useState(0);
+	const [streak, setStreak] = import_react.useState(0);
+	const [bestStreak, setBestStreak] = import_react.useState(0);
+	const [hitTimesMs, setHitTimesMs] = import_react.useState([]);
+	const [target, setTarget] = import_react.useState({
+		xPct: 50,
+		yPct: 50
+	});
+	const [ripples, setRipples] = import_react.useState([]);
+	const [finalScore, setFinalScore] = import_react.useState(null);
+	const [wasNewPb, setWasNewPb] = import_react.useState(false);
+	const spawnAtRef = import_react.useRef(0);
+	const rippleIdRef = import_react.useRef(0);
+	const rippleTimersRef = import_react.useRef([]);
+	const clearRippleTimers = import_react.useCallback(() => {
+		for (const id of rippleTimersRef.current) window.clearTimeout(id);
+		rippleTimersRef.current = [];
+	}, []);
+	import_react.useEffect(() => clearRippleTimers, [clearRippleTimers]);
+	const pushRipple = import_react.useCallback((xPct, yPct, kind) => {
+		rippleIdRef.current += 1;
+		const id = rippleIdRef.current;
+		setRipples((prev) => [...prev.slice(-4), {
+			id,
+			xPct,
+			yPct,
+			kind
+		}]);
+		const tid = window.setTimeout(() => {
+			setRipples((prev) => prev.filter((r) => r.id !== id));
+		}, 360);
+		rippleTimersRef.current.push(tid);
+	}, []);
+	const resetRun = import_react.useCallback(() => {
+		clearRippleTimers();
+		setPhase("idle");
+		setHits(0);
+		setMisses(0);
+		setStreak(0);
+		setBestStreak(0);
+		setHitTimesMs([]);
+		setRipples([]);
+		setFinalScore(null);
+		setWasNewPb(false);
+		setTarget({
+			xPct: 50,
+			yPct: 50
+		});
+	}, [clearRippleTimers]);
+	const startRun = () => {
+		soundFx.uiClick();
+		clearRippleTimers();
+		const first = generateNextTargetPosition(null);
+		setPhase("running");
+		setHits(0);
+		setMisses(0);
+		setStreak(0);
+		setBestStreak(0);
+		setHitTimesMs([]);
+		setRipples([]);
+		setFinalScore(null);
+		setWasNewPb(false);
+		setTarget(first);
+		spawnAtRef.current = performance.now();
+	};
+	const handleTargetHit = (e) => {
+		e.stopPropagation();
+		if (phase !== "running") return;
+		const elapsed = Math.max(40, Math.round(performance.now() - spawnAtRef.current));
+		const nextHits = hits + 1;
+		const nextStreak = streak + 1;
+		const nextBestStreak = Math.max(bestStreak, nextStreak);
+		const nextTimes = [...hitTimesMs, elapsed];
+		pushRipple(target.xPct, target.yPct, "hit");
+		setHits(nextHits);
+		setStreak(nextStreak);
+		setBestStreak(nextBestStreak);
+		setHitTimesMs(nextTimes);
+		if (nextHits >= targetGoal) {
+			const avgMs = computeAverageHitMs(nextTimes);
+			const score = computeAimScore({
+				hits: nextHits,
+				misses,
+				avgHitMs: avgMs,
+				bestStreak: nextBestStreak,
+				difficulty
+			});
+			const xp = computeAimXpReward(score, computeAimAccuracy(nextHits, misses), nextHits);
+			const beatPb = bestAimScore === null || score > bestAimScore;
+			setFinalScore(score);
+			setWasNewPb(beatPb);
+			setPhase("done");
+			if (beatPb && score > 0) soundFx.newBest();
+			else soundFx.score();
+			onCompleteAim(score, xp);
+			return;
+		}
+		soundFx.uiClick();
+		const nextPos = generateNextTargetPosition(target, 20);
+		setTarget(nextPos);
+		spawnAtRef.current = performance.now();
+	};
+	const handleArenaMiss = (e) => {
+		if (phase !== "running") return;
+		const rect = e.currentTarget.getBoundingClientRect();
+		if (rect.width > 0 && rect.height > 0) {
+			const xPct = Math.max(2, Math.min(98, (e.clientX - rect.left) / rect.width * 100));
+			const yPct = Math.max(2, Math.min(98, (e.clientY - rect.top) / rect.height * 100));
+			pushRipple(xPct, yPct, "miss");
+		}
+		soundFx.hit();
+		setMisses((prev) => prev + 1);
+		setStreak(0);
+	};
+	const accuracyPct = computeAimAccuracy(hits, misses);
+	const avgMs = computeAverageHitMs(hitTimesMs);
+	const diffConfig = AIM_DIFFICULTIES[difficulty];
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		"data-aim-trainer": "true",
+		className: "p-6 sm:p-8 space-y-6",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						role: "group",
+						"aria-label": "Select Aim Trainer target size",
+						className: "inline-flex items-center p-1 rounded-xl hub-recessed-well",
+						children: ["standard", "precision"].map((mode) => {
+							const active = difficulty === mode;
+							return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								"aria-pressed": active,
+								onClick: () => {
+									soundFx.uiNav();
+									setDifficulty(mode);
+									resetRun();
+								},
+								className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+								children: AIM_DIFFICULTIES[mode].label
+							}, mode);
+						})
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						role: "group",
+						"aria-label": "Select target count",
+						className: "inline-flex items-center p-1 rounded-xl hub-recessed-well",
+						children: AIM_TARGET_COUNTS.map((count) => {
+							const active = targetGoal === count;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"aria-pressed": active,
+								onClick: () => {
+									soundFx.uiNav();
+									setTargetGoal(count);
+									resetRun();
+								},
+								className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+								children: [count, " Targets"]
+							}, count);
+						})
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-5 font-mono-num text-xs",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "text-right",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] text-zinc-500",
+								children: "Remaining"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "text-sm font-bold text-white tabular-nums",
+								children: [
+									Math.max(0, targetGoal - hits),
+									" / ",
+									targetGoal
+								]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-7 w-px bg-white/[0.08]",
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "text-right",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] text-zinc-500",
+								children: "Accuracy"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-bold text-emerald-300 tabular-nums",
+								children: hits + misses > 0 ? `${accuracyPct}%` : "—"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-7 w-px bg-white/[0.08]",
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "text-right",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] text-zinc-500",
+								children: "Avg Speed"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-bold text-zinc-200 tabular-nums",
+								children: avgMs !== null ? `${avgMs}ms` : "—"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-7 w-px bg-white/[0.08]",
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "text-right",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] text-zinc-500",
+								children: "Best Score"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-bold text-[var(--hub-accent-bright)] tabular-nums",
+								children: bestAimScore !== null ? bestAimScore.toLocaleString() : "—"
+							})]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				"data-aim-arena": "true",
+				onPointerDown: handleArenaMiss,
+				className: "relative max-w-3xl mx-auto h-[320px] sm:h-[360px] rounded-2xl hub-recessed-well overflow-hidden select-none cursor-crosshair",
+				style: {
+					backgroundImage: "radial-gradient(circle at 50% 0%, rgba(var(--hub-accent-glow), 0.12), transparent 62%), linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
+					backgroundSize: "100% 100%, 40px 40px, 40px 40px"
+				},
+				children: [
+					ripples.map((r) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						className: `pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full animate-ping ${r.kind === "hit" ? "w-10 h-10 border-2 border-[var(--hub-accent-bright)] bg-[var(--hub-accent)]/20" : "w-6 h-6 border border-rose-500/80 bg-rose-500/20"}`,
+						style: {
+							left: `${r.xPct}%`,
+							top: `${r.yPct}%`
+						}
+					}, r.id)),
+					phase === "running" && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						"data-aim-target": "true",
+						onPointerDown: handleTargetHit,
+						"aria-label": `Hit target ${hits + 1} of ${targetGoal}`,
+						style: {
+							left: `${target.xPct}%`,
+							top: `${target.yPct}%`,
+							width: `${diffConfig.targetSizePx}px`,
+							height: `${diffConfig.targetSizePx}px`
+						},
+						className: "absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center cursor-crosshair active:scale-90 transition-transform duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "absolute inset-0 rounded-full border-2 border-[var(--hub-accent-bright)] shadow-[0_0_24px_rgba(var(--hub-accent-glow),0.75)]",
+							style: { background: "radial-gradient(circle, #ffffff 0%, var(--hub-accent-bright) 28%, var(--hub-accent) 62%, rgba(9,9,14,0.85) 100%)" }
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "relative w-2 h-2 rounded-full bg-white shadow" })]
+					}),
+					phase === "idle" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center p-6 text-center gap-3 bg-black/25",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "w-12 h-12 rounded-2xl bg-[rgba(var(--hub-accent-glow),0.15)] border border-[var(--hub-accent-border)] flex items-center justify-center",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Crosshair, { className: "w-6 h-6 text-[var(--hub-accent-bright)]" })
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "font-display text-2xl sm:text-3xl font-black text-white",
+									children: "Apex Aim Trainer"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs sm:text-sm text-zinc-400 max-w-md",
+									children: [
+										diffConfig.hint,
+										". Hit ",
+										targetGoal,
+										" glowing targets as quickly and accurately as possible to earn Skill XP."
+									]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-aim-start": "true",
+								onClick: startRun,
+								className: "mt-1 inline-flex items-center gap-2 px-6 py-3 rounded-xl hub-crimson-cta text-sm font-display font-black uppercase tracking-wider text-white cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Crosshair, { className: "w-4 h-4" }), "Start Calibration"]
+							})
+						]
+					}),
+					phase === "done" && finalScore !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "absolute inset-0 flex flex-col items-center justify-center p-6 text-center gap-3 bg-[#06060b]/88 backdrop-blur-sm",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300",
+								children: [wasNewPb ? /* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3.5 h-3.5 text-amber-300" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [wasNewPb ? "New Personal Best · " : "", getAimTier(finalScore)] })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "font-mono-num text-4xl sm:text-5xl font-black text-white tabular-nums",
+								children: finalScore.toLocaleString()
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono-num text-zinc-300",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [accuracyPct, "% accuracy"] }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "text-zinc-600",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [avgMs ?? 0, "ms avg"] }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "text-zinc-600",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Best streak ", bestStreak] }),
+									computeAimXpReward(finalScore, accuracyPct, hits) > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "text-zinc-600",
+										children: "·"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-emerald-300 font-bold",
+										children: [
+											"+",
+											computeAimXpReward(finalScore, accuracyPct, hits),
+											" XP"
+										]
+									})] })
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: startRun,
+								className: "mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl hub-crimson-cta text-xs font-bold text-white cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), "Run Again"]
+							})
+						]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "max-w-3xl mx-auto pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-zinc-400 font-mono-num",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "800+ pts Steady (+10 XP)" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						className: "text-zinc-700",
+						children: "·"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "2,200+ pts Sharpshooter (+18 XP)" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						className: "text-zinc-700",
+						children: "·"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "3,800+ pts Apex Marksman (+28 XP)" })
+				]
+			})
+		]
+	});
+};
+// src/utils/typingStats.ts
+var TYPING_PASSAGES = [
+	"precision braking before the apex lets the rear tires bite as you rocket out of the hairpin under full nitro boost.",
+	"clean portal placement turns vertical momentum into effortless flight across every test chamber in the research facility.",
+	"drafting synergistic multipliers early in a deck run transforms modest pairs into unstoppable high score combos.",
+	"stay calm when the neon track narrows at top speed and feather your steering instead of slamming wide into the rail.",
+	"consistent typing rhythm builds real speed faster than frantic bursts because clean accuracy keeps your flow unbroken.",
+	"upgrading a frost emitter beside a rail sniper slows armored waves right inside your longest line of fire.",
+	"wall kicks and slide jumps link together into smooth speedrun lines that shave whole seconds off your personal best.",
+	"watching enemy telegraphs gives you the split second needed to phase dash safely through heavy shockwaves."
+];
+function computeTypingMetrics(targetText, typedText, elapsedMs) {
+	const targetLen = targetText.length;
+	const clampedTyped = typedText.slice(0, targetLen);
+	const totalTyped = clampedTyped.length;
+	let correctChars = 0;
+	let incorrectChars = 0;
+	for (let i = 0; i < totalTyped; i += 1) if (clampedTyped[i] === targetText[i]) correctChars += 1;
+	else incorrectChars += 1;
+	const minutes = Math.max(elapsedMs / 6e4, 1 / 60);
+	const accuracy = totalTyped > 0 ? Math.round(correctChars / totalTyped * 100) : 100;
+	const grossWpm = Math.round(totalTyped / 5 / minutes);
+	const netWpm = Math.max(0, Math.round(correctChars / 5 / minutes));
+	const progressPercent = targetLen > 0 ? Math.min(100, Math.round(totalTyped / targetLen * 100)) : 0;
+	return {
+		correctChars,
+		incorrectChars,
+		totalTyped,
+		accuracy,
+		grossWpm,
+		netWpm,
+		progressPercent,
+		completed: targetLen > 0 && totalTyped === targetLen
+	};
+}
+function getTypingTier(wpm) {
+	if (wpm >= 95) return {
+		label: "Apex Typist",
+		color: "#facc15"
+	};
+	if (wpm >= 75) return {
+		label: "Nitro Keys",
+		color: "#ff8a2b"
+	};
+	if (wpm >= 55) return {
+		label: "Track Pro",
+		color: "#38bdf8"
+	};
+	if (wpm >= 35) return {
+		label: "Cruiser",
+		color: "#34d399"
+	};
+	return {
+		label: "Warmup",
+		color: "#a1a1aa"
+	};
+}
+function computeTypingSkillReward(wpm, accuracy) {
+	if (accuracy < 80 || wpm < 15) return { xp: 0 };
+	return { xp: Math.min(45, Math.max(12, Math.round(wpm * .45))) + (accuracy >= 98 ? 12 : accuracy >= 94 ? 6 : 0) };
+}
+function pickNextPassageIndex(currentIndex) {
+	if (TYPING_PASSAGES.length <= 1) return 0;
+	return (Math.max(0, Math.floor(currentIndex)) + 1) % TYPING_PASSAGES.length;
+}
+// src/components/TypingSprintPanel.tsx
+var TypingSprintPanel = ({ bestWpm, onCompleteSprint }) => {
+	const [passageIdx, setPassageIdx] = import_react.useState(0);
+	const [typed, setTyped] = import_react.useState("");
+	const [startedAt, setStartedAt] = import_react.useState(null);
+	const [nowMs, setNowMs] = import_react.useState(Date.now());
+	const [finishedAt, setFinishedAt] = import_react.useState(null);
+	const [lastReward, setLastReward] = import_react.useState(null);
+	const inputRef = import_react.useRef(null);
+	const targetText = TYPING_PASSAGES[passageIdx] ?? TYPING_PASSAGES[0];
+	const isRunning = startedAt !== null && finishedAt === null;
+	import_react.useEffect(() => {
+		if (!isRunning) return;
+		const id = window.setInterval(() => setNowMs(Date.now()), 120);
+		return () => window.clearInterval(id);
+	}, [isRunning]);
+	const elapsedMs = import_react.useMemo(() => {
+		if (startedAt === null) return 0;
+		return Math.max(0, (finishedAt ?? nowMs) - startedAt);
+	}, [
+		startedAt,
+		finishedAt,
+		nowMs
+	]);
+	const metrics = import_react.useMemo(() => computeTypingMetrics(targetText, typed, elapsedMs), [
+		targetText,
+		typed,
+		elapsedMs
+	]);
+	const tier = import_react.useMemo(() => getTypingTier(metrics.netWpm), [metrics.netWpm]);
+	const resetSprint = (nextIdx) => {
+		if (nextIdx !== void 0) setPassageIdx(nextIdx);
+		setTyped("");
+		setStartedAt(null);
+		setFinishedAt(null);
+		setLastReward(null);
+		setNowMs(Date.now());
+		setTimeout(() => inputRef.current?.focus(), 0);
+	};
+	const handleChange = (e) => {
+		if (finishedAt !== null) return;
+		const nextVal = e.target.value.slice(0, targetText.length);
+		const ts = Date.now();
+		let effectiveStart = startedAt;
+		if (effectiveStart === null && nextVal.length > 0) {
+			effectiveStart = ts;
+			setStartedAt(ts);
+		}
+		setNowMs(ts);
+		setTyped(nextVal);
+		if (nextVal.length === targetText.length) {
+			setFinishedAt(ts);
+			const finalElapsed = effectiveStart !== null ? Math.max(500, ts - effectiveStart) : 1e3;
+			const finalMetrics = computeTypingMetrics(targetText, nextVal, finalElapsed);
+			const reward = computeTypingSkillReward(finalMetrics.netWpm, finalMetrics.accuracy);
+			setLastReward(reward);
+			onCompleteSprint(finalMetrics.netWpm, finalMetrics.accuracy, reward);
+		}
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-4",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 text-lg font-black text-white",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(Keyboard, { className: "h-5 w-5 text-amber-400" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Typing Sprint" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "rounded-md border border-white/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider",
+							style: {
+								color: tier.color,
+								backgroundColor: "rgba(255,255,255,0.04)"
+							},
+							children: tier.label
+						})
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "mt-0.5 text-xs text-zinc-400",
+					children: "Type the passage cleanly at 80%+ accuracy to earn Hub XP."
+				})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => resetSprint(),
+						className: "flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-200 transition hover:bg-white/10",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5" }), "Reset"]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => resetSprint(pickNextPassageIndex(passageIdx)),
+						className: "flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-500/35 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SkipForward, { className: "h-3.5 w-3.5" }), "Next Passage"]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "grid grid-cols-2 gap-3 sm:grid-cols-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl border border-white/10 bg-black/35 p-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Net WPM"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "mt-0.5 text-2xl font-black tabular-nums text-amber-400",
+							children: startedAt ? metrics.netWpm : 0
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl border border-white/10 bg-black/35 p-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Accuracy"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-0.5 text-2xl font-black tabular-nums text-emerald-300",
+							children: [metrics.accuracy, "%"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl border border-white/10 bg-black/35 p-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: "Progress"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-0.5 text-2xl font-black tabular-nums text-cyan-300",
+							children: [metrics.progressPercent, "%"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl border border-white/10 bg-black/35 p-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-zinc-400",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "h-3 w-3 text-amber-400" }), "Best WPM"]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "mt-0.5 text-2xl font-black tabular-nums text-white",
+							children: bestWpm !== null ? bestWpm : "—"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				onClick: () => inputRef.current?.focus(),
+				className: "cursor-text rounded-2xl border border-white/10 bg-[#0b0d14] p-5 font-mono text-base leading-relaxed tracking-wide shadow-inner",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "mb-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-100",
+							style: { width: `${metrics.progressPercent}%` }
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "select-none break-words",
+						children: targetText.split("").map((ch, idx) => {
+							let cls = "text-zinc-500";
+							if (idx < typed.length) cls = typed[idx] === ch ? "text-emerald-300" : "rounded bg-rose-500/30 text-rose-200 underline decoration-rose-400";
+							else if (idx === typed.length && finishedAt === null) cls = "rounded bg-amber-400/25 text-white ring-1 ring-amber-400/70";
+							return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: cls,
+								children: ch
+							}, idx);
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						ref: inputRef,
+						type: "text",
+						value: typed,
+						onChange: handleChange,
+						"aria-label": "Typing Sprint Input",
+						placeholder: "Click here and start typing the passage above...",
+						spellCheck: false,
+						autoComplete: "off",
+						autoCapitalize: "off",
+						autoCorrect: "off",
+						className: "mt-4 w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 font-mono text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+					})
+				]
+			}),
+			finishedAt !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 text-sm font-bold text-emerald-200",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Zap, { className: "h-4 w-4 text-amber-300" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+						"Sprint Complete! ",
+						/* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+							className: "text-white",
+							children: [metrics.netWpm, " WPM"]
+						}),
+						" at",
+						" ",
+						/* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+							className: "text-white",
+							children: [metrics.accuracy, "%"]
+						}),
+						" accuracy",
+						lastReward && lastReward.xp > 0 ? ` (+${lastReward.xp} XP)` : " (Hit 80%+ accuracy & 15+ WPM to earn XP)"
+					] })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: () => resetSprint(pickNextPassageIndex(passageIdx)),
+					className: "cursor-pointer rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-black transition hover:bg-amber-400",
+					children: "Next Sprint"
+				})]
+			})
+		]
+	});
+};
 /**
 * Classifies an F1 start-light reaction time in milliseconds into a driver reflex tier.
 */
@@ -71076,9 +79498,9 @@ function computeReflexSessionStats(history, personalBestMs) {
 	};
 }
 // src/components/ToolsSuite.tsx
-var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestCps = null, soundEnabled = true, onEnableSound, onNotesChange, onRecordReaction, onRecordCps, onOpenStealth, onActivateStealth, onLaunchRandom }) => {
+var ToolsSuite = ({ initialTool = "calculator", initialArenaMode = "reflex", notesText, bestReactionMs, bestCps = null, bestAimScore = null, bestWpm = null, soundEnabled = true, onEnableSound, onNotesChange, onRecordReaction, onRecordCps, onRecordAim, onRecordTyping, onOpenStealth, onActivateStealth, onLaunchRandom }) => {
 	const [activeTool, setActiveTool] = import_react.useState(initialTool);
-	const [arenaMode, setArenaMode] = import_react.useState("reflex");
+	const [arenaMode, setArenaMode] = import_react.useState(initialArenaMode);
 	const [lightState, setLightState] = import_react.useState("idle");
 	const [litLights, setLitLights] = import_react.useState(0);
 	const [lastMs, setLastMs] = import_react.useState(null);
@@ -71090,7 +79512,11 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 	import_react.useEffect(() => {
 		setActiveTool(initialTool);
 	}, [initialTool]);
+	import_react.useEffect(() => {
+		setArenaMode(initialArenaMode);
+	}, [initialArenaMode]);
 	const goTimeRef = import_react.useRef(0);
+	const resultLockUntilRef = import_react.useRef(0);
 	const timersRef = import_react.useRef([]);
 	const copyTimerRef = import_react.useRef(null);
 	const clearTimers = () => {
@@ -71128,14 +79554,18 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 		}, randomDelay));
 	};
 	const handleF1Press = () => {
-		if (lightState === "idle" || lightState === "result" || lightState === "false-start") startF1Sequence();
-		else if (lightState === "counting") {
+		if (lightState === "idle" || lightState === "result" || lightState === "false-start") {
+			if (lightState !== "idle" && performance.now() < resultLockUntilRef.current) return;
+			startF1Sequence();
+		} else if (lightState === "counting") {
 			clearTimers();
+			resultLockUntilRef.current = performance.now() + 350;
 			setLightState("false-start");
 			soundFx.hit();
 		} else if (lightState === "go") {
 			const elapsed = Math.max(1, Math.round(performance.now() - goTimeRef.current));
 			const beatPb = bestReactionMs === null || elapsed < bestReactionMs;
+			resultLockUntilRef.current = performance.now() + 350;
 			setLastMs(elapsed);
 			setLastWasNewPb(beatPb);
 			setSessionRuns((prev) => recordReflexRun(prev, elapsed, 5));
@@ -71150,7 +79580,8 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 	import_react.useEffect(() => {
 		if (activeTool !== "reaction" || arenaMode !== "reflex") return;
 		const onKeyDown = (e) => {
-			if (e.code !== "Space" || e.repeat) return;
+			if (e.defaultPrevented || e.code !== "Space" || e.repeat) return;
+			if (document.querySelector("[role=\"dialog\"]")) return;
 			const target = e.target;
 			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
 			e.preventDefault();
@@ -71165,7 +79596,7 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 	const lineCount = notesText ? notesText.split("\n").length : 0;
 	const activeRadioChannel = SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? "Night Drive";
 	const radioLive = radioSnap.playing && soundEnabled;
-	const reflexDetail = bestReactionMs !== null && bestCps !== null ? `${bestReactionMs}ms · ${bestCps.toFixed(1)} CPS` : bestReactionMs !== null ? `Best ${bestReactionMs}ms · CPS arena` : bestCps !== null ? `Best ${bestCps.toFixed(1)} CPS · F1 lights` : "F1 starts & click speed";
+	const reflexDetail = bestReactionMs !== null && bestAimScore !== null ? `${bestReactionMs}ms · Aim ${bestAimScore.toLocaleString()}` : bestReactionMs !== null && bestCps !== null ? `${bestReactionMs}ms · ${bestCps.toFixed(1)} CPS` : bestAimScore !== null ? `Best Aim ${bestAimScore.toLocaleString()}` : bestReactionMs !== null ? `Best ${bestReactionMs}ms · CPS & Aim` : bestCps !== null ? `Best ${bestCps.toFixed(1)} CPS · F1 & Aim` : "F1 starts, CPS & Aim";
 	const workspaceTabs = [
 		{
 			id: "calculator",
@@ -71175,9 +79606,15 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 		},
 		{
 			id: "reaction",
-			label: "Reflex & CPS",
+			label: "Skill Arena",
 			detail: reflexDetail,
 			icon: Gauge
+		},
+		{
+			id: "typing",
+			label: "Typing Sprint",
+			detail: bestWpm !== null ? `Best ${bestWpm} WPM` : "Speed & accuracy drill",
+			icon: Keyboard
 		},
 		{
 			id: "radio",
@@ -71219,13 +79656,31 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 				className: "flex flex-wrap items-end justify-between gap-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]",
-						children: "Console Tools"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-zinc-400",
-						children: "Offline calculator, F1 reflex & CPS arena, procedural synth radio, and scratchpad."
-					})]
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--hub-accent-bright)]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Utility Suite" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600",
+									children: "·"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-400",
+									children: "Local Instruments"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							className: "font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]",
+							children: "Console Tools"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-zinc-400",
+							children: "Offline calculator, F1 reflex, CPS & Aim arena, procedural synth radio, and scratchpad."
+						})
+					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-2",
 					children: [
@@ -71256,7 +79711,7 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				role: "tablist",
 				"aria-label": "Select console tool",
-				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3",
+				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3",
 				children: workspaceTabs.map((tab) => {
 					const Icon = tab.icon;
 					const active = activeTool === tab.id;
@@ -71270,8 +79725,12 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 								setActiveTool(tab.id);
 							}
 						},
-						className: `group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden ${active ? "bg-white/[0.06] border border-[var(--hub-accent-border)] shadow-[0_14px_32px_-16px_rgba(var(--hub-accent-glow),0.55)]" : "hub-card-glass hover:border-white/20"}`,
+						className: `group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden hover:-translate-y-0.5 ${active ? "bg-white/[0.065] border border-[var(--hub-accent-border)] shadow-[0_16px_34px_-16px_rgba(var(--hub-accent-glow),0.58),inset_0_1px_0_rgba(255,255,255,0.12)]" : "hub-card-glass hover:border-white/22"}`,
 						children: [
+							active && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: `w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all ${active ? "hub-crimson-cta text-white" : "bg-white/[0.05] border border-white/[0.08] text-zinc-300 group-hover:text-[var(--hub-accent-bright)]"}`,
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-5 h-5" })
@@ -71303,309 +79762,353 @@ var ToolsSuite = ({ initialTool = "calculator", notesText, bestReactionMs, bestC
 						soundEnabled,
 						onEnableSound
 					}),
+					activeTool === "typing" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "relative rounded-3xl hub-card-glass overflow-hidden p-5 sm:p-6",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							"aria-hidden": "true",
+							className: "hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx(TypingSprintPanel, {
+							bestWpm,
+							onCompleteSprint: (wpm, accuracy, reward) => onRecordTyping?.(wpm, accuracy, reward)
+						})]
+					}),
 					activeTool === "notes" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-3xl hub-card-glass overflow-hidden",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.09] flex items-center justify-center",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-4 h-4 text-[var(--hub-accent-bright)]" })
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-base font-bold text-white leading-tight",
-									children: "Studio Scratchpad"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400",
-									children: "Saved automatically in your browser storage."
-								})] })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-3 text-xs",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "font-mono-num text-zinc-400",
+						className: "relative rounded-3xl hub-card-glass overflow-hidden",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.09] flex items-center justify-center",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-4 h-4 text-[var(--hub-accent-bright)]" })
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+										className: "font-display text-base font-bold text-white leading-tight",
+										children: "Studio Scratchpad"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400",
+										children: "Saved automatically in your browser storage."
+									})] })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-3 text-xs",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "font-mono-num text-zinc-400",
+										children: [
+											wordCount,
+											" words · ",
+											lineCount,
+											" ",
+											lineCount === 1 ? "line" : "lines",
+											" · ",
+											notesText.length,
+											" chars"
+										]
+									}), notesText.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: handleCopyNotes,
+												className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
+												children: copiedNotes ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-400" }), "Copied"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5 text-zinc-400" }), "Copy"] })
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: handleDownloadNotes,
+												"aria-label": "Export notes as text file",
+												className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Export .txt"]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => {
+													soundFx.uiReset();
+													onNotesChange("");
+												},
+												"aria-label": "Clear notes",
+												className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/40 text-zinc-400 hover:text-rose-300 text-xs font-semibold transition-colors cursor-pointer",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Clear"]
+											})
+										]
+									})]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "p-5",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+									value: notesText,
+									onChange: (e) => onNotesChange(e.target.value),
+									rows: 12,
+									placeholder: "Write study formulas, game strategies, or quick reminders here...",
+									"aria-label": "Study Notes Scratchpad",
+									className: "w-full rounded-2xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
+								})
+							})
+						]
+					}),
+					activeTool === "reaction" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "relative rounded-3xl hub-card-glass overflow-hidden",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center gap-4",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										role: "tablist",
+										"aria-label": "Select skill benchmark mode",
+										className: "inline-flex items-center p-1 rounded-xl hub-recessed-well shrink-0",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												role: "tab",
+												"aria-selected": arenaMode === "reflex",
+												onClick: () => {
+													soundFx.uiNav();
+													setArenaMode("reflex");
+												},
+												className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${arenaMode === "reflex" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+												children: "F1 Start Lights"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												role: "tab",
+												"aria-selected": arenaMode === "cps",
+												onClick: () => {
+													soundFx.uiNav();
+													clearTimers();
+													setLightState("idle");
+													setLitLights(0);
+													setArenaMode("cps");
+												},
+												className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${arenaMode === "cps" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+												children: "CPS Turbo Test"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												role: "tab",
+												"aria-selected": arenaMode === "aim",
+												onClick: () => {
+													soundFx.uiNav();
+													clearTimers();
+													setLightState("idle");
+													setLitLights(0);
+													setArenaMode("aim");
+												},
+												className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${arenaMode === "aim" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+												children: "Aim Trainer"
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+										className: "font-display text-lg font-bold text-white leading-tight",
+										children: arenaMode === "reflex" ? "F1 Start Lights Reflex Gantry" : arenaMode === "cps" ? "CPS Click-Speed Turbo Test" : "Apex Precision Aim Trainer"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 mt-0.5",
+										children: arenaMode === "reflex" ? "Wait for all 5 red pods to ignite, then launch the instant they go dark. Beat 350ms to earn Skill XP." : arenaMode === "cps" ? "Click as fast as possible for 5 or 10 seconds to test your peak clicks-per-second and earn Skill XP." : "Track and click glowing targets as fast and accurately as possible to beat your high score and earn Skill XP."
+									})] })]
+								}), arenaMode === "reflex" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-5 font-mono-num text-xs",
 									children: [
-										wordCount,
-										" words · ",
-										lineCount,
-										" ",
-										lineCount === 1 ? "line" : "lines",
-										" · ",
-										notesText.length,
-										" chars"
-									]
-								}), notesText.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-1.5",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: handleCopyNotes,
-											className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
-											children: copiedNotes ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5 text-emerald-400" }), "Copied"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5 text-zinc-400" }), "Copy"] })
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "text-right",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-[11px] text-zinc-500",
+												children: "Last Run"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-sm font-bold text-white",
+												children: lastMs !== null ? `${lastMs} ms` : "—"
+											})]
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: handleDownloadNotes,
-											"aria-label": "Export notes as text file",
-											className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-glass-btn text-xs font-semibold cursor-pointer",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Export .txt"]
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "h-7 w-px bg-white/[0.08]",
+											"aria-hidden": "true"
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => {
-												soundFx.uiReset();
-												onNotesChange("");
-											},
-											"aria-label": "Clear notes",
-											className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/40 text-zinc-400 hover:text-rose-300 text-xs font-semibold transition-colors cursor-pointer",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Clear"]
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "text-right",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-[11px] text-zinc-500",
+												children: "Session Avg"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-sm font-bold text-zinc-200",
+												children: reflexStats.averageMs !== null ? `${reflexStats.averageMs} ms` : "—"
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "h-7 w-px bg-white/[0.08]",
+											"aria-hidden": "true"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "text-right",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-[11px] text-zinc-500",
+												children: "Personal Best"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-sm font-bold text-[var(--hub-accent-bright)]",
+												children: bestReactionMs !== null ? `${bestReactionMs} ms` : "—"
+											})]
 										})
 									]
 								})]
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "p-5",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
-								value: notesText,
-								onChange: (e) => onNotesChange(e.target.value),
-								rows: 12,
-								placeholder: "Write study formulas, game strategies, or quick reminders here...",
-								"aria-label": "Study Notes Scratchpad",
-								className: "w-full rounded-2xl bg-[#07070c] border border-white/[0.08] focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
-							})
-						})]
-					}),
-					activeTool === "reaction" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-3xl hub-card-glass overflow-hidden",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center gap-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									role: "tablist",
-									"aria-label": "Select skill benchmark mode",
-									className: "inline-flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										role: "tab",
-										"aria-selected": arenaMode === "reflex",
-										onClick: () => {
-											soundFx.uiNav();
-											setArenaMode("reflex");
-										},
-										className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${arenaMode === "reflex" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
-										children: "F1 Start Lights"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										role: "tab",
-										"aria-selected": arenaMode === "cps",
-										onClick: () => {
-											soundFx.uiNav();
-											clearTimers();
-											setLightState("idle");
-											setLitLights(0);
-											setArenaMode("cps");
-										},
-										className: `px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${arenaMode === "cps" ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
-										children: "CPS Turbo Test"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-lg font-bold text-white leading-tight",
-									children: arenaMode === "reflex" ? "F1 Start Lights Reflex Gantry" : "CPS Click-Speed Turbo Test"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 mt-0.5",
-									children: arenaMode === "reflex" ? "Wait for all 5 red pods to ignite, then launch the instant they go dark. Beat 350ms to earn Skill XP." : "Click as fast as possible for 5 or 10 seconds to test your peak clicks-per-second and earn Skill XP."
-								})] })]
-							}), arenaMode === "reflex" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-5 font-mono-num text-xs",
+							}),
+							arenaMode === "cps" ? /* @__PURE__ */ import_jsx_runtime.jsx(CpsTesterPanel, {
+								bestCps,
+								onCompleteCps: (cps, xpReward) => onRecordCps?.(cps, xpReward)
+							}) : arenaMode === "aim" ? /* @__PURE__ */ import_jsx_runtime.jsx(AimTrainerPanel, {
+								bestAimScore,
+								onCompleteAim: (score, xpReward) => onRecordAim?.(score, xpReward)
+							}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "p-6 sm:p-10 space-y-8 text-center",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-right",
+										className: "relative max-w-2xl mx-auto pt-3",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[11px] text-zinc-500",
-											children: "Last Run"
+											"aria-hidden": "true",
+											className: "absolute left-8 right-8 top-0 h-3 rounded-full bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-950 border border-white/10 shadow-lg"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-sm font-bold text-white",
-											children: lastMs !== null ? `${lastMs} ms` : "—"
+											className: "relative flex items-center justify-center gap-3 sm:gap-5 pt-2.5",
+											children: [
+												1,
+												2,
+												3,
+												4,
+												5
+											].map((pod) => {
+												const on = lightState === "counting" && pod <= litLights;
+												const go = lightState === "go";
+												return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "bg-gradient-to-b from-[#1a1922] to-[#08080c] border border-white/12 rounded-2xl p-2.5 sm:p-3.5 flex flex-col gap-2.5 shadow-[0_18px_34px_-12px_rgba(0,0,0,0.95)]",
+													children: [0, 1].map((lamp) => /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: `relative w-8 h-8 sm:w-11 sm:h-11 rounded-full transition-all duration-100 ${on ? "bg-radial from-[#ff9898] via-[#ff1e2d] to-[#8a0812] shadow-[0_0_28px_5px_rgba(255,30,45,0.88)] ring-2 ring-red-400/75" : go ? "bg-emerald-950/70 border border-emerald-400/45 shadow-[0_0_16px_rgba(16,185,129,0.25)]" : "bg-[#0f0f15] border border-white/[0.08] shadow-inner"}` }, lamp))
+												}, pod);
+											})
 										})]
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "h-7 w-px bg-white/[0.08]",
-										"aria-hidden": "true"
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: handleF1Press,
+										className: `w-full max-w-xl mx-auto py-8 px-6 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold tracking-tight transition-all active:scale-[0.985] cursor-pointer ${lightState === "go" ? "bg-gradient-to-r from-emerald-400 to-emerald-500 text-zinc-950 shadow-[0_0_48px_-4px_rgba(16,185,129,0.8)] scale-[1.01]" : lightState === "false-start" ? "bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-[0_0_36px_-6px_rgba(244,63,94,0.75)]" : "hub-recessed-well hover:bg-[#12111a] hover:border-[var(--hub-accent-border)] text-white shadow-[0_22px_44px_-18px_rgba(0,0,0,0.95),inset_0_2px_12px_rgba(0,0,0,0.7)]"}`,
+										children: [
+											lightState === "idle" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "flex flex-col items-center gap-1.5",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Click or Press Space to Start" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-xs font-sans font-medium text-zinc-400",
+													children: "5 lights ignite sequentially, then cut out at a random interval"
+												})]
+											}),
+											lightState === "counting" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "flex flex-col items-center gap-1.5",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Hold Steady…" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-xs font-sans font-medium text-zinc-400",
+													children: "Wait for lights out before reacting"
+												})]
+											}),
+											lightState === "go" && "GO! LAUNCH NOW!",
+											lightState === "false-start" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "flex flex-col items-center gap-1",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Jump Start" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-xs font-sans font-medium text-rose-100",
+													children: "Too early — click or press Space to retry"
+												})]
+											}),
+											lightState === "result" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "flex flex-col items-center gap-1.5",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+													className: "font-mono-num text-3xl sm:text-4xl text-white",
+													children: [lastMs, " ms"]
+												}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+													className: "text-xs font-sans font-semibold text-[var(--hub-accent-bright)]",
+													children: [
+														lastWasNewPb ? "New Personal Best · " : "",
+														reflexTier,
+														" · Click or press Space to run again"
+													]
+												})]
+											})
+										]
+									}),
+									reflexStats.count > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "max-w-xl mx-auto rounded-2xl bg-white/[0.025] border border-white/[0.08] px-4 py-3 text-left space-y-2.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center gap-3 font-mono-num text-zinc-300",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+														className: "text-zinc-500 uppercase tracking-wider text-[10px] font-bold",
+														children: [
+															"Last ",
+															reflexStats.count,
+															" ",
+															reflexStats.count === 1 ? "Run" : "Runs"
+														]
+													}),
+													reflexStats.spreadMs !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+														"Spread ±",
+														Math.round(reflexStats.spreadMs / 2),
+														"ms"
+													] }),
+													reflexStats.latestDeltaVsPb !== null && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: reflexStats.latestDeltaVsPb <= 0 ? "text-emerald-400 font-semibold" : "text-zinc-400",
+														children: reflexStats.latestDeltaVsPb <= 0 ? "Matched PB" : `+${reflexStats.latestDeltaVsPb}ms vs PB`
+													})
+												]
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => {
+													soundFx.uiReset();
+													setSessionRuns([]);
+													setLastMs(null);
+													setLastWasNewPb(false);
+													setLightState("idle");
+												},
+												className: "inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3 h-3" }), "Reset Session"]
+											})]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "grid grid-cols-5 gap-2",
+											children: Array.from({ length: 5 }).map((_, idx) => {
+												const val = sessionRuns[idx];
+												const isSessionBest = val !== void 0 && reflexStats.bestMs !== null && val === reflexStats.bestMs;
+												return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: `rounded-xl px-2 py-1.5 text-center font-mono-num border ${val === void 0 ? "bg-black/30 border-white/[0.05] text-zinc-600" : isSessionBest ? "bg-emerald-500/12 border-emerald-400/35 text-emerald-200" : "bg-white/[0.04] border-white/[0.08] text-zinc-200"}`,
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "text-[10px] text-zinc-500",
+														children: ["#", idx + 1]
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "text-xs font-bold tabular-nums",
+														children: val !== void 0 ? `${val}ms` : "—"
+													})]
+												}, idx);
+											})
+										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-right",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[11px] text-zinc-500",
-											children: "Session Avg"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-sm font-bold text-zinc-200",
-											children: reflexStats.averageMs !== null ? `${reflexStats.averageMs} ms` : "—"
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "h-7 w-px bg-white/[0.08]",
-										"aria-hidden": "true"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-right",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[11px] text-zinc-500",
-											children: "Personal Best"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-sm font-bold text-[var(--hub-accent-bright)]",
-											children: bestReactionMs !== null ? `${bestReactionMs} ms` : "—"
-										})]
+										className: "max-w-xl mx-auto pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-zinc-400 font-mono-num",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "<200ms Apex Pro (+30 XP)" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												"aria-hidden": "true",
+												className: "text-zinc-700",
+												children: "·"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "<260ms Podium (+18 XP)" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												"aria-hidden": "true",
+												className: "text-zinc-700",
+												children: "·"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "<350ms Track Ready (+10 XP)" })
+										]
 									})
 								]
-							})]
-						}), arenaMode === "cps" ? /* @__PURE__ */ import_jsx_runtime.jsx(CpsTesterPanel, {
-							bestCps,
-							onCompleteCps: (cps, xpReward) => onRecordCps?.(cps, xpReward)
-						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-6 sm:p-10 space-y-8 text-center",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "relative max-w-2xl mx-auto pt-3",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										"aria-hidden": "true",
-										className: "absolute left-8 right-8 top-0 h-3 rounded-full bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-950 border border-white/10 shadow-lg"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "relative flex items-center justify-center gap-3 sm:gap-5 pt-2.5",
-										children: [
-											1,
-											2,
-											3,
-											4,
-											5
-										].map((pod) => {
-											const on = lightState === "counting" && pod <= litLights;
-											const go = lightState === "go";
-											return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "bg-gradient-to-b from-[#1a1922] to-[#08080c] border border-white/12 rounded-2xl p-2.5 sm:p-3.5 flex flex-col gap-2.5 shadow-[0_18px_34px_-12px_rgba(0,0,0,0.95)]",
-												children: [0, 1].map((lamp) => /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: `relative w-8 h-8 sm:w-11 sm:h-11 rounded-full transition-all duration-100 ${on ? "bg-radial from-[#ff9898] via-[#ff1e2d] to-[#8a0812] shadow-[0_0_28px_5px_rgba(255,30,45,0.88)] ring-2 ring-red-400/75" : go ? "bg-emerald-950/70 border border-emerald-400/45 shadow-[0_0_16px_rgba(16,185,129,0.25)]" : "bg-[#0f0f15] border border-white/[0.08] shadow-inner"}` }, lamp))
-											}, pod);
-										})
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: handleF1Press,
-									className: `w-full max-w-xl mx-auto py-8 px-6 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold tracking-tight transition-all active:scale-[0.985] cursor-pointer ${lightState === "go" ? "bg-gradient-to-r from-emerald-400 to-emerald-500 text-zinc-950 shadow-[0_0_48px_-4px_rgba(16,185,129,0.8)] scale-[1.01]" : lightState === "false-start" ? "bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-[0_0_36px_-6px_rgba(244,63,94,0.75)]" : "bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[var(--hub-accent-border)] text-white shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]"}`,
-									children: [
-										lightState === "idle" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "flex flex-col items-center gap-1.5",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Click or Press Space to Start" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-xs font-sans font-medium text-zinc-400",
-												children: "5 lights ignite sequentially, then cut out at a random interval"
-											})]
-										}),
-										lightState === "counting" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "flex flex-col items-center gap-1.5",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Hold Steady…" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-xs font-sans font-medium text-zinc-400",
-												children: "Wait for lights out before reacting"
-											})]
-										}),
-										lightState === "go" && "GO! LAUNCH NOW!",
-										lightState === "false-start" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "flex flex-col items-center gap-1",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Jump Start" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-xs font-sans font-medium text-rose-100",
-												children: "Too early — click or press Space to retry"
-											})]
-										}),
-										lightState === "result" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "flex flex-col items-center gap-1.5",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "font-mono-num text-3xl sm:text-4xl text-white",
-												children: [lastMs, " ms"]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-xs font-sans font-semibold text-[var(--hub-accent-bright)]",
-												children: [
-													lastWasNewPb ? "New Personal Best · " : "",
-													reflexTier,
-													" · Click or press Space to run again"
-												]
-											})]
-										})
-									]
-								}),
-								reflexStats.count > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "max-w-xl mx-auto rounded-2xl bg-white/[0.025] border border-white/[0.08] px-4 py-3 text-left space-y-2.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-2 text-xs",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center gap-3 font-mono-num text-zinc-300",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "text-zinc-500 uppercase tracking-wider text-[10px] font-bold",
-													children: [
-														"Last ",
-														reflexStats.count,
-														" ",
-														reflexStats.count === 1 ? "Run" : "Runs"
-													]
-												}),
-												reflexStats.spreadMs !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-													"Spread ±",
-													Math.round(reflexStats.spreadMs / 2),
-													"ms"
-												] }),
-												reflexStats.latestDeltaVsPb !== null && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: reflexStats.latestDeltaVsPb <= 0 ? "text-emerald-400 font-semibold" : "text-zinc-400",
-													children: reflexStats.latestDeltaVsPb <= 0 ? "Matched PB" : `+${reflexStats.latestDeltaVsPb}ms vs PB`
-												})
-											]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => {
-												soundFx.uiReset();
-												setSessionRuns([]);
-												setLastMs(null);
-												setLastWasNewPb(false);
-												setLightState("idle");
-											},
-											className: "inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3 h-3" }), "Reset Session"]
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "grid grid-cols-5 gap-2",
-										children: Array.from({ length: 5 }).map((_, idx) => {
-											const val = sessionRuns[idx];
-											const isSessionBest = val !== void 0 && reflexStats.bestMs !== null && val === reflexStats.bestMs;
-											return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: `rounded-xl px-2 py-1.5 text-center font-mono-num border ${val === void 0 ? "bg-black/30 border-white/[0.05] text-zinc-600" : isSessionBest ? "bg-emerald-500/12 border-emerald-400/35 text-emerald-200" : "bg-white/[0.04] border-white/[0.08] text-zinc-200"}`,
-												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "text-[10px] text-zinc-500",
-													children: ["#", idx + 1]
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-xs font-bold tabular-nums",
-													children: val !== void 0 ? `${val}ms` : "—"
-												})]
-											}, idx);
-										})
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "max-w-xl mx-auto pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-zinc-400 font-mono-num",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "<200ms Apex Pro (+30 XP)" }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											"aria-hidden": "true",
-											className: "text-zinc-700",
-											children: "·"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "<260ms Podium (+18 XP)" }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											"aria-hidden": "true",
-											className: "text-zinc-700",
-											children: "·"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "<350ms Track Ready (+10 XP)" })
-									]
-								})
-							]
-						})]
+							})
+						]
 					})
 				]
 			}, activeTool)
@@ -71670,13 +80173,31 @@ var StealthCenter = ({ activePresetId, panicKey, onSelectPreset, onChangePanicKe
 				className: "flex flex-wrap items-end justify-between gap-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]",
-						children: "Stealth & Privacy"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-zinc-400 max-w-2xl",
-						children: "Disguise your browser tab in one click or swap the entire screen to an offline scientific calculator with your panic key."
-					})]
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--hub-accent-bright)]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Privacy & Cloak" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600",
+									children: "·"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-400",
+									children: "Instant Disguise"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							className: "font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]",
+							children: "Stealth & Privacy"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-zinc-400 max-w-2xl",
+							children: "Disguise your browser tab in one click or swap the entire screen to an offline scientific calculator with your panic key."
+						})
+					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: onActivateStealth,
@@ -71685,111 +80206,122 @@ var StealthCenter = ({ activePresetId, panicKey, onSelectPreset, onChangePanicKe
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "rounded-3xl hub-card-glass overflow-hidden",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "px-6 pt-5 pb-0 border-b border-white/[0.07] bg-[#08080d]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center justify-between gap-4 pb-4",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-lg text-white",
-							children: "Browser Tab Cloak"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-zinc-400 mt-0.5",
-							children: "Live preview of how this tab appears in your browser strip."
-						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "text-xs font-mono-num text-zinc-400",
-							children: ["Active preset: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-[var(--hub-accent-bright)]",
-								children: activePreset.label
+				className: "relative rounded-3xl hub-card-glass overflow-hidden",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-6 pt-5 pb-0 border-b border-white/[0.07] bg-[#08080d]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center justify-between gap-4 pb-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-lg text-white",
+								children: "Browser Tab Cloak"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-zinc-400 mt-0.5",
+								children: "Live preview of how this tab appears in your browser strip."
+							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-xs font-mono-num text-zinc-400",
+								children: ["Active preset: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-[var(--hub-accent-bright)]",
+									children: activePreset.label
+								})]
 							})]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						"aria-label": "Live browser tab preview",
-						className: "flex items-end gap-1.5 pt-2 px-3 rounded-t-2xl bg-[#12121a] border-x border-t border-white/[0.08] overflow-x-auto no-scrollbar",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "hidden sm:flex items-center gap-1.5 px-2 pb-3 shrink-0",
-								"aria-hidden": "true",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-white/15" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-white/15" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-white/15" })
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2.5 bg-[#1e1e29] border-x border-t border-white/12 rounded-t-xl px-4 py-2.5 min-w-[230px] max-w-[300px] shadow-md",
-								children: [
-									activePreset.id === "none" ? /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-										size: 16,
-										className: "rounded shrink-0"
-									}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "w-4 h-4 rounded text-[9px] font-bold text-white flex items-center justify-center shrink-0",
-										style: { backgroundColor: activePreset.faviconBg },
-										children: activePreset.faviconSymbol
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-xs text-white truncate flex-1 font-medium",
-										children: activePreset.tabTitle
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx(X, {
-										className: "w-3 h-3 text-zinc-400 shrink-0",
-										"aria-hidden": "true"
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								"aria-hidden": "true",
-								className: "hidden sm:flex items-center gap-2 px-3.5 py-2.5 text-zinc-500 text-xs shrink-0",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "New Tab" }), /* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5 ml-2" })]
-							})
-						]
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5",
-					children: CLOAK_PRESETS.map((preset) => {
-						const active = activePresetId === preset.id;
-						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => onSelectPreset(preset.id),
-							"aria-pressed": active,
-							className: `text-left rounded-2xl p-4 border transition-all cursor-pointer space-y-2.5 ${active ? "border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]" : "border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]"}`,
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							"aria-label": "Live browser tab preview",
+							className: "flex items-end gap-1.5 pt-2 px-3 rounded-t-2xl bg-[#12121a] border-x border-t border-white/[0.08] overflow-x-auto no-scrollbar",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-3 min-w-0",
-										children: [preset.id === "none" ? /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
-											size: 30,
-											className: "rounded-lg shrink-0"
+									className: "hidden sm:flex items-center gap-1.5 px-2 pb-3 shrink-0",
+									"aria-hidden": "true",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-white/15" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-white/15" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-white/15" })
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2.5 bg-[#1e1e29] border-x border-t border-white/12 rounded-t-xl px-4 py-2.5 min-w-[230px] max-w-[300px] shadow-md",
+									children: [
+										activePreset.id === "none" ? /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
+											size: 16,
+											className: "rounded shrink-0"
 										}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "w-7 h-7 rounded-lg text-white font-bold text-xs flex items-center justify-center shrink-0 shadow",
-											style: { backgroundColor: preset.faviconBg },
-											children: preset.faviconSymbol
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-display font-bold text-sm text-white truncate",
-											children: preset.label
-										})]
-									}), active && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--hub-accent-bright)] shrink-0",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), " Active"]
-									})]
+											className: "w-4 h-4 rounded text-[9px] font-bold text-white flex items-center justify-center shrink-0",
+											style: { backgroundColor: activePreset.faviconBg },
+											children: activePreset.faviconSymbol
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-xs text-white truncate flex-1 font-medium",
+											children: activePreset.tabTitle
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx(X, {
+											className: "w-3 h-3 text-zinc-400 shrink-0",
+											"aria-hidden": "true"
+										})
+									]
 								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] font-mono text-zinc-300 truncate",
-									children: preset.tabTitle
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 leading-relaxed",
-									children: preset.description
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									"aria-hidden": "true",
+									className: "hidden sm:flex items-center gap-2 px-3.5 py-2.5 text-zinc-500 text-xs shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "New Tab" }), /* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5 ml-2" })]
 								})
 							]
-						}, preset.id);
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5",
+						children: CLOAK_PRESETS.map((preset) => {
+							const active = activePresetId === preset.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onSelectPreset(preset.id),
+								"aria-pressed": active,
+								className: `text-left rounded-2xl p-4 border transition-all cursor-pointer space-y-2.5 hover:-translate-y-0.5 ${active ? "border-[var(--hub-accent-border)] bg-white/[0.065] shadow-[0_16px_32px_-14px_rgba(var(--hub-accent-glow),0.55),inset_0_1px_0_rgba(255,255,255,0.12)]" : "border-white/[0.08] bg-white/[0.025] hover:border-white/22 hover:bg-white/[0.055]"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-3 min-w-0",
+											children: [preset.id === "none" ? /* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
+												size: 30,
+												className: "rounded-lg shrink-0"
+											}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "w-7 h-7 rounded-lg text-white font-bold text-xs flex items-center justify-center shrink-0 shadow",
+												style: { backgroundColor: preset.faviconBg },
+												children: preset.faviconSymbol
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display font-bold text-sm text-white truncate",
+												children: preset.label
+											})]
+										}), active && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--hub-accent-bright)] shrink-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), " Active"]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-[11px] font-mono text-zinc-300 truncate",
+										children: preset.tabTitle
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 leading-relaxed",
+										children: preset.description
+									})
+								]
+							}, preset.id);
+						})
 					})
-				})]
+				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "rounded-3xl hub-card-glass p-6 space-y-4",
+				className: "relative rounded-3xl hub-card-glass overflow-hidden p-6 space-y-4",
 				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2.5",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Keyboard, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
@@ -71813,7 +80345,7 @@ var StealthCenter = ({ activePresetId, panicKey, onSelectPreset, onChangePanicKe
 									onChangePanicKey(opt.key);
 								},
 								"aria-pressed": selected,
-								className: `p-4 rounded-2xl border text-left flex items-center gap-4 transition-all cursor-pointer ${selected ? "border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]" : "border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]"}`,
+								className: `p-4 rounded-2xl border text-left flex items-center gap-4 transition-all cursor-pointer hover:-translate-y-0.5 ${selected ? "border-[var(--hub-accent-border)] bg-white/[0.065] shadow-[0_16px_32px_-14px_rgba(var(--hub-accent-glow),0.55),inset_0_1px_0_rgba(255,255,255,0.12)]" : "border-white/[0.08] bg-white/[0.025] hover:border-white/22 hover:bg-white/[0.055]"}`,
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: `w-11 h-11 rounded-xl font-mono-num text-sm font-bold flex items-center justify-center shrink-0 ${selected ? "hub-crimson-cta text-white" : "hub-keycap text-[var(--hub-accent-bright)]"}`,
 									children: opt.badge
@@ -71899,8 +80431,126 @@ var StealthCenter = ({ activePresetId, panicKey, onSelectPreset, onChangePanicKe
 		]
 	});
 };
+// src/components/UpNextQueueBar.tsx
+var UpNextQueueBar = ({ queueIds, catalog, onPlayNext, onPromoteToFront, onRemoveFromQueue, onClearQueue, onContextMenuGame }) => {
+	const byId = new Map(catalog.map((g) => [g.id, g]));
+	const queuedGames = queueIds.map((id) => byId.get(id)).filter((g) => Boolean(g));
+	if (queuedGames.length === 0) return null;
+	const nextGame = queuedGames[0];
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+		"aria-label": "Up Next Play Queue",
+		"data-up-next-queue": "true",
+		className: "rounded-2xl hub-card-glass border-[var(--hub-accent-border)] p-3.5 sm:p-4 space-y-3",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "flex flex-wrap items-center justify-between gap-2.5",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-2.5 min-w-0",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "w-8 h-8 rounded-xl bg-[rgba(var(--hub-accent-glow),0.16)] border border-[var(--hub-accent-border)] flex items-center justify-center shrink-0",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(ListMusic, { className: "w-4 h-4 text-[var(--hub-accent-bright)]" })
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "min-w-0",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-baseline gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-base font-extrabold text-white tracking-[-0.015em]",
+							children: "Up Next Queue"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono-num text-xs text-zinc-400",
+							children: [
+								queuedGames.length,
+								" ",
+								queuedGames.length === 1 ? "game" : "games",
+								" lined up"
+							]
+						})]
+					})
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-2 shrink-0",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onPlayNext(nextGame),
+					className: "h-8 px-3.5 rounded-xl hub-crimson-cta text-xs font-display font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3.5 h-3.5 fill-current" }),
+						"Play Next: ",
+						nextGame.title
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => {
+						soundFx.uiReset();
+						onClearQueue();
+					},
+					"aria-label": "Clear Up Next Queue",
+					className: "h-8 px-2.5 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-400 hover:text-rose-200 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "hidden sm:inline",
+						children: "Clear"
+					})]
+				})]
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "flex items-center gap-2 overflow-x-auto pb-0.5",
+			children: queuedGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				onContextMenu: (e) => {
+					if (!onContextMenuGame) return;
+					e.preventDefault();
+					soundFx.uiOpen();
+					onContextMenuGame(game, e.clientX, e.clientY);
+				},
+				className: `group flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded-xl border shrink-0 transition-all ${idx === 0 ? "bg-[rgba(var(--hub-accent-glow),0.14)] border-[var(--hub-accent-border)]" : "hub-recessed-well border-white/[0.08] hover:border-white/20"}`,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-mono-num text-[10px] font-bold text-zinc-500 w-4 text-center",
+						children: idx + 1
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => onPlayNext(game),
+						className: "flex items-center gap-2 text-left cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-7 h-7 rounded-lg overflow-hidden ring-1 ring-white/15 shrink-0",
+							children: game.coverImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: game.coverImage,
+								alt: game.title,
+								referrerPolicy: "no-referrer",
+								className: "w-full h-full object-cover"
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx(CustomGamePosterArt, { gameId: game.id })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-xs font-bold text-white hover:text-[var(--hub-accent-bright)] transition-colors whitespace-nowrap",
+							children: game.title
+						})]
+					}),
+					idx > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => {
+							soundFx.uiNav();
+							onPromoteToFront(game.id);
+						},
+						title: `Move ${game.title} to front of queue`,
+						"aria-label": `Move ${game.title} to front of queue`,
+						className: "w-6 h-6 rounded-lg text-zinc-500 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-colors cursor-pointer",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpToLine, { className: "w-3 h-3" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => {
+							soundFx.uiClose();
+							onRemoveFromQueue(game.id);
+						},
+						"aria-label": `Remove ${game.title} from queue`,
+						className: "w-6 h-6 rounded-lg text-zinc-500 hover:text-rose-300 hover:bg-white/[0.08] flex items-center justify-center transition-colors cursor-pointer",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3 h-3" })
+					})
+				]
+			}, game.id))
+		})]
+	});
+};
 // src/components/CommandPalette.tsx
-var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, recentPlays = [], currentAccent = "ember", soundEnabled = true, radioPlaying = false, radioChannelTitle = "Night Drive", onClose, onLaunchGame, onLaunchRandom, onOpenCalculator, onOpenRadio, onToggleRadio, onOpenReflexCps, onOpenFavorites, onOpenProfile, onOpenDailyQuests, onOpenMysteryWheel, onOpenSettings, onOpenShortcuts, onCycleAccent, onToggleSound, onActivateStealth }) => {
+var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, recentPlays = [], currentAccent = "ember", soundEnabled = true, radioPlaying = false, radioChannelTitle = "Night Drive", onClose, onLaunchGame, onLaunchRandom, onOpenCalculator, onOpenRadio, onToggleRadio, onOpenReflexCps, onOpenAimTrainer, onOpenFavorites, onOpenProfile, onOpenDailyQuests, onOpenMysteryWheel, onOpenSettings, onOpenShortcuts, onCycleAccent, onToggleSound, onActivateStealth }) => {
 	const [query, setQuery] = import_react.useState("");
 	const [selectedIndex, setSelectedIndex] = import_react.useState(0);
 	const inputRef = import_react.useRef(null);
@@ -71923,7 +80573,7 @@ var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, recentPlays
 	const q = query.trim().toLowerCase();
 	const recentGames = import_react.useMemo(() => q ? [] : getRecentlyPlayedGames(GAMES_CATALOG, recentPlays, 3), [q, recentPlays]);
 	const matchingGames = import_react.useMemo(() => searchCatalogGames(GAMES_CATALOG, q, recentPlays), [q, recentPlays]);
-	const nextAccentLabel = HUB_ACCENT_LABELS[getNextAccentId(currentAccent)];
+	const nextAccentLabel = HUB_ACCENT_LABELS[getNextAccentId(currentAccent, ALL_HUB_ACCENT_ORDER)];
 	const currentAccentLabel = HUB_ACCENT_LABELS[currentAccent];
 	const allQuickActions = import_react.useMemo(() => [
 		...onOpenProfile ? [{
@@ -72094,7 +80744,7 @@ var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, recentPlays
 		...onOpenRadio ? [{
 			id: "open-radio",
 			label: "Open Offline Synth Radio Deck",
-			hint: "3 Channels",
+			hint: "6 Channels",
 			keywords: [
 				"radio",
 				"music",
@@ -72127,6 +80777,26 @@ var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, recentPlays
 			icon: Zap,
 			run: () => {
 				onOpenReflexCps();
+				onClose();
+			}
+		}] : [],
+		...onOpenAimTrainer ? [{
+			id: "open-aim",
+			label: "Open Apex Precision Aim Trainer",
+			hint: "Target Drill & XP",
+			keywords: [
+				"aim",
+				"trainer",
+				"target",
+				"crosshair",
+				"accuracy",
+				"fps",
+				"drill",
+				"xp"
+			],
+			icon: Crosshair,
+			run: () => {
+				onOpenAimTrainer();
 				onClose();
 			}
 		}] : [],
@@ -72201,6 +80871,7 @@ var CommandPalette = ({ open, highScores = {}, gamePlaySeconds = {}, recentPlays
 		onToggleRadio,
 		onOpenRadio,
 		onOpenReflexCps,
+		onOpenAimTrainer,
 		onOpenFavorites,
 		onActivateStealth,
 		onOpenCalculator,
@@ -72480,6 +81151,11 @@ var KeyboardShortcutsModal = ({ open, panicKey, onClose }) => {
 			keys: ["Shift", "R"],
 			label: "Toggle Offline Synth Radio",
 			detail: "Start or pause background beats instantly from the hub"
+		},
+		{
+			keys: ["Right-Click"],
+			label: "Game Quick Menu",
+			detail: "Right-click any game to pin, queue, set goals, edit playlists, or open its Dossier"
 		},
 		{
 			keys: ["?"],
@@ -104577,19 +113253,6 @@ var RankTierCarousel = ({ totalXp, activeTierIndex, rankTier, totalGamesCount })
 			}
 		}
 	};
-	const handleTrackKeyDown = (e) => {
-		if (e.key === "ArrowRight") {
-			e.preventDefault();
-			const next = Math.min(HUB_RANK_TIERS.length - 1, selectedIdx + 1);
-			setSelectedIdx(next);
-			scrollToTier(next, true);
-		} else if (e.key === "ArrowLeft") {
-			e.preventDefault();
-			const prev = Math.max(0, selectedIdx - 1);
-			setSelectedIdx(prev);
-			scrollToTier(prev, true);
-		}
-	};
 	const inspectedSummary = import_react.useMemo(() => getTierProgressSummary(selectedIdx, totalXp), [selectedIdx, totalXp]);
 	const roadmapFillPercent = HUB_RANK_TIERS.length > 1 ? Math.round(activeTierIndex / (HUB_RANK_TIERS.length - 1) * 100) : 100;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -104604,7 +113267,7 @@ var RankTierCarousel = ({ totalXp, activeTierIndex, rankTier, totalGamesCount })
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap items-center gap-x-2.5 gap-y-0.5",
 						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-4 h-4 text-[#ff7a1a] shrink-0" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 								className: "font-display text-base sm:text-lg font-extrabold text-white",
 								children: "Rank Levels & Divisions"
@@ -104670,7 +113333,6 @@ var RankTierCarousel = ({ totalXp, activeTierIndex, rankTier, totalGamesCount })
 						ref: scrollerRef,
 						onScroll: updateScrollAffordances,
 						onWheel: handleWheel,
-						onKeyDown: handleTrackKeyDown,
 						role: "region",
 						"aria-label": "Scrollable rank levels track",
 						tabIndex: 0,
@@ -104694,15 +113356,15 @@ var RankTierCarousel = ({ totalXp, activeTierIndex, rankTier, totalGamesCount })
 									setSelectedIdx(idx);
 									scrollToTier(idx, true);
 								},
-								className: `snap-start shrink-0 w-[124px] sm:w-[132px] rounded-2xl px-2.5 py-3 border text-center flex flex-col items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${isCurrent ? "bg-gradient-to-b from-white/[0.09] to-white/[0.025] border-[#ff6a00]/65 shadow-[0_10px_24px_-14px_rgba(255,90,0,0.65)]" : isSelected ? "bg-white/[0.07] border-white/30" : isCleared ? "bg-emerald-500/[0.05] border-emerald-400/25 hover:border-emerald-400/45" : "bg-white/[0.02] border-white/[0.07] hover:bg-white/[0.045] hover:border-white/15"}`,
+								className: `snap-start shrink-0 w-[124px] sm:w-[132px] rounded-2xl px-2.5 py-3 border text-center flex flex-col items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${isCurrent ? "bg-gradient-to-b from-white/[0.09] to-white/[0.025] border-[var(--hub-accent-border)] shadow-[0_10px_24px_-14px_rgba(var(--hub-accent-glow),0.55)]" : isSelected ? "bg-white/[0.07] border-white/30" : isCleared ? "bg-emerald-500/[0.05] border-emerald-400/25 hover:border-emerald-400/45" : "bg-white/[0.02] border-white/[0.07] hover:bg-white/[0.045] hover:border-white/15"}`,
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "w-full flex items-center justify-between text-[10px] font-mono-num font-bold tabular-nums px-0.5",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: isCurrent ? "text-[#ff9d3b]" : isCleared ? "text-emerald-300" : "text-zinc-500",
+											className: isCurrent ? "text-[var(--hub-accent-bright)]" : isCleared ? "text-emerald-300" : "text-zinc-500",
 											children: ["T", String(idx + 1).padStart(2, "0")]
 										}), isCleared ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3 h-3 text-emerald-400" }) : isLocked ? /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-2.5 h-2.5 text-zinc-500" }) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[9.5px] uppercase tracking-wider text-[#ff9d3b]",
+											className: "text-[9.5px] uppercase tracking-wider text-[var(--hub-accent-bright)]",
 											children: "Now"
 										})]
 									}),
@@ -104754,7 +113416,7 @@ var RankTierCarousel = ({ totalXp, activeTierIndex, rankTier, totalGamesCount })
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "font-mono-num text-[11px] font-semibold tabular-nums shrink-0",
 					children: inspectedSummary.status === "active" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-[#ff9d3b]",
+						className: "text-[var(--hub-accent-bright)]",
 						children: "Your Current Division"
 					}) : inspectedSummary.status === "cleared" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "text-emerald-300",
@@ -104976,7 +113638,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					role: "tablist",
 					"aria-label": "Filter profile sections",
-					className: "inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] max-w-full",
+					className: "inline-flex flex-wrap items-center gap-1 p-1 rounded-xl hub-recessed-well max-w-full",
 					children: profileTabs.map((tab) => {
 						const active = sectionTab === tab.id;
 						return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -105000,7 +113662,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						"aria-hidden": "true",
-						className: "h-[3px] w-full",
+						className: "h-[3px] w-full relative z-10",
 						style: { background: `linear-gradient(90deg, ${rankTier.accentFrom} 0%, ${rankTier.accentTo} 52%, transparent 100%)` }
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -105110,13 +113772,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400",
 										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: streakStatus.effectiveStreak > 0 ? `${streakStatus.effectiveStreak}-Day Login Streak` : "Daily Bonus Ready" }),
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												"aria-hidden": "true",
-												className: "hidden sm:inline text-zinc-600",
-												children: "·"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: save.bestReactionMs ? `Best Reflex ${save.bestReactionMs}ms` : "No Reflex Time Yet" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: streakStatus.effectiveStreak > 0 ? `${streakStatus.effectiveStreak}-Day Streak` : "Daily Bonus Ready" }),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
 												className: "hidden sm:inline text-zinc-600",
@@ -105310,8 +113966,8 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 										children: "Best High Score"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "font-mono-num text-xl sm:text-2xl font-extrabold text-amber-300 mt-1.5 tabular-nums whitespace-nowrap",
-										children: bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : "No score"
+										className: `font-mono-num text-xl sm:text-2xl font-extrabold mt-1.5 tabular-nums whitespace-nowrap ${bestOverallScore > 0 ? "text-amber-300" : "text-zinc-500"}`,
+										children: bestOverallScore > 0 ? `${bestOverallScore.toLocaleString()} pts` : "—"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "text-[11px] text-zinc-400 mt-1",
@@ -105669,7 +114325,7 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 														children: targetGame.title
 													})] })]
 												}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "font-mono-num text-xs font-bold text-[var(--hub-accent-bright)] shrink-0",
+													className: "font-mono-num text-xs font-bold shrink-0 text-[var(--hub-accent-bright)]",
 													children: [
 														"+",
 														bounty.xpReward,
@@ -105943,8 +114599,8 @@ var ProfileView = ({ save, storagePersisted = false, linkedFileName = null, onUp
 												className: "text-[11px] font-semibold text-zinc-300",
 												children: "Best Score"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "font-mono-num text-lg font-black text-amber-300 tabular-nums leading-tight mt-0.5",
-												children: row.bestScore > 0 ? `${row.bestScore.toLocaleString()} pts` : "No score"
+												className: `font-mono-num text-lg font-black tabular-nums leading-tight mt-0.5 ${row.bestScore > 0 ? "text-amber-300" : "text-zinc-500"}`,
+												children: row.bestScore > 0 ? `${row.bestScore.toLocaleString()} pts` : "—"
 											})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "text-[11px] font-semibold text-zinc-300",
 												children: "Playtime"
@@ -106130,7 +114786,7 @@ var ToggleRow = ({ id, title, description, checked, disabled = false, onChange }
 		})]
 	})]
 });
-var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileName, fileBackupSupported, onLinkComputerFile, onUnlinkComputerFile, onChangeTheme, onUpdatePreferences, onResetPreferences, onToggleQuietLeveling, onToggleSound, onSelectCloakPreset, onChangePanicKey, onExportSave, onImportSaveFile, onApplySaveCode, onResetAll, importFeedback }) => {
+var SettingsSection = ({ save, initialTab = "appearance", storagePersisted, linkedFileName, fileBackupSupported, onLinkComputerFile, onUnlinkComputerFile, onChangeTheme, onUpdatePreferences, onOpenStealth, onResetPreferences, onToggleQuietLeveling, onToggleSound, onSelectCloakPreset, onChangePanicKey, onExportSave, onImportSaveFile, onApplySaveCode, onResetAll, importFeedback }) => {
 	const [activeTab, setActiveTab] = import_react.useState(initialTab);
 	const [confirmReset, setConfirmReset] = import_react.useState(false);
 	const [saveCodeInput, setSaveCodeInput] = import_react.useState("");
@@ -106138,7 +114794,13 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 	const [codeFeedback, setCodeFeedback] = import_react.useState(null);
 	const [recordingPanicKey, setRecordingPanicKey] = import_react.useState(false);
 	const [panicKeyError, setPanicKeyError] = import_react.useState(null);
+	const copyCodeTimerRef = import_react.useRef(null);
 	const isPresetPanicKey = PANIC_KEY_OPTIONS.some((opt) => opt.key === save.panicKey);
+	import_react.useEffect(() => {
+		return () => {
+			if (copyCodeTimerRef.current !== null) window.clearTimeout(copyCodeTimerRef.current);
+		};
+	}, []);
 	import_react.useEffect(() => {
 		setActiveTab(initialTab);
 	}, [initialTab]);
@@ -106176,10 +114838,6 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 	const generatedCode = import_react.useMemo(() => encodeSaveCode(save), [save]);
 	const tabs = [
 		{
-			id: "all",
-			label: "All Settings"
-		},
-		{
 			id: "appearance",
 			label: "Appearance"
 		},
@@ -106193,7 +114851,11 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 		},
 		{
 			id: "data",
-			label: "Privacy & Data"
+			label: "Stealth & Saves"
+		},
+		{
+			id: "all",
+			label: "View All"
 		}
 	];
 	const showAppearance = activeTab === "all" || activeTab === "appearance";
@@ -106205,7 +114867,8 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 			await navigator.clipboard.writeText(generatedCode);
 			soundFx.uiCopy();
 			setCodeCopied(true);
-			window.setTimeout(() => setCodeCopied(false), 2200);
+			if (copyCodeTimerRef.current !== null) window.clearTimeout(copyCodeTimerRef.current);
+			copyCodeTimerRef.current = window.setTimeout(() => setCodeCopied(false), 2200);
 		} catch {
 			soundFx.uiClick();
 			setCodeFeedback({
@@ -106233,7 +114896,7 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(SlidersVertical, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Preferences" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]",
+							className: "font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]",
 							children: "Settings"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -106246,7 +114909,7 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						role: "tablist",
 						"aria-label": "Filter settings categories",
-						className: "inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] max-w-full",
+						className: "inline-flex flex-wrap items-center gap-1 p-1 rounded-xl hub-recessed-well max-w-full",
 						children: tabs.map((tab) => {
 							const active = activeTab === tab.id;
 							return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -106275,129 +114938,139 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 				className: "space-y-4",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-						className: "rounded-3xl hub-card-glass p-6 space-y-5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Monitor, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "font-display text-lg text-white leading-tight",
-								children: "Console Layout"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-zinc-400 mt-0.5",
-								children: "Switch between the full-bleed Console Home gallery and the 3-column Command Deck."
-							})] })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								"aria-pressed": save.theme === "amber",
-								onClick: () => onChangeTheme("amber"),
-								className: `text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 ${save.theme === "amber" ? "border-[var(--hub-accent)] bg-white/[0.045] shadow-[0_14px_34px_-16px_var(--hub-cta-shadow)]" : "border-white/[0.09] bg-black/45 hover:border-white/25"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									"aria-hidden": "true",
-									className: "h-20 rounded-xl bg-[#07070c] border border-white/10 p-2.5 flex flex-col gap-2",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-1.5",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "w-3 h-3 rounded",
-													style: { background: "var(--hub-cta-grad)" }
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-14 rounded bg-white/20" })]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex gap-1.5",
+						className: "relative rounded-3xl hub-card-glass overflow-hidden p-6 space-y-5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "hub-specular-line absolute inset-x-0 top-0 pointer-events-none"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Monitor, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "font-display text-lg text-white leading-tight",
+									children: "Console Layout"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-zinc-400 mt-0.5",
+									children: "Switch between the full-bleed Console Home gallery and the 3-column Command Deck."
+								})] })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									"aria-pressed": save.theme === "amber",
+									onClick: () => onChangeTheme("amber"),
+									className: `text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 hover:-translate-y-0.5 ${save.theme === "amber" ? "border-[var(--hub-accent)] bg-white/[0.05] shadow-[0_16px_36px_-16px_var(--hub-cta-shadow),inset_0_1px_0_rgba(255,255,255,0.1)]" : "border-white/[0.09] bg-black/45 hover:border-white/25"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										"aria-hidden": "true",
+										className: "h-20 rounded-xl bg-[#07070c] border border-white/10 p-2.5 flex flex-col gap-2",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-center gap-1.5",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "w-3 h-3 rounded",
+														style: { background: "var(--hub-cta-grad)" }
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-14 rounded bg-white/20" })]
+												}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex gap-1.5",
+													children: [
+														/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-6 rounded bg-[var(--hub-accent)]" }),
+														/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-6 rounded bg-white/15" }),
+														/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-6 rounded bg-white/15" })
+													]
+												})]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-5 w-full rounded-md bg-white/[0.07] border border-white/10" }),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "grid grid-cols-4 gap-1.5 flex-1",
 												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-6 rounded bg-[var(--hub-accent)]" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-6 rounded bg-white/15" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-6 rounded bg-white/15" })
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/14 ring-1 ring-[#fde047]/80" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" })
 												]
-											})]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-5 w-full rounded-md bg-white/[0.07] border border-white/10" }),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "grid grid-cols-4 gap-1.5 flex-1",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/14 ring-1 ring-[#fde047]/80" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" })
-											]
-										})
-									]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "font-display font-bold text-base text-white flex items-center justify-between",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Console Home" }), save.theme === "amber" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-xs font-semibold text-[var(--hub-accent-bright)] inline-flex items-center gap-1",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), " Active"]
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 mt-1 leading-relaxed",
-									children: "Full-bleed stage with top glass navigation, featured spotlight, and spacious game gallery."
-								})] })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								"aria-pressed": save.theme === "midnight",
-								onClick: () => onChangeTheme("midnight"),
-								className: `text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 ${save.theme === "midnight" ? "border-[var(--hub-accent)] bg-white/[0.045] shadow-[0_14px_34px_-16px_var(--hub-cta-shadow)]" : "border-white/[0.09] bg-black/45 hover:border-white/25"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									"aria-hidden": "true",
-									className: "h-20 rounded-xl bg-[#050508] border border-white/10 p-2.5 flex gap-2",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "w-9 rounded-lg bg-[#111018] border border-white/10 p-1.5 flex flex-col gap-1",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-2 w-full rounded bg-[var(--hub-accent)]" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-full rounded bg-white/12" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-full rounded bg-white/12" })
-											]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex-1 rounded-lg bg-[#0b0a10] border border-white/10 p-1.5 grid grid-cols-4 gap-1",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" })
-											]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "w-11 rounded-lg bg-[#111018] border border-white/10 p-1.5 flex flex-col gap-1",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-3 w-full rounded bg-white/12" }), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-4 w-full rounded bg-white/10" })]
-										})
-									]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "font-display font-bold text-base text-white flex items-center justify-between",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Command Deck" }), save.theme === "midnight" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-xs font-semibold text-[var(--hub-accent-bright)] inline-flex items-center gap-1",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), " Active"]
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 mt-1 leading-relaxed",
-									children: "3-column workstation with pinned left navigation, quick search bar, and Today’s Pick rail."
-								})] })]
-							})]
-						})]
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "font-display font-bold text-base text-white flex items-center justify-between",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Console Home" }), save.theme === "amber" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-xs font-semibold text-[var(--hub-accent-bright)] inline-flex items-center gap-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), " Active"]
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 mt-1 leading-relaxed",
+										children: "Full-bleed stage with top glass navigation, featured spotlight, and spacious game gallery."
+									})] })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									"aria-pressed": save.theme === "midnight",
+									onClick: () => onChangeTheme("midnight"),
+									className: `text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 hover:-translate-y-0.5 ${save.theme === "midnight" ? "border-[var(--hub-accent)] bg-white/[0.05] shadow-[0_16px_36px_-16px_var(--hub-cta-shadow),inset_0_1px_0_rgba(255,255,255,0.1)]" : "border-white/[0.09] bg-black/45 hover:border-white/25"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										"aria-hidden": "true",
+										className: "h-20 rounded-xl bg-[#050508] border border-white/10 p-2.5 flex gap-2",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "w-9 rounded-lg bg-[#111018] border border-white/10 p-1.5 flex flex-col gap-1",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-2 w-full rounded bg-[var(--hub-accent)]" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-full rounded bg-white/12" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 w-full rounded bg-white/12" })
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex-1 rounded-lg bg-[#0b0a10] border border-white/10 p-1.5 grid grid-cols-4 gap-1",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" }),
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "rounded bg-white/10" })
+												]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "w-11 rounded-lg bg-[#111018] border border-white/10 p-1.5 flex flex-col gap-1",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-3 w-full rounded bg-white/12" }), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-4 w-full rounded bg-white/10" })]
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "font-display font-bold text-base text-white flex items-center justify-between",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Command Deck" }), save.theme === "midnight" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-xs font-semibold text-[var(--hub-accent-bright)] inline-flex items-center gap-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), " Active"]
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 mt-1 leading-relaxed",
+										children: "3-column workstation with pinned left navigation, quick search bar, and Today’s Pick rail."
+									})] })]
+								})]
+							})
+						]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "grid grid-cols-1 lg:grid-cols-2 gap-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 							className: "rounded-3xl hub-card-glass p-6 space-y-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Palette, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-lg text-white leading-tight",
-									children: "Accent Color"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-zinc-400 mt-0.5",
-									children: "Personalize primary buttons, highlights, and studio glow across the hub."
-								})] })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex items-start justify-between gap-2",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Palette, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+										className: "font-display text-lg text-white leading-tight",
+										children: "Accent Color"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-zinc-400 mt-0.5",
+										children: "Personalize buttons and studio glow across all 9 hub themes."
+									})] })]
+								})
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5",
 								role: "radiogroup",
 								"aria-label": "Accent color theme",
 								children: HUB_ACCENT_PRESETS.map((preset) => {
 									const selected = prefs.accent === preset.id;
-									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										role: "radio",
 										"aria-checked": selected,
@@ -106405,22 +115078,25 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 											soundFx.uiClick();
 											onUpdatePreferences({ accent: preset.id });
 										},
-										className: `group flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${selected ? "bg-white/[0.085] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]" : "border-white/[0.08] bg-black/45 text-zinc-300 hover:border-white/20 hover:bg-white/[0.04] hover:text-white"}`,
+										className: `group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${selected ? "bg-white/[0.085] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]" : "border-white/[0.08] bg-black/45 text-zinc-300 hover:border-white/20 hover:bg-white/[0.04] hover:text-white"}`,
 										style: selected ? {
 											borderColor: `${preset.swatchTo}aa`,
 											boxShadow: `inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 24px -12px ${preset.swatchFrom}99`
 										} : void 0,
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											"aria-hidden": "true",
-											className: "w-5 h-5 rounded-full shrink-0 ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-110",
-											style: {
-												background: `linear-gradient(135deg, ${preset.swatchFrom}, ${preset.swatchTo})`,
-												boxShadow: selected ? `0 0 14px ${preset.swatchFrom}cc` : `0 0 8px ${preset.swatchFrom}55`
-											}
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-xs font-semibold truncate",
-											children: preset.label
-										})]
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												"aria-hidden": "true",
+												className: "w-4.5 h-4.5 rounded-full shrink-0 ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-110",
+												style: {
+													background: `linear-gradient(135deg, ${preset.swatchFrom}, ${preset.swatchTo})`,
+													boxShadow: selected ? `0 0 14px ${preset.swatchFrom}cc` : `0 0 8px ${preset.swatchFrom}55`
+												}
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-xs font-semibold truncate",
+												children: preset.label
+											})]
+										})
 									}, preset.id);
 								})
 							})]
@@ -106569,7 +115245,7 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 							children: "In-Game Corner Bar Auto-Hide"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "text-xs text-zinc-400 mt-0.5",
-							children: "How quickly the bottom-left server switcher disappears inside Shiesty and OvO. Hovering the bottom-left corner always brings it back."
+							children: "How quickly the bottom-left server switcher disappears inside Dirtillion, Scritchy Scratchy, Shiesty, and OvO. Hovering the bottom-left corner always brings it back."
 						})] }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "grid grid-cols-2 sm:grid-cols-4 gap-2.5",
 							role: "radiogroup",
@@ -106756,14 +115432,25 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "rounded-3xl hub-card-glass p-6 space-y-5",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "font-display text-lg text-white leading-tight",
-								children: "Quick Stealth & Panic Key"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-zinc-400 mt-0.5",
-								children: "Adjust your browser tab disguise and instant panic hotkey without leaving Settings."
-							})] })]
+							className: "flex flex-wrap items-start justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-5 h-5 text-[var(--hub-accent-bright)]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "font-display text-lg text-white leading-tight",
+									children: "Quick Stealth & Panic Key"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-zinc-400 mt-0.5",
+									children: "Adjust your browser tab disguise and instant panic hotkey without leaving Settings."
+								})] })]
+							}), onOpenStealth && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									soundFx.uiNav();
+									onOpenStealth();
+								},
+								className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), "Open Stealth Studio →"]
+							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-1 lg:grid-cols-2 gap-5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -107124,26 +115811,42 @@ var SettingsSection = ({ save, initialTab = "all", storagePersisted, linkedFileN
 	});
 };
 // src/components/FavoritesCollectionsView.tsx
-var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, collections, highScores, gamePlaySeconds, gameLevels, gridDensity, genreTabsNode, onPlayGame, onShuffleGames, onToggleFavorite, onBrowseAll, onCreateCollection, onToggleGameInCollection, onDeleteCollection }) => {
+var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, pinnedGameIds = [], playQueueIds = [], maxPinnedGames = 8, maxPlayQueue = 16, collections, highScores, gamePlaySeconds, gameLevels, gridDensity, genreTabsNode, onPlayGame, onInspectGame, onContextMenuGame, onShuffleGames, onToggleFavorite, onTogglePin, onToggleQueue, onPromoteQueuedGame, onClearPlayQueue, onBrowseAll, onCreateCollection, onToggleGameInCollection, onDeleteCollection }) => {
 	const [selectedView, setSelectedView] = import_react.useState("favorites");
 	const [creating, setCreating] = import_react.useState(false);
 	const [newName, setNewName] = import_react.useState("");
 	const [createError, setCreateError] = import_react.useState(null);
 	const [editingGames, setEditingGames] = import_react.useState(false);
+	const isSystemView = selectedView === "favorites" || selectedView === "pinned" || selectedView === "queue";
 	import_react.useEffect(() => {
-		if (selectedView !== "favorites" && !collections.some((c) => c.id === selectedView)) {
+		if (!isSystemView && !collections.some((c) => c.id === selectedView)) {
 			setSelectedView("favorites");
 			setEditingGames(false);
 		}
-	}, [collections, selectedView]);
-	const activeCollection = import_react.useMemo(() => collections.find((c) => c.id === selectedView) ?? null, [collections, selectedView]);
+	}, [
+		collections,
+		selectedView,
+		isSystemView
+	]);
+	const activeCollection = import_react.useMemo(() => isSystemView ? null : collections.find((c) => c.id === selectedView) ?? null, [
+		collections,
+		selectedView,
+		isSystemView
+	]);
+	const byId = import_react.useMemo(() => new Map(allGames.map((g) => [g.id, g])), [allGames]);
+	const pinnedGames = import_react.useMemo(() => pinnedGameIds.map((id) => byId.get(id)).filter((g) => Boolean(g)), [pinnedGameIds, byId]);
+	const queuedGames = import_react.useMemo(() => playQueueIds.map((id) => byId.get(id)).filter((g) => Boolean(g)), [playQueueIds, byId]);
 	const displayedGames = import_react.useMemo(() => {
+		if (selectedView === "pinned") return pinnedGames;
+		if (selectedView === "queue") return queuedGames;
 		if (!activeCollection) return filteredFavorites;
-		const byId = new Map(allGames.map((g) => [g.id, g]));
 		return activeCollection.gameIds.map((id) => byId.get(id)).filter((g) => Boolean(g));
 	}, [
+		selectedView,
+		pinnedGames,
+		queuedGames,
 		activeCollection,
-		allGames,
+		byId,
 		filteredFavorites
 	]);
 	const handleCreateSubmit = (e) => {
@@ -107169,31 +115872,59 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 				className: "flex flex-wrap items-end justify-between gap-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-baseline gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]",
-							children: activeCollection ? activeCollection.name : "Favorites"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "text-xs font-mono-num font-semibold text-zinc-400",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--hub-accent-bright)]",
 							children: [
-								displayedGames.length,
-								" ",
-								activeCollection ? "in playlist" : "pinned"
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "My Lists" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									"aria-hidden": "true",
+									className: "text-zinc-600",
+									children: "·"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-zinc-400",
+									children: "Favorites, Pinned, Queue & Playlists"
+								})
 							]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-zinc-400",
-						children: activeCollection ? "Custom game playlist saved locally on this computer." : "Your starred games and custom playlists ready for instant launch."
-					})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-baseline gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+								className: "font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]",
+								children: selectedView === "pinned" ? "Pinned Games" : selectedView === "queue" ? "Up Next Queue" : activeCollection ? activeCollection.name : "Starred Favorites"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs font-mono-num font-semibold text-zinc-400",
+								children: selectedView === "pinned" ? `${pinnedGames.length}/${maxPinnedGames} slots` : selectedView === "queue" ? `${queuedGames.length}/${maxPlayQueue} queued` : `${displayedGames.length} ${activeCollection ? "in playlist" : "starred"}`
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-zinc-400",
+							children: selectedView === "pinned" ? "Pinned titles appear in their own top shelf in the Game Library." : selectedView === "queue" ? "Ordered play queue — launch the top game or reorder your next run." : activeCollection ? "Custom game playlist saved automatically on this computer." : "All your starred games, pinned slots, play queue, and custom playlists organized in one place."
+						})
+					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-2.5",
 					children: [
-						displayedGames.length >= 2 && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						selectedView === "queue" && queuedGames.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onPlayGame(queuedGames[0]),
+							className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl hub-crimson-cta text-xs font-bold text-white cursor-pointer whitespace-nowrap",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3.5 h-3.5 fill-current" }), "Play Next"]
+						}), onClearPlayQueue && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => {
+								soundFx.uiReset();
+								onClearPlayQueue();
+							},
+							className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl hub-glass-btn text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Clear Queue"]
+						})] }),
+						selectedView !== "queue" && displayedGames.length >= 2 && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => onShuffleGames(displayedGames),
 							className: "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-bold text-zinc-100 cursor-pointer whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), activeCollection ? "Shuffle Playlist" : "Shuffle Favorites"]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Dices, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }), activeCollection ? "Shuffle Playlist" : "Shuffle List"]
 						}),
 						activeCollection && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -107214,12 +115945,13 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 							className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.09] hover:border-rose-400/45 text-xs font-semibold text-zinc-400 hover:text-rose-200 transition-colors cursor-pointer whitespace-nowrap",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Delete"]
 						})] }),
-						!activeCollection && genreTabsNode
+						selectedView === "favorites" && genreTabsNode
 					]
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex flex-wrap items-center gap-2",
+				"data-mylists-tabs": "true",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
@@ -107229,7 +115961,7 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 							setSelectedView("favorites");
 							setEditingGames(false);
 						},
-						className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${selectedView === "favorites" ? "hub-segment-active text-white border border-[var(--hub-accent-border)]" : "bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-300 hover:text-white"}`,
+						className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${selectedView === "favorites" ? "hub-segment-active text-white border border-[var(--hub-accent-border)]" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3.5 h-3.5 text-amber-300" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Starred" }),
@@ -107238,6 +115970,54 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 								children: favoriteIds.length
 							})
 						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						"aria-pressed": selectedView === "pinned",
+						onClick: () => {
+							soundFx.uiNav();
+							setSelectedView("pinned");
+							setEditingGames(false);
+						},
+						className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${selectedView === "pinned" ? "hub-segment-active text-white border border-[var(--hub-accent-border)]" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(Pin, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Pinned" }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-[11px] opacity-75",
+								children: [
+									pinnedGames.length,
+									"/",
+									maxPinnedGames
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						"aria-pressed": selectedView === "queue",
+						onClick: () => {
+							soundFx.uiNav();
+							setSelectedView("queue");
+							setEditingGames(false);
+						},
+						className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${selectedView === "queue" ? "hub-segment-active text-white border border-[var(--hub-accent-border)]" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(ListMusic, { className: "w-3.5 h-3.5 text-sky-300" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Play Queue" }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-[11px] opacity-75",
+								children: [
+									queuedGames.length,
+									"/",
+									maxPlayQueue
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						className: "hidden sm:block w-px h-6 bg-white/10 mx-1"
 					}),
 					collections.map((col) => {
 						const active = selectedView === col.id;
@@ -107250,7 +116030,7 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 								setSelectedView(col.id);
 								setEditingGames(false);
 							},
-							className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white border border-[var(--hub-accent-border)]" : "bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-300 hover:text-white"}`,
+							className: `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${active ? "hub-segment-active text-white border border-[var(--hub-accent-border)]" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx(Layers$1, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: col.name }),
@@ -107289,7 +116069,7 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 						autoFocus: true,
 						placeholder: "Playlist name (e.g. Speedruns, Quick Breaks)...",
 						"aria-label": "New playlist name",
-						className: "flex-1 min-w-[200px] h-9 rounded-xl bg-[#07070c] border border-white/[0.12] focus:border-[var(--hub-accent-border)] focus:outline-none px-3.5 text-sm text-white placeholder:text-zinc-500"
+						className: "flex-1 min-w-[200px] h-9 rounded-xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:outline-none px-3.5 text-sm text-white placeholder:text-zinc-500"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "submit",
@@ -107372,16 +116152,16 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "w-14 h-14 rounded-2xl bg-[rgba(var(--hub-accent-glow),0.14)] border border-[var(--hub-accent-border)] flex items-center justify-center mx-auto",
-						children: activeCollection ? /* @__PURE__ */ import_jsx_runtime.jsx(Layers$1, { className: "w-7 h-7 text-[var(--hub-accent-bright)]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-7 h-7 text-[var(--hub-accent-bright)]" })
+						children: selectedView === "pinned" ? /* @__PURE__ */ import_jsx_runtime.jsx(Pin, { className: "w-7 h-7 text-[var(--hub-accent-bright)]" }) : selectedView === "queue" ? /* @__PURE__ */ import_jsx_runtime.jsx(ListMusic, { className: "w-7 h-7 text-sky-300" }) : activeCollection ? /* @__PURE__ */ import_jsx_runtime.jsx(Layers$1, { className: "w-7 h-7 text-[var(--hub-accent-bright)]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-7 h-7 text-[var(--hub-accent-bright)]" })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "space-y-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "font-display text-2xl text-white",
-							children: activeCollection ? `“${activeCollection.name}” has no games yet` : "No favorite games yet"
+							children: selectedView === "pinned" ? "No pinned games yet" : selectedView === "queue" ? "Your Play Queue is empty" : activeCollection ? `“${activeCollection.name}” has no games yet` : "No favorite games yet"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "text-sm text-zinc-400 max-w-md mx-auto",
-							children: activeCollection ? "Click Edit Games above to pick your favorite titles for this playlist." : "Hover over any game cover and click the star icon in the top-right corner to pin it here."
+							children: selectedView === "pinned" ? "Right-click any game card in the library and choose Pin to Top to keep it in your Pinned shelf." : selectedView === "queue" ? "Right-click any game card and choose Add to Play Queue to line up your next runs." : activeCollection ? "Click Edit Games above to pick your favorite titles for this playlist." : "Hover over any game cover and click the star icon in the top-right corner to save it here."
 						})]
 					}),
 					activeCollection ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -107399,21 +116179,93 @@ var FavoritesCollectionsView = ({ allGames, filteredFavorites, favoriteIds, coll
 						children: "Browse All Games"
 					})
 				]
+			}) : selectedView === "queue" ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "rounded-3xl hub-card-glass divide-y divide-white/[0.07] overflow-hidden",
+				children: queuedGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-white/[0.025] transition-colors",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-3.5 min-w-0",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-mono-num text-xs font-extrabold text-zinc-500 w-6 text-center shrink-0",
+								children: String(idx + 1).padStart(2, "0")
+							}),
+							game.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: game.coverImage,
+								alt: game.title,
+								className: "w-12 h-12 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-display text-sm sm:text-base font-extrabold text-white truncate",
+									children: game.title
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-xs text-zinc-400",
+									children: [
+										game.category,
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											className: "mx-1.5 text-zinc-600",
+											children: "·"
+										}),
+										game.estimatedSession
+									]
+								})]
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2 shrink-0",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onPlayGame(game),
+								className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hub-crimson-cta text-xs font-bold text-white cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-3 h-3 fill-current" }), "Play"]
+							}),
+							idx > 0 && onPromoteQueuedGame && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => onPromoteQueuedGame(game.id, game.title),
+								"aria-label": `Move ${game.title} to front of queue`,
+								title: "Move to top of queue",
+								className: "p-2 rounded-lg hub-glass-btn text-zinc-300 hover:text-white cursor-pointer",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpToLine, { className: "w-3.5 h-3.5" })
+							}),
+							onToggleQueue && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => onToggleQueue(game.id, game.title),
+								"aria-label": `Remove ${game.title} from queue`,
+								title: "Remove from queue",
+								className: "p-2 rounded-lg bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-400/40 text-zinc-400 hover:text-rose-200 cursor-pointer",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
+							})
+						]
+					})]
+				}, `queue-row-${game.id}`))
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: getLibraryGridClasses(gridDensity, "console"),
-				children: displayedGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "hub-grid-slot",
+				children: displayedGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "hub-grid-slot relative",
 					style: { animationDelay: `${Math.min(idx, 11) * 35}ms` },
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
 						game,
 						entranceIndex: idx,
 						isFavorite: favoriteIds.includes(game.id),
+						isPinned: pinnedGameIds.includes(game.id),
 						bestScore: highScores[game.id],
 						playSeconds: gamePlaySeconds[game.id],
 						levelBadge: formatGameLevelBadge(game.id, gameLevels[game.id]),
 						onPlay: onPlayGame,
-						onToggleFavorite
-					})
+						onToggleFavorite,
+						onInspectGame,
+						onContextMenuGame
+					}), selectedView === "pinned" && onTogglePin && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => onTogglePin(game.id, game.title),
+						"aria-label": `Unpin ${game.title}`,
+						className: "mt-2 w-full py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-[11px] font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer",
+						children: "Unpin from Top"
+					})]
 				}, `${selectedView}-${game.id}`))
 			})
 		]
@@ -107424,9 +116276,9 @@ var console_arcade_backdrop_1797474630443_default = new URL("console_arcade_back
 // src/App.tsx
 var CATEGORIES = [
 	"All",
+	"Action",
 	"Racing",
 	"Arcade",
-	"Action",
 	"Strategy",
 	"Puzzle"
 ];
@@ -107434,12 +116286,16 @@ function App() {
 	const [save, setSave] = import_react.useState(() => loadHubSave());
 	const [activeNav, setActiveNav] = import_react.useState("games");
 	const [selectedTool, setSelectedTool] = import_react.useState("calculator");
+	const [toolsArenaMode, setToolsArenaMode] = import_react.useState("reflex");
 	const [searchQuery, setSearchQuery] = import_react.useState("");
 	const [category, setCategory] = import_react.useState("All");
 	const [playStatusFilter, setPlayStatusFilter] = import_react.useState("all");
 	const [sortMode, setSortMode] = import_react.useState(() => save.preferences.defaultSortMode);
 	const [spotlightGameId, setSpotlightGameId] = import_react.useState(GAMES_CATALOG[0].id);
 	const [activeGame, setActiveGame] = import_react.useState(null);
+	const [inspectedGame, setInspectedGame] = import_react.useState(null);
+	const [inspectorFocusSection, setInspectorFocusSection] = import_react.useState(null);
+	const [contextMenu, setContextMenu] = import_react.useState(null);
 	const [autoStartGame, setAutoStartGame] = import_react.useState(false);
 	const [stealthActive, setStealthActive] = import_react.useState(false);
 	const [paletteOpen, setPaletteOpen] = import_react.useState(false);
@@ -107450,7 +116306,7 @@ function App() {
 	const [toast, setToast] = import_react.useState(null);
 	const [recentRankUp, setRecentRankUp] = import_react.useState(null);
 	const [importFeedback, setImportFeedback] = import_react.useState(null);
-	const [settingsInitialTab, setSettingsInitialTab] = import_react.useState("all");
+	const [settingsInitialTab, setSettingsInitialTab] = import_react.useState("appearance");
 	const [storagePersisted, setStoragePersisted] = import_react.useState(false);
 	const [backupFileHandle, setBackupFileHandle] = import_react.useState(null);
 	const [radioSnap, setRadioSnap] = import_react.useState(() => ambientSynth.getSnapshot());
@@ -107553,8 +116409,8 @@ function App() {
 		}
 		updateSave(res.updated);
 		if (res.leveledUp) triggerRankUpIfReached(prevXp, res.updated.xp, `Day ${res.newStreakCount} Login Streak`);
-		else soundFx.xpTick();
-		showToast(`Day ${res.newStreakCount} Streak Bonus: +${res.xpGained} XP!`);
+		else soundFx.coinEarned();
+		showToast(`Day ${res.newStreakCount} Streak: +${res.xpGained} XP!`);
 	}, [
 		showToast,
 		triggerRankUpIfReached,
@@ -107567,7 +116423,7 @@ function App() {
 		if (!res.claimed) return;
 		updateSave(res.updated);
 		if (res.leveledUp) triggerRankUpIfReached(prevXp, res.updated.xp, `Daily Quest: ${res.questTitle}`);
-		else soundFx.achievement();
+		else soundFx.coinEarned();
 		showToast(`Quest Claimed: ${res.questTitle} (+${res.xpGained} XP)`);
 	}, [
 		showToast,
@@ -107698,7 +116554,7 @@ function App() {
 	}, [save, backupFileHandle]);
 	import_react.useEffect(() => {
 		if (new URLSearchParams(window.location.search).get("autostart") === "1") {
-			const starter = GAMES_CATALOG[0];
+			const starter = GAMES_CATALOG.find((g) => g.id === "nitro-drift") ?? GAMES_CATALOG[0];
 			updateSave((prev) => touchRecentPlay(prev, starter.id));
 			setActiveGame(starter);
 			setAutoStartGame(true);
@@ -107707,6 +116563,25 @@ function App() {
 	import_react.useEffect(() => {
 		const onKeyDown = (e) => {
 			if (e.key === "Escape") {
+				if (contextMenu) {
+					e.preventDefault();
+					soundFx.uiClose();
+					setContextMenu(null);
+					return;
+				}
+				if (inspectedGame) {
+					e.preventDefault();
+					soundFx.uiClose();
+					setInspectedGame(null);
+					setInspectorFocusSection(null);
+					return;
+				}
+				if (shortcutsModalOpen) {
+					e.preventDefault();
+					soundFx.uiClose();
+					setShortcutsModalOpen(false);
+					return;
+				}
 				if (questsModalOpen) {
 					e.preventDefault();
 					soundFx.uiClose();
@@ -107744,8 +116619,10 @@ function App() {
 				return;
 			}
 			const target = e.target;
-			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) && e.key !== "F2") return;
-			if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !paletteOpen && !shortcutsModalOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
+			const isTyping = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+			const isFunctionPanicKey = /^F([1-9]|1[0-2])$/.test(e.key) && e.key === save.panicKey;
+			if (isTyping && !isFunctionPanicKey) return;
+			if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !contextMenu && !inspectedGame && !paletteOpen && !shortcutsModalOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
 				e.preventDefault();
 				if (librarySearchInputRef.current) {
 					librarySearchInputRef.current.focus();
@@ -107756,7 +116633,7 @@ function App() {
 				}
 				return;
 			}
-			if (e.key === "?" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !paletteOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
+			if (e.key === "?" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !contextMenu && !inspectedGame && !paletteOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
 				e.preventDefault();
 				setShortcutsModalOpen((prev) => {
 					const next = !prev;
@@ -107766,7 +116643,7 @@ function App() {
 				});
 				return;
 			}
-			if (e.shiftKey && e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !paletteOpen && !shortcutsModalOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
+			if (e.shiftKey && e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !contextMenu && !inspectedGame && !paletteOpen && !shortcutsModalOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen) {
 				e.preventDefault();
 				if (!saveRef.current.soundEnabled) {
 					soundFx.uiClick();
@@ -107779,8 +116656,10 @@ function App() {
 				}
 				return;
 			}
-			if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !paletteOpen && !shortcutsModalOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen && activeNav === "games" && save.theme !== "midnight" && !searchQuery && category === "All" && save.preferences.showSpotlight) {
-				const featured = GAMES_CATALOG.slice(0, 5);
+			if (!e.defaultPrevented && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.metaKey && !e.ctrlKey && !e.altKey && !stealthActiveRef.current && !activeGame && !contextMenu && !inspectedGame && !paletteOpen && !shortcutsModalOpen && !questsModalOpen && !wheelModalOpen && !mobileMenuOpen && activeNav === "games" && save.theme !== "midnight" && !searchQuery && category === "All" && save.preferences.showSpotlight) {
+				const defaultFeatured = GAMES_CATALOG.slice(0, 5);
+				const currentSpot = GAMES_CATALOG.find((g) => g.id === spotlightGameId);
+				const featured = currentSpot && !defaultFeatured.some((g) => g.id === currentSpot.id) ? [currentSpot, ...defaultFeatured.slice(0, 4)] : defaultFeatured;
 				if (featured.length > 1) {
 					e.preventDefault();
 					soundFx.uiNav();
@@ -107794,6 +116673,9 @@ function App() {
 			}
 			if ((e.key === save.panicKey || save.panicKey.length === 1 && e.key.toLowerCase() === save.panicKey.toLowerCase()) && !e.metaKey && !e.ctrlKey && !e.altKey) {
 				e.preventDefault();
+				setContextMenu(null);
+				setInspectedGame(null);
+				setInspectorFocusSection(null);
 				setPaletteOpen(false);
 				setShortcutsModalOpen(false);
 				setQuestsModalOpen(false);
@@ -107814,6 +116696,9 @@ function App() {
 		save.theme,
 		save.preferences.showSpotlight,
 		activeGame,
+		contextMenu,
+		inspectedGame,
+		spotlightGameId,
 		activeNav,
 		category,
 		searchQuery,
@@ -107821,7 +116706,8 @@ function App() {
 		wheelModalOpen,
 		paletteOpen,
 		shortcutsModalOpen,
-		mobileMenuOpen
+		mobileMenuOpen,
+		showToast
 	]);
 	const levelInfo = import_react.useMemo(() => computeLevelFromXp(save.xp), [save.xp]);
 	const rankTier = import_react.useMemo(() => getRankTier(levelInfo.level), [levelInfo.level]);
@@ -107846,12 +116732,14 @@ function App() {
 		save.gameLevels
 	]);
 	const filteredGames = import_react.useMemo(() => {
-		return sortGames(activeNav === "games" ? filterGamesByPlayStatus(baseFilteredGames, playStatusFilter, save) : baseFilteredGames, sortMode, save);
+		const sorted = sortGames(activeNav === "games" ? filterGamesByPlayStatus(baseFilteredGames, playStatusFilter, save) : baseFilteredGames, sortMode, save);
+		return activeNav === "games" ? prioritizePinnedGames(sorted, save.pinnedGames ?? []) : sorted;
 	}, [
 		baseFilteredGames,
 		playStatusFilter,
 		activeNav,
 		sortMode,
+		save.pinnedGames,
 		save.recentPlays,
 		save.highScores,
 		save.gamePlaySeconds,
@@ -107866,7 +116754,7 @@ function App() {
 		setShortcutsModalOpen(true);
 	}, []);
 	const handleCycleAccent = import_react.useCallback(() => {
-		const nextAccent = getNextAccentId(saveRef.current.preferences.accent);
+		const nextAccent = getNextAccentId(saveRef.current.preferences.accent, ALL_HUB_ACCENT_ORDER);
 		soundFx.uiNav();
 		updateSave((prev) => ({
 			...prev,
@@ -107897,6 +116785,9 @@ function App() {
 	}, []);
 	const activateStealth = import_react.useCallback(() => {
 		soundFx.uiStealth();
+		setContextMenu(null);
+		setInspectedGame(null);
+		setInspectorFocusSection(null);
 		setPaletteOpen(false);
 		setQuestsModalOpen(false);
 		setWheelModalOpen(false);
@@ -107930,7 +116821,15 @@ function App() {
 	}, [showToast, updateSave]);
 	const launchGame = import_react.useCallback((game, autostart = false) => {
 		soundFx.uiLaunch();
-		updateSave((prev) => touchRecentPlay(prev, game.id));
+		setContextMenu(null);
+		updateSave((prev) => {
+			const touched = touchRecentPlay(prev, game.id);
+			const nextQueue = consumeFromPlayQueue(touched.playQueue ?? [], game.id);
+			return nextQueue.length !== (touched.playQueue ?? []).length ? {
+				...touched,
+				playQueue: nextQueue
+			} : touched;
+		});
 		setAutoStartGame(autostart);
 		setActiveGame(game);
 		setMobileMenuOpen(false);
@@ -107967,6 +116866,11 @@ function App() {
 			if (completed.length === 0) return withPlayTime;
 			const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
 			const nextXp = withPlayTime.xp + bountyXp;
+			const nextSave = {
+				...withPlayTime,
+				xp: nextXp,
+				completedBounties: [...withPlayTime.completedBounties, ...completed.map((b) => b.id)]
+			};
 			const rankUp = detectRankUpEvent(withPlayTime.xp, nextXp, completed[0].title);
 			if (!withPlayTime.quietLeveling && !options?.sync) {
 				if (rankUp) triggerRankUpIfReached(withPlayTime.xp, nextXp, completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`);
@@ -107974,11 +116878,7 @@ function App() {
 				if (completed.length === 1) showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
 				else showToast(`${completed.length} Skill Bounties Complete (+${bountyXp} XP)`);
 			}
-			return {
-				...withPlayTime,
-				xp: nextXp,
-				completedBounties: [...withPlayTime.completedBounties, ...completed.map((b) => b.id)]
-			};
+			return nextSave;
 		};
 		if (options?.sync) {
 			const next = applyPlayTimeUpdate(saveRef.current);
@@ -108004,14 +116904,31 @@ function App() {
 		if (liveScore <= 0) return;
 		updateSave((prev) => {
 			const roundedScore = Math.round(liveScore);
+			const prevBest = prev.highScores[gameId] ?? 0;
+			const goal = prev.gameGoals?.[gameId];
+			const smashedGoal = Boolean(goal && prevBest < goal && roundedScore >= goal);
 			const withLiveScore = recordLiveHighScore(prev, gameId, roundedScore);
 			const completed = evaluateNewBounties(withLiveScore, {
 				gameId,
 				score: roundedScore
 			});
-			if (completed.length === 0) return withLiveScore;
+			if (completed.length === 0) {
+				if (smashedGoal && goal) {
+					if (!withLiveScore.quietLeveling) {
+						const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Game";
+						soundFx.achievement();
+						showToast(`Personal Goal Smashed in ${gameTitle}: ${goal.toLocaleString()}+ pts!`);
+					}
+				}
+				return withLiveScore;
+			}
 			const bountyXp = completed.reduce((sum, b) => sum + b.xpReward, 0);
 			const nextXp = withLiveScore.xp + bountyXp;
+			const nextSave = {
+				...withLiveScore,
+				xp: nextXp,
+				completedBounties: [...withLiveScore.completedBounties, ...completed.map((b) => b.id)]
+			};
 			const rankUp = detectRankUpEvent(withLiveScore.xp, nextXp, completed[0].title);
 			if (!withLiveScore.quietLeveling) {
 				if (rankUp) triggerRankUpIfReached(withLiveScore.xp, nextXp, completed.length === 1 ? `Bounty: ${completed[0].title}` : `${completed.length} Skill Bounties`);
@@ -108019,11 +116936,7 @@ function App() {
 				if (completed.length === 1) showToast(`Bounty Complete: ${completed[0].title} (+${bountyXp} XP)`);
 				else showToast(`${completed.length} Skill Bounties Complete (+${bountyXp} XP)`);
 			}
-			return {
-				...withLiveScore,
-				xp: nextXp,
-				completedBounties: [...withLiveScore.completedBounties, ...completed.map((b) => b.id)]
-			};
+			return nextSave;
 		});
 	}, [
 		showToast,
@@ -108049,10 +116962,17 @@ function App() {
 		updateSave((prev) => {
 			const { updated, newlyUnlocked, newlyCompletedBounties } = recordGameSession(prev, gameId, finalScore, xpEarned, Date.now(), countSession ? { countSession: true } : void 0);
 			const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Arcade Run";
+			const prevBest = prev.highScores[gameId] ?? 0;
+			const personalGoal = prev.gameGoals?.[gameId];
+			const smashedGoal = Boolean(personalGoal && prevBest < personalGoal && Math.round(finalScore) >= personalGoal);
+			const totalXpDelta = Math.max(0, updated.xp - prev.xp);
 			const rankUp = detectRankUpEvent(prev.xp, updated.xp, gameTitle);
 			if (!prev.quietLeveling) {
 				if (rankUp) triggerRankUpIfReached(prev.xp, updated.xp, `${gameTitle} Session`);
-				if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
+				if (smashedGoal && personalGoal) {
+					if (!rankUp) soundFx.achievement();
+					showToast(`Personal Goal Smashed in ${gameTitle}: ${personalGoal.toLocaleString()}+ pts!`);
+				} else if (newlyCompletedBounties.length > 0 && newlyUnlocked.length > 0) {
 					if (!rankUp) soundFx.achievement();
 					showToast(`Unlocked ${newlyUnlocked.length} achievement${newlyUnlocked.length > 1 ? "s" : ""} & ${newlyCompletedBounties.length} bount${newlyCompletedBounties.length > 1 ? "ies" : "y"}!`);
 				} else if (newlyCompletedBounties.length > 0) {
@@ -108061,7 +116981,7 @@ function App() {
 				} else if (newlyUnlocked.length > 0) {
 					if (!rankUp) soundFx.achievement();
 					showToast(`Unlocked ${newlyUnlocked.length} new achievement${newlyUnlocked.length > 1 ? "s" : ""}!`);
-				} else if (xpEarned > 0) showToast(`+${xpEarned} XP saved to ${prev.username}`);
+				} else if (totalXpDelta > 0) showToast(`+${totalXpDelta} XP saved to ${prev.username}`);
 			}
 			return updated;
 		});
@@ -108111,6 +117031,72 @@ function App() {
 		if (isNewBest && xpReward > 0) showToast(`New CPS Record: ${rounded.toFixed(1)} CPS · +${xpReward} XP`);
 		else if (isNewBest) showToast(`New CPS Record: ${rounded.toFixed(1)} CPS`);
 		else if (xpReward > 0) showToast(`${rounded.toFixed(1)} CPS · +${xpReward} XP`);
+		else showToast(`${rounded.toFixed(1)} CPS`);
+	}, [
+		showToast,
+		triggerRankUpIfReached,
+		updateSave
+	]);
+	const handleRecordAim = import_react.useCallback((score, xpReward) => {
+		if (!Number.isFinite(score) || score <= 0) return;
+		const rounded = Math.round(score);
+		const prevBest = saveRef.current.bestAimScore ?? null;
+		const isNewBest = prevBest === null || rounded > prevBest;
+		updateSave((prev) => {
+			const nextBest = prev.bestAimScore ? Math.max(prev.bestAimScore, rounded) : rounded;
+			if (xpReward > 0) {
+				const { updated } = awardLiveXp(prev, xpReward);
+				triggerRankUpIfReached(prev.xp, updated.xp, "Apex Aim Trainer");
+				return {
+					...updated,
+					bestAimScore: nextBest
+				};
+			}
+			return {
+				...prev,
+				bestAimScore: nextBest
+			};
+		});
+		if (isNewBest && xpReward > 0) showToast(`New Aim Record: ${rounded.toLocaleString()} pts · +${xpReward} XP`);
+		else if (isNewBest) showToast(`New Aim Record: ${rounded.toLocaleString()} pts`);
+		else if (xpReward > 0) showToast(`Aim Score: ${rounded.toLocaleString()} pts · +${xpReward} XP`);
+		else showToast(`Aim Score: ${rounded.toLocaleString()} pts`);
+	}, [
+		showToast,
+		triggerRankUpIfReached,
+		updateSave
+	]);
+	const handleRecordTyping = import_react.useCallback((wpm, accuracy, reward) => {
+		if (!Number.isFinite(wpm) || wpm <= 0) return;
+		const rounded = Math.round(wpm);
+		const prevBest = saveRef.current.bestWpm ?? null;
+		const isNewBest = prevBest === null || rounded > prevBest;
+		updateSave((prev) => {
+			const nextBest = prev.bestWpm ? Math.max(prev.bestWpm, rounded) : rounded;
+			let next = {
+				...prev,
+				bestWpm: nextBest
+			};
+			if (reward.xp > 0) {
+				const { updated } = awardLiveXp(next, reward.xp);
+				triggerRankUpIfReached(prev.xp, updated.xp, "Typing Sprint");
+				next = updated;
+			}
+			const newBounties = evaluateNewBounties(next);
+			if (newBounties.length > 0) {
+				const bountyXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
+				const { updated } = awardLiveXp(next, bountyXp);
+				triggerRankUpIfReached(next.xp, updated.xp, "Typing Bounty");
+				next = {
+					...updated,
+					completedBounties: [...updated.completedBounties, ...newBounties.map((b) => b.id)]
+				};
+			}
+			return next;
+		});
+		if (isNewBest && reward.xp > 0) showToast(`New Typing Record: ${rounded} WPM (${accuracy}%) · +${reward.xp} XP`);
+		else if (reward.xp > 0) showToast(`Typing Sprint: ${rounded} WPM (${accuracy}%) · +${reward.xp} XP`);
+		else if (isNewBest) showToast(`New Typing Record: ${rounded} WPM (${accuracy}%)`);
 	}, [
 		showToast,
 		triggerRankUpIfReached,
@@ -108159,6 +117145,130 @@ function App() {
 			};
 		});
 	}, [updateSave]);
+	const handleOpenContextMenu = import_react.useCallback((game, x, y) => {
+		soundFx.uiOpen();
+		setContextMenu({
+			game,
+			x,
+			y
+		});
+	}, []);
+	const handleInspectGame = import_react.useCallback((game, focusSection) => {
+		setContextMenu(null);
+		setInspectorFocusSection(focusSection ?? null);
+		setInspectedGame(game);
+	}, []);
+	const handleTogglePin = import_react.useCallback((gameId) => {
+		const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Game";
+		const res = togglePinnedGame(saveRef.current.pinnedGames ?? [], gameId, 8);
+		if (res.action === "limit") {
+			soundFx.uiReset();
+			showToast(`Max 8 pinned games — unpin one first`);
+			return;
+		}
+		const isNowPinned = res.action === "pinned";
+		soundFx.uiFavorite(isNowPinned);
+		updateSave((prev) => ({
+			...prev,
+			pinnedGames: togglePinnedGame(prev.pinnedGames ?? [], gameId, 8).pinned
+		}));
+		showToast(isNowPinned ? `Pinned "${gameTitle}" to top of library` : `Unpinned "${gameTitle}"`);
+	}, [showToast, updateSave]);
+	const handleToggleQueue = import_react.useCallback((gameId) => {
+		const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Game";
+		const res = togglePlayQueueGame(saveRef.current.playQueue ?? [], gameId, 16);
+		if (res.action === "limit") {
+			soundFx.uiReset();
+			showToast(`Play Queue is full (16 max)`);
+			return;
+		}
+		const isNowQueued = res.action === "added";
+		soundFx.uiToggle(isNowQueued);
+		updateSave((prev) => ({
+			...prev,
+			playQueue: togglePlayQueueGame(prev.playQueue ?? [], gameId, 16).queue
+		}));
+		showToast(isNowQueued ? `Added "${gameTitle}" to Up Next Queue` : `Removed "${gameTitle}" from Queue`);
+	}, [showToast, updateSave]);
+	const handlePromoteQueuedGame = import_react.useCallback((gameId) => {
+		const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Game";
+		updateSave((prev) => ({
+			...prev,
+			playQueue: promoteQueuedGameToFront(prev.playQueue ?? [], gameId)
+		}));
+		showToast(`"${gameTitle}" moved to front of Queue`);
+	}, [showToast, updateSave]);
+	const handleClearPlayQueue = import_react.useCallback(() => {
+		updateSave((prev) => ({
+			...prev,
+			playQueue: []
+		}));
+		showToast("Cleared Up Next Play Queue");
+	}, [showToast, updateSave]);
+	const handleFeatureInSpotlight = import_react.useCallback((game) => {
+		soundFx.uiNav();
+		setSpotlightGameId(game.id);
+		if (activeNav !== "games") setActiveNav("games");
+		if (searchQuery) setSearchQuery("");
+		if (category !== "All") setCategory("All");
+		if (!saveRef.current.preferences.showSpotlight) updateSave((prev) => ({
+			...prev,
+			preferences: {
+				...prev.preferences,
+				showSpotlight: true
+			}
+		}));
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+		showToast(`Featured "${game.title}" in Spotlight`);
+	}, [
+		activeNav,
+		category,
+		searchQuery,
+		showToast,
+		updateSave
+	]);
+	const handleCreateCollectionWithGame = import_react.useCallback((name, gameId) => {
+		const now = Date.now();
+		const res = createCollection(saveRef.current.collections ?? [], name, [gameId], now);
+		if (!res.created) return {
+			ok: false,
+			error: res.error
+		};
+		updateSave((prev) => ({
+			...prev,
+			collections: createCollection(prev.collections ?? [], name, [gameId], now).collections
+		}));
+		const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "game";
+		showToast(`Created "${res.created.name}" with ${gameTitle}`);
+		return { ok: true };
+	}, [showToast, updateSave]);
+	const handleSetGameGoal = import_react.useCallback((gameId, goal) => {
+		const gameTitle = GAMES_CATALOG.find((g) => g.id === gameId)?.title ?? "Game";
+		updateSave((prev) => {
+			const nextGoals = { ...prev.gameGoals ?? {} };
+			if (goal === null) delete nextGoals[gameId];
+			else nextGoals[gameId] = goal;
+			return {
+				...prev,
+				gameGoals: nextGoals
+			};
+		});
+		showToast(goal === null ? `Cleared personal goal for ${gameTitle}` : `Personal goal set: ${goal.toLocaleString()} pts in ${gameTitle}`);
+	}, [showToast, updateSave]);
+	const handleCopyStatsCard = import_react.useCallback((game) => {
+		const latest = saveRef.current;
+		const cardText = buildGameStatsClipboardCard(game, latest, SKILL_BOUNTIES.filter((b) => b.gameId === game.id && latest.completedBounties.includes(b.id)).length);
+		soundFx.uiCopy();
+		if (navigator.clipboard?.writeText) navigator.clipboard.writeText(cardText).catch(() => {});
+		showToast(`Copied ${game.title} stats card!`);
+	}, [showToast]);
+	const handleResetGameRecord = import_react.useCallback((game) => {
+		updateSave((prev) => resetSingleGameRecord(prev, game.id));
+		showToast(`Reset saved record for ${game.title}`);
+	}, [showToast, updateSave]);
 	const openDataSettings = import_react.useCallback(() => {
 		soundFx.uiNav();
 		setSettingsInitialTab("data");
@@ -108301,6 +117411,12 @@ function App() {
 			const bountyXp = newBounties.reduce((sum, b) => sum + b.xpReward, 0);
 			const totalXp = xpGained + achXp + bountyXp;
 			const nextXp = candidate.xp + achXp + bountyXp;
+			const updatedSave = {
+				...candidate,
+				xp: nextXp,
+				unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
+				completedBounties: [...candidate.completedBounties, ...newBounties.map((b) => b.id)]
+			};
 			const rankUp = detectRankUpEvent(prev.xp, nextXp, "F1 Reflex Tester");
 			if (!prev.quietLeveling) {
 				if (rankUp) triggerRankUpIfReached(prev.xp, nextXp, `F1 Reflex (${ms}ms)`);
@@ -108308,20 +117424,16 @@ function App() {
 					if (!rankUp) soundFx.achievement();
 					showToast(`F1 Reflex ${ms}ms · +${totalXp} XP!`);
 				} else if (xpGained > 0) {
-					if (!rankUp) soundFx.xpTick();
+					if (!rankUp) soundFx.coinEarned();
 					showToast(isNewBest ? `New Best Reflex (${ms}ms) · +${xpGained} XP` : `Fast Reflex (${ms}ms) · +${xpGained} XP`);
 				} else showToast(`${ms}ms — beat 350ms to earn Reflex XP`);
 			}
-			return {
-				...candidate,
-				xp: nextXp,
-				unlockedAchievements: [...candidate.unlockedAchievements, ...newlyUnlocked],
-				completedBounties: [...candidate.completedBounties, ...newBounties.map((b) => b.id)]
-			};
+			return updatedSave;
 		});
 	};
-	const openTool = import_react.useCallback((tool) => {
+	const openTool = import_react.useCallback((tool, arenaMode) => {
 		soundFx.uiNav();
+		if (arenaMode) setToolsArenaMode(arenaMode);
 		setSelectedTool(tool);
 		setActiveNav("tools");
 	}, []);
@@ -108361,6 +117473,10 @@ function App() {
 			allGames: GAMES_CATALOG,
 			filteredFavorites: filteredGames,
 			favoriteIds: save.favorites,
+			pinnedGameIds: save.pinnedGames ?? [],
+			playQueueIds: save.playQueue ?? [],
+			maxPinnedGames: 8,
+			maxPlayQueue: 16,
 			collections: save.collections ?? [],
 			highScores: save.highScores,
 			gamePlaySeconds: save.gamePlaySeconds,
@@ -108368,6 +117484,8 @@ function App() {
 			gridDensity: save.preferences.gridDensity,
 			genreTabsNode: renderGenreTabs(),
 			onPlayGame: launchGame,
+			onInspectGame: handleInspectGame,
+			onContextMenuGame: handleOpenContextMenu,
 			onShuffleGames: (pool) => {
 				const pick = pickNextRandomGame(pool, lastRandomGameIdRef.current);
 				if (!pick) return;
@@ -108375,6 +117493,10 @@ function App() {
 				launchGame(pick, false);
 			},
 			onToggleFavorite: toggleFavorite,
+			onTogglePin: handleTogglePin,
+			onToggleQueue: handleToggleQueue,
+			onPromoteQueuedGame: handlePromoteQueuedGame,
+			onClearPlayQueue: handleClearPlayQueue,
 			onBrowseAll: () => {
 				soundFx.uiNav();
 				setSearchQuery("");
@@ -108394,9 +117516,12 @@ function App() {
 		}),
 		activeNav === "tools" && /* @__PURE__ */ import_jsx_runtime.jsx(ToolsSuite, {
 			initialTool: selectedTool,
+			initialArenaMode: toolsArenaMode,
 			notesText: save.notesText,
 			bestReactionMs: save.bestReactionMs,
 			bestCps: save.bestCps ?? null,
+			bestAimScore: save.bestAimScore ?? null,
+			bestWpm: save.bestWpm ?? null,
 			soundEnabled: save.soundEnabled,
 			onEnableSound: () => {
 				if (!save.soundEnabled) toggleSound();
@@ -108407,6 +117532,8 @@ function App() {
 			})),
 			onRecordReaction: handleRecordReaction,
 			onRecordCps: handleRecordCps,
+			onRecordAim: handleRecordAim,
+			onRecordTyping: handleRecordTyping,
 			onOpenStealth: () => setActiveNav("stealth"),
 			onActivateStealth: activateStealth,
 			onLaunchRandom: launchRandomGame
@@ -108416,11 +117543,13 @@ function App() {
 			storagePersisted,
 			linkedFileName: backupFileHandle?.name ?? null,
 			onUpdateUsername: (name) => {
+				const cleaned = name.trim().slice(0, 24);
+				if (!cleaned) return;
 				updateSave((prev) => ({
 					...prev,
-					username: name
+					username: cleaned
 				}));
-				showToast(`Handle updated to ${name}`);
+				showToast(`Handle updated to ${cleaned}`);
 			},
 			onClaimDailyBonus: handleClaimDailyBonus,
 			onClaimDailyQuest: handleClaimDailyQuest,
@@ -108439,6 +117568,10 @@ function App() {
 			onUnlinkComputerFile: handleUnlinkComputerFile,
 			onChangeTheme: handleThemeChange,
 			onUpdatePreferences: handleUpdatePreferences,
+			onOpenStealth: () => {
+				soundFx.uiNav();
+				setActiveNav("stealth");
+			},
 			onResetPreferences: handleResetPreferences,
 			onToggleQuietLeveling: handleToggleQuietLeveling,
 			onToggleSound: toggleSound,
@@ -108666,10 +117799,59 @@ function App() {
 			playedGameIds,
 			highScores: save.highScores,
 			gamePlaySeconds: save.gamePlaySeconds,
+			save,
 			reducedMotion: save.preferences.reducedMotion,
 			onClose: () => setWheelModalOpen(false),
 			onLaunchGame: (game) => launchGame(game, false),
-			onToggleFavorite: toggleFavorite
+			onToggleFavorite: toggleFavorite,
+			onInspectGame: setInspectedGame
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx(GameContextMenu, {
+			menu: contextMenu,
+			catalog: GAMES_CATALOG,
+			save,
+			isSpotlighted: Boolean(contextMenu && contextMenu.game.id === spotlightGameId),
+			onClose: () => setContextMenu(null),
+			onPlay: (game) => launchGame(game, false),
+			onInspect: handleInspectGame,
+			onFeatureInSpotlight: handleFeatureInSpotlight,
+			onToggleFavorite: toggleFavorite,
+			onTogglePin: handleTogglePin,
+			onToggleQueue: handleToggleQueue,
+			onToggleGameInCollection: handleToggleGameInCollection,
+			onCreateCollectionWithGame: handleCreateCollectionWithGame,
+			onSetGameGoal: handleSetGameGoal,
+			onCopyStatsCard: handleCopyStatsCard,
+			onResetGameRecord: handleResetGameRecord
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx(GameInfoModal, {
+			game: inspectedGame,
+			catalog: GAMES_CATALOG,
+			save,
+			isSpotlighted: Boolean(inspectedGame && inspectedGame.id === spotlightGameId),
+			focusSection: inspectorFocusSection,
+			onClose: () => {
+				setInspectedGame(null);
+				setInspectorFocusSection(null);
+			},
+			onSelectGame: (nextGame) => {
+				setInspectorFocusSection(null);
+				setInspectedGame(nextGame);
+			},
+			onPlay: (game) => launchGame(game, false),
+			onToggleFavorite: toggleFavorite,
+			onTogglePin: handleTogglePin,
+			onToggleQueue: handleToggleQueue,
+			onFeatureInSpotlight: handleFeatureInSpotlight,
+			onToggleGameInCollection: handleToggleGameInCollection,
+			onCreateCollectionWithGame: handleCreateCollectionWithGame,
+			onSetGameGoal: handleSetGameGoal,
+			onCopyStatsCard: handleCopyStatsCard,
+			onUpdateGameNote: handleChangeGameNote,
+			onOpenFavorites: () => {
+				soundFx.uiNav();
+				setActiveNav("favorites");
+			}
 		}),
 		/* @__PURE__ */ import_jsx_runtime.jsx(CommandPalette, {
 			open: paletteOpen,
@@ -108695,7 +117877,8 @@ function App() {
 				const chTitle = SYNTH_CHANNELS.find((c) => c.id === snap.mood)?.title ?? "Synth Radio";
 				showToast(snap.playing ? `Synth Radio · ${chTitle} ON` : "Synth Radio paused");
 			},
-			onOpenReflexCps: () => openTool("reaction"),
+			onOpenReflexCps: () => openTool("reaction", "reflex"),
+			onOpenAimTrainer: () => openTool("reaction", "aim"),
 			onOpenFavorites: () => {
 				soundFx.uiNav();
 				setActiveNav("favorites");
@@ -108776,7 +117959,7 @@ function App() {
 			className: "min-h-screen hub-arena-bg text-white flex relative",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
-					className: "hidden lg:flex w-[216px] shrink-0 flex-col border-r border-white/[0.08] bg-[#07060a]/95 px-3.5 py-4 sticky top-0 h-screen",
+					className: "hidden lg:flex w-[224px] shrink-0 flex-col border-r border-white/[0.09] bg-[#06060b]/92 backdrop-blur-2xl px-3.5 py-4 sticky top-0 h-screen shadow-[inset_-1px_0_0_rgba(255,255,255,0.03)]",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -108787,42 +117970,34 @@ function App() {
 							className: "flex items-center gap-3 pb-5 pl-0.5 cursor-pointer group text-left",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BrandEmblem, {
 								size: 42,
+								animated: true,
 								className: "rounded-xl group-hover:scale-[1.03] transition-transform"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx(BrandWordmark, { compact: true })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
 							className: "relative flex-1 space-y-1.5",
 							"aria-label": "Main navigation",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									"aria-hidden": "true",
-									className: "hub-dock-glider pointer-events-none absolute top-0 inset-x-0 h-[42px] rounded-xl hub-crimson-cta",
-									style: {
-										opacity: deckActiveIndex >= 0 ? 1 : 0,
-										transform: `translateY(${Math.max(0, deckActiveIndex) * 48}px)`
-									}
-								}),
-								deckNavItems.map((item) => {
-									const Icon = item.icon;
-									const active = activeNav === item.id;
-									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => {
-											if (!active) soundFx.uiNav();
-											setActiveNav(item.id);
-										},
-										"aria-current": active ? "page" : void 0,
-										className: `relative z-10 w-full h-[42px] flex items-center gap-3 px-3.5 rounded-xl text-sm font-bold transition-all active:scale-[0.97] cursor-pointer ${active ? "text-white" : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"}`,
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: `w-4 h-4 shrink-0 ${active ? "text-white" : "text-[var(--hub-accent-bright)]"}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.label })]
-									}, item.id);
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								"aria-hidden": "true",
+								className: "hub-dock-glider pointer-events-none absolute top-0 inset-x-0 h-[42px] rounded-xl hub-crimson-cta",
+								style: {
+									opacity: deckActiveIndex >= 0 ? 1 : 0,
+									transform: `translateY(${Math.max(0, deckActiveIndex) * 48}px)`
+								}
+							}), deckNavItems.map((item) => {
+								const Icon = item.icon;
+								const active = activeNav === item.id;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
-									onClick: () => openTool("calculator"),
-									className: "w-full h-[42px] flex items-center gap-3 px-3.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white hover:bg-white/[0.05] transition-all active:scale-[0.97] cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calculator, { className: "w-4 h-4 text-[var(--hub-accent-bright)] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Calculator" })]
-								})
-							]
+									onClick: () => {
+										if (!active) soundFx.uiNav();
+										setActiveNav(item.id);
+									},
+									"aria-current": active ? "page" : void 0,
+									className: `relative z-10 w-full h-[42px] flex items-center gap-3 px-3.5 rounded-xl text-sm font-bold transition-all active:scale-[0.97] cursor-pointer ${active ? "text-white" : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: `w-4 h-4 shrink-0 ${active ? "text-white" : "text-[var(--hub-accent-bright)]"}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.label })]
+								}, item.id);
+							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -108838,13 +118013,13 @@ function App() {
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex-1 min-w-0 flex flex-col",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-						className: "border-b border-white/[0.07] bg-[#0a0a0e]/95 px-5 py-3 flex flex-wrap items-center gap-3 sticky top-0 z-20",
+						className: "hub-console-topbar px-5 py-3 flex flex-wrap items-center gap-3 sticky top-0 z-20",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: openMobileMenu,
 								"aria-label": "Open navigation menu",
-								className: "lg:hidden p-2 rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white cursor-pointer",
+								className: "lg:hidden p-2 rounded-xl hub-glass-btn text-zinc-200 hover:text-white cursor-pointer",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(Menu, { className: "w-5 h-5" })
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -108861,7 +118036,7 @@ function App() {
 										},
 										placeholder: "Search games... (/)",
 										"aria-label": "Search games",
-										className: "w-full h-9 rounded-lg bg-[#07070a] border border-white/[0.08] focus:border-white/25 focus:ring-2 focus:ring-[#ff5714]/20 focus:outline-none pl-10 pr-10 text-sm text-white placeholder:text-zinc-500 transition-all"
+										className: "w-full h-9 rounded-xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-10 pr-10 text-sm text-white placeholder:text-zinc-500 transition-all"
 									}),
 									searchQuery && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
@@ -108872,21 +118047,22 @@ function App() {
 									})
 								]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "inline-flex items-center h-9 p-1 rounded-lg bg-[#07070a] border border-white/[0.08] ml-auto shrink-0",
-								role: "group",
-								"aria-label": "Hub visual layout",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => handleThemeChange("amber"),
-									className: "px-3 h-full rounded-md text-xs font-semibold text-zinc-400 hover:text-white transition-colors active:scale-[0.96] cursor-pointer whitespace-nowrap",
-									children: "Console"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => handleThemeChange("midnight"),
-									className: "px-3 h-full rounded-md text-xs font-semibold hub-segment-active cursor-pointer whitespace-nowrap",
-									children: "Deck"
-								})]
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: openPalette,
+								"aria-label": "Open Quick Launcher (Ctrl+K)",
+								className: "ml-auto inline-flex items-center gap-2 h-9 px-3 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white transition-all cursor-pointer shrink-0 whitespace-nowrap",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(Command, { className: "w-3.5 h-3.5 text-[var(--hub-accent-bright)]" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "hidden sm:inline",
+										children: "Quick Launcher"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono-num text-[10px] text-zinc-400",
+										children: "⌘K"
+									})
+								]
 							})
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("main", {
@@ -108895,111 +118071,193 @@ function App() {
 							className: "hub-view-enter",
 							children: activeNav === "games" ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "space-y-6 pb-4",
-								children: [!searchQuery && category === "All" && save.recentPlays.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(ContinuePlayingStrip, {
-									catalog: GAMES_CATALOG,
-									recentPlays: save.recentPlays,
-									highScores: save.highScores,
-									gameLevels: save.gameLevels,
-									gamePlaySeconds: save.gamePlaySeconds,
-									onPlay: launchGame
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-									className: "space-y-5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-3",
+								children: [
+									!searchQuery && category === "All" && save.recentPlays.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(ContinuePlayingStrip, {
+										catalog: GAMES_CATALOG,
+										recentPlays: save.recentPlays,
+										highScores: save.highScores,
+										gameLevels: save.gameLevels,
+										gamePlaySeconds: save.gamePlaySeconds,
+										onPlay: launchGame,
+										onContextMenuGame: handleOpenContextMenu
+									}),
+									(save.playQueue ?? []).length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(UpNextQueueBar, {
+										queueIds: save.playQueue ?? [],
+										catalog: GAMES_CATALOG,
+										onPlayNext: (game) => launchGame(game, false),
+										onPromoteToFront: handlePromoteQueuedGame,
+										onRemoveFromQueue: handleToggleQueue,
+										onClearQueue: handleClearPlayQueue,
+										onContextMenuGame: handleOpenContextMenu
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+										className: "space-y-5",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-baseline gap-2.5",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-												className: "font-display text-2xl sm:text-3xl text-white",
-												children: searchQuery ? `Results (${filteredGames.length})` : category !== "All" ? `${category} Games` : "All Games"
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-xs font-mono-num font-semibold text-zinc-400",
-												children: [filteredGames.length, " playable"]
-											})]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex flex-wrap items-center gap-2",
-											children: [
-												renderGenreTabs(),
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													role: "group",
-													"aria-label": "Filter by play status",
-													className: "inline-flex items-center h-9 p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0",
+											className: "space-y-3",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "flex flex-wrap items-center justify-between gap-3",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex items-baseline gap-2.5",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+														className: "font-display text-2xl sm:text-3xl text-white",
+														children: searchQuery ? `Results (${filteredGames.length})` : category !== "All" ? `${category} Games` : "Game Library"
+													}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+														className: "text-xs font-mono-num font-semibold text-zinc-400",
+														children: [filteredGames.length, " playable"]
+													})]
+												})
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex flex-wrap items-center justify-between gap-2.5",
+												children: [renderGenreTabs(), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex flex-wrap items-center gap-2",
 													children: [
-														{
-															id: "all",
-															label: "All",
-															count: playStatusCounts.all
-														},
-														{
-															id: "played",
-															label: "Played",
-															count: playStatusCounts.played
-														},
-														{
-															id: "unplayed",
-															label: "Unplayed",
-															count: playStatusCounts.unplayed
-														}
-													].map((opt) => {
-														const active = playStatusFilter === opt.id;
-														return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+														/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+															role: "group",
+															"aria-label": "Filter by play status",
+															className: "inline-flex items-center h-9 p-1 rounded-xl hub-recessed-well shrink-0",
+															children: [
+																{
+																	id: "all",
+																	label: "All",
+																	count: playStatusCounts.all
+																},
+																{
+																	id: "played",
+																	label: "Played",
+																	count: playStatusCounts.played
+																},
+																{
+																	id: "unplayed",
+																	label: "Unplayed",
+																	count: playStatusCounts.unplayed
+																}
+															].map((opt) => {
+																const active = playStatusFilter === opt.id;
+																return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+																	type: "button",
+																	"aria-pressed": active,
+																	onClick: () => {
+																		if (!active) soundFx.uiNav();
+																		setPlayStatusFilter(opt.id);
+																	},
+																	className: `px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+																	children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: opt.label }), playStatusCounts.played > 0 && opt.id !== "all" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																		className: "font-mono-num text-[10px] opacity-75",
+																		children: opt.count
+																	})]
+																}, opt.id);
+															})
+														}),
+														/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+															className: "relative shrink-0",
+															children: [
+																/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+																/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+																	value: sortMode,
+																	onChange: (e) => {
+																		soundFx.uiNav();
+																		setSortMode(e.target.value);
+																	},
+																	"aria-label": "Sort games",
+																	className: "appearance-none h-9 rounded-xl hub-recessed-well hover:border-white/20 focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors",
+																	children: [
+																		/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																			value: "featured",
+																			className: "bg-[#0e0e14] text-white",
+																			children: "Featured"
+																		}),
+																		/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																			value: "most-played",
+																			className: "bg-[#0e0e14] text-white",
+																			children: "Most Played"
+																		}),
+																		/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																			value: "top-score",
+																			className: "bg-[#0e0e14] text-white",
+																			children: "Top Score"
+																		}),
+																		/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																			value: "alphabetical",
+																			className: "bg-[#0e0e14] text-white",
+																			children: "A–Z"
+																		})
+																	]
+																}),
+																/* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" })
+															]
+														}),
+														(category !== "All" || playStatusFilter !== "all" || searchQuery.trim() !== "") && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 															type: "button",
-															"aria-pressed": active,
 															onClick: () => {
-																if (!active) soundFx.uiNav();
-																setPlayStatusFilter(opt.id);
+																soundFx.uiClick();
+																setCategory("All");
+																setPlayStatusFilter("all");
+																setSearchQuery("");
 															},
-															className: `px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
-															children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: opt.label }), playStatusCounts.played > 0 && opt.id !== "all" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-																className: "font-mono-num text-[10px] opacity-75",
-																children: opt.count
-															})]
-														}, opt.id);
-													})
+															className: "h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap",
+															children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset" })]
+														})
+													]
+												})]
+											})]
+										}), filteredGames.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "rounded-3xl hub-card-glass p-12 text-center space-y-3",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+													className: "font-display text-2xl uppercase text-white",
+													children: searchQuery.trim() ? `No games match "${searchQuery.trim()}"` : playStatusFilter === "played" ? "No played games here yet" : playStatusFilter === "unplayed" ? "You have played every game in this category" : "No games found"
 												}),
-												(category !== "All" || playStatusFilter !== "all" || searchQuery.trim() !== "") && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+													className: "text-sm text-zinc-400",
+													children: searchQuery.trim() ? "Try searching for Dirtillion, Shiesty, Drive Mad, Geometry Dash, OvO, Portal 2, or 2048." : "Reset your filters to browse the full catalog."
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 													type: "button",
 													onClick: () => {
 														soundFx.uiClick();
+														setSearchQuery("");
 														setCategory("All");
 														setPlayStatusFilter("all");
-														setSearchQuery("");
 													},
-													className: "h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset" })]
+													className: "px-5 py-2 rounded-xl hub-crimson-cta text-xs font-semibold cursor-pointer",
+													children: "Show All Games"
 												})
 											]
+										}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: getLibraryGridClasses(save.preferences.gridDensity, "deck"),
+											children: filteredGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "hub-grid-slot",
+												style: { animationDelay: `${Math.min(idx, 11) * 32}ms` },
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
+													game,
+													entranceIndex: idx,
+													isFavorite: save.favorites.includes(game.id),
+													isPinned: (save.pinnedGames ?? []).includes(game.id),
+													bestScore: save.highScores[game.id],
+													playSeconds: save.gamePlaySeconds[game.id],
+													levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
+													onPlay: launchGame,
+													onToggleFavorite: toggleFavorite,
+													onInspectGame: handleInspectGame,
+													onContextMenuGame: handleOpenContextMenu
+												})
+											}, `deck-${category}-${playStatusFilter}-${sortMode}-${game.id}`))
 										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: getLibraryGridClasses(save.preferences.gridDensity, "deck"),
-										children: filteredGames.map((game, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "hub-grid-slot",
-											style: { animationDelay: `${Math.min(idx, 11) * 32}ms` },
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(GamePosterCard, {
-												game,
-												entranceIndex: idx,
-												isFavorite: save.favorites.includes(game.id),
-												bestScore: save.highScores[game.id],
-												playSeconds: save.gamePlaySeconds[game.id],
-												levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
-												onPlay: launchGame,
-												onToggleFavorite: toggleFavorite
-											})
-										}, `deck-${category}-${game.id}`))
-									})]
-								})]
+									})
+								]
 							}) : renderSecondaryViews()
 						}, activeNav)
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
-					className: "hidden xl:flex w-[250px] shrink-0 flex-col justify-between border-l border-white/[0.08] bg-[#07060a]/95 p-4 sticky top-0 h-screen",
+					className: "hidden xl:flex w-[258px] shrink-0 flex-col justify-between border-l border-white/[0.09] bg-[#06060b]/92 backdrop-blur-2xl p-4 sticky top-0 h-screen shadow-[inset_1px_0_0_rgba(255,255,255,0.03)]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "space-y-3.5",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: activateStealth,
-								className: "w-full py-3 px-4 rounded-xl hub-card-glass border-[#ff6a00]/45 text-[#ff8c1a] hover:bg-[#ff1e2d]/20 hover:border-[#ff6a00] hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer",
+								className: "w-full py-3 px-4 rounded-xl hub-card-glass border-[var(--hub-accent-border)] text-[var(--hub-accent-bright)] hover:bg-[var(--hub-accent)] hover:border-transparent hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-4 h-4" }), "Stealth Mode"]
 							}),
 							!save.quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -109008,7 +118266,7 @@ function App() {
 									soundFx.uiNav();
 									setActiveNav("profile");
 								},
-								className: `w-full rounded-xl hub-card-glass p-3.5 text-left space-y-2.5 hover:border-[#ff6a00]/65 transition-all cursor-pointer ${recentRankUp ? "hub-rankup-flash border-[#ffb84d]/80" : ""}`,
+								className: `w-full rounded-xl hub-card-glass p-3.5 text-left space-y-2.5 hover:border-[var(--hub-accent-border)] transition-all cursor-pointer ${recentRankUp ? "hub-rankup-flash border-[#ffb84d]/80" : ""}`,
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex items-center justify-between gap-2",
@@ -109024,7 +118282,7 @@ function App() {
 												children: save.username
 											})]
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "font-mono-num text-xs font-bold text-[#ff8524] shrink-0",
+											className: "font-mono-num text-xs font-bold text-[var(--hub-accent-bright)] shrink-0",
 											children: ["LVL ", levelInfo.level]
 										})]
 									}),
@@ -109043,23 +118301,27 @@ function App() {
 										})
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-[11px] font-mono-num text-zinc-400",
-										children: [
-											rankTier.title,
-											" · ",
-											save.unlockedAchievements.length,
-											"/",
-											ACHIEVEMENTS.length,
-											" trophies"
-										]
+										className: "flex items-center justify-between gap-2 text-[11px] font-mono-num text-zinc-400",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "truncate",
+											children: rankTier.title
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "shrink-0 text-zinc-300",
+											children: [
+												save.unlockedAchievements.length,
+												"/",
+												ACHIEVEMENTS.length,
+												" trophies"
+											]
+										})]
 									})
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "rounded-xl hub-card-glass border-[#ff6a00]/45 p-3 space-y-2.5",
+								className: "rounded-xl hub-card-glass border-[var(--hub-accent-border)] p-3 space-y-2.5",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-[10px] font-bold uppercase tracking-wider text-[#ff8524] flex items-center justify-between",
+										className: "text-[10px] font-bold uppercase tracking-wider text-[var(--hub-accent-bright)] flex items-center justify-between",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "inline-flex items-center gap-1",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3 h-3" }), " Today’s Pick"]
@@ -109099,8 +118361,8 @@ function App() {
 									soundFx.uiNav();
 									setActiveNav("settings");
 								},
-								className: "w-full py-2.5 px-4 rounded-xl hub-card-glass text-zinc-200 hover:border-[#ff6a00]/70 hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Settings, { className: "w-4 h-4 text-[#ff6a00]" }), "Settings"]
+								className: "w-full py-2.5 px-4 rounded-xl hub-card-glass text-zinc-200 hover:border-[var(--hub-accent-border)] hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Settings, { className: "w-4 h-4 text-[var(--hub-accent-bright)]" }), "Settings"]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "rounded-xl hub-card-glass p-3.5 space-y-2.5",
@@ -109129,12 +118391,12 @@ function App() {
 												soundFx.uiClick();
 												importInputRef.current?.click();
 											},
-											className: "py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[#ff6a00]/70 text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer",
+											className: "py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[var(--hub-accent-border)] text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer",
 											children: "Import"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: handleExportSave,
-											className: "py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[#ff6a00]/70 text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer",
+											className: "py-1.5 rounded-lg bg-black/70 border border-white/10 hover:border-[var(--hub-accent-border)] text-[11px] font-bold text-zinc-200 hover:text-white transition-colors cursor-pointer",
 											children: "Export"
 										})]
 									})
@@ -109144,14 +118406,14 @@ function App() {
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center justify-between gap-2 pt-3 border-t border-white/[0.07]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-1.5",
+							className: "flex items-center gap-1.5 shrink-0",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: openPalette,
 									"aria-label": "Open Quick Launcher (Ctrl+K)",
-									className: "w-9 h-9 rounded-lg hub-card-glass hover:border-[#ff6a00]/65 text-zinc-300 hover:text-[#ff8524] flex items-center justify-center transition-all cursor-pointer",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(Command, { className: "w-4 h-4" })
+									className: "w-8 h-8 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Command, { className: "w-3.5 h-3.5" })
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
@@ -109160,21 +118422,21 @@ function App() {
 										setActiveNav("profile");
 									},
 									"aria-label": "Open Achievements and Trophies",
-									className: "w-9 h-9 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-4 h-4" })
+									className: "w-8 h-8 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "w-3.5 h-3.5" })
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: toggleSound,
 									"aria-label": save.soundEnabled ? "Mute sound effects" : "Enable sound effects",
-									className: "w-9 h-9 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer",
-									children: save.soundEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 text-zinc-500" })
+									className: "w-8 h-8 rounded-lg hub-card-glass hover:border-[var(--hub-accent-border)] text-zinc-300 hover:text-[var(--hub-accent-bright)] flex items-center justify-center transition-all cursor-pointer",
+									children: save.soundEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-3.5 h-3.5 text-zinc-500" })
 								})
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: activateStealth,
-							className: "px-3 py-2 rounded-lg hub-card-glass border-[var(--hub-accent-border)] hover:border-[var(--hub-accent-bright)] text-[var(--hub-accent-bright)] hover:text-white text-xs font-mono-num font-bold transition-all cursor-pointer",
+							className: "h-8 px-2.5 rounded-lg hub-card-glass border-[var(--hub-accent-border)] hover:border-[var(--hub-accent-bright)] text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-mono-num font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer",
 							children: [
 								"PANIC [",
 								formatPanicKeyBadge(save.panicKey),
@@ -109194,26 +118456,20 @@ function App() {
 		},
 		{
 			id: "favorites",
-			label: "Favorites"
-		},
-		{
-			id: "profile",
-			label: "Profile"
+			label: "My Lists"
 		},
 		{
 			id: "tools",
 			label: "Tools"
 		},
 		{
-			id: "stealth",
-			label: "Stealth"
-		},
-		{
-			id: "settings",
-			label: "Settings"
+			id: "profile",
+			label: "Profile"
 		}
 	];
 	const spotlightGame = GAMES_CATALOG.find((g) => g.id === spotlightGameId) ?? GAMES_CATALOG[0];
+	const defaultFeaturedGames = GAMES_CATALOG.slice(0, 5);
+	const spotlightFeaturedGames = defaultFeaturedGames.some((g) => g.id === spotlightGame.id) ? defaultFeaturedGames : [spotlightGame, ...defaultFeaturedGames.slice(0, 4)];
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-screen hub-arena-bg text-white relative overflow-x-clip flex flex-col",
 		children: [
@@ -109326,7 +118582,7 @@ function App() {
 						/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
 							ref: topNavRef,
 							"aria-label": "Main navigation",
-							className: "relative hidden md:flex items-center justify-center gap-5 h-full justify-self-center",
+							className: "relative hidden md:flex items-center justify-center gap-4 xl:gap-5 h-full justify-self-center",
 							children: [navGlider.ready && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								"aria-hidden": "true",
 								className: "pointer-events-none absolute bottom-0 left-0 h-8 transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-55",
@@ -109364,13 +118620,16 @@ function App() {
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-1.5 sm:gap-2 shrink-0 justify-self-end",
 							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: openPalette,
 									"aria-label": "Search games",
 									title: "Quick Launcher (Ctrl+K)",
-									className: "flex w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white items-center justify-center transition-all cursor-pointer shrink-0",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4" })
+									className: "flex items-center justify-center gap-2 w-8 h-8 sm:w-9 sm:h-9 xl:w-auto xl:px-3 rounded-xl hub-glass-btn text-zinc-200 hover:text-white cursor-pointer shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "hidden xl:inline font-mono-num text-[11px] font-semibold text-zinc-400",
+										children: "⌘K"
+									})]
 								}),
 								!save.quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "relative hidden sm:flex items-center shrink-0",
@@ -109382,7 +118641,7 @@ function App() {
 										},
 										title: `${rankTier.title} · ${levelInfo.currentLevelXp}/${levelInfo.nextLevelXp} XP to Level ${levelInfo.level + 1}`,
 										"aria-label": `Open Profile (${save.username}, Level ${levelInfo.level} ${rankTier.title})`,
-										className: `group flex items-center gap-2 h-9 pl-1.5 pr-3 rounded-xl transition-all cursor-pointer shrink-0 ${recentRankUp ? "hub-rankup-flash bg-[#161015] border border-[#ffb84d]/80" : "bg-gradient-to-b from-white/[0.07] to-white/[0.03] hover:from-white/[0.12] hover:to-white/[0.05] border border-white/[0.12] hover:border-[#fde047]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"}`,
+										className: `group flex items-center gap-2 h-9 pl-1.5 pr-3 rounded-xl transition-all cursor-pointer shrink-0 ${recentRankUp ? "hub-rankup-flash bg-[#161015] border border-[#ffb84d]/80" : "hub-glass-btn hover:border-[#fde047]/65"}`,
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx(RankBadge, {
 												tier: recentRankUp ? recentRankUp.rankTier : rankTier,
@@ -109396,7 +118655,7 @@ function App() {
 												children: ["LVL ", recentRankUp ? recentRankUp.newLevel : levelInfo.level]
 											}, `top-lvl-${recentRankUp ? recentRankUp.newLevel : levelInfo.level}`),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "w-12 h-1.5 rounded-full bg-black/70 ring-1 ring-white/[0.1] overflow-hidden",
+												className: "w-12 h-1.5 rounded-full bg-black/80 ring-1 ring-white/[0.1] overflow-hidden",
 												children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 													className: "relative block h-full rounded-full overflow-hidden transition-all duration-300",
 													style: {
@@ -109447,16 +118706,50 @@ function App() {
 										]
 									}, `top-rankup-${recentRankUp.timestamp}`)]
 								}),
-								radioSnap.playing && save.soundEnabled && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => openTool("radio"),
-									title: `Synth Radio: ${SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? "Live"} — click to open controls`,
-									"aria-label": "Open Synth Radio controls",
-									className: "hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.14)] text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Radio, { className: "w-3.5 h-3.5 animate-pulse shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "hidden lg:inline",
-										children: SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? "Radio"
-									})]
+								radioSnap.playing && save.soundEnabled && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									role: "group",
+									"aria-label": "Live Synth Radio controls",
+									className: "hidden sm:inline-flex items-center h-9 rounded-xl border border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.14)] overflow-hidden shrink-0",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => openTool("radio"),
+											title: `Synth Radio: ${SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? "Live"} — click to open Radio Deck`,
+											"aria-label": "Open Synth Radio Deck",
+											className: "inline-flex items-center gap-1.5 h-full pl-2.5 pr-2 text-[var(--hub-accent-bright)] hover:text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Radio, { className: "w-3.5 h-3.5 animate-pulse shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "hidden lg:inline",
+												children: SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? "Radio"
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => {
+												const nextChannel = SYNTH_CHANNELS[(SYNTH_CHANNELS.findIndex((c) => c.id === radioSnap.mood) + 1) % SYNTH_CHANNELS.length];
+												if (nextChannel) {
+													soundFx.uiNav();
+													ambientSynth.setMood(nextChannel.id);
+													showToast(`Synth Radio · ${nextChannel.title}`);
+												}
+											},
+											title: "Switch to next Synth Radio channel",
+											"aria-label": "Next Synth Radio channel",
+											className: "w-7 h-full inline-flex items-center justify-center border-l border-white/10 text-zinc-200 hover:text-white hover:bg-white/[0.1] transition-colors cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(SkipForward, { className: "w-3 h-3" })
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => {
+												soundFx.uiClick();
+												ambientSynth.toggle();
+												showToast("Synth Radio paused");
+											},
+											title: "Pause Synth Radio (Shift+R)",
+											"aria-label": "Pause Synth Radio",
+											className: "w-7 h-full inline-flex items-center justify-center border-l border-white/10 text-zinc-200 hover:text-white hover:bg-white/[0.1] transition-colors cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-3 h-3" })
+										})
+									]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
@@ -109464,23 +118757,28 @@ function App() {
 									"aria-pressed": !save.soundEnabled,
 									title: save.soundEnabled ? "Mute all hub & game audio" : "Unmute hub & game audio",
 									"aria-label": save.soundEnabled ? "Mute sound effects" : "Enable sound effects",
-									className: `hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${save.soundEnabled ? "border-white/[0.09] bg-white/[0.05] hover:bg-white/[0.1] text-[var(--hub-accent-bright)] hover:text-white" : "border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20"}`,
+									className: `hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${save.soundEnabled ? "hub-glass-btn text-[var(--hub-accent-bright)] hover:text-white" : "border-rose-500/40 bg-rose-500/12 text-rose-300 hover:bg-rose-500/20"}`,
 									children: save.soundEnabled ? /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
-									onClick: openDataSettings,
-									title: `${formatLastSavedLabel(save.lastSavedAt)} on this computer · No sign-in required — Click for Backup & Save Code`,
-									"aria-label": "Automatic Computer Save & Backups",
-									className: "hidden sm:flex w-9 h-9 rounded-xl border border-emerald-400/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/60 items-center justify-center transition-all cursor-pointer shrink-0",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(HardDrive, { className: "w-4 h-4" })
+									onClick: () => {
+										if (activeNav !== "settings") soundFx.uiNav();
+										setSettingsInitialTab("appearance");
+										setActiveNav("settings");
+									},
+									title: "Settings, Backups & Stealth Cloak",
+									"aria-label": "Settings",
+									"aria-current": activeNav === "settings" ? "page" : void 0,
+									className: `hidden sm:flex w-9 h-9 rounded-xl border items-center justify-center transition-all cursor-pointer shrink-0 ${activeNav === "settings" ? "border-[var(--hub-accent-border)] bg-[rgba(var(--hub-accent-glow),0.16)] text-white" : "hub-glass-btn text-zinc-300 hover:text-white"}`,
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Settings, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: activateStealth,
 									title: `Instant Stealth (${formatPanicKeyBadge(save.panicKey)})`,
 									"aria-label": "Activate Stealth Mode",
-									className: "w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0",
+									className: "w-8 h-8 sm:w-9 sm:h-9 rounded-xl hub-glass-btn text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer shrink-0",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-4 h-4" })
 								})
 							]
@@ -109497,7 +118795,7 @@ function App() {
 						children: [
 							!searchQuery && category === "All" && save.preferences.showSpotlight && /* @__PURE__ */ import_jsx_runtime.jsx(ConsoleSpotlight, {
 								game: spotlightGame,
-								featuredGames: GAMES_CATALOG.slice(0, 5),
+								featuredGames: spotlightFeaturedGames,
 								bestScore: save.highScores[spotlightGame.id],
 								playSeconds: save.gamePlaySeconds[spotlightGame.id],
 								isFavorite: save.favorites.includes(spotlightGame.id),
@@ -109505,6 +118803,8 @@ function App() {
 								onPlay: launchGame,
 								onToggleFavorite: toggleFavorite,
 								onLaunchRandom: openMysteryWheel,
+								onInspectGame: handleInspectGame,
+								onContextMenuGame: handleOpenContextMenu,
 								onSelectSpotlight: setSpotlightGameId
 							}),
 							!searchQuery && category === "All" && !save.quietLeveling && /* @__PURE__ */ import_jsx_runtime.jsx(RacerCommandStrip, {
@@ -109522,109 +118822,46 @@ function App() {
 								highScores: save.highScores,
 								gameLevels: save.gameLevels,
 								gamePlaySeconds: save.gamePlaySeconds,
-								onPlay: launchGame
+								onPlay: launchGame,
+								onContextMenuGame: handleOpenContextMenu
+							}),
+							(save.playQueue ?? []).length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx(UpNextQueueBar, {
+								queueIds: save.playQueue ?? [],
+								catalog: GAMES_CATALOG,
+								onPlayNext: (game) => launchGame(game, false),
+								onPromoteToFront: handlePromoteQueuedGame,
+								onRemoveFromQueue: handleToggleQueue,
+								onClearQueue: handleClearPlayQueue,
+								onContextMenuGame: handleOpenContextMenu
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-								className: "space-y-5 pt-5 relative",
+								className: "space-y-6 pt-5 relative",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										"aria-hidden": "true",
 										className: "pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-3",
+										className: "space-y-3",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center gap-3.5 flex-wrap",
+											className: "flex flex-wrap items-center justify-between gap-3",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-baseline gap-2.5 pr-1",
+												className: "flex items-baseline gap-2.5",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 													className: "font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-white",
 													children: "Game Library"
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-xs font-mono-num text-zinc-500 hidden sm:inline",
-													children: filteredGames.length
-												})]
-											}), renderGenreTabs()]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex flex-wrap items-center gap-2 w-full sm:w-auto",
-											children: [
-												/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													role: "group",
-													"aria-label": "Filter by play status",
-													className: "inline-flex items-center h-9 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] shrink-0",
+												}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+													className: "text-xs font-mono-num text-zinc-400",
 													children: [
-														{
-															id: "all",
-															label: "All",
-															count: playStatusCounts.all
-														},
-														{
-															id: "played",
-															label: "Played",
-															count: playStatusCounts.played
-														},
-														{
-															id: "unplayed",
-															label: "Unplayed",
-															count: playStatusCounts.unplayed
-														}
-													].map((opt) => {
-														const active = playStatusFilter === opt.id;
-														return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-															type: "button",
-															"aria-pressed": active,
-															onClick: () => {
-																if (!active) soundFx.uiNav();
-																setPlayStatusFilter(opt.id);
-															},
-															className: `px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
-															children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: opt.label }), playStatusCounts.played > 0 && opt.id !== "all" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-																className: "font-mono-num text-[10px] opacity-75",
-																children: opt.count
-															})]
-														}, opt.id);
-													})
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "relative shrink-0",
-													children: [
-														/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
-														/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
-															value: sortMode,
-															onChange: (e) => {
-																soundFx.uiNav();
-																setSortMode(e.target.value);
-															},
-															"aria-label": "Sort games",
-															className: "appearance-none h-9 rounded-xl bg-black/45 hover:bg-black/60 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors",
-															children: [
-																/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-																	value: "featured",
-																	className: "bg-[#0e0e14] text-white",
-																	children: "Featured"
-																}),
-																/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-																	value: "most-played",
-																	className: "bg-[#0e0e14] text-white",
-																	children: "Most Played"
-																}),
-																/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-																	value: "top-score",
-																	className: "bg-[#0e0e14] text-white",
-																	children: "Top Score"
-																}),
-																/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-																	value: "alphabetical",
-																	className: "bg-[#0e0e14] text-white",
-																	children: "A–Z"
-																})
-															]
-														}),
-														/* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" })
+														filteredGames.length,
+														" ",
+														filteredGames.length === 1 ? "game" : "games"
 													]
-												}),
-												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-													className: "relative flex-1 min-w-[160px] sm:w-52 md:w-60",
+												})]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "flex flex-wrap items-center gap-2 w-full sm:w-auto",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "relative flex-1 min-w-[180px] sm:w-64",
 													children: [
 														/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }),
 														/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -109634,7 +118871,7 @@ function App() {
 															onChange: (e) => setSearchQuery(e.target.value),
 															placeholder: "Filter library... (/)",
 															"aria-label": "Search games",
-															className: "w-full h-9 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
+															className: "w-full h-9 rounded-xl hub-recessed-well backdrop-blur-md focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none pl-9 pr-14 text-sm text-white placeholder:text-zinc-500 transition-all"
 														}),
 														/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 															className: "absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1",
@@ -109656,19 +118893,101 @@ function App() {
 															})
 														})
 													]
-												}),
-												(category !== "All" || playStatusFilter !== "all" || searchQuery.trim() !== "") && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-													type: "button",
-													onClick: () => {
-														soundFx.uiClick();
-														setCategory("All");
-														setPlayStatusFilter("all");
-														setSearchQuery("");
-													},
-													className: "h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset" })]
 												})
-											]
+											})]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex flex-wrap items-center justify-between gap-2.5",
+											children: [renderGenreTabs(), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex flex-wrap items-center gap-2",
+												children: [
+													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														role: "group",
+														"aria-label": "Filter by play status",
+														className: "inline-flex items-center h-9 p-1 rounded-xl hub-recessed-well shrink-0",
+														children: [
+															{
+																id: "all",
+																label: "All",
+																count: playStatusCounts.all
+															},
+															{
+																id: "played",
+																label: "Played",
+																count: playStatusCounts.played
+															},
+															{
+																id: "unplayed",
+																label: "Unplayed",
+																count: playStatusCounts.unplayed
+															}
+														].map((opt) => {
+															const active = playStatusFilter === opt.id;
+															return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+																type: "button",
+																"aria-pressed": active,
+																onClick: () => {
+																	if (!active) soundFx.uiNav();
+																	setPlayStatusFilter(opt.id);
+																},
+																className: `px-2.5 h-full rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${active ? "hub-segment-active text-white" : "text-zinc-400 hover:text-white"}`,
+																children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: opt.label }), playStatusCounts.played > 0 && opt.id !== "all" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+																	className: "font-mono-num text-[10px] opacity-75",
+																	children: opt.count
+																})]
+															}, opt.id);
+														})
+													}),
+													/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "relative shrink-0",
+														children: [
+															/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }),
+															/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+																value: sortMode,
+																onChange: (e) => {
+																	soundFx.uiNav();
+																	setSortMode(e.target.value);
+																},
+																"aria-label": "Sort games",
+																className: "appearance-none h-9 rounded-xl hub-recessed-well hover:border-white/20 focus:border-[var(--hub-accent-border)] focus:outline-none pl-8 pr-7 text-xs font-semibold text-zinc-200 cursor-pointer transition-colors",
+																children: [
+																	/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																		value: "featured",
+																		className: "bg-[#0e0e14] text-white",
+																		children: "Featured"
+																	}),
+																	/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																		value: "most-played",
+																		className: "bg-[#0e0e14] text-white",
+																		children: "Most Played"
+																	}),
+																	/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																		value: "top-score",
+																		className: "bg-[#0e0e14] text-white",
+																		children: "Top Score"
+																	}),
+																	/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+																		value: "alphabetical",
+																		className: "bg-[#0e0e14] text-white",
+																		children: "A–Z"
+																	})
+																]
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-3.5 h-3.5 text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" })
+														]
+													}),
+													(category !== "All" || playStatusFilter !== "all" || searchQuery.trim() !== "") && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+														type: "button",
+														onClick: () => {
+															soundFx.uiClick();
+															setCategory("All");
+															setPlayStatusFilter("all");
+															setSearchQuery("");
+														},
+														className: "h-9 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset" })]
+													})
+												]
+											})]
 										})]
 									}),
 									filteredGames.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -109703,12 +119022,15 @@ function App() {
 												game,
 												entranceIndex: idx,
 												isFavorite: save.favorites.includes(game.id),
+												isPinned: (save.pinnedGames ?? []).includes(game.id),
 												bestScore: save.highScores[game.id],
 												playSeconds: save.gamePlaySeconds[game.id],
 												levelBadge: formatGameLevelBadge(game.id, save.gameLevels[game.id]),
 												isSelected: false,
 												onPlay: launchGame,
-												onToggleFavorite: toggleFavorite
+												onToggleFavorite: toggleFavorite,
+												onInspectGame: handleInspectGame,
+												onContextMenuGame: handleOpenContextMenu
 											})
 										}, `${category}-${playStatusFilter}-${sortMode}-${game.id}`)), !searchQuery && category === "All" && playStatusFilter === "all" && filteredGames.length % getLibraryGridColumnCount(save.preferences.gridDensity) !== 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											className: "hub-grid-slot",
@@ -109725,10 +119047,13 @@ function App() {
 					}) : renderSecondaryViews()
 				}, activeNav)
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-				className: "relative z-10 border-t border-white/[0.06] bg-black/35",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500",
+			/* @__PURE__ */ import_jsx_runtime.jsxs("footer", {
+				className: "relative z-10 border-t border-white/[0.07] bg-black/45 backdrop-blur-md",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					"aria-hidden": "true",
+					className: "hub-specular-line pointer-events-none absolute inset-x-16 top-0 h-[1px] opacity-45"
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "max-w-[1380px] mx-auto px-4 sm:px-8 py-4.5 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2.5",
 						children: [
@@ -109758,7 +119083,10 @@ function App() {
 								className: "text-zinc-700",
 								children: "·"
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [GAMES_CATALOG.length, " playable games"] })
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "font-mono-num text-zinc-400",
+								children: [GAMES_CATALOG.length, " playable games"]
+							})
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap items-center gap-4",
@@ -109799,7 +119127,7 @@ function App() {
 							})
 						]
 					})]
-				})
+				})]
 			}),
 			renderOverlays()
 		]
@@ -109861,5 +119189,76 @@ var ErrorBoundary = class extends import_react.Component {
 		});
 	}
 };
+// src/assets/images/cover_apex_breaker_1796994815052.jpg
+var cover_apex_breaker_1796994815052_default = new URL("cover_apex_breaker_1796994815052-COsC1NDW.jpg", import.meta.url).href;
+// src/assets/images/cover_apex_survivor_1798810902965.jpg
+var cover_apex_survivor_1798810902965_default = new URL("cover_apex_survivor_1798810902965-X66oVAuO.jpg", import.meta.url).href;
+// src/assets/images/cover_bastion_td_1798810903618.jpg
+var cover_bastion_td_1798810903618_default = new URL("cover_bastion_td_1798810903618-DMKzhyMY.jpg", import.meta.url).href;
+// src/assets/images/cover_block_blast_1798813721970.jpg
+var cover_block_blast_1798813721970_default = new URL("cover_block_blast_1798813721970-DQr48PFB.jpg", import.meta.url).href;
+// src/assets/images/cover_joker_deck_1796994815049.jpg
+var cover_joker_deck_1796994815049_default = new URL("cover_joker_deck_1796994815049-CTUFlVMw.jpg", import.meta.url).href;
+// src/assets/images/cover_meteor_defense_1796994816256.jpg
+var cover_meteor_defense_1796994816256_default = new URL("cover_meteor_defense_1796994816256-CQ3DucOJ.jpg", import.meta.url).href;
+// src/assets/images/cover_nitro_2048_1797100916580.jpg
+var cover_nitro_2048_1797100916580_default = new URL("cover_nitro_2048_1797100916580-BToDgmpb.jpg", import.meta.url).href;
+// src/assets/images/cover_ovo_parkour_1797958300962.jpg
+var cover_ovo_parkour_1797958300962_default = new URL("cover_ovo_parkour_1797958300962-DIPv2kud.jpg", import.meta.url).href;
+// src/assets/images/cover_pulse_orbit_1796994816188.jpg
+var cover_pulse_orbit_1796994816188_default = new URL("cover_pulse_orbit_1796994816188-BEP-DZg6.jpg", import.meta.url).href;
+// src/assets/images/cover_rocket_bounce_1796994814729.jpg
+var cover_rocket_bounce_1796994814729_default = new URL("cover_rocket_bounce_1796994814729-BhrT8Hn-.jpg", import.meta.url).href;
+// src/assets/images/cover_stack_rush_1798810904055.jpg
+var cover_stack_rush_1798810904055_default = new URL("cover_stack_rush_1798810904055-22jEGyh-.jpg", import.meta.url).href;
+// src/assets/images/cover_turbo_snake_1797100916312.jpg
+var cover_turbo_snake_1797100916312_default = new URL("cover_turbo_snake_1797100916312-Caa-uDcN.jpg", import.meta.url).href;
+// src/assets/images/dirtillion_cover.jpg
+var dirtillion_cover_default = new URL("dirtillion_cover-CSW6SZbV.jpg", import.meta.url).href;
+// src/assets/images/drivemad_cover_1797177864309.jpg
+var drivemad_cover_1797177864309_default = new URL("drivemad_cover_1797177864309-CBC9rXvI.jpg", import.meta.url).href;
+// src/assets/images/drive_mad_original_cover_1798056154916.jpg
+var drive_mad_original_cover_1798056154916_default = new URL("drive_mad_original_cover_1798056154916-rx7XNQhJ.jpg", import.meta.url).href;
+// src/assets/images/hero_nitro_drift_1796994816422.jpg
+var hero_nitro_drift_1796994816422_default = new URL("hero_nitro_drift_1796994816422-BK8sN6QA.jpg", import.meta.url).href;
+// src/assets/images/portal_2_cover_1798033643982.jpg
+var portal_2_cover_1798033643982_default = new URL("portal_2_cover_1798033643982-DYlTYx0X.jpg", import.meta.url).href;
+// src/assets/images/portal2_source_cover_1798036957740.jpg
+var portal2_source_cover_1798036957740_default = new URL("portal2_source_cover_1798036957740-CkZLgN0O.jpg", import.meta.url).href;
+// src/utils/gameArtwork.ts
+var BUNDLED_GAME_COVERS = {
+	"block-blast": cover_block_blast_1798813721970_default,
+	"apex-survivor": cover_apex_survivor_1798810902965_default,
+	"stack-rush": cover_stack_rush_1798810904055_default,
+	"bastion-td": cover_bastion_td_1798810903618_default,
+	dirtillion: dirtillion_cover_default,
+	"scritchy-scratchy": new URL("scritchy_scratchy_cover_1798114550556-BO26rq_B.jpg", import.meta.url).href,
+	shiesty: new URL("shiesty_cover-BZUCsRMw.jpg", import.meta.url).href,
+	"drive-mad-original": drive_mad_original_cover_1798056154916_default,
+	"drive-mad": drivemad_cover_1797177864309_default,
+	"geometry-dash": "./assets/aistudio/images__2__6e102e4e.jpg",
+	slope: new URL("slope_neon_cover_1798036188623-B9_UyybR.jpg", import.meta.url).href,
+	ovo: cover_ovo_parkour_1797958300962_default,
+	"portal-2": portal_2_cover_1798033643982_default,
+	"portal-2-source": portal2_source_cover_1798036957740_default,
+	"nitro-drift": hero_nitro_drift_1796994816422_default,
+	"rocket-bounce": cover_rocket_bounce_1796994814729_default,
+	"joker-deck": cover_joker_deck_1796994815049_default,
+	"pulse-orbit": cover_pulse_orbit_1796994816188_default,
+	"meteor-defense": cover_meteor_defense_1796994816256_default,
+	"apex-breaker": cover_apex_breaker_1796994815052_default,
+	"turbo-snake": cover_turbo_snake_1797100916312_default,
+	"nitro-2048": cover_nitro_2048_1797100916580_default
+};
+function resolveGameCover(gameId, fallback) {
+	return BUNDLED_GAME_COVERS[gameId] ?? fallback;
+}
 // src/main.tsx
+for (const game of GAMES_CATALOG) {
+	const bundled = resolveGameCover(game.id, game.coverImage);
+	if (bundled) {
+		game.coverImage = bundled;
+		if (game.heroImage) game.heroImage = bundled;
+	}
+}
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));

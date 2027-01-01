@@ -74,9 +74,63 @@ export const HUB_ACCENT_PRESETS: AccentPreset[] = [
     border: 'rgba(251, 113, 133, 0.48)',
     glowRgb: '225, 29, 72',
   },
+  {
+    id: 'neon-violet',
+    label: 'Cyber Violet',
+    swatchFrom: '#9333ea',
+    swatchTo: '#c084fc',
+    accent: '#a855f7',
+    accentBright: '#c084fc',
+    red: '#7e22ce',
+    border: 'rgba(192, 132, 252, 0.48)',
+    glowRgb: '168, 85, 247',
+  },
+  {
+    id: 'arctic-cyan',
+    label: 'Arctic Ice',
+    swatchFrom: '#0891b2',
+    swatchTo: '#67e8f9',
+    accent: '#06b6d4',
+    accentBright: '#67e8f9',
+    red: '#0e7490',
+    border: 'rgba(103, 232, 249, 0.48)',
+    glowRgb: '6, 182, 212',
+  },
+  {
+    id: 'toxic-lime',
+    label: 'Hyper Lime',
+    swatchFrom: '#65a30d',
+    swatchTo: '#bef264',
+    accent: '#84cc16',
+    accentBright: '#bef264',
+    red: '#4d7c0f',
+    border: 'rgba(190, 242, 100, 0.48)',
+    glowRgb: '132, 204, 22',
+  },
+  {
+    id: 'obsidian-rose',
+    label: 'Midnight Sakura',
+    swatchFrom: '#db2777',
+    swatchTo: '#f9a8d4',
+    accent: '#ec4899',
+    accentBright: '#f9a8d4',
+    red: '#be185d',
+    border: 'rgba(249, 168, 212, 0.48)',
+    glowRgb: '236, 72, 153',
+  },
 ];
 
-const VALID_ACCENTS = new Set<HubAccentId>(['ember', 'gold', 'cobalt', 'emerald', 'crimson']);
+const VALID_ACCENTS = new Set<HubAccentId>([
+  'ember',
+  'gold',
+  'cobalt',
+  'emerald',
+  'crimson',
+  'neon-violet',
+  'arctic-cyan',
+  'toxic-lime',
+  'obsidian-rose',
+]);
 const VALID_DENSITIES = new Set<GridDensity>(['comfortable', 'large', 'compact']);
 const VALID_DOCK_MODES = new Set<CornerDockAutoHideMode>(['fast', 'normal', 'relaxed', 'hover-only']);
 const VALID_SORT_MODES = new Set<GameSortMode>(['featured', 'most-played', 'top-score', 'alphabetical']);

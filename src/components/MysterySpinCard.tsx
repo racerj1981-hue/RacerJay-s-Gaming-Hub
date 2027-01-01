@@ -106,16 +106,20 @@ export const MysterySpinCard: React.FC<MysterySpinCardProps> = ({
           className="poster-shine pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
         />
 
-        {/* Crisp Inner Specular Bevel (Turns Yellow on Hover) */}
+        {/* Crisp Inner Specular Bevel + Top Glass Edge */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.14] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
+          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.16] group-hover:ring-[#fef08a]/65 rounded-2xl transition-colors duration-200"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-85"
         />
 
         {/* Bottom Contrast Scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050509]/96 via-[#07060c]/35 via-36% to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030307] via-[#06060c]/60 via-32% to-transparent"
         />
 
         {/* Bottom Title & Metadata */}

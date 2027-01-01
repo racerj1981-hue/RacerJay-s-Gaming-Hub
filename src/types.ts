@@ -16,13 +16,26 @@ export type GameId =
   | 'meteor-defense'
   | 'apex-breaker'
   | 'turbo-snake'
-  | 'nitro-2048';
+  | 'nitro-2048'
+  | 'apex-survivor'
+  | 'stack-rush'
+  | 'bastion-td'
+  | 'block-blast';
 
 export type GameCategory = 'All' | 'Racing' | 'Arcade' | 'Action' | 'Strategy' | 'Puzzle';
 
 export type HubTheme = 'amber' | 'midnight';
 
-export type HubAccentId = 'ember' | 'gold' | 'cobalt' | 'emerald' | 'crimson';
+export type HubAccentId =
+  | 'ember'
+  | 'gold'
+  | 'cobalt'
+  | 'emerald'
+  | 'crimson'
+  | 'neon-violet'
+  | 'arctic-cyan'
+  | 'toxic-lime'
+  | 'obsidian-rose';
 
 export type GridDensity = 'comfortable' | 'large' | 'compact';
 
@@ -52,7 +65,7 @@ export type NavSection =
   | 'profile'
   | 'settings';
 
-export type ToolId = 'calculator' | 'notes' | 'reaction' | 'radio';
+export type ToolId = 'calculator' | 'notes' | 'reaction' | 'radio' | 'typing';
 
 export interface GameCollection {
   id: string;
@@ -101,6 +114,7 @@ export interface SkillBounty {
   targetScore?: number;
   targetPlaySeconds?: number;
   targetMs?: number;
+  targetWpm?: number;
   xpReward: number;
   tier: 'Bronze' | 'Silver' | 'Gold';
 }
@@ -187,8 +201,13 @@ export interface HubSaveData {
   notesText: string;
   bestReactionMs: number | null;
   bestCps?: number | null;
+  bestAimScore?: number | null;
+  bestWpm?: number | null;
   collections?: GameCollection[];
   gameNotes?: Partial<Record<GameId, string>>;
+  pinnedGames?: GameId[];
+  playQueue?: GameId[];
+  gameGoals?: Partial<Record<GameId, number>>;
   saved2048?: Saved2048State | null;
   ovoSaveSnapshot?: Record<string, string> | null;
   dailyStreak: DailyLoginStreak;

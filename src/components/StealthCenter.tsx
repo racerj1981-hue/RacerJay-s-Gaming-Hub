@@ -63,7 +63,12 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
       {/* Header Row */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]">
+          <div className="flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--hub-accent-bright)]">
+            <span>Privacy &amp; Cloak</span>
+            <span aria-hidden="true" className="text-zinc-600">·</span>
+            <span className="text-zinc-400">Instant Disguise</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]">
             Stealth &amp; Privacy
           </h1>
           <p className="text-sm text-zinc-400 max-w-2xl">
@@ -82,7 +87,8 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
       </div>
 
       {/* Live Browser Tab Cloak Studio */}
-      <section className="rounded-3xl hub-card-glass overflow-hidden">
+      <section className="relative rounded-3xl hub-card-glass overflow-hidden">
+        <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none" />
         {/* Realistic Browser Window Chrome Preview */}
         <div className="px-6 pt-5 pb-0 border-b border-white/[0.07] bg-[#08080d]">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4">
@@ -148,10 +154,10 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
                 type="button"
                 onClick={() => onSelectPreset(preset.id)}
                 aria-pressed={active}
-                className={`text-left rounded-2xl p-4 border transition-all cursor-pointer space-y-2.5 ${
+                className={`text-left rounded-2xl p-4 border transition-all cursor-pointer space-y-2.5 hover:-translate-y-0.5 ${
                   active
-                    ? 'border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]'
-                    : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+                    ? 'border-[var(--hub-accent-border)] bg-white/[0.065] shadow-[0_16px_32px_-14px_rgba(var(--hub-accent-glow),0.55),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'border-white/[0.08] bg-white/[0.025] hover:border-white/22 hover:bg-white/[0.055]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -185,7 +191,8 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
       </section>
 
       {/* Mechanical Panic Key Selector */}
-      <section className="rounded-3xl hub-card-glass p-6 space-y-4">
+      <section className="relative rounded-3xl hub-card-glass overflow-hidden p-6 space-y-4">
+        <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
         <div className="flex items-center gap-2.5">
           <Keyboard className="w-5 h-5 text-[var(--hub-accent-bright)]" />
           <div>
@@ -210,10 +217,10 @@ export const StealthCenter: React.FC<StealthCenterProps> = ({
                   onChangePanicKey(opt.key);
                 }}
                 aria-pressed={selected}
-                className={`p-4 rounded-2xl border text-left flex items-center gap-4 transition-all cursor-pointer ${
+                className={`p-4 rounded-2xl border text-left flex items-center gap-4 transition-all cursor-pointer hover:-translate-y-0.5 ${
                   selected
-                    ? 'border-[var(--hub-accent-border)] bg-white/[0.06] shadow-[0_14px_30px_-14px_rgba(var(--hub-accent-glow),0.5)]'
-                    : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+                    ? 'border-[var(--hub-accent-border)] bg-white/[0.065] shadow-[0_16px_32px_-14px_rgba(var(--hub-accent-glow),0.55),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'border-white/[0.08] bg-white/[0.025] hover:border-white/22 hover:bg-white/[0.055]'
                 }`}
               >
                 <span

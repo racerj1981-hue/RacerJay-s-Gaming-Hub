@@ -41,7 +41,7 @@ export const BrandEmblem: React.FC<{
   return (
     <div
       style={{ width: size, height: size }}
-      className={`relative shrink-0 rounded-[11px] overflow-hidden shadow-[0_8px_22px_-6px_rgba(255,58,20,0.52)] ${className}`}
+      className={`relative shrink-0 rounded-[11px] overflow-hidden shadow-[0_10px_26px_-6px_rgba(255,58,20,0.56)] ${className}`}
     >
       <img
         src={SITE_ICON_URL}
@@ -59,7 +59,11 @@ export const BrandEmblem: React.FC<{
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/18"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/24"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-2 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/55 to-transparent"
       />
     </div>
   );
@@ -69,7 +73,7 @@ export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false
   if (compact) {
     return (
       <span className="inline-flex flex-col justify-center leading-none select-none min-w-0">
-        <span className="font-display font-extrabold text-[17px] tracking-[0.02em] leading-none whitespace-nowrap">
+        <span className="font-display font-extrabold text-[17px] tracking-[0.025em] leading-none whitespace-nowrap">
           <span className="hub-brand-chrome-text">RACER</span>
           <span className="hub-brand-fire-text">JAY’S</span>
         </span>
@@ -94,23 +98,23 @@ export const BrandWordmark: React.FC<{ compact?: boolean }> = ({ compact = false
         {/* Crisp Ambient Molten Backlight Behind Icon */}
         <span
           aria-hidden="true"
-          className="hub-icon-glow pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-tr from-[#ff2229]/40 via-[#ff6a00]/40 to-[#ffc233]/30 blur-[8px] group-hover:opacity-95 transition-opacity duration-300"
+          className="hub-icon-glow pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-tr from-[#ff2229]/45 via-[#ff6a00]/45 to-[#ffc233]/35 blur-[9px] group-hover:opacity-100 transition-opacity duration-300"
         />
         <BrandEmblem
           size={42}
           animated
-          className="relative z-10 !w-9 !h-9 sm:!w-[42px] sm:!h-[42px] rounded-[11px] shadow-[0_8px_24px_-6px_rgba(255,58,20,0.65)] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
+          className="relative z-10 !w-9 !h-9 sm:!w-[42px] sm:!h-[42px] rounded-[11px] shadow-[0_10px_28px_-6px_rgba(255,58,20,0.68)] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
         />
       </span>
       <span className="relative inline-flex flex-col justify-center leading-none py-0.5">
-        <span className="font-display font-extrabold text-[18px] sm:text-[22px] tracking-[0.03em] leading-none drop-shadow-[0_2px_12px_rgba(255,68,20,0.34)] transition-transform duration-300 ease-out group-hover:translate-x-0.5">
+        <span className="font-display font-extrabold text-[18px] sm:text-[22px] tracking-[0.03em] leading-none drop-shadow-[0_2px_14px_rgba(255,68,20,0.38)] transition-transform duration-300 ease-out group-hover:translate-x-0.5">
           <span className="hub-brand-chrome-text">RACER</span>
           <span className="hub-brand-fire-text">JAY’S</span>
         </span>
         <span className="inline-flex items-center gap-2 mt-1.5">
           <span
             aria-hidden="true"
-            className="relative h-[2.5px] w-5 sm:w-6 rounded-full bg-gradient-to-r from-[#ff2e1f] via-[#ff7518] to-[#ffc233] overflow-hidden shrink-0 transition-all duration-300 group-hover:w-8 shadow-[0_0_8px_rgba(255,106,0,0.6)]"
+            className="relative h-[2.5px] w-5 sm:w-6 rounded-full bg-gradient-to-r from-[#ff2e1f] via-[#ff7518] to-[#ffc233] overflow-hidden shrink-0 transition-all duration-300 group-hover:w-8 shadow-[0_0_10px_rgba(255,106,0,0.65)]"
           >
             <span className="hub-track-pulse absolute inset-y-0 left-0 w-2.5 bg-white/95 rounded-full" />
           </span>

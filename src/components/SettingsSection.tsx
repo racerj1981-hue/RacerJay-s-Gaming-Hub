@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BellOff,
   Check,
@@ -51,6 +51,7 @@ interface SettingsSectionProps {
   onUnlinkComputerFile: () => void;
   onChangeTheme: (theme: HubTheme) => void;
   onUpdatePreferences: (patch: Partial<HubPreferences>) => void;
+  onOpenStealth?: () => void;
   onResetPreferences: () => void;
   onToggleQuietLeveling: () => void;
   onToggleSound: () => void;
@@ -122,7 +123,7 @@ const ToggleRow: React.FC<ToggleRowProps> = ({
 
 export const SettingsSection: React.FC<SettingsSectionProps> = ({
   save,
-  initialTab = 'all',
+  initialTab = 'appearance',
   storagePersisted,
   linkedFileName,
   fileBackupSupported,
@@ -130,6 +131,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   onUnlinkComputerFile,
   onChangeTheme,
   onUpdatePreferences,
+  onOpenStealth,
   onResetPreferences,
   onToggleQuietLeveling,
   onToggleSound,
@@ -148,8 +150,17 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   const [codeFeedback, setCodeFeedback] = useState<{ ok: boolean; message: string } | null>(null);
   const [recordingPanicKey, setRecordingPanicKey] = useState(false);
   const [panicKeyError, setPanicKeyError] = useState<string | null>(null);
+  const copyCodeTimerRef = useRef<number | null>(null);
 
   const isPresetPanicKey = PANIC_KEY_OPTIONS.some((opt) => opt.key === save.panicKey);
+
+  useEffect(() => {
+    return () => {
+      if (copyCodeTimerRef.current !== null) {
+        window.clearTimeout(copyCodeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     setActiveTab(initialTab);
@@ -192,11 +203,11 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   const generatedCode = useMemo(() => encodeSaveCode(save), [save]);
 
   const tabs: Array<{ id: SettingsTab; label: string }> = [
-    { id: 'all', label: 'All Settings' },
     { id: 'appearance', label: 'Appearance' },
     { id: 'gameplay', label: 'Gameplay' },
     { id: 'audio', label: 'Audio' },
-    { id: 'data', label: 'Privacy & Data' },
+    { id: 'data', label: 'Stealth & Saves' },
+    { id: 'all', label: 'View All' },
   ];
 
   const showAppearance = activeTab === 'all' || activeTab === 'appearance';
@@ -209,7 +220,10 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
       await navigator.clipboard.writeText(generatedCode);
       soundFx.uiCopy();
       setCodeCopied(true);
-      window.setTimeout(() => setCodeCopied(false), 2200);
+      if (copyCodeTimerRef.current !== null) {
+        window.clearTimeout(copyCodeTimerRef.current);
+      }
+      copyCodeTimerRef.current = window.setTimeout(() => setCodeCopied(false), 2200);
     } catch {
       soundFx.uiClick();
       setCodeFeedback({ ok: true, message: 'Select and copy your Save Code from the box below.' });
@@ -254,7 +268,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
             <Sliders className="w-3.5 h-3.5" />
             <span>Preferences</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]">
+          <h1 className="font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]">
             Settings
           </h1>
           <p className="text-sm text-zinc-400">
@@ -266,7 +280,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
           <div
             role="tablist"
             aria-label="Filter settings categories"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.5)] max-w-full"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl hub-recessed-well max-w-full"
           >
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
@@ -309,7 +323,8 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
       {showAppearance && (
         <div className="space-y-4">
           {/* Console Layout Style */}
-          <section className="rounded-3xl hub-card-glass p-6 space-y-5">
+          <section className="relative rounded-3xl hub-card-glass overflow-hidden p-6 space-y-5">
+            <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
             <div className="flex items-center gap-2.5">
               <Monitor className="w-5 h-5 text-[var(--hub-accent-bright)]" />
               <div>
@@ -325,9 +340,9 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 type="button"
                 aria-pressed={save.theme === 'amber'}
                 onClick={() => onChangeTheme('amber')}
-                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 ${
+                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 hover:-translate-y-0.5 ${
                   save.theme === 'amber'
-                    ? 'border-[var(--hub-accent)] bg-white/[0.045] shadow-[0_14px_34px_-16px_var(--hub-cta-shadow)]'
+                    ? 'border-[var(--hub-accent)] bg-white/[0.05] shadow-[0_16px_36px_-16px_var(--hub-cta-shadow),inset_0_1px_0_rgba(255,255,255,0.1)]'
                     : 'border-white/[0.09] bg-black/45 hover:border-white/25'
                 }`}
               >
@@ -370,9 +385,9 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                 type="button"
                 aria-pressed={save.theme === 'midnight'}
                 onClick={() => onChangeTheme('midnight')}
-                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 ${
+                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer space-y-4 hover:-translate-y-0.5 ${
                   save.theme === 'midnight'
-                    ? 'border-[var(--hub-accent)] bg-white/[0.045] shadow-[0_14px_34px_-16px_var(--hub-cta-shadow)]'
+                    ? 'border-[var(--hub-accent)] bg-white/[0.05] shadow-[0_16px_36px_-16px_var(--hub-cta-shadow),inset_0_1px_0_rgba(255,255,255,0.1)]'
                     : 'border-white/[0.09] bg-black/45 hover:border-white/25'
                 }`}
               >
@@ -413,13 +428,15 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
           {/* Accent Color & Grid Density */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <section className="rounded-3xl hub-card-glass p-6 space-y-4">
-              <div className="flex items-center gap-2.5">
-                <Palette className="w-5 h-5 text-[var(--hub-accent-bright)]" />
-                <div>
-                  <h2 className="font-display text-lg text-white leading-tight">Accent Color</h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Personalize primary buttons, highlights, and studio glow across the hub.
-                  </p>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <Palette className="w-5 h-5 text-[var(--hub-accent-bright)]" />
+                  <div>
+                    <h2 className="font-display text-lg text-white leading-tight">Accent Color</h2>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      Personalize buttons and studio glow across all 9 hub themes.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -436,7 +453,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                         soundFx.uiClick();
                         onUpdatePreferences({ accent: preset.id as HubAccentId });
                       }}
-                      className={`group flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         selected
                           ? 'bg-white/[0.085] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
                           : 'border-white/[0.08] bg-black/45 text-zinc-300 hover:border-white/20 hover:bg-white/[0.04] hover:text-white'
@@ -450,17 +467,19 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
                           : undefined
                       }
                     >
-                      <span
-                        aria-hidden="true"
-                        className="w-5 h-5 rounded-full shrink-0 ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-110"
-                        style={{
-                          background: `linear-gradient(135deg, ${preset.swatchFrom}, ${preset.swatchTo})`,
-                          boxShadow: selected
-                            ? `0 0 14px ${preset.swatchFrom}cc`
-                            : `0 0 8px ${preset.swatchFrom}55`,
-                        }}
-                      />
-                      <span className="text-xs font-semibold truncate">{preset.label}</span>
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className="w-4.5 h-4.5 rounded-full shrink-0 ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-110"
+                          style={{
+                            background: `linear-gradient(135deg, ${preset.swatchFrom}, ${preset.swatchTo})`,
+                            boxShadow: selected
+                              ? `0 0 14px ${preset.swatchFrom}cc`
+                              : `0 0 8px ${preset.swatchFrom}55`,
+                          }}
+                        />
+                        <span className="text-xs font-semibold truncate">{preset.label}</span>
+                      </span>
                     </button>
                   );
                 })}
@@ -592,7 +611,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
             <div>
               <div className="text-sm font-semibold text-zinc-100">In-Game Corner Bar Auto-Hide</div>
               <p className="text-xs text-zinc-400 mt-0.5">
-                How quickly the bottom-left server switcher disappears inside Shiesty and OvO. Hovering the bottom-left corner always brings it back.
+                How quickly the bottom-left server switcher disappears inside Dirtillion, Scritchy Scratchy, Shiesty, and OvO. Hovering the bottom-left corner always brings it back.
               </p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Corner bar auto-hide timing">
@@ -769,14 +788,29 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
         <div className="space-y-4">
           {/* Quick Stealth & Panic Key */}
           <section className="rounded-3xl hub-card-glass p-6 space-y-5">
-            <div className="flex items-center gap-2.5">
-              <Shield className="w-5 h-5 text-[var(--hub-accent-bright)]" />
-              <div>
-                <h2 className="font-display text-lg text-white leading-tight">Quick Stealth &amp; Panic Key</h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Adjust your browser tab disguise and instant panic hotkey without leaving Settings.
-                </p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Shield className="w-5 h-5 text-[var(--hub-accent-bright)]" />
+                <div>
+                  <h2 className="font-display text-lg text-white leading-tight">Quick Stealth &amp; Panic Key</h2>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    Adjust your browser tab disguise and instant panic hotkey without leaving Settings.
+                  </p>
+                </div>
               </div>
+              {onOpenStealth && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.uiNav();
+                    onOpenStealth();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hub-glass-btn hover:border-[var(--hub-accent-border)] text-xs font-semibold text-zinc-200 hover:text-white cursor-pointer whitespace-nowrap"
+                >
+                  <Shield className="w-3.5 h-3.5 text-[var(--hub-accent-bright)]" />
+                  Open Stealth Studio →
+                </button>
+              )}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

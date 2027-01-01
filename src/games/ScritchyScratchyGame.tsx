@@ -266,7 +266,7 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
               <button
                 type="button"
                 onClick={handleReload}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ff5714] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--hub-accent)] hover:brightness-110 text-white text-xs font-bold transition cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Retry
@@ -316,7 +316,7 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
             title="Same-origin 2 MB chunked Hub Proxy (school-network safe)"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               activeMode === 'proxy'
-                ? 'bg-[#ff5714] text-white'
+                ? 'bg-[var(--hub-accent)] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/10'
             }`}
           >
@@ -330,7 +330,7 @@ export const ScritchyScratchyGame: React.FC<ScritchyScratchyGameProps> = ({
             title="Direct static build loader (works offline/GitHub Pages)"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               activeMode === 'direct'
-                ? 'bg-[#ff5714] text-white'
+                ? 'bg-[var(--hub-accent)] text-white'
                 : 'text-zinc-400 hover:text-white hover:bg-white/10'
             }`}
           >

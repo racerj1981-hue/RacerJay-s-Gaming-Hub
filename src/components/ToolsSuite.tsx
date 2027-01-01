@@ -8,6 +8,7 @@ import {
   EyeOff,
   FileText,
   Gauge,
+  Keyboard,
   Radio,
   RotateCcw,
   Shield,
@@ -17,6 +18,8 @@ import { ToolId } from '../types';
 import { StudyCalculator } from './StudyCalculator';
 import { SynthRadioPanel } from './SynthRadioPanel';
 import { CpsTesterPanel } from './CpsTesterPanel';
+import { AimTrainerPanel } from './AimTrainerPanel';
+import { TypingSprintPanel } from './TypingSprintPanel';
 import { ambientSynth, SYNTH_CHANNELS } from '../utils/ambientSynth';
 import { soundFx } from '../utils/sound';
 import {
@@ -28,14 +31,19 @@ import {
 
 interface ToolsSuiteProps {
   initialTool?: ToolId;
+  initialArenaMode?: 'reflex' | 'cps' | 'aim';
   notesText: string;
   bestReactionMs: number | null;
   bestCps?: number | null;
+  bestAimScore?: number | null;
+  bestWpm?: number | null;
   soundEnabled?: boolean;
   onEnableSound?: () => void;
   onNotesChange: (text: string) => void;
   onRecordReaction: (ms: number) => void;
   onRecordCps?: (cps: number, xpReward: number) => void;
+  onRecordAim?: (score: number, xpReward: number) => void;
+  onRecordTyping?: (wpm: number, accuracy: number, reward: { xp: number }) => void;
   onOpenStealth: () => void;
   onActivateStealth: () => void;
   onLaunchRandom: () => void;
@@ -43,20 +51,25 @@ interface ToolsSuiteProps {
 
 export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
   initialTool = 'calculator',
+  initialArenaMode = 'reflex',
   notesText,
   bestReactionMs,
   bestCps = null,
+  bestAimScore = null,
+  bestWpm = null,
   soundEnabled = true,
   onEnableSound,
   onNotesChange,
   onRecordReaction,
   onRecordCps,
+  onRecordAim,
+  onRecordTyping,
   onOpenStealth,
   onActivateStealth,
   onLaunchRandom,
 }) => {
   const [activeTool, setActiveTool] = useState<ToolId>(initialTool);
-  const [arenaMode, setArenaMode] = useState<'reflex' | 'cps'>('reflex');
+  const [arenaMode, setArenaMode] = useState<'reflex' | 'cps' | 'aim'>(initialArenaMode);
   const [lightState, setLightState] = useState<'idle' | 'counting' | 'go' | 'result' | 'false-start'>('idle');
   const [litLights, setLitLights] = useState(0);
   const [lastMs, setLastMs] = useState<number | null>(null);
@@ -71,7 +84,12 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
     setActiveTool(initialTool);
   }, [initialTool]);
 
+  useEffect(() => {
+    setArenaMode(initialArenaMode);
+  }, [initialArenaMode]);
+
   const goTimeRef = useRef(0);
+  const resultLockUntilRef = useRef(0);
   const timersRef = useRef<number[]>([]);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -126,14 +144,19 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
 
   const handleF1Press = () => {
     if (lightState === 'idle' || lightState === 'result' || lightState === 'false-start') {
+      if (lightState !== 'idle' && performance.now() < resultLockUntilRef.current) {
+        return;
+      }
       startF1Sequence();
     } else if (lightState === 'counting') {
       clearTimers();
+      resultLockUntilRef.current = performance.now() + 350;
       setLightState('false-start');
       soundFx.hit();
     } else if (lightState === 'go') {
       const elapsed = Math.max(1, Math.round(performance.now() - goTimeRef.current));
       const beatPb = bestReactionMs === null || elapsed < bestReactionMs;
+      resultLockUntilRef.current = performance.now() + 350;
       setLastMs(elapsed);
       setLastWasNewPb(beatPb);
       setSessionRuns((prev) => recordReflexRun(prev, elapsed, MAX_REFLEX_HISTORY));
@@ -150,7 +173,8 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
   useEffect(() => {
     if (activeTool !== 'reaction' || arenaMode !== 'reflex') return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code !== 'Space' || e.repeat) return;
+      if (e.defaultPrevented || e.code !== 'Space' || e.repeat) return;
+      if (document.querySelector('[role="dialog"]')) return;
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
       e.preventDefault();
@@ -172,13 +196,17 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
     SYNTH_CHANNELS.find((c) => c.id === radioSnap.mood)?.title ?? 'Night Drive';
   const radioLive = radioSnap.playing && soundEnabled;
   const reflexDetail =
-    bestReactionMs !== null && bestCps !== null
+    bestReactionMs !== null && bestAimScore !== null
+      ? `${bestReactionMs}ms · Aim ${bestAimScore.toLocaleString()}`
+      : bestReactionMs !== null && bestCps !== null
       ? `${bestReactionMs}ms · ${bestCps.toFixed(1)} CPS`
+      : bestAimScore !== null
+      ? `Best Aim ${bestAimScore.toLocaleString()}`
       : bestReactionMs !== null
-      ? `Best ${bestReactionMs}ms · CPS arena`
+      ? `Best ${bestReactionMs}ms · CPS & Aim`
       : bestCps !== null
-      ? `Best ${bestCps.toFixed(1)} CPS · F1 lights`
-      : 'F1 starts & click speed';
+      ? `Best ${bestCps.toFixed(1)} CPS · F1 & Aim`
+      : 'F1 starts, CPS & Aim';
 
   const workspaceTabs: Array<{
     id: ToolId;
@@ -195,9 +223,15 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
     },
     {
       id: 'reaction',
-      label: 'Reflex & CPS',
+      label: 'Skill Arena',
       detail: reflexDetail,
       icon: Gauge,
+    },
+    {
+      id: 'typing',
+      label: 'Typing Sprint',
+      detail: bestWpm !== null ? `Best ${bestWpm} WPM` : 'Speed & accuracy drill',
+      icon: Keyboard,
     },
     {
       id: 'radio',
@@ -242,11 +276,16 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
       {/* Header Row with Quick Utility Actions */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-display text-3xl sm:text-4xl text-white tracking-[-0.03em]">
+          <div className="flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--hub-accent-bright)]">
+            <span>Utility Suite</span>
+            <span aria-hidden="true" className="text-zinc-600">·</span>
+            <span className="text-zinc-400">Local Instruments</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-black text-white tracking-[-0.03em]">
             Console Tools
           </h1>
           <p className="text-sm text-zinc-400">
-            Offline calculator, F1 reflex &amp; CPS arena, procedural synth radio, and scratchpad.
+            Offline calculator, F1 reflex, CPS &amp; Aim arena, procedural synth radio, and scratchpad.
           </p>
         </div>
 
@@ -281,11 +320,11 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
         </div>
       </div>
 
-      {/* Cohesive 4-Module Architectural Workspace Selector */}
+      {/* Cohesive 5-Module Architectural Workspace Selector */}
       <div
         role="tablist"
         aria-label="Select console tool"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"
       >
         {workspaceTabs.map((tab) => {
           const Icon = tab.icon;
@@ -302,12 +341,15 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                   setActiveTool(tab.id);
                 }
               }}
-              className={`group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden ${
+              className={`group relative rounded-2xl p-4 text-left flex items-center gap-3.5 transition-all duration-200 cursor-pointer overflow-hidden hover:-translate-y-0.5 ${
                 active
-                  ? 'bg-white/[0.06] border border-[var(--hub-accent-border)] shadow-[0_14px_32px_-16px_rgba(var(--hub-accent-glow),0.55)]'
-                  : 'hub-card-glass hover:border-white/20'
+                  ? 'bg-white/[0.065] border border-[var(--hub-accent-border)] shadow-[0_16px_34px_-16px_rgba(var(--hub-accent-glow),0.58),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                  : 'hub-card-glass hover:border-white/22'
               }`}
             >
+              {active && (
+                <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 pointer-events-none" />
+              )}
               <span
                 className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                   active
@@ -349,11 +391,25 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
       <div key={activeTool} className="hub-view-enter">
         {activeTool === 'calculator' && <StudyCalculator />}
         {activeTool === 'radio' && (
-          <SynthRadioPanel soundEnabled={soundEnabled} onEnableSound={onEnableSound} />
+          <SynthRadioPanel
+            soundEnabled={soundEnabled}
+            onEnableSound={onEnableSound}
+          />
+        )}
+
+        {activeTool === 'typing' && (
+          <div className="relative rounded-3xl hub-card-glass overflow-hidden p-5 sm:p-6">
+            <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none" />
+            <TypingSprintPanel
+              bestWpm={bestWpm}
+              onCompleteSprint={(wpm, accuracy, reward) => onRecordTyping?.(wpm, accuracy, reward)}
+            />
+          </div>
         )}
 
         {activeTool === 'notes' && (
-          <div className="rounded-3xl hub-card-glass overflow-hidden">
+          <div className="relative rounded-3xl hub-card-glass overflow-hidden">
+            <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none" />
             <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.09] flex items-center justify-center">
@@ -425,21 +481,22 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                 rows={12}
                 placeholder="Write study formulas, game strategies, or quick reminders here..."
                 aria-label="Study Notes Scratchpad"
-                className="w-full rounded-2xl bg-[#07070c] border border-white/[0.08] focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
+                className="w-full rounded-2xl hub-recessed-well focus:border-[var(--hub-accent-border)] focus:ring-2 focus:ring-[var(--hub-accent)]/20 focus:outline-none p-5 text-sm font-mono text-zinc-100 placeholder:text-zinc-600 leading-relaxed resize-y transition-all"
               />
             </div>
           </div>
         )}
 
         {activeTool === 'reaction' && (
-          <div className="rounded-3xl hub-card-glass overflow-hidden">
+          <div className="relative rounded-3xl hub-card-glass overflow-hidden">
+            <div aria-hidden="true" className="hub-specular-line absolute inset-x-0 top-0 z-10 pointer-events-none" />
             {/* Telemetry Header with F1 Reflex / CPS Mode Switcher */}
             <div className="px-6 py-4 border-b border-white/[0.07] hub-carbon-strip flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-4">
                 <div
                   role="tablist"
                   aria-label="Select skill benchmark mode"
-                  className="inline-flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/[0.09] shrink-0"
+                  className="inline-flex items-center p-1 rounded-xl hub-recessed-well shrink-0"
                 >
                   <button
                     type="button"
@@ -476,16 +533,41 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                   >
                     CPS Turbo Test
                   </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={arenaMode === 'aim'}
+                    onClick={() => {
+                      soundFx.uiNav();
+                      clearTimers();
+                      setLightState('idle');
+                      setLitLights(0);
+                      setArenaMode('aim');
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      arenaMode === 'aim'
+                        ? 'hub-segment-active text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    Aim Trainer
+                  </button>
                 </div>
 
                 <div>
                   <h2 className="font-display text-lg font-bold text-white leading-tight">
-                    {arenaMode === 'reflex' ? 'F1 Start Lights Reflex Gantry' : 'CPS Click-Speed Turbo Test'}
+                    {arenaMode === 'reflex'
+                      ? 'F1 Start Lights Reflex Gantry'
+                      : arenaMode === 'cps'
+                      ? 'CPS Click-Speed Turbo Test'
+                      : 'Apex Precision Aim Trainer'}
                   </h2>
                   <p className="text-xs text-zinc-400 mt-0.5">
                     {arenaMode === 'reflex'
                       ? 'Wait for all 5 red pods to ignite, then launch the instant they go dark. Beat 350ms to earn Skill XP.'
-                      : 'Click as fast as possible for 5 or 10 seconds to test your peak clicks-per-second and earn Skill XP.'}
+                      : arenaMode === 'cps'
+                      ? 'Click as fast as possible for 5 or 10 seconds to test your peak clicks-per-second and earn Skill XP.'
+                      : 'Track and click glowing targets as fast and accurately as possible to beat your high score and earn Skill XP.'}
                   </p>
                 </div>
               </div>
@@ -520,6 +602,11 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
               <CpsTesterPanel
                 bestCps={bestCps}
                 onCompleteCps={(cps, xpReward) => onRecordCps?.(cps, xpReward)}
+              />
+            ) : arenaMode === 'aim' ? (
+              <AimTrainerPanel
+                bestAimScore={bestAimScore}
+                onCompleteAim={(score, xpReward) => onRecordAim?.(score, xpReward)}
               />
             ) : (
             <div className="p-6 sm:p-10 space-y-8 text-center">
@@ -565,7 +652,7 @@ export const ToolsSuite: React.FC<ToolsSuiteProps> = ({
                     ? 'bg-gradient-to-r from-emerald-400 to-emerald-500 text-zinc-950 shadow-[0_0_48px_-4px_rgba(16,185,129,0.8)] scale-[1.01]'
                     : lightState === 'false-start'
                     ? 'bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-[0_0_36px_-6px_rgba(244,63,94,0.75)]'
-                    : 'bg-[#08080d] hover:bg-[#12111a] border border-white/12 hover:border-[var(--hub-accent-border)] text-white shadow-[0_20px_42px_-18px_rgba(0,0,0,0.95)]'
+                    : 'hub-recessed-well hover:bg-[#12111a] hover:border-[var(--hub-accent-border)] text-white shadow-[0_22px_44px_-18px_rgba(0,0,0,0.95),inset_0_2px_12px_rgba(0,0,0,0.7)]'
                 }`}
               >
                 {lightState === 'idle' && (

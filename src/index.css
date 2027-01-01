@@ -15,7 +15,7 @@
   --hub-rail-bg: #08080c;
   --hub-border: rgba(255, 92, 24, 0.45);
   --hub-border-soft: rgba(255, 255, 255, 0.08);
-  --hub-divider: linear-gradient(180deg, #ff2229 0%, #ff6a00 55%, #b91c1c 100%);
+  --hub-divider: linear-gradient(180deg, var(--hub-red) 0%, var(--hub-accent) 55%, var(--hub-red-deep) 100%);
   --hub-accent: #ff5a00;
   --hub-accent-bright: #ff8a2b;
   --hub-red: #ff2229;
@@ -34,7 +34,7 @@
   --hub-rail-bg: #040406;
   --hub-border: rgba(255, 90, 0, 0.62);
   --hub-border-soft: rgba(255, 255, 255, 0.08);
-  --hub-divider: linear-gradient(180deg, #ff2229 0%, #ff6a00 52%, #dc2626 100%);
+  --hub-divider: linear-gradient(180deg, var(--hub-red) 0%, var(--hub-accent) 52%, var(--hub-red-deep) 100%);
   --hub-accent: #ff5a00;
   --hub-accent-bright: #ff8a2b;
   --hub-red: #ff2229;
@@ -123,6 +123,70 @@
   --hub-scroll-thumb-hover: rgba(251, 113, 133, 0.88);
 }
 
+[data-hub-accent="neon-violet"] {
+  --hub-accent: #a855f7;
+  --hub-accent-bright: #c084fc;
+  --hub-red: #7e22ce;
+  --hub-border: rgba(192, 132, 252, 0.5);
+  --hub-accent-glow: 168, 85, 247;
+  --hub-accent-border: rgba(192, 132, 252, 0.62);
+  --hub-cta-grad: linear-gradient(135deg, #6b21a8 0%, #9333ea 52%, #c084fc 100%);
+  --hub-cta-shadow: rgba(168, 85, 247, 0.56);
+  --hub-cta-shadow-hover: rgba(192, 132, 252, 0.72);
+  --hub-arena-glow: rgba(168, 85, 247, 0.16);
+  --hub-arena-glow-2: rgba(216, 180, 254, 0.045);
+  --hub-scroll-thumb: rgba(168, 85, 247, 0.45);
+  --hub-scroll-thumb-hover: rgba(192, 132, 252, 0.9);
+}
+
+[data-hub-accent="arctic-cyan"] {
+  --hub-accent: #06b6d4;
+  --hub-accent-bright: #67e8f9;
+  --hub-red: #0e7490;
+  --hub-border: rgba(103, 232, 249, 0.5);
+  --hub-accent-glow: 6, 182, 212;
+  --hub-accent-border: rgba(103, 232, 249, 0.62);
+  --hub-cta-grad: linear-gradient(135deg, #155e75 0%, #0891b2 52%, #22d3ee 100%);
+  --hub-cta-shadow: rgba(6, 182, 212, 0.54);
+  --hub-cta-shadow-hover: rgba(103, 232, 249, 0.7);
+  --hub-arena-glow: rgba(6, 182, 212, 0.16);
+  --hub-arena-glow-2: rgba(165, 243, 252, 0.045);
+  --hub-scroll-thumb: rgba(6, 182, 212, 0.44);
+  --hub-scroll-thumb-hover: rgba(103, 232, 249, 0.88);
+}
+
+[data-hub-accent="toxic-lime"] {
+  --hub-accent: #84cc16;
+  --hub-accent-bright: #bef264;
+  --hub-red: #4d7c0f;
+  --hub-border: rgba(190, 242, 100, 0.5);
+  --hub-accent-glow: 132, 204, 22;
+  --hub-accent-border: rgba(190, 242, 100, 0.62);
+  --hub-cta-grad: linear-gradient(135deg, #3f6212 0%, #65a30d 52%, #a3e635 100%);
+  --hub-cta-shadow: rgba(132, 204, 22, 0.48);
+  --hub-cta-shadow-hover: rgba(190, 242, 100, 0.66);
+  --hub-arena-glow: rgba(132, 204, 22, 0.14);
+  --hub-arena-glow-2: rgba(217, 249, 157, 0.045);
+  --hub-scroll-thumb: rgba(132, 204, 22, 0.42);
+  --hub-scroll-thumb-hover: rgba(190, 242, 100, 0.88);
+}
+
+[data-hub-accent="obsidian-rose"] {
+  --hub-accent: #ec4899;
+  --hub-accent-bright: #f9a8d4;
+  --hub-red: #be185d;
+  --hub-border: rgba(249, 168, 212, 0.5);
+  --hub-accent-glow: 236, 72, 153;
+  --hub-accent-border: rgba(249, 168, 212, 0.62);
+  --hub-cta-grad: linear-gradient(135deg, #9d174d 0%, #db2777 52%, #f472b6 100%);
+  --hub-cta-shadow: rgba(236, 72, 153, 0.56);
+  --hub-cta-shadow-hover: rgba(249, 168, 212, 0.72);
+  --hub-arena-glow: rgba(236, 72, 153, 0.16);
+  --hub-arena-glow-2: rgba(251, 207, 232, 0.045);
+  --hub-scroll-thumb: rgba(236, 72, 153, 0.44);
+  --hub-scroll-thumb-hover: rgba(249, 168, 212, 0.9);
+}
+
 html,
 body {
   background-color: var(--hub-bg);
@@ -162,28 +226,29 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
-/* Full-Bleed Obsidian Console Stage with Layered Studio Lighting & Architectural Sheen */
+/* Full-Bleed Obsidian Console Stage with Layered Studio Lighting & Radial-Masked Grid */
 .hub-arena-bg {
   background-color: #050508;
   background-image:
-    radial-gradient(ellipse 84% 48% at 50% -10%, var(--hub-arena-glow, rgba(255, 84, 22, 0.16)), var(--hub-arena-glow-2, rgba(250, 204, 21, 0.045)) 44%, transparent 74%),
-    radial-gradient(ellipse 52% 40% at 92% 18%, rgba(99, 102, 241, 0.055), transparent 68%),
-    radial-gradient(ellipse 46% 36% at 6% 88%, rgba(var(--hub-accent-glow), 0.05), transparent 64%),
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(ellipse 88% 52% at 50% -12%, var(--hub-arena-glow, rgba(255, 84, 22, 0.17)), var(--hub-arena-glow-2, rgba(250, 204, 21, 0.045)) 44%, transparent 74%),
+    radial-gradient(ellipse 50% 42% at 94% 16%, rgba(99, 102, 241, 0.065), transparent 66%),
+    radial-gradient(ellipse 46% 38% at 6% 86%, rgba(var(--hub-accent-glow), 0.06), transparent 64%),
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.018), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
 }
 
 /* Floating Frosted Obsidian Top Bar */
 .hub-console-topbar {
-  background: linear-gradient(180deg, rgba(13, 13, 20, 0.92) 0%, rgba(7, 7, 12, 0.86) 100%);
-  backdrop-filter: blur(28px) saturate(185%);
-  -webkit-backdrop-filter: blur(28px) saturate(185%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.095);
+  background: linear-gradient(180deg, rgba(14, 14, 22, 0.92) 0%, rgba(7, 7, 12, 0.86) 100%);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(var(--hub-accent-glow), 0.08),
-    0 18px 44px -18px rgba(0, 0, 0, 0.96);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(var(--hub-accent-glow), 0.1),
+    0 20px 48px -20px rgba(0, 0, 0, 0.98);
 }
 
 /* Luminous Specular Top Hairline for Flagship Hero & Profile Surfaces */
@@ -191,26 +256,39 @@ img {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(var(--hub-accent-glow), 0.65) 22%,
-    rgba(255, 255, 255, 0.52) 50%,
-    rgba(var(--hub-accent-glow), 0.45) 78%,
+    rgba(var(--hub-accent-glow), 0.62) 20%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(var(--hub-accent-glow), 0.45) 80%,
     transparent 100%
   );
 }
 
 /* Subtle Anodized Header Strip inside Structured Panels */
 .hub-carbon-strip {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.008) 100%);
+  background:
+    radial-gradient(85% 120% at 12% 0%, rgba(var(--hub-accent-glow), 0.055), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.008) 100%);
+}
+
+/* Recessed Precision Instrument Well (Toolbar Tracks, OLED Screens, Inputs) */
+.hub-recessed-well {
+  background: linear-gradient(180deg, rgba(5, 5, 9, 0.82) 0%, rgba(10, 10, 16, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.68),
+    0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* Precision Anodized Obsidian Main Surface (Modals, Palettes, Popovers) */
 .hub-cabinet {
-  background: linear-gradient(180deg, rgba(22, 22, 33, 0.97) 0%, rgba(9, 9, 15, 0.99) 100%);
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(23, 23, 35, 0.98) 0%, rgba(9, 9, 15, 0.99) 100%);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 36px 90px -20px rgba(0, 0, 0, 0.97),
-    0 0 40px -24px rgba(var(--hub-accent-glow), 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 40px 96px -22px rgba(0, 0, 0, 0.98),
+    0 0 46px -24px rgba(var(--hub-accent-glow), 0.32);
 }
 
 /* Sleek Floating Left Console Dock */
@@ -222,67 +300,70 @@ img {
     0 22px 52px -18px rgba(0, 0, 0, 0.94);
 }
 
-/* Architectural Obsidian Glass Card (Single-Elevation Depth + Specular Top Bevel) */
+/* Architectural Obsidian Glass Card (Milled Bevel + Subtle Overhead Studio Sheen) */
 .hub-card-glass {
   background:
-    radial-gradient(120% 80% at 15% 0%, rgba(255, 255, 255, 0.032) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(21, 21, 31, 0.9) 0%, rgba(10, 10, 16, 0.96) 100%);
+    radial-gradient(130% 85% at 14% 0%, rgba(255, 255, 255, 0.042) 0%, transparent 58%),
+    radial-gradient(90% 80% at 92% 0%, rgba(var(--hub-accent-glow), 0.032) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(22, 22, 33, 0.91) 0%, rgba(10, 10, 16, 0.97) 100%);
   border: 1px solid rgba(255, 255, 255, 0.095);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 24px 54px -24px rgba(0, 0, 0, 0.96);
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 24px 56px -24px rgba(0, 0, 0, 0.97);
 }
 
 /* Seamless Cinematic Spotlight Stage */
 .hub-spotlight-frame {
   background:
-    radial-gradient(95% 110% at 10% 0%, rgba(var(--hub-accent-glow), 0.08) 0%, transparent 55%),
-    linear-gradient(130deg, rgba(17, 17, 27, 0.98) 0%, rgba(7, 7, 12, 0.99) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+    radial-gradient(95% 110% at 8% 0%, rgba(var(--hub-accent-glow), 0.1) 0%, transparent 56%),
+    linear-gradient(132deg, rgba(18, 18, 29, 0.98) 0%, rgba(7, 7, 12, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.17),
-    0 42px 96px -26px rgba(0, 0, 0, 0.98),
-    0 18px 56px -26px rgba(var(--hub-accent-glow), 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 46px 104px -26px rgba(0, 0, 0, 0.99),
+    0 20px 62px -28px rgba(var(--hub-accent-glow), 0.36);
 }
 
 /* Precision Milled Hardware Active Segment (Genre Tabs & Layout Switch) */
 .hub-segment-active {
-  background: linear-gradient(180deg, rgba(45, 45, 62, 0.96) 0%, rgba(25, 25, 36, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(50, 50, 68, 0.98) 0%, rgba(26, 26, 38, 0.98) 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1.5px 0 rgba(var(--hub-accent-glow), 0.65),
-    0 4px 12px -2px rgba(0, 0, 0, 0.72);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 0 rgba(var(--hub-accent-glow), 0.78),
+    0 6px 14px -4px rgba(0, 0, 0, 0.8);
 }
 
 /* Tactile Mechanical Keycap */
 .hub-keycap {
-  background: linear-gradient(180deg, #252432 0%, #13131c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, #272636 0%, #13131c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-bottom-width: 3px;
   border-bottom-color: var(--hub-accent-border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 4px 10px -2px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    0 5px 12px -2px rgba(0, 0, 0, 0.82);
 }
 
 /* Sculpted Hardware Calculator Keys */
 .hub-calc-key {
-  background: linear-gradient(180deg, #1f1e29 0%, #13121b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-bottom: 3px solid rgba(0, 0, 0, 0.88);
+  background: linear-gradient(180deg, #21202d 0%, #13121b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.9);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
     0 5px 12px -4px rgba(0, 0, 0, 0.88);
   transition: transform 90ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .hub-calc-key:hover {
-  background: linear-gradient(180deg, #292736 0%, #191823 100%);
-  border-color: rgba(255, 255, 255, 0.19);
+  background: linear-gradient(180deg, #2c2a3b 0%, #1a1925 100%);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .hub-calc-key:active {
@@ -291,19 +372,19 @@ img {
 }
 
 .hub-calc-key-op {
-  background: linear-gradient(180deg, rgba(255, 74, 24, 0.18) 0%, rgba(20, 15, 21, 0.96) 100%);
-  border: 1px solid rgba(255, 106, 0, 0.34);
-  border-bottom: 3px solid rgba(153, 27, 27, 0.72);
+  background: linear-gradient(180deg, rgba(var(--hub-accent-glow), 0.2) 0%, rgba(20, 15, 23, 0.96) 100%);
+  border: 1px solid rgba(var(--hub-accent-glow), 0.36);
+  border-bottom: 3px solid rgba(var(--hub-accent-glow), 0.56);
   box-shadow:
-    inset 0 1px 0 rgba(255, 148, 72, 0.2),
-    0 5px 12px -4px rgba(255, 34, 41, 0.26);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 12px -4px rgba(var(--hub-accent-glow), 0.26);
   transition: transform 90ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .hub-calc-key-op:hover {
-  background: linear-gradient(180deg, rgba(255, 78, 24, 0.28) 0%, rgba(30, 16, 20, 0.96) 100%);
-  border-color: rgba(255, 128, 36, 0.68);
-  box-shadow: 0 0 18px -6px rgba(255, 90, 0, 0.55);
+  background: linear-gradient(180deg, rgba(var(--hub-accent-glow), 0.3) 0%, rgba(28, 18, 27, 0.96) 100%);
+  border-color: var(--hub-accent-border);
+  box-shadow: 0 0 20px -6px rgba(var(--hub-accent-glow), 0.58);
 }
 
 .hub-calc-key-op:active {
@@ -315,45 +396,50 @@ img {
 .hub-crimson-cta {
   background: var(--hub-cta-grad);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
-    0 10px 26px -6px var(--hub-cta-shadow);
-  transition: filter 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.26),
+    0 12px 28px -6px var(--hub-cta-shadow);
+  transition: filter 160ms ease, box-shadow 180ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hub-crimson-cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.09);
+  transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.44),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    0 14px 32px -6px var(--hub-cta-shadow-hover);
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 16px 36px -6px var(--hub-cta-shadow-hover);
 }
 
 .hub-crimson-cta:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.975);
 }
 
 /* Subtle Secondary Glass Action Button */
 .hub-glass-btn {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.032) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.082) 0%, rgba(255, 255, 255, 0.032) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.125);
   color: #e4e4e7;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 14px -8px rgba(0, 0, 0, 0.8);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 160ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hub-glass-btn:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.055) 100%);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.135) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #ffffff;
+  transform: translateY(-0.5px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 8px 20px -10px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px -10px rgba(0, 0, 0, 0.9);
 }
 
 .hub-glass-btn:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.975);
 }
 
 /* Game Poster Hover Shine Sweep */
@@ -362,7 +448,7 @@ img {
     115deg,
     transparent 20%,
     rgba(255, 255, 255, 0.18) 49%,
-    rgba(255, 255, 255, 0.26) 53%,
+    rgba(255, 255, 255, 0.28) 53%,
     transparent 76%
   );
 }
@@ -371,8 +457,8 @@ img {
 .poster-foil {
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 35%),
-    rgba(var(--hub-accent-glow), 0.28),
-    rgba(var(--hub-accent-glow), 0.1) 42%,
+    rgba(var(--hub-accent-glow), 0.3),
+    rgba(var(--hub-accent-glow), 0.11) 42%,
     transparent 72%
   );
 }
@@ -384,15 +470,15 @@ img {
 
 .game-poster-visual {
   transform: perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 220ms ease;
   will-change: transform;
 }
 
 .game-poster-hit:hover .game-poster-visual {
-  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) scale(1.016);
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.018);
   box-shadow:
-    0 26px 52px -14px rgba(0, 0, 0, 0.96),
-    0 0 32px -6px rgba(var(--hub-accent-glow), 0.5);
+    0 30px 60px -14px rgba(0, 0, 0, 0.98),
+    0 0 36px -6px rgba(var(--hub-accent-glow), 0.56);
 }
 
 [data-card-tilt="false"] .game-poster-hit:hover .game-poster-visual {
